@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sudoku — engine check</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+    @media (prefers-color-scheme: dark) { body { background: #121212; color: #F2F2F2; } }
+    pre { font-size: 1.1rem; line-height: 1.3; }
+    .ok { color: #15803d; } .fail { color: #b91c1c; }
+    @media (prefers-color-scheme: dark) { .ok { color: #4ade80; } .fail { color: #f87171; } }
+  </style>
+</head>
+<body>
+  <h1>Sudoku engine check</h1>
+  <p>This page checks that the puzzle engine loads and runs in your browser. <a href="./">Play</a></p>
+  <p id="status">Running engine check…</p>
+  <pre id="grid" aria-label="Random filled grid"></pre>
+  <noscript>JavaScript is required.</noscript>
+  <script type="module">
+    import { GEO_9x9 } from './js/engine/shapes.js';
+    import { rngFromString } from './js/engine/prng.js';
+    import { fillGrid } from './js/engine/fill.js';
+    import { isSolvedGrid } from './js/engine/grid.js';
+    import { countSolutions } from './js/engine/uniqueness.js';
+
+    const status = document.getElementById('status');
+    try {
+      const seed = `page:${new Date().toISOString().slice(0, 10)}`;
+      const t0 = performance.now();
+      const grid = fillGrid(rngFromString(seed));
+      const ms = (performance.now() - t0).toFixed(1);
+      const n = GEO_9x9.size;
+      const rows = [];
+      for (let r = 0; r < n; r++) rows.push(Array.from(grid.slice(r * n, r * n + n)).join(' '));
+      document.getElementById('grid').textContent = rows.join('\n');
+      const ok = isSolvedGrid(grid) && countSolutions(grid) === 1;
+      status.className = ok ? 'ok' : 'fail';
+      status.textContent = ok
+        ? `Engine OK: generated today's grid (seed "${seed}") in ${ms} ms.`
+        : 'Engine check failed: the generated grid is not valid.';
+    } catch (err) {
+      status.className = 'fail';
+      status.textContent = `Engine failed to load: ${err.message}`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { PuzzleSource, BufferFiller, loadPack } from '../js/puzzles.js';
+import { openStore } from '../js/store.js';
+import { createGenWorkerHandler } from '../js/gen-protocol.js';
+import { countSolutions } from '../js/engine/uniqueness.js';
+import { fromString } from '../js/engine/grid.js';
+import { grade } from '../js/engine/grader.js';
+
+const packText = readFileSync(new URL('../puzzles/pack-v1.txt', import.meta.url), 'utf8');
+const pack = await loadPack(async () => ({ ok: true, text: async () => packText }));
+
+function checkPuzzle(p, stars) {
+  assert.equal(p.stars, stars);
+  assert.equal(p.shape, '9x9');
+  assert.equal(countSolutions(fromString(p.givens).values), 1);
+  for (let i = 0; i < p.givens.length; i++) if (p.givens[i] !== '.') assert.equal(p.givens[i], p.solution[i]);
+  assert.equal(grade(p.givens).stars, stars);
+}
+
+test('pack puzzles first, in pack order, then shuffled least recently played', async () => {
+  const store = await openStore({ indexedDB: null });
+  const mini = { header: pack.header, puzzles: pack.puzzles.filter((p) => p.stars === 2).slice(0, 2) };
+  let t = 0;
+  const src = new PuzzleSource({ pack: mini, store, salt: 'abc', now: () => ++t });
+  const a = await src.next(2), b = await src.next(2), c = await src.next(2), d = await src.next(2);
+  assert.deepEqual([a.source, b.source, c.source, d.source], ['pack', 'pack', 'shuffled', 'shuffled']);
+  assert.equal(a.id, mini.puzzles[0].id);
+  assert.ok(c.id.startsWith(`${mini.puzzles[0].id}~`)); // least recently played
+  assert.ok(d.id.startsWith(`${mini.puzzles[1].id}~`));
+  assert.equal(c.seed, 'xf:abc:1');
+  checkPuzzle(a, 2); checkPuzzle(c, 2);
+});
+
+test('5★ always shuffles', async () => {
+  const store = await openStore({ indexedDB: null });
+  const src = new PuzzleSource({ pack, store, salt: 's' });
+  const p = await src.next(5);
+  assert.equal(p.source, 'shuffled');
+  checkPuzzle(p, 5);
+});
+
+test('no pack: levels without a buffer are unavailable', async () => {
+  const store = await openStore({ indexedDB: null });
+  const src = new PuzzleSource({ pack: null, store, salt: 's' });
+  assert.equal(await src.next(4), null);
+  assert.equal(src.available(4), false);
+  assert.equal(src.available(1, 1), true);
+  assert.equal(await loadPack(async () => ({ ok: false })), null);
+});
+
+test('buffer filler tops up each level, then games come from the buffer', async () => {
+  const store = await openStore({ indexedDB: null });
+  const worker = { onmessage: null, postMessage(m) { handle(m); } };
+  const handle = createGenWorkerHandler((m) => queueMicrotask(() => worker.onmessage({ data: m })), { yieldFn: async () => {} });
+  const filler = new BufferFiller({ worker, store, salt: 'z', bufferSize: 1, levels: [1, 2], budgetMs: 30000 });
+  await filler.start();
+  const list = await store.bufferList();
+  assert.deepEqual(list.map((p) => p.stars).sort(), [1, 2]);
+  const src = new PuzzleSource({ pack, store, salt: 'z' });
+  const g = await src.next(2);
+  assert.equal(g.source, 'generated');
+  assert.match(g.seed, /^gen:z:2:\d+$/);
+  checkPuzzle(g, 2);
+  assert.equal((await store.bufferList()).length, 1);
+});
+
+test('a timed-out level stops filling until the next launch', async () => {
+  const store = await openStore({ indexedDB: null });
+  const worker = { onmessage: null, postMessage(m) { if (m.type === 'generate') queueMicrotask(() => worker.onmessage({ data: { type: 'generateFailed', requestId: m.requestId, reason: 'timeout' } })); } };
+  const filler = new BufferFiller({ worker, store, salt: 'z', bufferSize: 2, levels: [1, 2] });
+  await filler.start();
+  assert.deepEqual([...filler.disabled], [1, 2]);
+});
