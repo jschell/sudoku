@@ -77,66 +77,50 @@ export class PuzzleSource {
 }
 
 /**
- * Keeps the generated-puzzle buffer topped up (README startup step 8). `worker` is anything
- * with postMessage and an onmessage property (a Worker, or a test double).
+ * Keeps the generated-puzzle buffer topped up (README startup step 8), one puzzle at a time,
+ * through a WorkerClient.
  */
 export class BufferFiller {
-  constructor({ worker, store, salt, bufferSize, levels = GEN_LEVELS, budgetMs = 8000 }) {
-    this.worker = worker;
+  constructor({ client, store, salt, bufferSize, levels = GEN_LEVELS, budgetMs = 8000 }) {
+    this.client = client;
     this.store = store;
     this.salt = salt;
     this.bufferSize = bufferSize;
     this.levels = levels;
     this.budgetMs = budgetMs;
     this.disabled = new Set(); // levels that timed out: stop until the next launch
-    this.running = false;
-    this.inFlight = null;
-    this.waiters = [];
-    worker.onmessage = (e) => this.#onMessage(e.data);
+    this.run = 0;               // id of the active fill loop; 0 = idle
+    this.runs = 0;
   }
 
-  /** Fill every level up to bufferSize, one puzzle at a time. Safe to call repeatedly. */
+  get running() { return this.run !== 0; }
+
+  /** Fill every level up to bufferSize. Safe to call repeatedly. Resolves when this loop ends. */
   async start() {
-    if (this.running || this.bufferSize <= 0) return;
-    this.running = true;
+    if (this.run !== 0 || this.bufferSize <= 0) return;
+    const me = ++this.runs;
+    this.run = me;
     try {
-      for (;;) {
+      while (this.run === me) {
         const list = await this.store.bufferList();
         const level = this.levels.find((s) => !this.disabled.has(s) && list.filter((p) => p.stars === s).length < this.bufferSize);
-        if (!this.running || level == null) break;
-        const result = await this.#request(level);
-        if (result.type === 'generated') await this.store.bufferPut(result.puzzle);
-        else if (result.type === 'generateFailed' && result.reason === 'stopped') break;
+        if (level == null) break;
+        const n = ((await this.store.getMeta('genCounter')) ?? 0) + 1;
+        await this.store.setMeta('genCounter', n);
+        const r = await this.client.request({ type: 'generate', stars: level, seed: `gen:${this.salt}:${level}:${n}`, budgetMs: this.budgetMs, symmetry: 'rot180' });
+        if (r.type === 'generated') await this.store.bufferPut(r.puzzle);
+        else if (r.type === 'generateFailed' && r.reason === 'stopped') break;
         else this.disabled.add(level); // timeout or error: stop filling this level
       }
     } finally {
-      this.running = false;
+      if (this.run === me) this.run = 0;
     }
   }
 
-  /** Page hidden or shutting down: stop the running request; half-made puzzles are discarded. */
+  /** Page hidden, shutting down, or the worker is needed for a grade: stop filling now. */
   stop() {
-    this.running = false;
-    this.worker.postMessage({ type: 'stop' });
-    const pending = this.inFlight;
-    this.inFlight = null; // a late reply for it is ignored
-    pending?.resolve({ type: 'generateFailed', requestId: pending.requestId, reason: 'stopped' });
-  }
-
-  async #request(stars) {
-    const n = ((await this.store.getMeta('genCounter')) ?? 0) + 1;
-    await this.store.setMeta('genCounter', n);
-    const requestId = `gen-${n}`;
-    return new Promise((resolve) => {
-      this.inFlight = { requestId, resolve };
-      this.worker.postMessage({ type: 'generate', requestId, stars, seed: `gen:${this.salt}:${stars}:${n}`, budgetMs: this.budgetMs, symmetry: 'rot180' });
-    });
-  }
-
-  #onMessage(msg) {
-    if (!this.inFlight || (msg.requestId && msg.requestId !== this.inFlight.requestId)) return;
-    const { resolve } = this.inFlight;
-    this.inFlight = null;
-    resolve(msg);
+    if (this.run === 0) return;
+    this.run = 0;
+    this.client.stop();
   }
 }

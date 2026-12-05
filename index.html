@@ -8,15 +8,28 @@
   <meta name="color-scheme" content="light dark">
   <title>Sudoku</title>
   <link rel="stylesheet" href="app.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Sudoku">
 </head>
 <body>
   <div id="banner" class="banner" role="status" hidden></div>
 
+  <main id="locked" class="screen" hidden>
+    <h1>Sudoku</h1>
+    <p id="locked-text">Sudoku is open in another window.</p>
+    <button id="use-here" class="wide primary">Use here instead</button>
+  </main>
+
   <main id="home" class="screen" hidden>
     <h1>Sudoku</h1>
+    <div id="update" class="update" hidden><span>Update ready.</span> <button id="update-now" class="tool">Update now</button></div>
     <button id="continue" class="wide primary" hidden>Continue</button>
     <h2>New game</h2>
     <div id="levels" class="levels"></div>
+    <button id="enter" class="wide">Enter puzzle</button>
     <nav class="links">
       <button id="to-stats" class="link">Statistics</button>
       <button id="to-settings" class="link">Settings</button>
@@ -25,7 +38,8 @@
 
   <main id="play" class="screen" hidden>
     <header class="bar">
-      <button id="to-home" class="tool" aria-label="Menu: new game">☰ New</button>
+      <button id="to-home" class="tool" aria-label="New game">☰ New</button>
+      <button id="print" class="tool">Print</button>
       <span id="level-label" class="level-label"></span>
     </header>
     <div class="play-area">
@@ -49,6 +63,39 @@
     </div>
   </main>
 
+  <dialog id="print-dialog" class="dialog" aria-labelledby="print-title">
+    <form method="dialog">
+      <h2 id="print-title">Print</h2>
+      <fieldset><legend>Content</legend>
+        <label><input type="radio" name="content" value="blank" checked> Blank puzzle</label>
+        <label><input type="radio" name="content" value="progress"> With my progress</label>
+      </fieldset>
+      <label><input type="checkbox" name="solution"> Include solution</label>
+      <p id="print-hint" class="fine" hidden>If no print dialog appeared, open this page in Safari and use Share › Print.</p>
+      <div class="row"><button value="cancel" class="tool">Cancel</button><button id="print-go" value="print" class="tool primary">Print</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="enter-dialog" class="dialog" aria-labelledby="enter-title">
+    <form method="dialog">
+      <h2 id="enter-title">Enter a puzzle</h2>
+      <p class="fine">Digits 1–9 for givens; 0, ., - or _ for empty cells. Spaces, line breaks, | and + are ignored.</p>
+      <textarea name="text" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Puzzle"></textarea>
+      <p id="enter-error" class="error" role="alert" hidden></p>
+      <div class="row"><button value="cancel" class="tool">Cancel</button><button id="enter-go" value="start" class="tool primary">Start</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p>Your current game will be abandoned.</p>
+      <div class="row"><button value="cancel" class="tool">Cancel</button><button value="ok" class="tool primary">Start</button></div>
+    </form>
+  </dialog>
+
+  <div id="print-sheet" class="print-sheet" aria-hidden="true"></div>
+
   <main id="stats" class="screen" hidden>
     <header class="bar"><button class="tool back">‹ Back</button><h1>Statistics</h1></header>
     <table class="stats"><thead><tr><th>Level</th><th>Played</th><th>Completed</th></tr></thead><tbody id="stats-body"></tbody></table>
@@ -64,6 +111,7 @@
       <label><input type="checkbox" name="highlightSameDigit"> Highlight the same digit</label>
       <label><input type="checkbox" name="highlightUnits"> Shade the row, column and box</label>
     </form>
+    <p id="offline" class="fine">Offline: checking…</p>
     <p class="fine">Version: <span id="version"></span></p>
   </main>
 

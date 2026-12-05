@@ -71,7 +71,7 @@ function openIdb(idb) {
 }
 
 /** Open the store. options: { indexedDB, bus }. Never throws: falls back to memory. */
-export async function openStore({ indexedDB = globalThis.indexedDB, bus = new EventTarget() } = {}) {
+export async function openStore({ indexedDB = globalThis.indexedDB, bus = new EventTarget(), guardSavedAt = false } = {}) {
   let backend;
   let warned = false;
   if (indexedDB) {
@@ -80,7 +80,9 @@ export async function openStore({ indexedDB = globalThis.indexedDB, bus = new Ev
   } else {
     backend = memoryBackend();
   }
-  return new Store(backend, bus, warned);
+  const store = new Store(backend, bus, warned);
+  store.guard = guardSavedAt;
+  return store;
 }
 
 export class Store {
@@ -90,6 +92,10 @@ export class Store {
     this.warned = warned;
     this.pending = null;
     this.timer = null;
+    // Fallback when Web Locks are unavailable (README "Single-instance behaviour"): before
+    // writing, check that no other window saved after this page last loaded or saved.
+    this.guard = false;
+    this.lastSeen = Date.now();
   }
 
   get kind() { return this.backend.kind; }
@@ -133,7 +139,12 @@ export class Store {
     const state = this.pending;
     this.pending = null;
     if (state && state.status === 'playing') {
+      if (this.guard) {
+        const stored = await this.#read('current', (s) => s.get('current'));
+        if (stored?.savedAt > this.lastSeen) { emit(this.bus, 'store:stale', {}); return; }
+      }
       state.savedAt = Date.now();
+      this.lastSeen = state.savedAt;
       await this.#write(['current'], (s) => s.current.put('current', state));
     }
   }
@@ -166,6 +177,8 @@ export class Store {
       await s.current.delete('current');
     });
   }
+
+  async historyList() { return (await this.#read('history', (s) => s.getAll())) ?? []; }
 
   async loadStats() {
     const all = (await this.#read('stats', (s) => s.getAll())) ?? [];
