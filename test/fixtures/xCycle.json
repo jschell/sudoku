@@ -1,0 +1,74 @@
+[
+  {
+    "name": "1: rows 1, 4, 8 strong, columns 5, 9, 1 weak (6 nodes)",
+    "technique": "xCycle",
+    "remove": [
+      "1:r1!r1c1,r1c5",
+      "1:r4!r4c5,r4c9",
+      "1:r8!r8c9,r8c1"
+    ],
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r2c1-1",
+        "r2c5-1",
+        "r2c9-1",
+        "r3c1-1",
+        "r3c5-1",
+        "r3c9-1",
+        "r5c1-1",
+        "r5c5-1",
+        "r5c9-1",
+        "r6c1-1",
+        "r6c5-1",
+        "r6c9-1",
+        "r7c1-1",
+        "r7c5-1",
+        "r7c9-1",
+        "r9c1-1",
+        "r9c5-1",
+        "r9c9-1"
+      ],
+      "score": 65
+    }
+  },
+  {
+    "name": "2: box 1, column 7, column 4 strong; rows 3, 8, 1 weak (6 nodes)",
+    "technique": "xCycle",
+    "remove": [
+      "2:b1!r1c1,r3c3",
+      "2:c7!r3c7,r8c7",
+      "2:c4!r8c4,r1c4"
+    ],
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r1c5-2",
+        "r1c6-2",
+        "r1c8-2",
+        "r1c9-2",
+        "r3c5-2",
+        "r3c6-2",
+        "r3c8-2",
+        "r3c9-2",
+        "r8c1-2",
+        "r8c2-2",
+        "r8c3-2",
+        "r8c5-2",
+        "r8c6-2",
+        "r8c8-2",
+        "r8c9-2"
+      ],
+      "score": 65
+    }
+  },
+  {
+    "name": "open chain only, no loop: not applicable",
+    "technique": "xCycle",
+    "remove": [
+      "2:b1!r1c1,r3c3",
+      "2:c7!r3c7,r8c7"
+    ],
+    "expect": null
+  }
+]

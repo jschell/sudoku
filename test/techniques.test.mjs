@@ -42,8 +42,11 @@ for (const file of files) {
       }
       assert.ok(step, 'expected a step');
       assert.equal(step.technique, fx.technique);
-      assert.equal(step.score, technique.score);
-      assert.deepEqual(describeStep(step), fx.expect);
+      // Chains add a length increment to the base score; everything else scores exactly.
+      const { score, ...effects } = fx.expect;
+      if (score !== undefined) assert.equal(step.score, score);
+      else assert.equal(step.score, technique.score);
+      assert.deepEqual(describeStep(step), effects);
       // Every elimination must remove a digit that is actually a candidate.
       for (const { cell, digit } of step.eliminations) assert.ok(before[cell] & (1 << (digit - 1)));
       assert.ok(step.pattern.cells.length > 0);

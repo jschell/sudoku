@@ -1,0 +1,39 @@
+[
+  {
+    "name": "5: row 2 link and column 3 link joined in box 1",
+    "technique": "twoStringKite",
+    "remove": [
+      "5:r2!r2c2,r2c7",
+      "5:c3!r1c3,r8c3"
+    ],
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r8c7-5"
+      ]
+    }
+  },
+  {
+    "name": "9: row 4 link and column 6 link joined in box 5",
+    "technique": "twoStringKite",
+    "remove": [
+      "9:r4!r4c5,r4c9",
+      "9:c6!r5c6,r9c6"
+    ],
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r9c9-9"
+      ]
+    }
+  },
+  {
+    "name": "row and column links that never meet: not applicable",
+    "technique": "twoStringKite",
+    "remove": [
+      "5:r2!r2c2,r2c7",
+      "5:c5!r5c5,r8c5"
+    ],
+    "expect": null
+  }
+]

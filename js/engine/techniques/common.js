@@ -59,3 +59,15 @@ export function commonUnits(geo, cells) {
 
 /** Largest set or fish size searched for a shape: k ≤ N/2 (spec §2.0). */
 export const maxSetSize = (geo) => Math.floor(geo.size / 2);
+
+const peerCache = new WeakMap();
+/** peers[a * cellCount + b] === 1 when cells a and b share a unit (a !== b). */
+export function peerMatrix(geo) {
+  let m = peerCache.get(geo);
+  if (!m) {
+    m = new Uint8Array(geo.cellCount * geo.cellCount);
+    for (let a = 0; a < geo.cellCount; a++) for (const b of geo.PEERS[a]) m[a * geo.cellCount + b] = 1;
+    peerCache.set(geo, m);
+  }
+  return m;
+}

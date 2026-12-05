@@ -1,4 +1,4 @@
-// Basic fish of size k: X-Wing (2), Swordfish (3); Jellyfish (4) in phase 3.
+// Basic fish of size k: X-Wing (2), Swordfish (3), Jellyfish (4).
 import { bit, popcount } from '../grid.js';
 import { forEachCombination, makeStep, maxSetSize } from './common.js';
 
@@ -70,3 +70,4 @@ export function findFish(state, k, technique, score) {
 
 export const findXWing = (s) => findFish(s, 2, 'xWing', 32);
 export const findSwordfish = (s) => findFish(s, 3, 'swordfish', 38);
+export const findJellyfish = (s) => findFish(s, 4, 'jellyfish', 52);

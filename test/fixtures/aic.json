@@ -1,0 +1,53 @@
+[
+  {
+    "name": "XY-Chain over r1c1 {1,2}, r1c5 {2,3}, r5c5 {3,4}, r5c9 {4,1} (8 nodes)",
+    "technique": "aic",
+    "only": {
+      "r1c1": "12",
+      "r1c5": "23",
+      "r5c5": "34",
+      "r5c9": "14"
+    },
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r1c9-1",
+        "r5c1-1"
+      ],
+      "score": 71
+    }
+  },
+  {
+    "name": "bivalue r1c1 {5,6}, column 7 link on 6, row 8 link on 5 (6 nodes)",
+    "technique": "aic",
+    "only": {
+      "r1c1": "56"
+    },
+    "remove": [
+      "6:c7!r1c7,r8c7",
+      "5:r8!r8c7,r8c1"
+    ],
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r2c1-5",
+        "r3c1-5",
+        "r4c1-5",
+        "r5c1-5",
+        "r6c1-5",
+        "r7c1-5",
+        "r9c1-5"
+      ],
+      "score": 70
+    }
+  },
+  {
+    "name": "two bivalue cells that don't see each other: not applicable",
+    "technique": "aic",
+    "only": {
+      "r1c1": "12",
+      "r5c5": "23"
+    },
+    "expect": null
+  }
+]

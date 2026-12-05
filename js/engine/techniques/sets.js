@@ -1,4 +1,4 @@
-// Naked and hidden sets of size k (techniques 7, 9, 10, 12; quads 16 and 18 in phase 3).
+// Naked and hidden sets of size k (techniques 7, 9, 10, 12, 16, 18).
 import { bit, digitsOf, popcount } from '../grid.js';
 import { commonUnits, forEachCombination, makeStep, maxSetSize, placedMask } from './common.js';
 
@@ -95,3 +95,5 @@ export const findNakedPair = (s) => findNakedSet(s, 2, 'nakedPair', 30);
 export const findHiddenPair = (s) => findHiddenSet(s, 2, 'hiddenPair', 34);
 export const findNakedTriple = (s) => findNakedSet(s, 3, 'nakedTriple', 36);
 export const findHiddenTriple = (s) => findHiddenSet(s, 3, 'hiddenTriple', 40);
+export const findNakedQuad = (s) => findNakedSet(s, 4, 'nakedQuad', 50);
+export const findHiddenQuad = (s) => findHiddenSet(s, 4, 'hiddenQuad', 54);
