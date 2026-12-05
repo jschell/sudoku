@@ -15,7 +15,7 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 | 2 | Techniques 1–12, grader, star mapping | Done |
 | 3 | Techniques 13–21, chain search | Done |
 | 4 | Generator, transforms, worker, benchmarks | Done (iPhone measurements pending: run `bench.html`) |
-| 5 | Calibration against serate | Tooling done; M6 needs a serate run (see `calibration/README.md`) |
+| 5 | Calibration against published SE ratings | Done: JS check in CI (`calibration/README.md`) |
 | 6 | Pack builder, `pack-v1.txt` | Not started |
 | 7 | UI | Not started |
 | 8 | Hints (later stage) | Not started |
@@ -27,16 +27,16 @@ Requires Node 22 or later. There are no dependencies and no build step.
 ```
 npm test        # runs node --test over test/*.test.mjs
 npm run check   # engine guardrails: no Math.random, no hard-coded 9×9 geometry, no outside imports
-npm run ci      # both, as CI runs them
+npm run ci      # check, tests and the SE reference check, as CI runs them
 npm run bench   # M1–M4, M7 timings (quick); add -- --full for the full run
-npm run calibrate -- compare ...   # M6, against serate output (calibration/README.md)
+npm run calibrate   # M6: grades vs published SE ratings (calibration/README.md)
 ```
 
 On a phone, open [`bench.html`](https://jschell.github.io/sudoku/bench.html) on the Pages site, tap **Run full**, and copy the JSON report into the spec's Measured results.
 
 ## CI
 
-`.github/workflows/ci.yml` runs `npm run check` and `npm test` on Node 22, 24 and 26 for every pull request and every push to `main`. A separate benchmark job runs `tools/bench.mjs` (quick) and uploads `bench-node.json` as an artifact; it never fails the build, because CI timing is not the phone measurement.
+`.github/workflows/ci.yml` runs `npm run check`, `npm test` and the SE reference check (`npm run calibrate`) on Node 22, 24 and 26 for every pull request and every push to `main`. A separate benchmark job runs `tools/bench.mjs` (quick) and uploads `bench-node.json` as an artifact; it never fails the build, because CI timing is not the phone measurement.
 
 `.github/workflows/pages.yml` deploys `index.html`, `bench.html` and `js/` to GitHub Pages on every push to `main`.
 
@@ -86,10 +86,10 @@ test/
 tools/
   check-engine-rules.mjs  # CI guardrails for the engine
   bench.mjs               # Node benchmark; --full, --seed=, --out=
-  calibrate.mjs           # corpus / serate command / compare (M6)
-  calibrate-lib.mjs       # serate technique switches, parsing, confusion matrix, acceptance
+  calibrate.mjs           # SE reference check (M6)
+  calibrate-lib.mjs       # reference parsing, confusion matrix, checks, report
 calibration/
-  corpus-v1.txt           # 5,000-puzzle calibration corpus (1,000 per star level)
+  reference-se-v1.txt     # 5,000 public-domain puzzles with published SE ratings
 ```
 
 ## Technique fixtures

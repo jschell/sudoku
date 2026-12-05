@@ -1,33 +1,30 @@
-# Calibration (engine spec §9.2–9.3, measurement M6)
+# Calibration (engine spec §9.3, measurement M6)
 
-`corpus-v1.txt` holds 5,000 puzzles, 1,000 per star level, made with
-`node tools/calibrate.mjs corpus --per-level=1000 --seed=calib-v1 --out=calibration/corpus-v1.txt`
-(about 4 minutes). It is committed so every serate run rates the same input.
+Our grader is checked against published Sudoku Explainer (SE) ratings, in JavaScript, with no Java.
 
-serate (Sukaku Explainer, LGPL-2.1) is a reference tool for a developer PC. It is never shipped
-or committed here.
+`reference-se-v1.txt` holds 5,000 puzzles from the [Sudoku Exchange Puzzle Bank](https://github.com/grantm/sudoku-exchange-puzzle-bank)
+(public domain), which its author rated with Sukaku Explainer's default technique set: the first
+1,000 at each SE star level under our `STAR_BOUNDS`. The file header gives the source and sampling.
 
-## Run
+```
+npm run calibrate                       # prints the report; exits 1 if a check fails
+node tools/calibrate.mjs --md=report.md # also writes it to a file
+```
 
-1. Build or download `SukakuExplainer.jar` from SudokuMonster/SukakuExplainer (Java 8+).
-2. Print the serate commands, then run both (each takes a while; `--threads=N` speeds it up):
+CI runs it on every pull request.
 
-   ```
-   node tools/calibrate.mjs command --jar=/path/to/SukakuExplainer.jar --input=calibration/corpus-v1.txt
-   ```
+## Checks
 
-   The restricted run enables only the serate techniques that match ours (spec §4.1–4.3):
-   singles, pointing/claiming, naked and hidden sets up to quads, X-Wing/Swordfish/Jellyfish,
-   turbot fish, XY-Wing, XYZ-Wing, and non-dynamic chains and cycles. It is the run used for acceptance.
-3. Compare:
+SE's default set includes every technique we use plus ones we exclude, so SE can only rate a
+puzzle the same as us or lower. The checks follow from that:
 
-   ```
-   node tools/calibrate.mjs compare --input=calibration/corpus-v1.txt \
-     --se=calibration/corpus-v1.se-restricted.txt --md=calibration/report-v1.md --json=calibration/report-v1.json
-   ```
+| Check | Why |
+|---|---|
+| Our stars are never below SE's | A lower grade from us means a step scored too low or an invalid shortcut |
+| Our maxScore is never more than 0.1 below SE's | Same, at score level; 0.1 allows for SE's direct variants changing the path |
+| ≥ 99% within one star where both solve | Spec §9.3 |
+| ≥ 90% exact star agreement per SE level, on comparable puzzles | Comparable: SE's rating is not one that only a technique we lack can produce (`SE_NOT_OURS` in `tools/calibrate-lib.mjs`) |
 
-   It exits 0 when §9.3's acceptance holds (≥ 90% exact overall, ≥ 85% per level, ≥ 99% within one star).
-   Commit the serate output and the report; record M6 in the spec.
-
-serate prints 20.0 for a puzzle it cannot finish with the enabled techniques (shown as `stuck`)
-and 0.0 for a processing error (shown as `error`).
+Disagreements are grouped by cause in the report: forcing chains and nets, unique rectangles and
+loops (excluded by design), and grouped turbot fish / empty rectangles (not implemented). SE's
+direct variants (spec §4.3) explain most of the rest, for example SE-2★ puzzles we rate 3★.
