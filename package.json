@@ -11,8 +11,10 @@
   "scripts": {
     "check": "node tools/check-engine-rules.mjs",
     "test": "node --test",
-    "ci": "npm run check && npm test && npm run calibrate",
+    "ci": "npm run check && npm test && npm run calibrate && npm run verify-pack",
     "bench": "node tools/bench.mjs",
-    "calibrate": "node tools/calibrate.mjs"
+    "calibrate": "node tools/calibrate.mjs",
+    "build-pack": "node tools/build-pack.mjs",
+    "verify-pack": "node tools/verify-pack.mjs"
   }
 }

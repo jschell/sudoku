@@ -31,6 +31,7 @@ jobs:
           mkdir -p _site
           cp index.html bench.html _site/
           cp -r js _site/js
+          cp -r puzzles _site/puzzles
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
