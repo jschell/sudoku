@@ -26,12 +26,8 @@ jobs:
       - name: Engine rule check and tests
         run: npm run ci
       - name: Assemble site
-        # Only what the browser needs: the page and the browser modules. No tests or tools.
-        run: |
-          mkdir -p _site
-          cp index.html app.css check.html bench.html _site/
-          cp -r js _site/js
-          cp -r puzzles _site/puzzles
+        # Only what the browser needs (no tests or tools), plus precache.json and a stamped sw.js.
+        run: node tools/build-site.mjs _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

@@ -1,25 +1,34 @@
-// Boot, screens and wiring (README "Startup sequence", "Resume", "Shutdown").
-// Part 1 of phase 7: no service worker, single-instance lock, daily, links or printing yet.
-import { bus } from './events.js';
+// Boot, screens and wiring (README "Startup sequence", "Resume", "Shutdown", "Updates",
+// "Single-instance behaviour").
+import { bus, emit } from './events.js';
 import { openStore } from './store.js';
 import { Game, createGameState, shapeById } from './game.js';
 import { Board } from './board.js';
-import { PuzzleSource, BufferFiller, loadPack, GEN_LEVELS } from './puzzles.js';
+import { PuzzleSource, BufferFiller, loadPack, GEN_LEVELS, SHAPE_ID } from './puzzles.js';
+import { WorkerClient } from './worker-client.js';
+import { gradeImport } from './gen-protocol.js';
+import { checkPuzzleString, invalidMessage, buildLink, linkFromHash } from './link.js';
+import { dailyPuzzle, localDate } from './daily.js';
+import { buildPrintSheet } from './print.js';
+import { TabLock } from './lock.js';
+import { puzzleId } from './engine/generator.js';
 import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine/version.js';
 
-export const APP_VERSION = '0.1.0';
+export const APP_VERSION = '0.2.0';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n) => (n ? '★'.repeat(n) + '☆'.repeat(5 - n) : 'Unrated');
+const levelText = (n) => (n ? `${STAR_NAMES[n]} ${starText(n)}` : 'Unrated');
 
 const $ = (id) => document.getElementById(id);
-const screens = ['home', 'play', 'stats', 'settings'];
+const screens = ['locked', 'home', 'play', 'stats', 'settings'];
 function show(name) {
   for (const s of screens) $(s).hidden = s !== name;
   document.documentElement.dataset.screen = name;
 }
 
-let store, settings, source, filler, game = null, board = null, pack = null;
+let store, settings, source, filler, client, game = null, board = null, pack = null, salt = null;
+let lock, swReg = null, updateWaiting = false, started = false;
 
 function applyTheme() {
   if (settings.theme === 'system') delete document.documentElement.dataset.theme;
@@ -32,13 +41,20 @@ function randomSalt() {
   return [...a].map((x) => x.toString(16).padStart(8, '0')).join('');
 }
 
+const versionsText = () => `app ${APP_VERSION} · engine ${ENGINE_VERSION} · pack ${pack ? `v${pack.header.version}` : 'not loaded'}`;
+const appBase = () => location.origin + location.pathname;
+
 // ---- Home ----
 async function renderHome() {
   const last = (await store.getMeta('lastDifficulty')) ?? 1;
   const buffered = await store.bufferList();
+  const history = await store.historyList();
+  const today = localDate();
   const levels = $('levels');
   levels.replaceChildren();
   for (let s = 1; s <= 5; s++) {
+    const row = document.createElement('div');
+    row.className = 'level-row';
     const b = document.createElement('button');
     b.type = 'button';
     const ok = source.available(s, buffered.filter((p) => p.stars === s).length);
@@ -46,25 +62,114 @@ async function renderHome() {
     if (s === last) b.setAttribute('aria-current', 'true');
     if (!ok) { b.disabled = true; b.querySelector('span').textContent += ' — not available offline yet'; }
     b.addEventListener('click', () => startNew(s));
-    levels.append(b);
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'daily';
+    d.textContent = 'Daily';
+    d.setAttribute('aria-label', `Daily ${STAR_NAMES[s]} puzzle for ${today}`);
+    const pinned = await store.getMeta(`daily:${today}:${s}`);
+    if (pinned && history.some((h) => h.puzzleId === pinned.id && h.status === 'solved')) d.classList.add('done');
+    d.disabled = !pack?.puzzles.some((p) => p.stars === s);
+    d.addEventListener('click', () => openDaily(s));
+    row.append(b, d);
+    levels.append(row);
   }
   $('continue').hidden = !(game && game.state.status === 'playing');
+  $('update').hidden = !updateWaiting;
   show('home');
 }
 
-async function startNew(stars) {
+async function abandonCurrent() {
   if (game && game.state.status === 'playing') await store.finishGame(game.state, 'abandoned');
+}
+
+async function startNew(stars) {
   const puzzle = await source.next(stars);
   if (!puzzle) return;
+  await abandonCurrent();
   await store.setMeta('lastDifficulty', stars);
+  startPuzzle(puzzle);
+}
+
+function startPuzzle(puzzle) {
   openGame(createGameState(puzzle));
   store.scheduleSave(game.state);
   filler?.start();
 }
 
+async function openDaily(stars) {
+  const puzzle = await dailyPuzzle(localDate(), stars, { pack, store });
+  if (!puzzle) return;
+  if (game && game.state.puzzle.id === puzzle.id && game.state.status === 'playing') { openGame(game.state); return; }
+  const solved = (await store.historyList()).find((h) => h.puzzleId === puzzle.id && h.status === 'solved');
+  if (solved) {
+    // Show the solved board read-only.
+    const state = createGameState(puzzle, solved.startedAt);
+    state.cells.forEach((c, i) => { c.value = Number(puzzle.solution[i]); });
+    state.status = 'solved';
+    game = new Game(state, { bus, settings: () => settings });
+    openGame(state);
+    return;
+  }
+  await abandonCurrent();
+  startPuzzle(puzzle);
+}
+
+// ---- Puzzle strings: links and Enter a puzzle (README "Puzzle-string validation") ----
+/** Returns { error } or { started: boolean } (false when the player cancelled). */
+async function validateAndStart(text, sourceKind, prompt) {
+  const local = checkPuzzleString(text);
+  if (!local.ok) return { error: local.message };
+  filler?.stop(); // the worker handles one request at a time; grading should not wait
+  let r;
+  if (client) r = await client.request({ type: 'grade', givens: local.givens });
+  else {
+    // No worker: check on the main thread, after letting "Checking…" paint.
+    toast('Checking…', 60000);
+    await new Promise((res) => setTimeout(res, 50));
+    try { r = { type: 'graded', result: gradeImport(local.givens) }; } catch { r = { type: 'error' }; }
+    $('toast').hidden = true;
+    if ($('banner').textContent === 'Checking…') $('banner').hidden = true;
+  }
+  filler?.start();
+  if (r.type !== 'graded') return { error: 'This puzzle could not be checked right now. Try again.' };
+  const g = r.result;
+  if (g.status === 'invalid') return { error: invalidMessage(g.reason) };
+  if (game && game.state.status === 'playing') {
+    const d = $('confirm-dialog');
+    $('confirm-title').textContent = prompt;
+    d.returnValue = '';
+    d.showModal();
+    const choice = await new Promise((res) => d.addEventListener('close', () => res(d.returnValue), { once: true }));
+    if (choice !== 'ok') return { started: false };
+  }
+  const solved = g.status === 'solved';
+  await abandonCurrent();
+  startPuzzle({
+    id: puzzleId(local.givens, sourceKind === 'link' ? 'l-' : 'i-'), shape: SHAPE_ID, givens: local.givens, solution: g.solution,
+    stars: solved ? g.stars : null, maxScore: g.maxScore, effort: g.effort, source: sourceKind, seed: null, dailyDate: null,
+  });
+  return { started: true };
+}
+
+async function openLinkFromHash() {
+  const value = linkFromHash(location.hash);
+  if (value == null) return;
+  history.replaceState(null, '', location.pathname + location.search); // a reload must not reopen it
+  const r = await validateAndStart(value, 'link', 'Start the linked puzzle?');
+  if (r.error) toast(r.error, 6000);
+}
+
+function openEnterDialog() {
+  const d = $('enter-dialog');
+  $('enter-error').hidden = true;
+  d.returnValue = '';
+  d.showModal();
+}
+
 // ---- Play ----
 function openGame(state) {
-  game = new Game(state, { bus, settings: () => settings });
+  if (!game || game.state !== state) game = new Game(state, { bus, settings: () => settings });
   const geo = makeGeometry(shapeById(state.puzzle.shape));
   board = new Board($('board'), $('pad'), geo, {
     select: (cell, focus) => { board.selected = cell; render(focus); },
@@ -76,7 +181,7 @@ function openGame(state) {
   });
   board.selected = Math.max(0, state.cells.findIndex((c) => !c.value));
   const p = state.puzzle;
-  $('level-label').textContent = `${p.stars ? `${STAR_NAMES[p.stars]} ${starText(p.stars)}` : 'Unrated'}`;
+  $('level-label').textContent = `${p.source === 'daily' ? 'Daily · ' : ''}${levelText(p.stars)}`;
   $('done').hidden = true;
   $('toast').hidden = true;
   show('play');
@@ -94,21 +199,41 @@ function render(focus = false) {
 }
 
 let toastTimer;
-function toast(text) {
+function toast(text, ms = 3000) {
   const t = $('toast');
   t.textContent = text;
   t.hidden = false;
+  if (!$('home').hidden) { const b = $('banner'); b.textContent = text; b.hidden = false; setTimeout(() => { if (b.textContent === text) b.hidden = true; }, ms); }
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { t.hidden = true; }, 3000);
+  toastTimer = setTimeout(() => { t.hidden = true; }, ms);
 }
 
 function showDone() {
-  const p = game.state.puzzle;
-  $('done-level').textContent = p.stars ? `${STAR_NAMES[p.stars]} ${starText(p.stars)}` : 'Unrated';
+  $('done-level').textContent = levelText(game.state.puzzle.stars);
   $('done').hidden = false;
   $('done-new').focus();
 }
 
+// ---- Printing ----
+function openPrintDialog() {
+  $('print-hint').hidden = true;
+  $('print-dialog').returnValue = '';
+  $('print-dialog').showModal();
+}
+
+function doPrint(form) {
+  buildPrintSheet($('print-sheet'), {
+    geo: board.geo, state: game.state, content: form.content.value, includeSolution: form.solution.checked,
+    link: buildLink(game.state.puzzle.givens, appBase()), versions: versionsText(),
+  });
+  try { window.print(); } catch { /* the hint below covers it */ }
+  // window.print() returns immediately; some Home Screen versions show nothing.
+  $('print-hint').hidden = false;
+  $('print-dialog').returnValue = '';
+  $('print-dialog').showModal();
+}
+
+// ---- Events ----
 bus.addEventListener('game:changed', (e) => {
   const { move, kind, first } = e.detail;
   if (kind !== 'apply') {
@@ -131,9 +256,17 @@ bus.addEventListener('game:solved', async () => {
 });
 bus.addEventListener('store:warning', () => { const b = $('banner'); b.textContent = 'Progress isn’t being saved — storage is unavailable.'; b.hidden = false; });
 bus.addEventListener('store:recovered', () => { $('banner').hidden = true; });
+bus.addEventListener('store:stale', () => location.reload());
+bus.addEventListener('app:updateReady', () => { updateWaiting = true; if (!$('home').hidden) $('update').hidden = false; });
+bus.addEventListener('lock:lost', () => {
+  filler?.stop();
+  $('locked-text').textContent = 'Sudoku is open in another window.';
+  $('use-here').hidden = false;
+  show('locked');
+});
 
 document.addEventListener('keydown', (e) => {
-  if ($('play').hidden || !board || !$('done').hidden) return;
+  if ($('play').hidden || !board || !$('done').hidden || document.querySelector('dialog[open]')) return;
   if (e.target.closest?.('input, select, textarea')) return;
   if (board.key(e)) e.preventDefault();
 });
@@ -153,10 +286,60 @@ function renderSettings() {
   const f = $('settings-form');
   f.theme.value = settings.theme;
   for (const k of ['autoRemoveNotes', 'highlightSameDigit', 'highlightUnits']) f[k].checked = settings[k];
-  $('version').textContent = `app ${APP_VERSION} · engine ${ENGINE_VERSION} · pack ${pack ? `v${pack.header.version}` : 'not loaded'}`;
+  $('version').textContent = versionsText();
   show('settings');
+  checkOffline();
 }
 
+// ---- Service worker: updates and offline readiness (startup steps 2 and 9) ----
+async function setupServiceWorker() {
+  if (!('serviceWorker' in navigator) || location.hostname === 'localhost') return;
+  try {
+    swReg = await navigator.serviceWorker.register('sw.js');
+  } catch { return; }
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (sessionStorage.getItem('sw-apply') && !reloading) { reloading = true; location.reload(); }
+  });
+  const waiting = () => {
+    if (!swReg.waiting || !navigator.serviceWorker.controller) return;
+    // At launch, before a game is on screen, apply it now (once per session); otherwise offer it.
+    if (!started && !sessionStorage.getItem('sw-applied')) { applyUpdate(); return; }
+    emit(bus, 'app:updateReady', { version: 'new' });
+  };
+  waiting();
+  swReg.addEventListener('updatefound', () => {
+    const w = swReg.installing;
+    w?.addEventListener('statechange', () => { if (w.state === 'installed') waiting(); });
+  });
+  navigator.serviceWorker.ready.then(() => checkOffline());
+}
+
+function applyUpdate() {
+  if (!swReg?.waiting) return;
+  sessionStorage.setItem('sw-apply', '1');
+  sessionStorage.setItem('sw-applied', '1');
+  swReg.waiting.postMessage({ type: 'skipWaiting' });
+}
+
+async function checkOffline() {
+  const el = $('offline');
+  if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller || !('caches' in window)) {
+    el.textContent = 'Offline: not ready yet (needs one visit online with this app installed).';
+    return false;
+  }
+  try {
+    const list = await (await caches.match('precache.json')).json();
+    for (const f of list) if (!(await caches.match(f))) throw new Error(f);
+    el.textContent = 'Ready offline.';
+    return true;
+  } catch {
+    el.textContent = 'Offline: still downloading…';
+    return false;
+  }
+}
+
+// ---- Wiring ----
 function wire() {
   $('to-home').addEventListener('click', () => renderHome());
   $('continue').addEventListener('click', () => { show('play'); render(true); });
@@ -164,10 +347,30 @@ function wire() {
   $('redo').addEventListener('click', () => game?.redo());
   $('erase').addEventListener('click', () => game?.erase(board.selected));
   $('fill').addEventListener('click', () => game?.fillCandidates());
+  $('print').addEventListener('click', openPrintDialog);
+  $('print-dialog').addEventListener('close', (e) => { if (e.currentTarget.returnValue === 'print') doPrint(e.currentTarget.querySelector('form')); });
+  $('enter').addEventListener('click', openEnterDialog);
+  $('enter-go').addEventListener('click', async (e) => {
+    e.preventDefault();
+    const d = $('enter-dialog');
+    const text = d.querySelector('textarea').value;
+    const r = await validateAndStart(text, 'imported', 'Start this puzzle?');
+    if (r.error) { $('enter-error').textContent = r.error; $('enter-error').hidden = false; return; }
+    if (!r.started) return; // cancelled at the prompt: keep the text
+    d.querySelector('textarea').value = '';
+    d.close('done');
+  });
   $('done-new').addEventListener('click', () => { game = null; renderHome(); });
   $('done-back').addEventListener('click', () => { $('done').hidden = true; });
   $('to-stats').addEventListener('click', renderStats);
   $('to-settings').addEventListener('click', renderSettings);
+  $('update-now').addEventListener('click', applyUpdate);
+  $('use-here').addEventListener('click', async () => {
+    $('locked-text').textContent = 'Waiting for the other window…';
+    $('use-here').hidden = true;
+    await lock.takeOver();
+    if (!started) await continueStartup(); else location.reload();
+  });
   for (const b of document.querySelectorAll('.back')) b.addEventListener('click', () => renderHome());
   $('settings-form').addEventListener('change', async (e) => {
     const f = e.currentTarget;
@@ -175,38 +378,63 @@ function wire() {
     applyTheme();
     await store.saveSettings(settings);
   });
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') {
+  window.addEventListener('hashchange', () => { if (started && $('locked').hidden) openLinkFromHash(); });
+  document.addEventListener('visibilitychange', async () => {
+    if (!started) return;
+    if (document.visibilityState === 'hidden') {                          // shutdown 1–2
       if (game?.state.status === 'playing') store.scheduleSave(game.state);
       store.flush();
       filler?.stop();
-    } else {
+    } else if ($('locked').hidden) {                                      // resume 3–4
       filler?.start();
+      swReg?.update().catch(() => {});
     }
+  });
+  window.addEventListener('pagehide', () => { if (started) { store?.flush(); lock?.drop(); } });  // shutdown 3
+  window.addEventListener('pageshow', async (e) => {                      // resume 1
+    if (!e.persisted || !started) return;
+    const r = await lock.acquire();
+    if (r === 'busy') emit(bus, 'lock:lost', {});
   });
 }
 
-// ---- Startup (steps 2, 3 and 9 arrive with part 2: service worker, lock, offline check) ----
+// ---- Startup ----
 async function start() {
   wire();
-  store = await openStore({ bus });                                     // 4
-  settings = await store.loadSettings();                                // 5
+  setupServiceWorker();                                                   // 2 (never blocks)
+  lock = new TabLock({                                                    // 3
+    beforeRelease: async () => { if (game?.state.status === 'playing') store.scheduleSave(game.state); await store?.flush(); },
+    onLost: () => emit(bus, 'lock:lost', {}),
+  });
+  const r = await lock.acquire();
+  if (r === 'busy') {
+    $('locked-text').textContent = 'Sudoku is open in another window.';
+    show('locked');
+    return; // continues from step 4 after "Use here instead"
+  }
+  await continueStartup(r === 'unsupported');
+}
+
+async function continueStartup(fallback = false) {
+  store = await openStore({ bus, guardSavedAt: fallback });               // 4
+  settings = await store.loadSettings();                                  // 5
   applyTheme();
-  pack = await loadPack();                                              // 6
-  let salt = await store.getMeta('deviceSalt');
+  pack = await loadPack();                                                // 6
+  salt = await store.getMeta('deviceSalt');
   if (!salt) { salt = randomSalt(); await store.setMeta('deviceSalt', salt); }
   source = new PuzzleSource({ pack, store, salt });
-  const current = await store.loadCurrent();                            // 7
+  try {                                                                   // worker for 7 and 8
+    const worker = new Worker(new URL('./gen-worker.js', import.meta.url), { type: 'module' });
+    client = new WorkerClient(worker);
+    filler = new BufferFiller({ client, store, salt, bufferSize: settings.bufferSize, levels: GEN_LEVELS });
+    worker.addEventListener('error', () => filler.stop());
+  } catch { /* play continues from the pack */ }
+  const current = await store.loadCurrent();                              // 7
   if (current && current.status === 'playing') openGame(current);
   else await renderHome();
-  setTimeout(() => {                                                    // 8
-    try {
-      const worker = new Worker(new URL('./gen-worker.js', import.meta.url), { type: 'module' });
-      filler = new BufferFiller({ worker, store, salt, bufferSize: settings.bufferSize, levels: GEN_LEVELS });
-      worker.addEventListener('error', () => filler.stop());
-      if (document.visibilityState === 'visible') filler.start();
-    } catch { /* play continues from the pack */ }
-  }, 1000);
+  started = true;
+  openLinkFromHash();
+  setTimeout(() => { if (document.visibilityState === 'visible') filler?.start(); }, 1000); // 8
 }
 
 start();

@@ -17,7 +17,7 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 | 4 | Generator, transforms, worker, benchmarks | Done (iPhone measurements pending: run `bench.html`) |
 | 5 | Calibration against published SE ratings | Done: JS check in CI (`calibration/README.md`) |
 | 6 | Pack builder, `pack-v1.txt` | Done: 3,500 puzzles (750/750/700/550/750) |
-| 7 | UI | Part 1 done: playable game. Part 2 (offline/install, daily, links, Enter a puzzle, print) and part 3 (browser tests) to come |
+| 7 | UI | Parts 1–2 done: playable game, offline/install, daily puzzles, links, Enter a puzzle, print, single window. Part 3 (browser tests in CI) to come |
 | 8 | Hints (later stage) | Not started |
 
 ## Development
@@ -32,7 +32,10 @@ npm run bench   # M1–M4, M7 timings (quick); add -- --full for the full run
 npm run calibrate   # M6: grades vs published SE ratings (calibration/README.md)
 npm run build-pack  # rebuild puzzles/pack-v1.txt (about 40 s on 4 cores; deterministic)
 npm run verify-pack # header, counts, engine version, order, uniqueness, re-grade
+node tools/build-site.mjs <dir>  # assemble the Pages site (precache.json, stamped sw.js)
 ```
+
+Serving the repo folder as-is (for example `python3 -m http.server`) runs the game without the service worker: `sw.js` registers only on a built site and never on `localhost`. To try offline and updates locally, build the site and serve it from `127.0.0.1`.
 
 Play at <https://jschell.github.io/sudoku/>. The engine check page is at [`check.html`](https://jschell.github.io/sudoku/check.html).
 
@@ -42,7 +45,7 @@ On a phone, open [`bench.html`](https://jschell.github.io/sudoku/bench.html) on 
 
 `.github/workflows/ci.yml` runs `npm run check`, `npm test`, the SE reference check (`npm run calibrate`) and pack verification (`npm run verify-pack`) on Node 22, 24 and 26 for every pull request and every push to `main`. A separate benchmark job runs `tools/bench.mjs` (quick) and uploads `bench-node.json` as an artifact; it never fails the build, because CI timing is not the phone measurement.
 
-`.github/workflows/pages.yml` deploys the game (`index.html`, `app.css`), `check.html`, `bench.html`, `js/` and `puzzles/` to GitHub Pages on every push to `main`.
+`.github/workflows/pages.yml` runs `npm run ci`, then `node tools/build-site.mjs _site`, and deploys the game (`index.html`, `app.css`, `manifest.webmanifest`, `icons/`, `sw.js`, `precache.json`), `check.html`, `bench.html`, `js/` and `puzzles/` to GitHub Pages on every push to `main`. The service worker's version is a hash of the site's files, so any change is a new version.
 
 Planned additions, by phase:
 
@@ -83,11 +86,19 @@ js/
   board.js        # board and number pad rendering, keyboard input
   store.js        # IndexedDB persistence with memory fallback
   puzzles.js      # puzzle choice (buffer, pack, shuffled) and buffer refill
+  daily.js        # daily puzzle: dailyChoice from the pack, pinned per date and level
+  link.js         # puzzle strings: checks and messages, #p= links
+  print.js        # print sheet (blank or progress, optional solution page)
+  lock.js         # single window: Web Locks + BroadcastChannel takeover
+  worker-client.js# request/reply over the generator worker (requestId)
   gen-protocol.js # worker message handler (spec §7.6), testable in Node
   gen-worker.js   # module worker wrapper
   bench-core.js   # M1–M4, M7 benchmark shared by Node and the browser
   bench-worker.js # runs bench-core off the main thread for bench.html
 index.html        # the game
+sw.js             # service worker: precache, cache-first, versioned by build-site
+manifest.webmanifest
+icons/            # app icons (PNG; icon.svg is the source)
 app.css           # styles and colour tokens
 check.html        # engine check page
 bench.html        # on-device benchmark page
@@ -103,6 +114,7 @@ tools/
   calibrate-lib.mjs       # reference parsing, confusion matrix, checks, report
   build-pack.mjs          # pack builder, worker_threads pool
   verify-pack.mjs         # pack verification (CI)
+  build-site.mjs          # Pages site: copy files, precache.json, stamp sw.js
 puzzles/
   pack-v1.txt             # bundled pack: 3,500 pre-graded 9×9 puzzles
 calibration/

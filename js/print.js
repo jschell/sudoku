@@ -1,0 +1,75 @@
+// Print sheet (README "Printing"): a hidden container that only @media print shows.
+const SOURCE_NAMES = { pack: 'Pack', shuffled: 'Shuffled', generated: 'Generated', daily: 'Daily', link: 'From link', imported: 'Imported' };
+
+export function sourceLabel(p) {
+  return p.source === 'daily' ? `Daily · ${p.dailyDate}` : SOURCE_NAMES[p.source] ?? p.source;
+}
+
+export function difficultyLabel(p) {
+  if (!p.stars) return 'Unrated';
+  return `${'★'.repeat(p.stars)}${'☆'.repeat(5 - p.stars)} (${p.stars} of 5) · SE ${(p.maxScore / 10).toFixed(1)}`;
+}
+
+function formatLocal(d) {
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function grid(geo, values, cls) {
+  const t = document.createElement('table');
+  t.className = `print-grid ${cls}`;
+  for (let r = 0; r < geo.size; r++) {
+    const tr = t.insertRow();
+    for (let c = 0; c < geo.size; c++) {
+      const td = tr.insertCell();
+      const v = values[r * geo.size + c];
+      if (v) { td.textContent = v.text; if (v.cls) td.className = v.cls; }
+      if ((c + 1) % geo.shape.boxCols === 0 && c < geo.size - 1) td.classList.add('br');
+      if ((r + 1) % geo.shape.boxRows === 0 && r < geo.size - 1) td.classList.add('bb');
+    }
+  }
+  return t;
+}
+
+/**
+ * Fill `el` with the sheet. opts: { geo, state, content: 'blank' | 'progress', includeSolution,
+ * link, versions, now }.
+ */
+export function buildPrintSheet(el, { geo, state, content, includeSolution, link, versions, now = new Date() }) {
+  const p = state.puzzle;
+  const values = state.cells.map((c, i) => {
+    if (c.given) return { text: p.givens[i], cls: 'g' };
+    if (content === 'progress' && c.value) return { text: String(c.value), cls: 'e' };
+    return null;
+  });
+  const givensCount = [...p.givens].filter((ch) => ch !== '.' && ch !== '0').length;
+  const page = document.createElement('section');
+  page.className = 'print-page';
+  const h = document.createElement('h1');
+  h.textContent = 'Sudoku';
+  const sub = document.createElement('p');
+  sub.className = 'print-sub';
+  sub.textContent = difficultyLabel(p);
+  const rows = [
+    ['Puzzle ID', p.id], ['Seed', p.seed ?? '—'], ['Source', sourceLabel(p)], ['Difficulty', difficultyLabel(p)],
+    ['Givens', `${givensCount} givens`], ['Link', link], ['Printed', formatLocal(now)], ['Version', versions],
+  ];
+  const dl = document.createElement('dl');
+  dl.className = 'print-details';
+  for (const [k, v] of rows) {
+    const dt = document.createElement('dt'); dt.textContent = k;
+    const dd = document.createElement('dd'); dd.textContent = v;
+    if (k === 'Link' || k === 'Seed' || k === 'Puzzle ID') dd.className = 'mono';
+    dl.append(dt, dd);
+  }
+  page.append(h, sub, grid(geo, values, 'main'), dl);
+  el.replaceChildren(page);
+  if (includeSolution) {
+    const sol = document.createElement('section');
+    sol.className = 'print-page';
+    const sh = document.createElement('h2');
+    sh.textContent = 'Solution';
+    sol.append(sh, grid(geo, [...p.solution].map((ch) => ({ text: ch })), 'small'));
+    el.append(sol);
+  }
+}

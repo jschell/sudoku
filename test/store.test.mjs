@@ -57,3 +57,21 @@ test('open failure falls back to memory with a warning', async () => {
   assert.equal(s.kind, 'memory');
   assert.equal(reason, 'open-failed');
 });
+
+test('history list, and the no-Web-Locks guard refuses to overwrite a newer save', async () => {
+  const bus = new EventTarget();
+  let stale = 0;
+  bus.addEventListener('store:stale', () => stale++);
+  const s = await openStore({ indexedDB: null, bus, guardSavedAt: true });
+  await s.finishGame(state('h'), 'abandoned');
+  assert.equal((await s.historyList())[0].status, 'abandoned');
+  s.scheduleSave(state('mine'));
+  await s.flush();
+  // Another window writes later.
+  const later = { ...state('theirs'), savedAt: Date.now() + 60000 };
+  await s.backend.run(['current'], 'readwrite', (st) => st.current.put('current', later));
+  s.scheduleSave(state('mine'));
+  await s.flush();
+  assert.equal(stale, 1);
+  assert.equal((await s.loadCurrent()).puzzle.id, 'theirs');
+});

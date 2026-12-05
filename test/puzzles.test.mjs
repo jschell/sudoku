@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { PuzzleSource, BufferFiller, loadPack } from '../js/puzzles.js';
 import { openStore } from '../js/store.js';
 import { createGenWorkerHandler } from '../js/gen-protocol.js';
+import { WorkerClient } from '../js/worker-client.js';
 import { countSolutions } from '../js/engine/uniqueness.js';
 import { fromString } from '../js/engine/grid.js';
 import { grade } from '../js/engine/grader.js';
@@ -54,7 +55,7 @@ test('buffer filler tops up each level, then games come from the buffer', async 
   const store = await openStore({ indexedDB: null });
   const worker = { onmessage: null, postMessage(m) { handle(m); } };
   const handle = createGenWorkerHandler((m) => queueMicrotask(() => worker.onmessage({ data: m })), { yieldFn: async () => {} });
-  const filler = new BufferFiller({ worker, store, salt: 'z', bufferSize: 1, levels: [1, 2], budgetMs: 30000 });
+  const filler = new BufferFiller({ client: new WorkerClient(worker), store, salt: 'z', bufferSize: 1, levels: [1, 2], budgetMs: 30000 });
   await filler.start();
   const list = await store.bufferList();
   assert.deepEqual(list.map((p) => p.stars).sort(), [1, 2]);
@@ -69,7 +70,23 @@ test('buffer filler tops up each level, then games come from the buffer', async 
 test('a timed-out level stops filling until the next launch', async () => {
   const store = await openStore({ indexedDB: null });
   const worker = { onmessage: null, postMessage(m) { if (m.type === 'generate') queueMicrotask(() => worker.onmessage({ data: { type: 'generateFailed', requestId: m.requestId, reason: 'timeout' } })); } };
-  const filler = new BufferFiller({ worker, store, salt: 'z', bufferSize: 2, levels: [1, 2] });
+  const filler = new BufferFiller({ client: new WorkerClient(worker), store, salt: 'z', bufferSize: 2, levels: [1, 2] });
   await filler.start();
   assert.deepEqual([...filler.disabled], [1, 2]);
+});
+
+test('stop then start again: one fill loop, and the stopped request never hangs', async () => {
+  const store = await openStore({ indexedDB: null });
+  const worker = { onmessage: null, postMessage(m) { handle(m); } };
+  const handle = createGenWorkerHandler((m) => queueMicrotask(() => worker.onmessage({ data: m })), { yieldFn: () => new Promise((r) => setTimeout(r, 0)) });
+  const filler = new BufferFiller({ client: new WorkerClient(worker), store, salt: 'q', bufferSize: 1, levels: [4], budgetMs: 30000 });
+  const first = filler.start();
+  await new Promise((r) => setTimeout(r, 5));
+  filler.stop();
+  const second = filler.start();
+  await first; // ends via 'stopped'
+  assert.equal(filler.running, true); // the second loop is still the active one
+  await second;
+  assert.equal(filler.running, false);
+  assert.equal((await store.bufferList()).length, 1);
 });

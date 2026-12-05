@@ -61,6 +61,9 @@ test('grade → graded: solved, and each invalid reason', async () => {
   assert.equal(gradeImport('12').reason, 'malformed');
   assert.equal(gradeImport('55' + WIKI.slice(2)).reason, 'no-solution');
   assert.equal(gradeImport('.'.repeat(81)).reason, 'multiple-solutions');
+  const esc = gradeImport('1....7.9..3..2...8..96..5....53..9...1..8...26....4...3......1..4......7..7...3..');
+  assert.equal(esc.status, 'stuck'); // needs excluded techniques, still playable
+  assert.equal(esc.solution.length, 81);
 });
 
 test('unknown messages report an error', async () => {
