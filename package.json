@@ -5,8 +5,12 @@
   "description": "Offline vanilla-JS Sudoku PWA",
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "test": "node --test"
+    "check": "node tools/check-engine-rules.mjs",
+    "test": "node --test",
+    "ci": "npm run check && npm test"
   }
 }
