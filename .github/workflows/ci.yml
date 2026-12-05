@@ -32,3 +32,23 @@ jobs:
         run: npm run check
       - name: Tests
         run: npm test
+
+  bench:
+    # Informational only: runner timings vary, so this job never blocks a merge.
+    name: Benchmark (quick, informational)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false # no dependencies
+      - name: Run benchmark
+        run: node tools/bench.mjs --out=bench-node.json > /dev/null
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bench-node
+          path: bench-node.json
+          retention-days: 30
