@@ -14,7 +14,7 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 | 1 | Grid shapes, grid, PRNG, uniqueness solver, grid fill | Done |
 | 2 | Techniques 1–12, grader, star mapping | Done |
 | 3 | Techniques 13–21, chain search | Done |
-| 4 | Generator, transforms, worker, benchmarks | Not started |
+| 4 | Generator, transforms, worker, benchmarks | Done (iPhone measurements pending: run `bench.html`) |
 | 5 | Calibration against serate | Not started |
 | 6 | Pack builder, `pack-v1.txt` | Not started |
 | 7 | UI | Not started |
@@ -28,23 +28,27 @@ Requires Node 22 or later. There are no dependencies and no build step.
 npm test        # runs node --test over test/*.test.mjs
 npm run check   # engine guardrails: no Math.random, no hard-coded 9×9 geometry, no outside imports
 npm run ci      # both, as CI runs them
+npm run bench   # M1–M4, M7 timings (quick); add -- --full for the full run
 ```
+
+On a phone, open [`bench.html`](https://jschell.github.io/sudoku/bench.html) on the Pages site, tap **Run full**, and copy the JSON report into the spec's Measured results.
 
 ## CI
 
-`.github/workflows/ci.yml` runs `npm run check` and `npm test` on Node 22, 24 and 26 for every pull request and every push to `main`.
+`.github/workflows/ci.yml` runs `npm run check` and `npm test` on Node 22, 24 and 26 for every pull request and every push to `main`. A separate benchmark job runs `tools/bench.mjs` (quick) and uploads `bench-node.json` as an artifact; it never fails the build, because CI timing is not the phone measurement.
+
+`.github/workflows/pages.yml` deploys `index.html`, `bench.html` and `js/` to GitHub Pages on every push to `main`.
 
 Planned additions, by phase:
 
 | Phase | Addition |
 |---|---|
-| 4 | Benchmark job (`tools/bench.mjs`) that uploads timings as an artifact; it never fails the build, because CI timing is not the phone measurement |
 | 6 | Pack verification: header, counts, each puzzle unique and re-grading to its recorded stars, no duplicates |
-| 7 | Playwright end-to-end tests in Chromium and WebKit: play, undo, offline reload, `@media print`; GitHub Pages deployment from `main` |
+| 7 | Playwright end-to-end tests in Chromium and WebKit: play, undo, offline reload, `@media print` |
 
 The iPhone checks (airplane-mode cold launch, printing from the Home Screen app, M1–M4 timings) stay manual. Desktop and CI checks supplement them; they don't replace them.
 
-## Engine layout (so far)
+## Layout (so far)
 
 ```
 js/engine/
@@ -64,6 +68,15 @@ js/engine/
     turbot.js       # Skyscraper (4.0), Two-string Kite (4.1), Turbot Fish (4.2)
     wings.js        # XY-Wing, XYZ-Wing
     chains.js       # X-Cycle, X-Chain, AIC/XY-Chain; BFS up to 16 nodes
+  generator.js    # generate, generateWithStats, generateAsync, acceptable, puzzleId
+  transforms.js   # randomTransform, applyTransform, transformHash/transformId, dailyChoice
+  version.js      # ENGINE_VERSION
+js/
+  gen-protocol.js # worker message handler (spec §7.6), testable in Node
+  gen-worker.js   # module worker wrapper
+  bench-core.js   # M1–M4, M7 benchmark shared by Node and the browser
+  bench-worker.js # runs bench-core off the main thread for bench.html
+bench.html        # on-device benchmark page
 test/
   helpers.mjs     # independent reference solver; random unique puzzle maker (tests only)
   fixture-dsl.mjs # builds candidate states from fixture JSON
@@ -71,6 +84,7 @@ test/
   *.test.mjs
 tools/
   check-engine-rules.mjs  # CI guardrails for the engine
+  bench.mjs               # Node benchmark; --full, --seed=, --out=
 ```
 
 ## Technique fixtures

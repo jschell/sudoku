@@ -11,6 +11,7 @@
   "scripts": {
     "check": "node tools/check-engine-rules.mjs",
     "test": "node --test",
-    "ci": "npm run check && npm test"
+    "ci": "npm run check && npm test",
+    "bench": "node tools/bench.mjs"
   }
 }

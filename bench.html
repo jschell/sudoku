@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sudoku — engine benchmark</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+    @media (prefers-color-scheme: dark) { body { background: #121212; color: #F2F2F2; } textarea { background: #1E1E1E; color: inherit; } }
+    button { font: inherit; padding: 0.5rem 1rem; margin: 0 0.5rem 0.5rem 0; min-height: 44px; }
+    textarea { width: 100%; height: 20rem; font: 12px/1.4 ui-monospace, monospace; box-sizing: border-box; }
+    table { border-collapse: collapse; margin: 1rem 0; } td, th { padding: 0.2rem 0.6rem; text-align: right; border-bottom: 1px solid #8884; }
+    th:first-child, td:first-child { text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Engine benchmark</h1>
+  <p>Measures M1–M4 and M7 from the engine spec on this device. Keep the screen on and the page in front while it runs. Quick takes a few seconds on a desktop; full takes about ten times as long.</p>
+  <button id="quick">Run quick</button><button id="full">Run full</button><button id="copy" disabled>Copy JSON</button>
+  <p id="status" aria-live="polite">Not started.</p>
+  <div id="summary"></div>
+  <textarea id="out" readonly aria-label="Benchmark report (JSON)"></textarea>
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+    const buttons = [$('quick'), $('full')];
+    let worker = null;
+
+    function row(cells, tag = 'td') { return `<tr>${cells.map((c) => `<${tag}>${c ?? '–'}</${tag}>`).join('')}</tr>`; }
+
+    function render(r) {
+      const g = r.M2.gradeMs, m3 = r.M3;
+      let html = `<p>M1 countSolutions p95: <b>${r.M1.countSolutionsMs.p95} ms</b> (target ≤ 2 ms)<br>`;
+      html += `M4 4★ time-to-success p95 (rot180): <b>${r.M4.rot180p95Ms} ms</b> (target ≤ 8000 ms)<br>`;
+      html += `M7 invariance: stars ${r.M7.starsSamePct}%, maxScore ${r.M7.maxScoreSamePct}% (must be 100%)</p>`;
+      html += '<table>' + row(['Stars', 'grade p95 ms', 'gen p95 ms rot180', 'gen p95 ms none'], 'th');
+      for (let s = 1; s <= 5; s++) html += row([`${s}★`, g[s].p95, m3.rot180[s].timeToSuccessMs.p95, m3.none[s].timeToSuccessMs.p95]);
+      $('summary').innerHTML = html + '</table>';
+    }
+
+    function run(profile) {
+      worker?.terminate();
+      buttons.forEach((b) => (b.disabled = true));
+      $('copy').disabled = true;
+      $('summary').textContent = '';
+      $('out').value = '';
+      $('status').textContent = 'Starting…';
+      worker = new Worker('js/bench-worker.js', { type: 'module' });
+      worker.onmessage = ({ data }) => {
+        if (data.type === 'progress') { $('status').textContent = data.text; return; }
+        buttons.forEach((b) => (b.disabled = false));
+        if (data.type === 'done') {
+          $('status').textContent = `Done in ${(data.report.totalMs / 1000).toFixed(1)} s.`;
+          $('out').value = JSON.stringify(data.report, null, 2);
+          $('copy').disabled = false;
+          render(data.report);
+        } else {
+          $('status').textContent = `Failed: ${data.message}`;
+        }
+      };
+      worker.onerror = (e) => { $('status').textContent = `Failed: ${e.message}`; buttons.forEach((b) => (b.disabled = false)); };
+      worker.postMessage({ profile, seed: 'bench', env: { userAgent: navigator.userAgent, cores: navigator.hardwareConcurrency ?? null } });
+    }
+
+    $('quick').onclick = () => run('quick');
+    $('full').onclick = () => run('full');
+    $('copy').onclick = async () => {
+      try { await navigator.clipboard.writeText($('out').value); $('status').textContent = 'Copied.'; }
+      catch { $('out').select(); $('status').textContent = 'Select-all done; copy manually.'; }
+    };
+  </script>
+</body>
+</html>
