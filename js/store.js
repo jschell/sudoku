@@ -1,0 +1,179 @@
+// Persistence (README "store.js"): IndexedDB database 'sudoku', with a memory backend used when
+// IndexedDB is missing or fails to open (and by Node tests). Writes that fail keep the game
+// playable in memory and fire store:warning; the next successful write fires store:recovered.
+import { emit } from './events.js';
+
+export const DB_NAME = 'sudoku';
+export const DB_VERSION = 1;
+export const STORES = ['current', 'history', 'stats', 'buffer', 'settings', 'meta'];
+export const SAVE_DEBOUNCE_MS = 250;
+
+export const DEFAULT_SETTINGS = Object.freeze({
+  theme: 'system', autoRemoveNotes: true, highlightSameDigit: true, highlightUnits: true, bufferSize: 5,
+});
+
+/** Settings from storage, with defaults for anything missing or out of range. */
+export function normaliseSettings(raw) {
+  const s = { ...DEFAULT_SETTINGS };
+  if (raw && typeof raw === 'object') {
+    if (['system', 'light', 'dark'].includes(raw.theme)) s.theme = raw.theme;
+    for (const k of ['autoRemoveNotes', 'highlightSameDigit', 'highlightUnits']) if (typeof raw[k] === 'boolean') s[k] = raw[k];
+    if (Number.isInteger(raw.bufferSize) && raw.bufferSize >= 0 && raw.bufferSize <= 20) s.bufferSize = raw.bufferSize;
+  }
+  return s;
+}
+
+function memoryBackend() {
+  const data = Object.fromEntries(STORES.map((n) => [n, new Map()]));
+  const api = (name) => ({
+    get: async (k) => structuredClone(data[name].get(k)),
+    getAll: async () => [...data[name].values()].map((v) => structuredClone(v)),
+    put: async (k, v) => { data[name].set(k, structuredClone(v)); },
+    delete: async (k) => { data[name].delete(k); },
+  });
+  return { kind: 'memory', run: async (names, mode, fn) => fn(Object.fromEntries(names.map((n) => [n, api(n)]))) };
+}
+
+const req = (r) => new Promise((resolve, reject) => { r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error); });
+
+function idbBackend(db) {
+  return {
+    kind: 'indexeddb',
+    run: (names, mode, fn) => new Promise((resolve, reject) => {
+      const tx = db.transaction(names, mode);
+      const stores = Object.fromEntries(names.map((n) => {
+        const os = tx.objectStore(n);
+        return [n, {
+          get: (k) => req(os.get(k)), getAll: () => req(os.getAll()),
+          put: (k, v) => req(os.put(v, k)), delete: (k) => req(os.delete(k)),
+        }];
+      }));
+      let result;
+      Promise.resolve(fn(stores)).then((r) => { result = r; }, (e) => { try { tx.abort(); } catch { /* already done */ } reject(e); });
+      tx.oncomplete = () => resolve(result);
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error ?? new Error('transaction aborted'));
+    }),
+  };
+}
+
+function openIdb(idb) {
+  return new Promise((resolve, reject) => {
+    const r = idb.open(DB_NAME, DB_VERSION);
+    r.onupgradeneeded = () => {
+      const db = r.result;
+      for (const n of STORES) if (!db.objectStoreNames.contains(n)) db.createObjectStore(n);
+    };
+    r.onsuccess = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+    r.onblocked = () => reject(new Error('database open blocked'));
+  });
+}
+
+/** Open the store. options: { indexedDB, bus }. Never throws: falls back to memory. */
+export async function openStore({ indexedDB = globalThis.indexedDB, bus = new EventTarget() } = {}) {
+  let backend;
+  let warned = false;
+  if (indexedDB) {
+    try { backend = idbBackend(await openIdb(indexedDB)); }
+    catch { backend = memoryBackend(); warned = true; emit(bus, 'store:warning', { reason: 'open-failed' }); }
+  } else {
+    backend = memoryBackend();
+  }
+  return new Store(backend, bus, warned);
+}
+
+export class Store {
+  constructor(backend, bus, warned = false) {
+    this.backend = backend;
+    this.bus = bus;
+    this.warned = warned;
+    this.pending = null;
+    this.timer = null;
+  }
+
+  get kind() { return this.backend.kind; }
+
+  async #write(names, fn) {
+    try {
+      const r = await this.backend.run(names, 'readwrite', fn);
+      if (this.warned) { this.warned = false; emit(this.bus, 'store:recovered', {}); }
+      return r;
+    } catch (err) {
+      if (!this.warned) {
+        this.warned = true;
+        emit(this.bus, 'store:warning', { reason: err?.name === 'QuotaExceededError' ? 'quota' : 'write-failed' });
+      }
+      return undefined;
+    }
+  }
+
+  async #read(name, fn) {
+    try { return await this.backend.run([name], 'readonly', (s) => fn(s[name])); }
+    catch { return undefined; }
+  }
+
+  // Settings and meta
+  async loadSettings() { return normaliseSettings(await this.#read('settings', (s) => s.get('settings'))); }
+  saveSettings(settings) { return this.#write(['settings'], (s) => s.settings.put('settings', normaliseSettings(settings))); }
+  getMeta(key) { return this.#read('meta', (s) => s.get(key)); }
+  setMeta(key, value) { return this.#write(['meta'], (s) => s.meta.put(key, value)); }
+
+  // Current game
+  loadCurrent() { return this.#read('current', (s) => s.get('current')); }
+  /** Debounced save of the game in progress (about 250 ms). */
+  scheduleSave(state) {
+    this.pending = state;
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.flush(), SAVE_DEBOUNCE_MS);
+  }
+  /** Save any pending game now (visibilitychange to hidden). */
+  async flush() {
+    clearTimeout(this.timer);
+    const state = this.pending;
+    this.pending = null;
+    if (state && state.status === 'playing') {
+      state.savedAt = Date.now();
+      await this.#write(['current'], (s) => s.current.put('current', state));
+    }
+  }
+
+  /** Count a game as played (its first move). Unrated games are not counted. */
+  recordPlayed(stars) {
+    if (!stars) return Promise.resolve();
+    return this.#write(['stats'], async (s) => {
+      const st = (await s.stats.get(stars)) ?? { stars, played: 0, completed: 0 };
+      st.played++;
+      await s.stats.put(stars, st);
+    });
+  }
+
+  /** End a game ('solved' or 'abandoned'): history, stats and current in one transaction. */
+  finishGame(state, status) {
+    clearTimeout(this.timer);
+    this.pending = null;
+    const { puzzle } = state;
+    const endedAt = state.endedAt ?? Date.now();
+    return this.#write(['history', 'stats', 'current'], async (s) => {
+      await s.history.put(`${state.startedAt}-${puzzle.id}`, {
+        puzzleId: puzzle.id, stars: puzzle.stars, source: puzzle.source, status, startedAt: state.startedAt, endedAt,
+      });
+      if (status === 'solved' && puzzle.stars) {
+        const st = (await s.stats.get(puzzle.stars)) ?? { stars: puzzle.stars, played: 0, completed: 0 };
+        st.completed++;
+        await s.stats.put(puzzle.stars, st);
+      }
+      await s.current.delete('current');
+    });
+  }
+
+  async loadStats() {
+    const all = (await this.#read('stats', (s) => s.getAll())) ?? [];
+    return Object.fromEntries([1, 2, 3, 4, 5].map((k) => [k, all.find((x) => x.stars === k) ?? { stars: k, played: 0, completed: 0 }]));
+  }
+
+  // Generated-puzzle buffer
+  async bufferList() { return (await this.#read('buffer', (s) => s.getAll())) ?? []; }
+  bufferPut(puzzle) { return this.#write(['buffer'], (s) => s.buffer.put(puzzle.id, puzzle)); }
+  bufferDelete(id) { return this.#write(['buffer'], (s) => s.buffer.delete(id)); }
+}

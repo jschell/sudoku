@@ -33,9 +33,15 @@ function stripNoise(line) {
 }
 
 const problems = [];
-for (const file of files(engineDir)) {
+// Board-touching UI modules follow the geometry rules too (README "Grid shape").
+const uiDir = join(root, 'js');
+const UI_FILES = ['game.js', 'board.js', 'store.js', 'puzzles.js', 'main.js'].map((f) => join(uiDir, f));
+const NUMBER_RULES = new Set(RULES.filter((r) => r.msg.startsWith('hard-coded')));
+
+for (const file of [...files(engineDir), ...UI_FILES]) {
   const rel = relative(root, file);
   const base = file.split('/').pop();
+  const isUi = !file.startsWith(engineDir);
   let inBlock = false;
   readFileSync(file, 'utf8').split('\n').forEach((raw, i) => {
     let line = raw;
@@ -52,6 +58,7 @@ for (const file of files(engineDir)) {
     const allowNumber = /engine-rules: allow-number\s*$/.test(raw);
     for (const rule of RULES) {
       if (rule.skip?.includes(base)) continue;
+      if (isUi && !NUMBER_RULES.has(rule)) continue;
       if (allowNumber && !rule.msg.startsWith('engine modules') && !rule.msg.startsWith('Math.random')) continue;
       // Number rules ignore string literals; the import rule needs them.
       const subject = rule.msg.startsWith('engine modules') ? line : line.replace(/'[^']*'|"[^"]*"/g, "''");

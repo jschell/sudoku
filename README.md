@@ -17,7 +17,7 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 | 4 | Generator, transforms, worker, benchmarks | Done (iPhone measurements pending: run `bench.html`) |
 | 5 | Calibration against published SE ratings | Done: JS check in CI (`calibration/README.md`) |
 | 6 | Pack builder, `pack-v1.txt` | Done: 3,500 puzzles (750/750/700/550/750) |
-| 7 | UI | Not started |
+| 7 | UI | Part 1 done: playable game. Part 2 (offline/install, daily, links, Enter a puzzle, print) and part 3 (browser tests) to come |
 | 8 | Hints (later stage) | Not started |
 
 ## Development
@@ -34,13 +34,15 @@ npm run build-pack  # rebuild puzzles/pack-v1.txt (about 40 s on 4 cores; determ
 npm run verify-pack # header, counts, engine version, order, uniqueness, re-grade
 ```
 
+Play at <https://jschell.github.io/sudoku/>. The engine check page is at [`check.html`](https://jschell.github.io/sudoku/check.html).
+
 On a phone, open [`bench.html`](https://jschell.github.io/sudoku/bench.html) on the Pages site, tap **Run full**, and copy the JSON report into the spec's Measured results.
 
 ## CI
 
 `.github/workflows/ci.yml` runs `npm run check`, `npm test`, the SE reference check (`npm run calibrate`) and pack verification (`npm run verify-pack`) on Node 22, 24 and 26 for every pull request and every push to `main`. A separate benchmark job runs `tools/bench.mjs` (quick) and uploads `bench-node.json` as an artifact; it never fails the build, because CI timing is not the phone measurement.
 
-`.github/workflows/pages.yml` deploys `index.html`, `bench.html`, `js/` and `puzzles/` to GitHub Pages on every push to `main`.
+`.github/workflows/pages.yml` deploys the game (`index.html`, `app.css`), `check.html`, `bench.html`, `js/` and `puzzles/` to GitHub Pages on every push to `main`.
 
 Planned additions, by phase:
 
@@ -75,10 +77,19 @@ js/engine/
   version.js      # ENGINE_VERSION
   packfile.js     # pack format: parsePack, parseHeader, serializePack, packId
 js/
+  main.js         # boot, screens, wiring (startup steps 4–8)
+  events.js       # app-wide event bus
+  game.js         # game state, moves, undo/redo, completion
+  board.js        # board and number pad rendering, keyboard input
+  store.js        # IndexedDB persistence with memory fallback
+  puzzles.js      # puzzle choice (buffer, pack, shuffled) and buffer refill
   gen-protocol.js # worker message handler (spec §7.6), testable in Node
   gen-worker.js   # module worker wrapper
   bench-core.js   # M1–M4, M7 benchmark shared by Node and the browser
   bench-worker.js # runs bench-core off the main thread for bench.html
+index.html        # the game
+app.css           # styles and colour tokens
+check.html        # engine check page
 bench.html        # on-device benchmark page
 test/
   helpers.mjs     # independent reference solver; random unique puzzle maker (tests only)
@@ -104,7 +115,7 @@ Each file in `test/fixtures/` holds 2–3 positive cases and one not-applicable 
 
 ## Rules for contributors
 
-- Grid geometry always comes from a `Geometry` (`makeGeometry(shape)`). Outside `shapes.js`, don't write literal `9`, `81`, `3` or `27` for grid sizes.
+- Grid geometry always comes from a `Geometry` (`makeGeometry(shape)`). Outside `shapes.js`, don't write literal `9`, `81`, `3` or `27` for grid sizes. The rule check covers the engine and the board-touching UI modules.
 - If a number in the engine is a formula constant rather than grid geometry, end its line with `// engine-rules: allow-number`.
 - Never use `Math.random` in the engine. Use `prng.js` with a seed string.
 - The golden PRNG test pins the random sequence. Changing it changes every daily puzzle.
