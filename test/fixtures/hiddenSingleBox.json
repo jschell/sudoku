@@ -1,0 +1,45 @@
+[
+  {
+    "name": "1 in box 1: rows 2-3 and columns 2-3 blocked",
+    "technique": "hiddenSingleBox",
+    "givens": ".............1...........1...........1..................1........................",
+    "expect": {
+      "placements": [
+        "r1c1=1"
+      ],
+      "eliminations": []
+    }
+  },
+  {
+    "name": "9 in box 9: rows 7-8 and columns 7-8 blocked",
+    "technique": "hiddenSingleBox",
+    "givens": "......9...........................9...................9...........9..............",
+    "expect": {
+      "placements": [
+        "r9c9=9"
+      ],
+      "eliminations": []
+    }
+  },
+  {
+    "name": "candidate-level: 4 only at r5c5 in box 5",
+    "technique": "hiddenSingleBox",
+    "remove": [
+      "4:b5!r5c5"
+    ],
+    "expect": {
+      "placements": [
+        "r5c5=4"
+      ],
+      "eliminations": []
+    }
+  },
+  {
+    "name": "two places left: not applicable",
+    "technique": "hiddenSingleBox",
+    "remove": [
+      "4:b5!r5c5,r6c6"
+    ],
+    "expect": null
+  }
+]

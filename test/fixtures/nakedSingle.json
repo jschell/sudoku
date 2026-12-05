@@ -1,0 +1,31 @@
+[
+  {
+    "name": "r4c7 has only 6",
+    "technique": "nakedSingle",
+    "only": {
+      "r4c7": "6"
+    },
+    "expect": {
+      "placements": [
+        "r4c7=6"
+      ],
+      "eliminations": []
+    }
+  },
+  {
+    "name": "row 1 holds 1-8, r1c9 can only be 9",
+    "technique": "nakedSingle",
+    "givens": "12345678.........................................................................",
+    "expect": {
+      "placements": [
+        "r1c9=9"
+      ],
+      "eliminations": []
+    }
+  },
+  {
+    "name": "empty grid: not applicable",
+    "technique": "nakedSingle",
+    "expect": null
+  }
+]

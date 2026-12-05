@@ -1,0 +1,36 @@
+[
+  {
+    "name": "3 only at r5c9 in row 5",
+    "technique": "hiddenSingleLine",
+    "remove": [
+      "3:r5!r5c9"
+    ],
+    "expect": {
+      "placements": [
+        "r5c9=3"
+      ],
+      "eliminations": []
+    }
+  },
+  {
+    "name": "7 only at r8c6 in column 6",
+    "technique": "hiddenSingleLine",
+    "remove": [
+      "7:c6!r8c6"
+    ],
+    "expect": {
+      "placements": [
+        "r8c6=7"
+      ],
+      "eliminations": []
+    }
+  },
+  {
+    "name": "two places left: not applicable",
+    "technique": "hiddenSingleLine",
+    "remove": [
+      "3:r5!r5c8,r5c9"
+    ],
+    "expect": null
+  }
+]

@@ -37,16 +37,19 @@ export function referenceCount(values, geo, limit = 2) {
 /**
  * Random unique puzzle: fill a grid, then try to clear every cell once in random
  * order, keeping each removal only if the puzzle stays unique.
- * Returns { givens, solution } as Uint8Arrays.
+ * Returns { givens, solution, removed } where `removed` lists the cleared cells in
+ * removal order (so clues can be restored in reverse, as the generator does).
  */
 export function makeUniquePuzzle(rng, geo) {
   const solution = fillGrid(rng, geo);
   const givens = solution.slice();
+  const removed = [];
   const order = rng.shuffle(Array.from({ length: geo.cellCount }, (_, i) => i));
   for (const cell of order) {
     const keep = givens[cell];
     givens[cell] = 0;
     if (countSolutions(givens, 2, geo) !== 1) givens[cell] = keep;
+    else removed.push(cell);
   }
-  return { givens, solution };
+  return { givens, solution, removed };
 }
