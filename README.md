@@ -16,7 +16,7 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 | 3 | Techniques 13–21, chain search | Done |
 | 4 | Generator, transforms, worker, benchmarks | Done (iPhone measurements pending: run `bench.html`) |
 | 5 | Calibration against published SE ratings | Done: JS check in CI (`calibration/README.md`) |
-| 6 | Pack builder, `pack-v1.txt` | Not started |
+| 6 | Pack builder, `pack-v1.txt` | Done: 3,500 puzzles (750/750/700/550/750) |
 | 7 | UI | Not started |
 | 8 | Hints (later stage) | Not started |
 
@@ -30,21 +30,22 @@ npm run check   # engine guardrails: no Math.random, no hard-coded 9×9 geometry
 npm run ci      # check, tests and the SE reference check, as CI runs them
 npm run bench   # M1–M4, M7 timings (quick); add -- --full for the full run
 npm run calibrate   # M6: grades vs published SE ratings (calibration/README.md)
+npm run build-pack  # rebuild puzzles/pack-v1.txt (about 40 s on 4 cores; deterministic)
+npm run verify-pack # header, counts, engine version, order, uniqueness, re-grade
 ```
 
 On a phone, open [`bench.html`](https://jschell.github.io/sudoku/bench.html) on the Pages site, tap **Run full**, and copy the JSON report into the spec's Measured results.
 
 ## CI
 
-`.github/workflows/ci.yml` runs `npm run check`, `npm test` and the SE reference check (`npm run calibrate`) on Node 22, 24 and 26 for every pull request and every push to `main`. A separate benchmark job runs `tools/bench.mjs` (quick) and uploads `bench-node.json` as an artifact; it never fails the build, because CI timing is not the phone measurement.
+`.github/workflows/ci.yml` runs `npm run check`, `npm test`, the SE reference check (`npm run calibrate`) and pack verification (`npm run verify-pack`) on Node 22, 24 and 26 for every pull request and every push to `main`. A separate benchmark job runs `tools/bench.mjs` (quick) and uploads `bench-node.json` as an artifact; it never fails the build, because CI timing is not the phone measurement.
 
-`.github/workflows/pages.yml` deploys `index.html`, `bench.html` and `js/` to GitHub Pages on every push to `main`.
+`.github/workflows/pages.yml` deploys `index.html`, `bench.html`, `js/` and `puzzles/` to GitHub Pages on every push to `main`.
 
 Planned additions, by phase:
 
 | Phase | Addition |
 |---|---|
-| 6 | Pack verification: header, counts, each puzzle unique and re-grading to its recorded stars, no duplicates |
 | 7 | Playwright end-to-end tests in Chromium and WebKit: play, undo, offline reload, `@media print` |
 
 The iPhone checks (airplane-mode cold launch, printing from the Home Screen app, M1–M4 timings) stay manual. Desktop and CI checks supplement them; they don't replace them.
@@ -72,6 +73,7 @@ js/engine/
   generator.js    # generate, generateWithStats, generateAsync, acceptable, puzzleId
   transforms.js   # randomTransform, applyTransform, transformHash/transformId, dailyChoice
   version.js      # ENGINE_VERSION
+  packfile.js     # pack format: parsePack, parseHeader, serializePack, packId
 js/
   gen-protocol.js # worker message handler (spec §7.6), testable in Node
   gen-worker.js   # module worker wrapper
@@ -88,6 +90,10 @@ tools/
   bench.mjs               # Node benchmark; --full, --seed=, --out=
   calibrate.mjs           # SE reference check (M6)
   calibrate-lib.mjs       # reference parsing, confusion matrix, checks, report
+  build-pack.mjs          # pack builder, worker_threads pool
+  verify-pack.mjs         # pack verification (CI)
+puzzles/
+  pack-v1.txt             # bundled pack: 3,500 pre-graded 9×9 puzzles
 calibration/
   reference-se-v1.txt     # 5,000 public-domain puzzles with published SE ratings
 ```
@@ -102,3 +108,4 @@ Each file in `test/fixtures/` holds 2–3 positive cases and one not-applicable 
 - If a number in the engine is a formula constant rather than grid geometry, end its line with `// engine-rules: allow-number`.
 - Never use `Math.random` in the engine. Use `prng.js` with a seed string.
 - The golden PRNG test pins the random sequence. Changing it changes every daily puzzle.
+- A change that alters grades needs an `ENGINE_VERSION` bump and a pack rebuild (`npm run build-pack`); CI fails until the pack matches.
