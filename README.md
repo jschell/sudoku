@@ -13,7 +13,7 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 |---|---|---|
 | 1 | Grid shapes, grid, PRNG, uniqueness solver, grid fill | Done |
 | 2 | Techniques 1–12, grader, star mapping | Done |
-| 3 | Techniques 13–21, chain search | Not started |
+| 3 | Techniques 13–21, chain search | Done |
 | 4 | Generator, transforms, worker, benchmarks | Not started |
 | 5 | Calibration against serate | Not started |
 | 6 | Pack builder, `pack-v1.txt` | Not started |
@@ -59,8 +59,11 @@ js/engine/
     common.js       # makeStep, combinations, shared helpers
     singles.js      # 1–4: full house, hidden single (box, line), naked single
     intersections.js# 5–6: pointing, claiming
-    sets.js         # naked/hidden pairs and triples (quads in phase 3)
-    fish.js         # X-Wing, Swordfish (Jellyfish in phase 3)
+    sets.js         # naked/hidden pairs, triples and quads
+    fish.js         # X-Wing, Swordfish, Jellyfish
+    turbot.js       # Skyscraper (4.0), Two-string Kite (4.1), Turbot Fish (4.2)
+    wings.js        # XY-Wing, XYZ-Wing
+    chains.js       # X-Cycle, X-Chain, AIC/XY-Chain; BFS up to 16 nodes
 test/
   helpers.mjs     # independent reference solver; random unique puzzle maker (tests only)
   fixture-dsl.mjs # builds candidate states from fixture JSON
@@ -77,5 +80,6 @@ Each file in `test/fixtures/` holds 2–3 positive cases and one not-applicable 
 ## Rules for contributors
 
 - Grid geometry always comes from a `Geometry` (`makeGeometry(shape)`). Outside `shapes.js`, don't write literal `9`, `81`, `3` or `27` for grid sizes.
+- If a number in the engine is a formula constant rather than grid geometry, end its line with `// engine-rules: allow-number`.
 - Never use `Math.random` in the engine. Use `prng.js` with a seed string.
 - The golden PRNG test pins the random sequence. Changing it changes every daily puzzle.

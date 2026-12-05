@@ -1,0 +1,45 @@
+[
+  {
+    "name": "1 in rows 1 and 6, joined in column 1; ends r1c4 and r6c6",
+    "technique": "skyscraper",
+    "remove": [
+      "1:r1!r1c1,r1c4",
+      "1:r6!r6c1,r6c6"
+    ],
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r2c6-1",
+        "r3c6-1",
+        "r4c4-1",
+        "r5c4-1"
+      ]
+    }
+  },
+  {
+    "name": "7 in columns 2 and 8, joined in row 2; ends r7c2 and r9c8",
+    "technique": "skyscraper",
+    "remove": [
+      "7:c2!r2c2,r7c2",
+      "7:c8!r2c8,r9c8"
+    ],
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r7c7-7",
+        "r7c9-7",
+        "r9c1-7",
+        "r9c3-7"
+      ]
+    }
+  },
+  {
+    "name": "two row links with no shared column: not applicable",
+    "technique": "skyscraper",
+    "remove": [
+      "1:r1!r1c1,r1c4",
+      "1:r6!r6c2,r6c6"
+    ],
+    "expect": null
+  }
+]

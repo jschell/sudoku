@@ -2,6 +2,8 @@
 //  - no Math.random in the engine (seeded PRNG only, spec §3)
 //  - no hard-coded 9×9 geometry outside shapes.js (spec §2.0)
 //  - engine modules import only other engine modules (no dependencies, spec §1)
+// A line ending in the comment `engine-rules: allow-number` is exempt from the number
+// rules; use it only for constants that are not grid geometry.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
@@ -47,8 +49,10 @@ for (const file of files(engineDir)) {
     const start = line.indexOf('/*');
     if (start !== -1) { line = line.slice(0, start); inBlock = true; }
     line = stripNoise(line);
+    const allowNumber = /engine-rules: allow-number\s*$/.test(raw);
     for (const rule of RULES) {
       if (rule.skip?.includes(base)) continue;
+      if (allowNumber && !rule.msg.startsWith('engine modules') && !rule.msg.startsWith('Math.random')) continue;
       // Number rules ignore string literals; the import rule needs them.
       const subject = rule.msg.startsWith('engine modules') ? line : line.replace(/'[^']*'|"[^"]*"/g, "''");
       if (rule.re.test(subject)) problems.push(`${rel}:${i + 1}: ${rule.msg}\n    ${raw.trim()}`);
