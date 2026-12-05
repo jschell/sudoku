@@ -6,6 +6,7 @@ import { Game, createGameState, shapeById } from './game.js';
 import { Board } from './board.js';
 import { PuzzleSource, BufferFiller, loadPack, GEN_LEVELS, SHAPE_ID } from './puzzles.js';
 import { WorkerClient } from './worker-client.js';
+import { gradeImport } from './gen-protocol.js';
 import { checkPuzzleString, invalidMessage, buildLink, linkFromHash } from './link.js';
 import { dailyPuzzle, localDate } from './daily.js';
 import { buildPrintSheet } from './print.js';
@@ -120,9 +121,16 @@ async function validateAndStart(text, sourceKind, prompt) {
   const local = checkPuzzleString(text);
   if (!local.ok) return { error: local.message };
   filler?.stop(); // the worker handles one request at a time; grading should not wait
-  const r = client
-    ? await client.request({ type: 'grade', givens: local.givens })
-    : { type: 'error', message: 'worker unavailable' };
+  let r;
+  if (client) r = await client.request({ type: 'grade', givens: local.givens });
+  else {
+    // No worker: check on the main thread, after letting "Checking…" paint.
+    toast('Checking…', 60000);
+    await new Promise((res) => setTimeout(res, 50));
+    try { r = { type: 'graded', result: gradeImport(local.givens) }; } catch { r = { type: 'error' }; }
+    $('toast').hidden = true;
+    if ($('banner').textContent === 'Checking…') $('banner').hidden = true;
+  }
   filler?.start();
   if (r.type !== 'graded') return { error: 'This puzzle could not be checked right now. Try again.' };
   const g = r.result;
