@@ -22,11 +22,27 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 
 ## Development
 
-Requires Node 20 or later. There are no dependencies and no build step.
+Requires Node 22 or later. There are no dependencies and no build step.
 
 ```
 npm test        # runs node --test over test/*.test.mjs
+npm run check   # engine guardrails: no Math.random, no hard-coded 9×9 geometry, no outside imports
+npm run ci      # both, as CI runs them
 ```
+
+## CI
+
+`.github/workflows/ci.yml` runs `npm run check` and `npm test` on Node 22, 24 and 26 for every pull request and every push to `main`.
+
+Planned additions, by phase:
+
+| Phase | Addition |
+|---|---|
+| 4 | Benchmark job (`tools/bench.mjs`) that uploads timings as an artifact; it never fails the build, because CI timing is not the phone measurement |
+| 6 | Pack verification: header, counts, each puzzle unique and re-grading to its recorded stars, no duplicates |
+| 7 | Playwright end-to-end tests in Chromium and WebKit: play, undo, offline reload, `@media print`; GitHub Pages deployment from `main` |
+
+The iPhone checks (airplane-mode cold launch, printing from the Home Screen app, M1–M4 timings) stay manual. Desktop and CI checks supplement them; they don't replace them.
 
 ## Engine layout (so far)
 
@@ -40,6 +56,8 @@ js/engine/
 test/
   helpers.mjs     # independent reference solver; random unique puzzle maker (tests only)
   *.test.mjs
+tools/
+  check-engine-rules.mjs  # CI guardrails for the engine
 ```
 
 ## Rules for contributors
