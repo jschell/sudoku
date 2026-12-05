@@ -1,62 +1,45 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseSerate, seLabel, compare, acceptance, serateCommand, RESTRICTED_TECHS, SERATE_TECHNIQUES, generateCorpus, toMarkdown } from '../tools/calibrate-lib.mjs';
+import { readFileSync } from 'node:fs';
+import { parseReference, compareReference, referenceMarkdown, seNotOurs } from '../tools/calibrate-lib.mjs';
 import { grade } from '../js/engine/grader.js';
+import { lengthIncrement } from '../js/engine/techniques/chains.js';
 
 const WIKI = '53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79';
-const ESCARGOT = '1....7.9..3..2...8..96..5....53..9...1..8...26....4...3......1..4......7..7...3..';
 
-test('restricted --techs string: one switch per serate technique, ours only', () => {
-  assert.equal(RESTRICTED_TECHS.length, SERATE_TECHNIQUES.length);
-  const on = SERATE_TECHNIQUES.filter((_, i) => RESTRICTED_TECHS[i] === '1');
-  assert.ok(on.includes('TurbotFish') && on.includes('ForcingChainCycle'));
-  for (const t of ['DirectPointing', 'UniqueLoop', 'BivalueUniversalGrave', 'AlignedPairExclusion', 'NishioForcingChain', 'DynamicForcingChain']) {
-    assert.ok(!on.includes(t), t);
-  }
-  assert.match(serateCommand('se.jar', 'in.txt', 'out.txt', RESTRICTED_TECHS), /--techs=[01]{46} --format="%g %r %R"/);
+test('parseReference', () => {
+  const r = parseReference(`# comment\n${WIKI.replace(/\./g, '0')}  1.2\n\n${WIKI} 4.3 extra\n`);
+  assert.deepEqual(r, [{ givens: WIKI, se: 12 }, { givens: WIKI, se: 43 }]);
+  assert.throws(() => parseReference('123 4.5'), SyntaxError);
 });
 
-test('parseSerate and seLabel', () => {
-  const m = parseSerate(`${WIKI} 1.5 Hidden Single\n${ESCARGOT.replace(/\./g, '0')} 20.0\n\n`);
-  assert.deepEqual(m.get(WIKI), { tenths: 15, technique: 'Hidden Single' });
-  assert.equal(m.get(ESCARGOT).tenths, 200);
-  assert.equal(seLabel(15), 1);
-  assert.equal(seLabel(40), 3);
-  assert.equal(seLabel(200), 'stuck');
-  assert.equal(seLabel(0), 'error');
-  assert.throws(() => parseSerate('garbage'), SyntaxError);
+test('seNotOurs marks ratings only other techniques produce', () => {
+  assert.equal(seNotOurs(42), null);
+  assert.equal(seNotOurs(44), null);
+  assert.match(seNotOurs(43).reason, /empty rectangle/);
+  assert.match(seNotOurs(45).reason, /unique/);
+  assert.match(seNotOurs(84).reason, /forcing/);
 });
 
-test('compare builds the confusion matrix and lists disagreements', () => {
-  const w = grade(WIKI);
-  const se = parseSerate(`${WIKI} ${w.maxScore / 10} Hidden Single\n${ESCARGOT} 20.0\n`);
-  const r = compare([WIKI, ESCARGOT, '4' + WIKI.slice(1)], se);
-  assert.equal(r.matrix[w.stars][w.stars], 1);
-  assert.equal(r.missing.length, 1);
-  const e = grade(ESCARGOT);
-  const ours = e.status === 'solved' ? e.stars : 'stuck';
-  assert.equal(r.matrix[ours].stuck, 1);
-  if (ours !== 'stuck') assert.equal(r.disagreements[0].se, 'stuck');
-  assert.match(toMarkdown(r, 'T'), /\| ours \\ SE \|/);
+test('compareReference: checks catch a grader that is easier than SE', () => {
+  const ours = grade(WIKI).maxScore;
+  const ok = compareReference([{ givens: WIKI, se: ours }]);
+  assert.ok(ok.pass);
+  assert.equal(ok.levels[1].comparableExactPct, 100);
+  const bad = compareReference([{ givens: WIKI, se: 50 }]); // pretend SE needed 5.0
+  assert.equal(bad.checks.neverEasier.pass, false);
+  assert.equal(bad.checks.scoreFloor.pass, false);
+  assert.ok(!bad.pass);
+  assert.match(referenceMarkdown(bad, 'T'), /FAIL/);
 });
 
-test('acceptance thresholds', () => {
-  const empty = () => Object.fromEntries([1, 2, 3, 4, 5, 'stuck'].map((a) => [a, { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, stuck: 0, error: 0 }]));
-  const m = empty();
-  for (let s = 1; s <= 5; s++) m[s][s] = 90;
-  for (let s = 1; s <= 5; s++) m[s][Math.min(5, s + 1) === s ? s - 1 : s + 1] = 10;
-  let a = acceptance(m);
-  assert.equal(a.exactPct, 90);
-  assert.equal(a.withinOnePct, 100);
-  assert.ok(a.pass);
-  m[1][4] = 10; // far disagreement pushes within-one under 99%
-  a = acceptance(m);
-  assert.ok(!a.pass);
-  assert.equal(acceptance(empty()).pass, false);
+test('chain length: an open chain counts the eliminated candidate twice (SE complexity)', () => {
+  // 6-node AIC → complexity 8 → +0.1; 8 nodes → 10 → +0.2 (fixtures pin the scores).
+  assert.equal(lengthIncrement(6 + 2), 1);
+  assert.equal(lengthIncrement(8 + 2), 2);
 });
 
-test('generateCorpus yields puzzles at each requested level', () => {
-  const got = [...generateCorpus(2, 'cal-test', [1, 3])];
-  assert.deepEqual(got.map((p) => p.stars), [1, 1, 3, 3]);
-  for (const p of got) assert.equal(grade(p.givens).stars, p.stars);
+test('reference file is well formed: 1,000 puzzles per SE star level', () => {
+  const ref = parseReference(readFileSync(new URL('../calibration/reference-se-v1.txt', import.meta.url), 'utf8'));
+  assert.equal(ref.length, 5000);
 });

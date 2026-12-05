@@ -1,143 +1,99 @@
-// Calibration against Sukaku Explainer's serate (engine spec §9.2, §9.3). Node only, never shipped.
+// Calibration against published Sudoku Explainer (SE) ratings (engine spec §9.3, M6).
+// Pure JavaScript: the reference ratings are data, read from calibration/reference-se-*.txt.
 import { grade, starsFor } from '../js/engine/grader.js';
-import { generateWithStats } from '../js/engine/generator.js';
 
 /**
- * serate technique switches, in SolvingTechnique enum order (Sukaku Explainer source,
- * diuf/sudoku/SolvingTechnique.java). The --techs string has one '0'/'1' per entry.
- * RESTRICTED turns on only what our grader implements (spec §4.1–4.3): no direct
- * variants, uniqueness, BUG, wings beyond XYZ, multi-fish, APE/ATE or forcing nets.
- * ForcingChainCycle is SE's X-Cycle/X-Chain/AIC finder (it also has forcing chains,
- * which our grader lacks: a known difference).
+ * SE ratings (tenths) whose hardest step can be a technique our grader does not use,
+ * with the reason. Puzzles at these ratings are reported, not held to agreement.
+ * SE's default set also has "direct" variants (1.7–2.5) that can lower any rating.
  */
-export const SERATE_TECHNIQUES = [
-  'HiddenSingle', 'DirectPointing', 'DirectHiddenPair', 'NakedSingle', 'forcingCellNC', 'lockedNC',
-  'forcingCellFNC', 'lockedFNC', 'DirectHiddenTriplet', 'PointingClaiming', 'VLocking', 'NakedPair',
-  'NakedPairGen', 'XWing', 'HiddenPair', 'NakedTriplet', 'NakedTripletGen', 'Swordfish', 'HiddenTriplet',
-  'TurbotFish', 'XYWing', 'XYZWing', 'WXYZWing', 'UniqueLoop', 'NakedQuad', 'NakedQuadGen', 'Jellyfish',
-  'HiddenQuad', 'ThreeStrongLinks', 'NakedQuintGen', 'NakedSextGen', 'VWXYZWing', 'BivalueUniversalGrave',
-  'FourStrongLinks', 'AlignedPairExclusion', 'FiveStrongLinks', 'SixStrongLinks', 'UVWXYZWing',
-  'ForcingChainCycle', 'TUVWXYZWing', 'AlignedTripletExclusion', 'NishioForcingChain',
-  'MultipleForcingChain', 'DynamicForcingChain', 'DynamicForcingChainPlus', 'NestedForcingChain',
+export const SE_NOT_OURS = [
+  { from: 43, to: 43, reason: 'grouped turbot fish / empty rectangle (not implemented)' },
+  { from: 45, to: 50, reason: 'unique rectangles and loops (excluded, 4.3)' },
+  { from: 55, to: 56, reason: 'WXYZ-Wing (not implemented)' },
+  { from: 56, to: 59, reason: 'BUG (excluded, 4.3)' },
+  { from: 62, to: 64, reason: 'aligned pair exclusion, VWXYZ-Wing (not implemented)' },
+  { from: 75, to: 200, reason: 'forcing chains, nets, aligned triple exclusion (excluded, 4.3)' },
 ];
-const RESTRICTED = new Set([
-  'HiddenSingle', 'NakedSingle', 'PointingClaiming', 'NakedPair', 'XWing', 'HiddenPair', 'NakedTriplet',
-  'Swordfish', 'HiddenTriplet', 'TurbotFish', 'XYWing', 'XYZWing', 'NakedQuad', 'Jellyfish', 'HiddenQuad',
-  'ForcingChainCycle',
-]);
-export const RESTRICTED_TECHS = SERATE_TECHNIQUES.map((t) => (RESTRICTED.has(t) ? '1' : '0')).join('');
+export const seNotOurs = (tenths) => SE_NOT_OURS.find((r) => tenths >= r.from && tenths <= r.to) ?? null;
 
-/** serate: 0.0 = processing error, 20.0 = valid but unsolvable with the enabled techniques. */
-export const SE_ERROR = 0, SE_UNSOLVABLE = 200;
-
-export function serateCommand(jar, input, output, techs) {
-  const t = techs == null ? '' : ` --techs=${techs}`;
-  return `java -Xrs -Xmx500m -cp ${jar} diuf.sudoku.test.serate --revisedRating=0${t} --format="%g %r %R" --input=${input} --output=${output}`;
-}
-
-/** Parse serate output lines '<givens> <rating> <technique name...>' into Map(givens -> {tenths, technique}). */
-export function parseSerate(text) {
-  const out = new Map();
+/** Parse '<givens81> <rating>' lines (rating like 4.2); '#' lines are comments. 0 or '.' = empty. */
+export function parseReference(text) {
+  const out = [];
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.trim();
     if (!line || line.startsWith('#')) continue;
-    const m = /^(\S+)\s+(\d+(?:\.\d)?)\s*(.*)$/.exec(line);
-    if (!m) throw new SyntaxError(`unreadable serate line: ${line.slice(0, 120)}`);
-    out.set(normalise(m[1]), { tenths: Math.round(Number(m[2]) * 10), technique: m[3] || null });
+    const m = /^([0-9.]{81})\s+(\d+(?:\.\d)?)(?:\s|$)/.exec(line);
+    if (!m) throw new SyntaxError(`unreadable reference line: ${line.slice(0, 120)}`);
+    out.push({ givens: m[1].replace(/0/g, '.'), se: Math.round(Number(m[2]) * 10) });
   }
   return out;
 }
 
-const normalise = (g) => g.replace(/[0]/g, '.');
-
-/** SE rating → our label: 1..5, 'stuck' (unsolvable with the set) or 'error'. */
-export function seLabel(tenths) {
-  if (tenths === SE_ERROR) return 'error';
-  if (tenths >= SE_UNSOLVABLE) return 'stuck';
-  return starsFor(tenths);
-}
-
 const LABELS = [1, 2, 3, 4, 5, 'stuck'];
+const pct = (a, b) => (b ? Math.round((a / b) * 1000) / 10 : null);
 
-/** Grade every puzzle with our engine and compare with serate. Returns a report object. */
-export function compare(puzzles, se) {
-  const matrix = Object.fromEntries(LABELS.map((a) => [a, Object.fromEntries([...LABELS, 'error'].map((b) => [b, 0]))]));
-  const disagreements = [];
-  const missing = [];
-  for (const givens of puzzles) {
-    const s = se.get(normalise(givens));
-    if (!s) { missing.push(givens); continue; }
+/** Grade every reference puzzle and compare (columns: SE stars; rows: ours). */
+export function compareReference(entries) {
+  const matrix = Object.fromEntries(LABELS.map((a) => [a, { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }]));
+  const easier = [], belowScore = [], disagreements = [];
+  const bySe = {}; // SE star -> {n, exact, comparable, comparableExact}
+  for (let s = 1; s <= 5; s++) bySe[s] = { n: 0, exact: 0, comparable: 0, comparableExact: 0 };
+  let bothSolved = 0, withinOne = 0;
+  for (const { givens, se } of entries) {
     const g = grade(givens);
+    if (g.status === 'invalid') throw new Error(`invalid reference puzzle: ${givens}`);
+    const seStars = starsFor(se);
     const ours = g.status === 'solved' ? g.stars : 'stuck';
-    if (g.status === 'invalid') throw new Error(`invalid puzzle in corpus: ${givens}`);
-    const theirs = seLabel(s.tenths);
-    matrix[ours][theirs]++;
-    if (ours !== theirs) {
+    matrix[ours][seStars]++;
+    const b = bySe[seStars];
+    const other = seNotOurs(se);
+    b.n++;
+    if (ours === seStars) b.exact++;
+    if (!other) { b.comparable++; if (ours === seStars) b.comparableExact++; }
+    if (g.status === 'solved') {
+      bothSolved++;
+      if (Math.abs(g.stars - seStars) <= 1) withinOne++;
+      if (g.stars < seStars) easier.push({ givens, se, ours: g.maxScore });
+      if (g.maxScore < se - 1) belowScore.push({ givens, se, ours: g.maxScore });
+    }
+    if (ours !== seStars) {
       const hardest = g.steps.reduce((a, st) => (st.score > (a?.score ?? -1) ? st : a), null);
-      disagreements.push({
-        givens, ours, se: theirs, oursScore: g.maxScore, seScore: s.tenths,
-        oursTechnique: hardest?.technique ?? null, seTechnique: s.technique,
-        gap: typeof ours === 'number' && typeof theirs === 'number' ? Math.abs(ours - theirs) : null,
-      });
+      disagreements.push({ givens, ours, se: seStars, oursScore: g.maxScore, seScore: se, oursTechnique: hardest?.technique ?? null, explained: other?.reason ?? null });
     }
   }
-  return { matrix, disagreements, missing, acceptance: acceptance(matrix) };
-}
-
-/** Spec §9.3 step 4, over puzzles both raters solved (1–5★ on both sides). */
-export function acceptance(matrix) {
-  let total = 0, exact = 0, withinOne = 0;
-  const perLevel = {};
-  for (let a = 1; a <= 5; a++) {
-    let rowTotal = 0, rowExact = 0;
-    for (let b = 1; b <= 5; b++) {
-      const n = matrix[a][b];
-      rowTotal += n; total += n;
-      if (a === b) { rowExact += n; exact += n; }
-      if (Math.abs(a - b) <= 1) withinOne += n;
-    }
-    perLevel[a] = { n: rowTotal, exactPct: rowTotal ? pct(rowExact, rowTotal) : null };
-  }
-  const exactPct = total ? pct(exact, total) : null;
-  const withinOnePct = total ? pct(withinOne, total) : null;
-  const levelsOk = Object.values(perLevel).every((l) => l.n === 0 || l.exactPct >= 85);
-  let stuckMismatch = 0; // solved by one rater only
-  for (let s = 1; s <= 5; s++) stuckMismatch += matrix[s].stuck + matrix.stuck[s];
+  const levels = Object.fromEntries(Object.entries(bySe).map(([s, b]) => [s, {
+    n: b.n, exactPct: pct(b.exact, b.n), comparable: b.comparable, comparableExactPct: pct(b.comparableExact, b.comparable),
+  }]));
+  const checks = {
+    neverEasier: { pass: easier.length === 0, count: easier.length, rule: 'our stars are never below SE stars (SE default set ⊇ ours)' },
+    scoreFloor: { pass: belowScore.length === 0, count: belowScore.length, rule: 'our maxScore is never more than 0.1 below SE' },
+    withinOne: { pass: pct(withinOne, bothSolved) >= 99, pct: pct(withinOne, bothSolved), rule: '≥ 99% within one star where both solve' },
+    perLevel: {
+      pass: Object.values(levels).every((l) => l.comparable === 0 || l.comparableExactPct >= 90),
+      rule: '≥ 90% exact per SE level, on puzzles whose SE rating only our techniques can produce',
+    },
+  };
   return {
-    compared: total, exactPct, withinOnePct, perLevel, stuckMismatch,
-    pass: total > 0 && exactPct >= 90 && levelsOk && withinOnePct >= 99,
+    matrix, levels, checks, pass: Object.values(checks).every((c) => c.pass),
+    stuckPct: pct(matrix.stuck[1] + matrix.stuck[2] + matrix.stuck[3] + matrix.stuck[4] + matrix.stuck[5], entries.length),
+    easier, belowScore, disagreements,
   };
 }
 
-const pct = (a, b) => Math.round((a / b) * 1000) / 10;
-
-/** Corpus: perLevel puzzles per star level from our generator (rot180, no time limit per level). */
-export function* generateCorpus(perLevel, seed, levels = [1, 2, 3, 4, 5]) {
-  for (const stars of levels) {
-    for (let k = 0; k < perLevel; k++) {
-      const r = generateWithStats(stars, `${seed}:${stars}:${k}`, { maxAttempts: 100000 });
-      if (!r.puzzle) throw new Error(`no ${stars}★ puzzle for seed ${seed}:${stars}:${k}`);
-      yield { stars, givens: r.puzzle.givens };
-    }
-  }
-}
-
-/** Markdown summary of a report. */
-export function toMarkdown(report, title) {
-  const cols = [...LABELS, 'error'];
-  const lines = [`## ${title}`, '', `Rows: our grade. Columns: serate, mapped with the same STAR_BOUNDS.`, ''];
-  lines.push(`| ours \\ SE | ${cols.map((c) => (typeof c === 'number' ? `${c}★` : c)).join(' | ')} |`);
-  lines.push(`|---|${cols.map(() => '---:').join('|')}|`);
-  for (const a of LABELS) lines.push(`| ${typeof a === 'number' ? `${a}★` : a} | ${cols.map((b) => report.matrix[a][b]).join(' | ')} |`);
-  const ac = report.acceptance;
-  lines.push('', `Compared (both solved): ${ac.compared}. Exact: ${ac.exactPct}% (≥ 90). Within one star: ${ac.withinOnePct}% (≥ 99). ` +
-    `Per level exact: ${Object.entries(ac.perLevel).map(([k, v]) => `${k}★ ${v.exactPct ?? '–'}%`).join(', ')} (each ≥ 85). ` +
-    `Solved by one rater only: ${ac.stuckMismatch}. Missing from serate output: ${report.missing.length}. **${ac.pass ? 'PASS' : 'FAIL'}**`);
-  const far = report.disagreements.filter((d) => d.gap == null || d.gap > 1);
-  if (far.length) {
-    lines.push('', 'Disagreements more than one star apart, or solved by one rater only (each must be explained or fixed):', '',
-      '| givens | ours | SE | our technique | SE technique |', '|---|---|---|---|---|');
-    for (const d of far.slice(0, 200)) lines.push(`| \`${d.givens}\` | ${d.ours} (${d.oursScore / 10}) | ${d.se} (${d.seScore / 10}) | ${d.oursTechnique ?? ''} | ${d.seTechnique ?? ''} |`);
-  }
+/** Markdown summary. */
+export function referenceMarkdown(r, title) {
+  const lines = [`## ${title}`, '', 'Rows: our grade. Columns: SE rating mapped with the same STAR_BOUNDS.', ''];
+  lines.push('| ours \\ SE | 1★ | 2★ | 3★ | 4★ | 5★ |', '|---|---:|---:|---:|---:|---:|');
+  for (const a of LABELS) lines.push(`| ${typeof a === 'number' ? `${a}★` : a} | ${[1, 2, 3, 4, 5].map((b) => r.matrix[a][b]).join(' | ')} |`);
+  lines.push('', '| SE level | puzzles | exact | comparable | exact (comparable) |', '|---|---:|---:|---:|---:|');
+  for (const [s, l] of Object.entries(r.levels)) lines.push(`| ${s}★ | ${l.n} | ${l.exactPct ?? '–'}% | ${l.comparable} | ${l.comparableExactPct ?? '–'}% |`);
+  lines.push('', '| Check | Result |', '|---|---|');
+  for (const c of Object.values(r.checks)) lines.push(`| ${c.rule} | ${c.pass ? 'pass' : 'FAIL'}${c.count != null ? ` (${c.count})` : ''}${c.pct != null ? ` (${c.pct}%)` : ''} |`);
+  const why = {};
+  for (const d of r.disagreements) { const k = d.explained ?? 'not explained by SE rating'; why[k] = (why[k] ?? 0) + 1; }
+  lines.push('', 'Disagreements by cause:', '', '| Cause | Puzzles |', '|---|---:|');
+  for (const [k, n] of Object.entries(why).sort((a, b) => b[1] - a[1])) lines.push(`| ${k} | ${n} |`);
+  lines.push('', `Unsolved by our grader: ${r.stuckPct}%. **${r.pass ? 'PASS' : 'FAIL'}**`);
   return lines.join('\n') + '\n';
 }

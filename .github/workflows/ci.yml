@@ -32,6 +32,8 @@ jobs:
         run: npm run check
       - name: Tests
         run: npm test
+      - name: SE reference check (M6)
+        run: npm run calibrate
 
   bench:
     # Informational only: runner timings vary, so this job never blocks a merge.

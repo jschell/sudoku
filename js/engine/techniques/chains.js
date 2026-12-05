@@ -192,7 +192,9 @@ function findChain(state, mode, technique, base) {
     else if (loop) node.link = 'weak';
     return node;
   });
-  return makeStep(technique, base + lengthIncrement(path.length), {
+  // SE scores an open chain as a forcing chain "e on => ... => e off": its complexity counts
+  // the eliminated candidate twice on top of the chain nodes. Loops are counted as they are.
+  return makeStep(technique, base + lengthIncrement(loop ? path.length : path.length + 2), {
     eliminations,
     pattern: {
       cells: [...new Set(chain.map((x) => x.cell))],
