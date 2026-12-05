@@ -304,7 +304,7 @@ async function renderStats() {
 function renderSettings() {
   const f = $('settings-form');
   f.theme.value = settings.theme;
-  for (const k of ['autoRemoveNotes', 'highlightSameDigit', 'highlightUnits']) f[k].checked = settings[k];
+  for (const k of ['autoRemoveNotes', 'highlightSameDigit', 'highlightUnits', 'showClashes']) f[k].checked = settings[k];
   $('version').textContent = versionsText();
   show('settings');
   checkOffline();
@@ -396,7 +396,7 @@ function wire() {
   for (const b of document.querySelectorAll('.back')) b.addEventListener('click', () => renderHome());
   $('settings-form').addEventListener('change', async (e) => {
     const f = e.currentTarget;
-    settings = { ...settings, theme: f.theme.value, autoRemoveNotes: f.autoRemoveNotes.checked, highlightSameDigit: f.highlightSameDigit.checked, highlightUnits: f.highlightUnits.checked };
+    settings = { ...settings, theme: f.theme.value, autoRemoveNotes: f.autoRemoveNotes.checked, highlightSameDigit: f.highlightSameDigit.checked, highlightUnits: f.highlightUnits.checked, showClashes: f.showClashes.checked };
     applyTheme();
     await store.saveSettings(settings);
   });

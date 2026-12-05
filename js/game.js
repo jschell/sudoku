@@ -54,6 +54,19 @@ export class Game {
     return m;
   }
 
+  /**
+   * Cells whose digit repeats in their row, column or box: both the player's digit and the
+   * digit it repeats, given or not. Says nothing about whether a digit matches the solution.
+   */
+  clashes() {
+    const out = new Set();
+    this.state.cells.forEach((c, i) => {
+      if (!c.value) return;
+      for (const p of this.geo.PEERS[i]) if (this.state.cells[p].value === c.value) { out.add(i); break; }
+    });
+    return out;
+  }
+
   /** Count of each digit on the board, index 1..size. */
   digitCounts() {
     const counts = new Array(this.geo.size + 1).fill(0);

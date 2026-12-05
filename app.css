@@ -1,19 +1,19 @@
 :root {
-  --bg: #F5F5F7; --cell: #FFFFFF; --tint-unit: #E8EEF6; --tint-same: #FFE3A3; --tint-sel: #C7D9FF;
+  --bg: #F5F5F7; --cell: #FFFFFF; --tint-unit: #E8EEF6; --tint-same: #FFE3A3; --tint-sel: #C7D9FF; --clash: #A61B1B; --tint-clash: #FCDADA;
   --given: #1A1A1A; --entry: #1D4ED8; --note: #374151; --line: #8A8F98; --line-box: #1A1A1A;
   --outline: #1D4ED8; --focus: #B45309; --text: #1A1A1A; --muted: #4B5563; --btn: #FFFFFF;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #121212; --cell: #1C1C1E; --tint-unit: #28313D; --tint-same: #4D3D12; --tint-sel: #1F3A6B;
+    --bg: #121212; --cell: #1C1C1E; --tint-unit: #28313D; --tint-same: #4D3D12; --tint-sel: #1F3A6B; --clash: #FF8A80; --tint-clash: #4A1F1F;
     --given: #F2F2F2; --entry: #93B8FF; --note: #D1D5DB; --line: #73777F; --line-box: #E5E5E5;
     --outline: #93B8FF; --focus: #FBBF24; --text: #F2F2F2; --muted: #B8BCC4; --btn: #1C1C1E;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #121212; --cell: #1C1C1E; --tint-unit: #28313D; --tint-same: #4D3D12; --tint-sel: #1F3A6B;
+  --bg: #121212; --cell: #1C1C1E; --tint-unit: #28313D; --tint-same: #4D3D12; --tint-sel: #1F3A6B; --clash: #FF8A80; --tint-clash: #4A1F1F;
   --given: #F2F2F2; --entry: #93B8FF; --note: #D1D5DB; --line: #73777F; --line-box: #E5E5E5;
   --outline: #93B8FF; --focus: #FBBF24; --text: #F2F2F2; --muted: #B8BCC4; --btn: #1C1C1E;
   color-scheme: dark;
@@ -73,6 +73,10 @@ h2 { font-size: 1.1rem; margin: 1.25rem 0 0.5rem; }
 .cell.unit { background: var(--tint-unit); }
 .cell.same { background: var(--tint-same); }
 .cell.same .v { text-decoration: underline; text-underline-offset: 0.12em; text-decoration-thickness: 0.08em; }
+/* Clash: red tint and a red corner mark (shape as well as colour); the player's own digit turns red. */
+.cell.clash { background: var(--tint-clash); }
+.cell.clash::after { content: ''; position: absolute; top: 0; right: 0; border-style: solid; border-width: 0 10px 10px 0; border-color: transparent var(--clash) transparent transparent; pointer-events: none; }
+.cell.clash:not(.given) .v { color: var(--clash); }
 .cell.sel { background: var(--tint-sel); box-shadow: inset 0 0 0 3px var(--outline); }
 .cell:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; z-index: 1; }
 .cell.changed { animation: changed 600ms ease-out; }

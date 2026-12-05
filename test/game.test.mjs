@@ -120,3 +120,16 @@ test('state survives JSON round trip (saved with history)', () => {
   g2.undo();
   assert.equal(g2.state.cells[r1c3].value, 0);
 });
+
+test('clashes: a repeated digit marks both cells, givens included; wrong-but-legal digits do not', () => {
+  const { g } = setup();
+  assert.deepEqual([...g.clashes()], []);
+  g.input(r1c3, 6); // r1c3 shares box 1 with the given 6 at r2c1 (cell 9) and column 3 with nothing else
+  assert.deepEqual([...g.clashes()].sort((a, b) => a - b), [r1c3, 9]);
+  g.input(r1c3, 1); // legal here, though the solution has 4: not a clash
+  assert.deepEqual([...g.clashes()], []);
+  g.input(r1c4, 5); // row 1 has a given 5 at r1c1, and box 2 one at r2c6 (cell 14)
+  assert.deepEqual([...g.clashes()].sort((a, b) => a - b), [0, r1c4, 14]);
+  g.undo();
+  assert.deepEqual([...g.clashes()], []);
+});

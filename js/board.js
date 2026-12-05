@@ -88,12 +88,14 @@ export class Board {
     const unitCells = new Set();
     if (settings.highlightUnits) for (const u of geo.CELL_UNITS[sel]) for (const c of geo.UNITS[u]) unitCells.add(c);
     const sameDigit = settings.highlightSameDigit ? selValue : 0;
+    const clashes = settings.showClashes ? game.clashes() : new Set();
     state.forEach((cs, i) => {
       const { b, v, notes } = this.cells[i];
       b.classList.toggle('given', cs.given);
       b.classList.toggle('sel', i === sel);
       b.classList.toggle('same', sameDigit !== 0 && cs.value === sameDigit && i !== sel);
       b.classList.toggle('unit', unitCells.has(i) && i !== sel);
+      b.classList.toggle('clash', clashes.has(i));
       b.classList.remove('changed');
       b.tabIndex = i === sel ? 0 : -1;
       v.textContent = cs.value ? String(cs.value) : '';
@@ -106,7 +108,7 @@ export class Board {
         });
       }
       const r = Math.floor(i / geo.size) + 1, c = (i % geo.size) + 1;
-      b.setAttribute('aria-label', `Row ${r}, column ${c}${cs.value ? `, ${cs.value}${cs.given ? ' (given)' : ''}` : ', empty'}`);
+      b.setAttribute('aria-label', `Row ${r}, column ${c}${cs.value ? `, ${cs.value}${cs.given ? ' (given)' : ''}${clashes.has(i) ? ', clashes' : ''}` : ', empty'}`);
       b.setAttribute('aria-selected', String(i === sel));
     });
     if (this.flash.size) {
