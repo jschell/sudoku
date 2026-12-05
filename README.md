@@ -15,7 +15,7 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 | 2 | Techniques 1–12, grader, star mapping | Done |
 | 3 | Techniques 13–21, chain search | Done |
 | 4 | Generator, transforms, worker, benchmarks | Done (iPhone measurements pending: run `bench.html`) |
-| 5 | Calibration against serate | Not started |
+| 5 | Calibration against serate | Tooling done; M6 needs a serate run (see `calibration/README.md`) |
 | 6 | Pack builder, `pack-v1.txt` | Not started |
 | 7 | UI | Not started |
 | 8 | Hints (later stage) | Not started |
@@ -29,6 +29,7 @@ npm test        # runs node --test over test/*.test.mjs
 npm run check   # engine guardrails: no Math.random, no hard-coded 9×9 geometry, no outside imports
 npm run ci      # both, as CI runs them
 npm run bench   # M1–M4, M7 timings (quick); add -- --full for the full run
+npm run calibrate -- compare ...   # M6, against serate output (calibration/README.md)
 ```
 
 On a phone, open [`bench.html`](https://jschell.github.io/sudoku/bench.html) on the Pages site, tap **Run full**, and copy the JSON report into the spec's Measured results.
@@ -85,6 +86,10 @@ test/
 tools/
   check-engine-rules.mjs  # CI guardrails for the engine
   bench.mjs               # Node benchmark; --full, --seed=, --out=
+  calibrate.mjs           # corpus / serate command / compare (M6)
+  calibrate-lib.mjs       # serate technique switches, parsing, confusion matrix, acceptance
+calibration/
+  corpus-v1.txt           # 5,000-puzzle calibration corpus (1,000 per star level)
 ```
 
 ## Technique fixtures
