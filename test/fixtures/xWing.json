@@ -1,0 +1,65 @@
+[
+  {
+    "name": "5 in rows 1 and 5 only in columns 2 and 7",
+    "technique": "xWing",
+    "remove": [
+      "5:r1!r1c2,r1c7",
+      "5:r5!r5c2,r5c7"
+    ],
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r2c2-5",
+        "r2c7-5",
+        "r3c2-5",
+        "r3c7-5",
+        "r4c2-5",
+        "r4c7-5",
+        "r6c2-5",
+        "r6c7-5",
+        "r7c2-5",
+        "r7c7-5",
+        "r8c2-5",
+        "r8c7-5",
+        "r9c2-5",
+        "r9c7-5"
+      ]
+    }
+  },
+  {
+    "name": "7 in columns 3 and 6 only in rows 2 and 8",
+    "technique": "xWing",
+    "remove": [
+      "7:c3!r2c3,r8c3",
+      "7:c6!r2c6,r8c6"
+    ],
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r2c1-7",
+        "r2c2-7",
+        "r2c4-7",
+        "r2c5-7",
+        "r2c7-7",
+        "r2c8-7",
+        "r2c9-7",
+        "r8c1-7",
+        "r8c2-7",
+        "r8c4-7",
+        "r8c5-7",
+        "r8c7-7",
+        "r8c8-7",
+        "r8c9-7"
+      ]
+    }
+  },
+  {
+    "name": "columns do not line up: not applicable",
+    "technique": "xWing",
+    "remove": [
+      "5:r1!r1c2,r1c7",
+      "5:r5!r5c2,r5c8"
+    ],
+    "expect": null
+  }
+]

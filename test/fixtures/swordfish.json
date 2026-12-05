@@ -1,0 +1,76 @@
+[
+  {
+    "name": "9 in rows 1, 4, 7 within columns 1, 5, 9",
+    "technique": "swordfish",
+    "remove": [
+      "9:r1!r1c1,r1c5",
+      "9:r4!r4c5,r4c9",
+      "9:r7!r7c1,r7c9"
+    ],
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r2c1-9",
+        "r2c5-9",
+        "r2c9-9",
+        "r3c1-9",
+        "r3c5-9",
+        "r3c9-9",
+        "r5c1-9",
+        "r5c5-9",
+        "r5c9-9",
+        "r6c1-9",
+        "r6c5-9",
+        "r6c9-9",
+        "r8c1-9",
+        "r8c5-9",
+        "r8c9-9",
+        "r9c1-9",
+        "r9c5-9",
+        "r9c9-9"
+      ]
+    }
+  },
+  {
+    "name": "2 in columns 2, 4, 8 within rows 3, 6, 9",
+    "technique": "swordfish",
+    "remove": [
+      "2:c2!r3c2,r6c2",
+      "2:c4!r6c4,r9c4",
+      "2:c8!r3c8,r9c8"
+    ],
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r3c1-2",
+        "r3c3-2",
+        "r3c5-2",
+        "r3c6-2",
+        "r3c7-2",
+        "r3c9-2",
+        "r6c1-2",
+        "r6c3-2",
+        "r6c5-2",
+        "r6c6-2",
+        "r6c7-2",
+        "r6c9-2",
+        "r9c1-2",
+        "r9c3-2",
+        "r9c5-2",
+        "r9c6-2",
+        "r9c7-2",
+        "r9c9-2"
+      ]
+    }
+  },
+  {
+    "name": "four columns involved: not applicable",
+    "technique": "swordfish",
+    "remove": [
+      "9:r1!r1c1,r1c5",
+      "9:r4!r4c5,r4c9",
+      "9:r7!r7c1,r7c8"
+    ],
+    "expect": null
+  }
+]

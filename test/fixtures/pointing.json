@@ -1,0 +1,66 @@
+[
+  {
+    "name": "5 in box 1 only in row 2",
+    "technique": "pointing",
+    "remove": [
+      "5:b1!r2c1-3"
+    ],
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r2c4-5",
+        "r2c5-5",
+        "r2c6-5",
+        "r2c7-5",
+        "r2c8-5",
+        "r2c9-5"
+      ]
+    }
+  },
+  {
+    "name": "8 in box 5 only in column 5",
+    "technique": "pointing",
+    "remove": [
+      "8:b5!r4-5c5"
+    ],
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r1c5-8",
+        "r2c5-8",
+        "r3c5-8",
+        "r7c5-8",
+        "r8c5-8",
+        "r9c5-8"
+      ]
+    }
+  },
+  {
+    "name": "box 1 pointing has no effect; box 2 pointing on 6 in row 1",
+    "technique": "pointing",
+    "remove": [
+      "5:b1!r2c1-3",
+      "5:r2c4-9",
+      "6:b2!r1c4-5"
+    ],
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r1c1-6",
+        "r1c2-6",
+        "r1c3-6",
+        "r1c7-6",
+        "r1c8-6",
+        "r1c9-6"
+      ]
+    }
+  },
+  {
+    "name": "5 in box 1 in two rows and two columns: not applicable",
+    "technique": "pointing",
+    "remove": [
+      "5:b1!r2c1,r3c2"
+    ],
+    "expect": null
+  }
+]

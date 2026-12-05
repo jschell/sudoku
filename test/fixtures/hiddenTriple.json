@@ -1,0 +1,70 @@
+[
+  {
+    "name": "1, 4, 7 in row 6 only at c2, c5, c8",
+    "technique": "hiddenTriple",
+    "remove": [
+      "147:r6!r6c2,r6c5,r6c8"
+    ],
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r6c2-2",
+        "r6c2-3",
+        "r6c2-5",
+        "r6c2-6",
+        "r6c2-8",
+        "r6c2-9",
+        "r6c5-2",
+        "r6c5-3",
+        "r6c5-5",
+        "r6c5-6",
+        "r6c5-8",
+        "r6c5-9",
+        "r6c8-2",
+        "r6c8-3",
+        "r6c8-5",
+        "r6c8-6",
+        "r6c8-8",
+        "r6c8-9"
+      ]
+    }
+  },
+  {
+    "name": "3, 8, 9 in box 7 only at r7c1, r8c2, r9c3",
+    "technique": "hiddenTriple",
+    "remove": [
+      "389:b7!r7c1,r8c2,r9c3"
+    ],
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r7c1-1",
+        "r7c1-2",
+        "r7c1-4",
+        "r7c1-5",
+        "r7c1-6",
+        "r7c1-7",
+        "r8c2-1",
+        "r8c2-2",
+        "r8c2-4",
+        "r8c2-5",
+        "r8c2-6",
+        "r8c2-7",
+        "r9c3-1",
+        "r9c3-2",
+        "r9c3-4",
+        "r9c3-5",
+        "r9c3-6",
+        "r9c3-7"
+      ]
+    }
+  },
+  {
+    "name": "spread over four cells: not applicable",
+    "technique": "hiddenTriple",
+    "remove": [
+      "147:r6!r6c2,r6c5,r6c8,r6c9"
+    ],
+    "expect": null
+  }
+]

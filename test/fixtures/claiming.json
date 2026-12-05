@@ -1,0 +1,46 @@
+[
+  {
+    "name": "4 in row 1 only in box 1",
+    "technique": "claiming",
+    "remove": [
+      "4:r1!r1c1-3"
+    ],
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r2c1-4",
+        "r2c2-4",
+        "r2c3-4",
+        "r3c1-4",
+        "r3c2-4",
+        "r3c3-4"
+      ]
+    }
+  },
+  {
+    "name": "2 in column 8 only in box 9",
+    "technique": "claiming",
+    "remove": [
+      "2:c8!r7c8,r9c8"
+    ],
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r7c7-2",
+        "r7c9-2",
+        "r8c7-2",
+        "r8c9-2",
+        "r9c7-2",
+        "r9c9-2"
+      ]
+    }
+  },
+  {
+    "name": "4 in row 1 across two boxes: not applicable",
+    "technique": "claiming",
+    "remove": [
+      "4:r1!r1c1,r1c4"
+    ],
+    "expect": null
+  }
+]

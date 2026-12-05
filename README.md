@@ -12,7 +12,7 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 | Phase | Deliverable | Status |
 |---|---|---|
 | 1 | Grid shapes, grid, PRNG, uniqueness solver, grid fill | Done |
-| 2 | Techniques 1–12, grader, star mapping | Not started |
+| 2 | Techniques 1–12, grader, star mapping | Done |
 | 3 | Techniques 13–21, chain search | Not started |
 | 4 | Generator, transforms, worker, benchmarks | Not started |
 | 5 | Calibration against serate | Not started |
@@ -53,12 +53,26 @@ js/engine/
   prng.js         # cyrb128 (UTF-8), sfc32 with int() and shuffle()
   uniqueness.js   # countSolutions, solve (singles propagation + MRV search)
   fill.js         # fillGrid: random full grid from a seeded rng
+  grader.js       # grade, findEasiestStep, applyStep, starsFor, STAR_BOUNDS
+  techniques/
+    index.js        # ordered TECHNIQUES list {id, score, stars, find}
+    common.js       # makeStep, combinations, shared helpers
+    singles.js      # 1–4: full house, hidden single (box, line), naked single
+    intersections.js# 5–6: pointing, claiming
+    sets.js         # naked/hidden pairs and triples (quads in phase 3)
+    fish.js         # X-Wing, Swordfish (Jellyfish in phase 3)
 test/
   helpers.mjs     # independent reference solver; random unique puzzle maker (tests only)
+  fixture-dsl.mjs # builds candidate states from fixture JSON
+  fixtures/       # hand-built technique fixtures, one file per technique
   *.test.mjs
 tools/
   check-engine-rules.mjs  # CI guardrails for the engine
 ```
+
+## Technique fixtures
+
+Each file in `test/fixtures/` holds 2–3 positive cases and one not-applicable case for one technique. A fixture starts from `givens` (optional), then removes candidates (`"5:b1!r2c1-3"` removes 5 from box 1 except r2c1–r2c3) or sets them exactly (`"only": {"r1c1": "12"}`). It lists the exact expected placements and eliminations. See `test/fixture-dsl.mjs`.
 
 ## Rules for contributors
 
