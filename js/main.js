@@ -216,21 +216,40 @@ function showDone() {
 
 // ---- Printing ----
 function openPrintDialog() {
-  $('print-hint').hidden = true;
   $('print-dialog').returnValue = '';
   $('print-dialog').showModal();
 }
 
-function doPrint(form) {
+// Runs inside the Print button's click, so the browser counts print() as the player's action.
+function doPrint() {
+  const d = $('print-dialog');
+  const form = d.querySelector('form');
+  const link = buildLink(game.state.puzzle.givens, appBase());
   buildPrintSheet($('print-sheet'), {
     geo: board.geo, state: game.state, content: form.content.value, includeSolution: form.solution.checked,
-    link: buildLink(game.state.puzzle.givens, appBase()), versions: versionsText(),
+    link, versions: versionsText(),
   });
-  try { window.print(); } catch { /* the hint below covers it */ }
-  // window.print() returns immediately; some Home Screen versions show nothing.
-  $('print-hint').hidden = false;
-  $('print-dialog').returnValue = '';
-  $('print-dialog').showModal();
+  d.close('print');
+  // print() returns at once on some browsers and does nothing at all in some Home Screen apps;
+  // beforeprint tells us whether the print window really opened.
+  let opened = false;
+  const mark = () => { opened = true; };
+  window.addEventListener('beforeprint', mark, { once: true });
+  try { window.print(); } catch { /* fallback below */ }
+  setTimeout(() => {
+    window.removeEventListener('beforeprint', mark);
+    if (!opened) showPrintFallback(link);
+  }, 1500);
+}
+
+function showPrintFallback(link) {
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  $('pf-text').textContent = standalone
+    ? 'Printing isn’t available in the Home Screen app. Open the puzzle in your browser (Safari on iPhone), then tap Print there.'
+    : 'Use your browser’s own Print command (Share › Print on iPhone and iPad, or File › Print), or open the puzzle in a new tab and print from there.';
+  $('pf-open').href = link;
+  $('pf-copy').textContent = 'Copy link';
+  $('print-fallback').showModal();
 }
 
 // ---- Events ----
@@ -348,7 +367,10 @@ function wire() {
   $('erase').addEventListener('click', () => game?.erase(board.selected));
   $('fill').addEventListener('click', () => game?.fillCandidates());
   $('print').addEventListener('click', openPrintDialog);
-  $('print-dialog').addEventListener('close', (e) => { if (e.currentTarget.returnValue === 'print') doPrint(e.currentTarget.querySelector('form')); });
+  $('print-go').addEventListener('click', (e) => { e.preventDefault(); doPrint(); });
+  $('pf-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('pf-open').href); $('pf-copy').textContent = 'Copied'; } catch { $('pf-copy').textContent = 'Copy failed'; }
+  });
   $('enter').addEventListener('click', openEnterDialog);
   $('enter-go').addEventListener('click', async (e) => {
     e.preventDefault();

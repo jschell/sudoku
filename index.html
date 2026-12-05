@@ -71,8 +71,16 @@
         <label><input type="radio" name="content" value="progress"> With my progress</label>
       </fieldset>
       <label><input type="checkbox" name="solution"> Include solution</label>
-      <p id="print-hint" class="fine" hidden>If no print dialog appeared, open this page in Safari and use Share › Print.</p>
       <div class="row"><button value="cancel" class="tool">Cancel</button><button id="print-go" value="print" class="tool primary">Print</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="print-fallback" class="dialog" aria-labelledby="pf-title">
+    <form method="dialog">
+      <h2 id="pf-title">The print window didn’t open</h2>
+      <p id="pf-text"></p>
+      <p class="fine">The link opens this puzzle, but not your progress.</p>
+      <div class="row"><button id="pf-copy" type="button" class="tool">Copy link</button><a id="pf-open" class="tool" target="_blank" rel="noopener">Open in browser</a><button value="close" class="tool primary">Close</button></div>
     </form>
   </dialog>
 
