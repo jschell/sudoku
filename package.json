@@ -1,0 +1,12 @@
+{
+  "name": "sudoku-pwa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline vanilla-JS Sudoku PWA",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test"
+  }
+}
