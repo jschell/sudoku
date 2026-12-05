@@ -50,19 +50,25 @@ export function buildPrintSheet(el, { geo, state, content, includeSolution, link
   const sub = document.createElement('p');
   sub.className = 'print-sub';
   sub.textContent = difficultyLabel(p);
+  // Two pairs per line, then the long fields on lines of their own: the sheet must fit one page
+  // even when the browser scales it up (iPhone Safari prints about 18% larger).
   const rows = [
-    ['Puzzle ID', p.id], ['Seed', p.seed ?? '—'], ['Source', sourceLabel(p)], ['Difficulty', difficultyLabel(p)],
-    ['Givens', `${givensCount} givens`], ['Link', link], ['Printed', formatLocal(now)], ['Version', versions],
+    ['Puzzle ID', p.id], ['Source', sourceLabel(p)], ['Seed', p.seed ?? '—'], ['Givens', `${givensCount} givens`],
+    ['Difficulty', difficultyLabel(p)], ['Printed', formatLocal(now)], ['Version', versions, true], ['Link', link, true],
   ];
   const dl = document.createElement('dl');
   dl.className = 'print-details';
-  for (const [k, v] of rows) {
+  for (const [k, v, wide] of rows) {
     const dt = document.createElement('dt'); dt.textContent = k;
     const dd = document.createElement('dd'); dd.textContent = v;
-    if (k === 'Link' || k === 'Seed' || k === 'Puzzle ID') dd.className = 'mono';
+    if (k === 'Link' || k === 'Seed' || k === 'Puzzle ID') dd.classList.add('mono');
+    if (wide) dd.classList.add('span-row');
     dl.append(dt, dd);
   }
-  page.append(h, sub, grid(geo, values, 'main'), dl);
+  const head = document.createElement('header');
+  head.className = 'print-head';
+  head.append(h, sub);
+  page.append(head, grid(geo, values, 'main'), dl);
   el.replaceChildren(page);
   if (includeSolution) {
     const sol = document.createElement('section');
