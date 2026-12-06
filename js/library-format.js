@@ -10,6 +10,7 @@ const safeURL=s=>typeof s==='string'&&/^(packs|puzzles)\/[a-zA-Z0-9_./-]+$/.test
 export function validateCatalog(catalog,previous=null){
  if(catalog?.format!==1||catalog.policy?.easyMinGivens!==EASY_MIN_GIVENS||!catalog.banks||!Array.isArray(catalog.entries)||!catalog.starter)throw Error('Unsupported puzzle catalog');
  if(!Number.isInteger(catalog.bankVersion)||!catalog.banks[catalog.bankVersion])throw Error('Invalid current bank');
+ if(catalog.challenge&&(!safeURL(catalog.challenge.url)||!catalog.challenge.url.startsWith('packs/')||!validHash(catalog.challenge.sha256)||!Number.isInteger(catalog.challenge.bytes)||catalog.challenge.bytes<1||catalog.challenge.bytes>1048576))throw Error('Invalid challenge descriptor');
  const ids=new Set(),keys=new Set();
  for(const [version,b]of Object.entries(catalog.banks))if(!/^[1-8]$/.test(version)||b.version!==Number(version)||!validHash(b.sha256)||!safeURL(b.url)||!Number.isInteger(b.count)||b.count<1||b.count>8192||!Array.isArray(b.counts)||b.counts.length!==5||b.counts.reduce((a,n)=>a+n,0)!==b.count)throw Error('Invalid bank descriptor');
  const starter=catalog.starter;if(!Number.isInteger(starter.bytes)||starter.bytes<1||!Number.isInteger(starter.count)||starter.count<1||starter.count>500||!safeURL(starter.url)||!validHash(starter.sha256)||!Array.isArray(starter.ids)||starter.ids.length!==starter.count)throw Error('Invalid starter descriptor');

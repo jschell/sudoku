@@ -1,3 +1,4 @@
+import { matchesChallenge } from './challenge.js';
 import { selectable } from './library-format.js';
 import { difficultyOf } from './difficulty.js';
 // Choosing a puzzle for a new game (README "Puzzle source"):
@@ -65,14 +66,14 @@ export class PuzzleSource {
 
   async next(stars) { return this.choose(stars, false); }
 
-  availableDifficulty(level, buffered = []) {
-    return Boolean(this.pack?.puzzles.some((p) => selectable(p, level))) || (this.useGenerated() && buffered.some((p) => selectable(p, level)));
+  availableDifficulty(level, buffered = [], preference = 'any') {
+    return Boolean(this.pack?.puzzles.some((p) => selectable(p, level) && matchesChallenge(p,preference))) || (preference === 'any' && this.useGenerated() && buffered.some((p) => selectable(p, level)));
   }
 
-  async nextDifficulty(level) { return this.choose(level, true); }
+  async nextDifficulty(level, preference = 'any') { return this.choose(level, true, preference); }
 
-  async choose(stars, aligned) {
-    if ((!aligned || this.useGenerated()) && (aligned || GEN_LEVELS.includes(stars))) {
+  async choose(stars, aligned, preference = 'any') {
+    if (preference === 'any' && (!aligned || this.useGenerated()) && (aligned || GEN_LEVELS.includes(stars))) {
       const buffered = (await this.store.bufferList()).filter((p) => (aligned ? selectable(p, stars) : p.stars === stars) && p.engineVersion === ENGINE_VERSION).sort((a, b) => a.id.localeCompare(b.id));
       if (buffered.length) {
         await this.store.bufferDelete(buffered[0].id);
@@ -80,14 +81,14 @@ export class PuzzleSource {
         return { id: g.id, shape: SHAPE_ID, givens: g.givens, solution: g.solution, stars: g.stars, maxScore: g.maxScore, effort: g.effort, source: 'generated', seed: g.seed, dailyDate: null };
       }
     }
-    const level = this.pack?.puzzles.filter((p) => aligned ? selectable(p, stars) : p.stars === stars) ?? [];
+    const level = this.pack?.puzzles.filter((p) => aligned ? selectable(p, stars) && matchesChallenge(p,preference) : p.stars === stars) ?? [];
     if (level.length === 0) return null;
     const played = (await this.store.getMeta('playedPack')) ?? {};
     if (stars !== 5) {
       const fresh = nextScoreBucket(level, played);
       if (fresh) {
         await this.#markPlayed(played, fresh.id);
-        return { id: fresh.id, shape: SHAPE_ID, givens: fresh.givens, solution: solutionOf(fresh.givens), stars: fresh.stars, seScore: fresh.seScore, maxScore: fresh.maxScore, effort: fresh.effort, source: 'pack', seed: null, dailyDate: null };
+        return { id: fresh.id, shape: SHAPE_ID, givens: fresh.givens, solution: solutionOf(fresh.givens), stars: fresh.stars, seScore: fresh.seScore, maxScore: fresh.maxScore, effort: fresh.effort, challenge: fresh.challenge, source: 'pack', seed: null, dailyDate: null };
       }
     }
     // Least recently played (never played counts as oldest); ties keep pack order.
@@ -103,7 +104,7 @@ export class PuzzleSource {
     const t = randomTransform(rngFromString(seed));
     return {
       id: transformId(base.id, t), shape: SHAPE_ID, givens: applyTransform(t, base.givens), solution: applyTransform(t, solutionOf(base.givens)),
-      stars: base.stars, seScore: base.seScore, maxScore: base.maxScore, effort: base.effort, source: 'shuffled', seed, dailyDate: null,
+      stars: base.stars, seScore: base.seScore, maxScore: base.maxScore, effort: base.effort, challenge: base.challenge, source: 'shuffled', seed, dailyDate: null,
     };
   }
 

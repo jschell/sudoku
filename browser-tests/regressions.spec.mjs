@@ -254,3 +254,20 @@ test('manual pack download works with data saver, targets a level and preserves 
  expect((await current(page)).cells[2].value).toBe(4);await context.setOffline(true);await page.reload();await expect(page.locator('#play')).toBeVisible();expect((await current(page)).puzzle.id).toBe('browser-test');expect((await current(page)).cells[2].value).toBe(4);
  await page.locator('#to-home').click();await page.locator('#to-settings').click();await expect(page.locator('#pack-status')).toContainText('500 puzzles');
 });
+
+test('challenge preference selects matching Easy, persists offline, and leaves Daily unchanged',async({page,context})=>{
+ await page.addInitScript(()=>Object.defineProperty(navigator,'connection',{configurable:true,value:{saveData:true}}));
+ await page.goto('/');await ready(page);
+ const dailyBefore=await page.evaluate(async()=>{const {openLibrary}=await import('/js/library.js');const {openStore}=await import('/js/store.js');const {seDailyPuzzle}=await import('/js/daily.js');const s=await openStore(),library=await openLibrary();return (await seDailyPuzzle('2026-12-09',1,{pack:library.pack,store:s})).givens;});
+ await page.locator('#challenge').selectOption('challenging');
+ await page.locator('#levels .level-row button').first().click();await expect(page.locator('#play')).toBeVisible();
+ const puzzle=(await current(page)).puzzle;expect(puzzle.challenge).toBe('challenging');expect(puzzle.seScore).toBe(12);expect(puzzle.givens.replace(/\./g,'').length).toBeGreaterThanOrEqual(36);
+ await expect(page.locator('#level-label')).toContainText('Challenging');
+ await page.locator('#to-home').click();await page.locator('#to-settings').click();
+ const chunks=[];page.on('request',r=>{if(/\/packs\/b[34]-l1-/.test(r.url()))chunks.push(r.url());});
+ await page.locator('#download-level').selectOption('1');await page.locator('#download-packs').click();await expect.poll(()=>chunks.length).toBeGreaterThan(0);await expect(page.locator('#download-packs')).toBeEnabled();
+ expect((await current(page)).puzzle.id).toBe(puzzle.id);
+ await context.setOffline(true);await page.reload();await expect(page.locator('#play')).toBeVisible();expect((await current(page)).puzzle.givens).toBe(puzzle.givens);
+ await page.locator('#to-home').click();await expect(page.locator('#challenge')).toHaveValue('challenging');
+ const dailyAfter=await page.evaluate(async()=>{const {openLibrary}=await import('/js/library.js');const {openStore}=await import('/js/store.js');const {seDailyPuzzle}=await import('/js/daily.js');const s=await openStore(),library=await openLibrary();return (await seDailyPuzzle('2026-12-09',1,{pack:library.pack,store:s})).givens;});expect(dailyAfter).toBe(dailyBefore);
+});

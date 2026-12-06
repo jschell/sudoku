@@ -9,13 +9,14 @@ export const STORES = ['current', 'history', 'stats', 'buffer', 'settings', 'met
 export const SAVE_DEBOUNCE_MS = 250;
 
 export const DEFAULT_SETTINGS = Object.freeze({
-  theme: 'system', autoRemoveNotes: true, highlightSameDigit: true, highlightUnits: true, showClashes: true, generateOffline: false, bufferSize: 5,
+  challenge: 'any', theme: 'system', autoRemoveNotes: true, highlightSameDigit: true, highlightUnits: true, showClashes: true, generateOffline: false, bufferSize: 5,
 });
 
 /** Settings from storage, with defaults for anything missing or out of range. */
 export function normaliseSettings(raw) {
   const s = { ...DEFAULT_SETTINGS };
   if (raw && typeof raw === 'object') {
+    if (['any','gentle','standard','challenging'].includes(raw.challenge)) s.challenge = raw.challenge;
     if (['system', 'light', 'dark'].includes(raw.theme)) s.theme = raw.theme;
     for (const k of ['autoRemoveNotes', 'highlightSameDigit', 'highlightUnits', 'showClashes', 'generateOffline']) if (typeof raw[k] === 'boolean') s[k] = raw[k];
     if (Number.isInteger(raw.bufferSize) && raw.bufferSize >= 0 && raw.bufferSize <= 20) s.bufferSize = raw.bufferSize;

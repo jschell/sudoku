@@ -1,5 +1,6 @@
 // Distribution gate: content integrity, original identities, independent ratings and selection quotas.
 import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
+import {validateProfiles} from '../js/challenge.js';
 import {parsePack} from '../js/engine/packfile.js';import {grade} from '../js/engine/grader.js';import {fromString} from '../js/engine/grid.js';import {countSolutions} from '../js/engine/uniqueness.js';
 import {decodeChunk,validateCatalog,clueCount} from '../js/library-format.js';import {difficultyOf} from '../js/difficulty.js';import {parseReference} from './calibrate-lib.mjs';import {SE_RELEASE,SE_JAR_SHA256,parseSETraces} from './se-audit-lib.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8'),hash=s=>createHash('sha256').update(s).digest('hex'),catalog=validateCatalog(JSON.parse(read('packs/catalog.json'))),bootstrap=JSON.parse(read('puzzles/library-bootstrap-v1.json'));validateCatalog(catalog,bootstrap);
@@ -14,4 +15,5 @@ const ids=new Set(),givens=new Set(),counts=[0,0,0,0,0,0];for(const descriptor o
  if(v===4){assert.ok(clueCount(p)>=36);assert.equal(countSolutions(fromString(p.givens).values,2),1);const g=grade(p.givens);assert.equal(g.status,'solved');assert.equal(g.maxScore,p.maxScore);assert.equal(g.stars,p.stars);assert.equal(g.effort,p.effort);}
  }}
 assert.ok(counts.slice(1).every(n=>n>=750));for(let i=1;i<=5;i++)assert.equal(counts[i],catalog.counts[i]);
+const profileText=read('puzzles/challenge-v1.json'),profiles=validateProfiles(JSON.parse(profileText));assert.equal(Object.keys(profiles.profiles).length,ids.size);for(const id of ids)assert.ok(profiles.profiles[id]);assert.equal(read(catalog.challenge.url),profileText);assert.equal(hash(profileText),catalog.challenge.sha256);assert.equal(Buffer.byteLength(profileText),catalog.challenge.bytes);
 console.log(`Library: ${ids.size} distinct eligible bases, ${catalog.starter.count} starter, ${catalog.entries.length} optional chunks; aligned counts ${counts.slice(1)}; minimum Easy givens 36: OK`);

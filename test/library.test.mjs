@@ -15,8 +15,8 @@ test('catalog partitions distinct audited bases, meets all quotas, and every new
  assert.deepEqual(counts.slice(1),[750,750,1834,750,750]);const starter=await decodeChunk(read(catalog.starter.url),catalog.starter);assert.equal(starter.length,250);assert.ok(starter.filter(p=>p.seScore<15).every(p=>clueCount(p)>=40));
 });
 
-test('startup fetches only bootstrap and starter, with all five levels usable offline',async()=>{
- const f=fixture(),library=await new PuzzleLibrary(f.options).init();assert.deepEqual(f.calls,['puzzles/library-bootstrap-v1.json','puzzles/starter-v1.json']);assert.equal(library.pack.puzzles.length,250);assert.deepEqual(Object.values(library.status().counts),[50,50,50,50,50]);assert.ok(library.pack.puzzles.every(p=>selectable(p)));
+test('startup fetches only bootstrap, starter and challenge metadata, with all five levels usable offline',async()=>{
+ const f=fixture(),library=await new PuzzleLibrary(f.options).init();assert.deepEqual(f.calls,['puzzles/library-bootstrap-v1.json','puzzles/starter-v1.json','puzzles/challenge-v1.json']);assert.equal(library.pack.puzzles.length,250);assert.deepEqual(Object.values(library.status().counts),[50,50,50,50,50]);assert.ok(library.pack.puzzles.every(p=>selectable(p)));
 });
 
 test('automatic reserves refill below 25 unplayed and manual download can target one level',async()=>{
