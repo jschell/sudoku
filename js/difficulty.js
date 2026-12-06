@@ -19,3 +19,10 @@ export const difficultyLabel = (p) => {
   const level = difficultyOf(p);
   return level ? `${difficultyName(p)} ${'★'.repeat(level)}` : 'Unrated';
 };
+
+// Restore audited display ratings on saved pack games without moving their legacy stats.
+export function withPackRating(puzzle, pack) {
+  const baseId = puzzle.id?.split('~')[0];
+  const base = pack?.puzzles.find((p) => p.id === baseId);
+  return base?.seScore ? { ...puzzle, seScore: base.seScore } : puzzle;
+}

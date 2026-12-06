@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { SE_LEVELS, difficultyForScore, difficultyOf, difficultyLabel } from '../js/difficulty.js';
+import { SE_LEVELS, difficultyForScore, difficultyOf, difficultyLabel, withPackRating } from '../js/difficulty.js';
 import { loadDifficultyPack, PuzzleSource } from '../js/puzzles.js';
 import { openStore } from '../js/store.js';
 import { seDailyPuzzle, seDailyKey, dailyKey } from '../js/daily.js';
@@ -88,4 +88,16 @@ test('SE statistics are separate from earlier five-star aggregates', async () =>
   await store.finishGame({ puzzle: { id: 'se-stat', stars: 1, difficulty: 2 }, startedAt: 1, cells: [], history: [] }, 'solved');
   assert.deepEqual((await store.loadStats())[1], { stars: 1, played: 1, completed: 0 });
   assert.deepEqual((await store.loadSEStats())[2], { difficulty: 2, played: 1, completed: 1 });
+});
+
+
+test('saved pack games get audited labels while retaining legacy statistics identity', () => {
+  const base = pack.puzzles.find(p => p.seScore !== p.maxScore);
+  assert.ok(base);
+  const saved = { id: `${base.id}~original-transform`, stars: base.stars, maxScore: base.maxScore };
+  const restored = withPackRating(saved, pack);
+  assert.equal(restored.seScore, base.seScore);
+  assert.equal(restored.difficulty, undefined);
+  assert.equal(saved.seScore, undefined);
+  assert.equal(withPackRating(saved, null), saved);
 });

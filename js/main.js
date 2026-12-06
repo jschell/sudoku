@@ -1,4 +1,4 @@
-import { SE_LEVELS, difficultyOf, difficultyLabel } from './difficulty.js';
+import { SE_LEVELS, difficultyOf, difficultyLabel, withPackRating } from './difficulty.js';
 // Boot, screens and wiring (README "Startup sequence", "Resume", "Shutdown", "Updates",
 // "Single-instance behaviour").
 import { bus, emit } from './events.js';
@@ -274,6 +274,7 @@ function openEnterDialog() {
 
 // ---- Play ----
 function openGame(state) {
+  state.puzzle = withPackRating(state.puzzle, packForPuzzle(state.puzzle));
   if (!game || game.state !== state) game = new Game(state, { bus, settings: () => settings });
   const geo = makeGeometry(shapeById(state.puzzle.shape));
   board = new Board($('board'), $('pad'), geo, {
