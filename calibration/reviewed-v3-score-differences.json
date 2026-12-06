@@ -1,0 +1,81 @@
+{
+  "release": "v1.18.1",
+  "cases": [
+    {
+      "givens": ".9..8..3..38...42..6.2.5.8....352.............128.659.6.......1..1...3..45..2..68",
+      "publishedSE": 50,
+      "independentSE": 50,
+      "ourScore": 43,
+      "technique": "directHiddenQuad",
+      "proof": {
+        "technique": "directHiddenQuad",
+        "score": 43,
+        "placements": [
+          {
+            "cell": 37,
+            "digit": 8
+          }
+        ],
+        "eliminations": [],
+        "pattern": {
+          "cells": [
+            42,
+            44,
+            36,
+            38,
+            37
+          ],
+          "digits": [
+            2,
+            3,
+            5,
+            6,
+            8
+          ],
+          "units": [
+            4
+          ]
+        }
+      },
+      "reason": "The pinned SE default run uses a naked quad (5.0). Engine 3 finds a valid direct hidden-quad single (4.3). SE defines that direct score but does not enable direct quads in its default configuration. Both ratings map to Expert."
+    },
+    {
+      "givens": "..8...4...36...91.97.....63...7.5.............8.463.5...........9457163..1.6.4.2.",
+      "publishedSE": 50,
+      "independentSE": 50,
+      "ourScore": 43,
+      "technique": "directHiddenQuad",
+      "proof": {
+        "technique": "directHiddenQuad",
+        "score": 43,
+        "placements": [
+          {
+            "cell": 43,
+            "digit": 4
+          }
+        ],
+        "eliminations": [],
+        "pattern": {
+          "cells": [
+            36,
+            42,
+            37,
+            44,
+            43
+          ],
+          "digits": [
+            3,
+            5,
+            6,
+            7,
+            4
+          ],
+          "units": [
+            4
+          ]
+        }
+      },
+      "reason": "The pinned SE default run uses a naked quad (5.0). Engine 3 finds a valid direct hidden-quad single (4.3). SE defines that direct score but does not enable direct quads in its default configuration. Both ratings map to Expert."
+    }
+  ]
+}

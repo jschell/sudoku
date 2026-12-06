@@ -1,5 +1,5 @@
 // Worker protocol (engine spec §7.6), kept free of worker globals so Node tests can drive it.
-import { generateAsync } from './engine/generator.js';
+import { generateVersionAsync } from './generate-version.js';
 import { grade } from './engine/grader.js';
 import { countSolutions, solve } from './engine/uniqueness.js';
 import { fromString, valuesToString, InvalidPuzzleError } from './engine/grid.js';
@@ -44,7 +44,8 @@ export function createGenWorkerHandler(post, { yieldFn, now } = {}) {
           post({ type: 'generateFailed', requestId, reason: 'stopped' });
           return;
         }
-        const r = await generateAsync(msg.stars, msg.seed, {
+        const r = await generateVersionAsync(msg.stars, msg.seed, {
+          engineVersion: msg.engineVersion,
           budgetMs: msg.budgetMs, symmetry: msg.symmetry ?? 'rot180',
           isStopped: () => myEpoch !== epoch, yieldFn, now,
         });

@@ -1,0 +1,293 @@
+{
+  "evaluation": [
+    {
+      "split": "development",
+      "n": 521,
+      "oldSame": 313,
+      "newSame": 339,
+      "oldLevels": {
+        "1": {
+          "n": 60,
+          "exactPct": 75,
+          "ratingScreened": 60,
+          "screenedExactPct": 75,
+          "traceScreened": 0,
+          "traceExactPct": null
+        },
+        "2": {
+          "n": 48,
+          "exactPct": 100,
+          "ratingScreened": 48,
+          "screenedExactPct": 100,
+          "traceScreened": 0,
+          "traceExactPct": null
+        },
+        "3": {
+          "n": 60,
+          "exactPct": 100,
+          "ratingScreened": 60,
+          "screenedExactPct": 100,
+          "traceScreened": 0,
+          "traceExactPct": null
+        },
+        "4": {
+          "n": 211,
+          "exactPct": 28,
+          "ratingScreened": 72,
+          "screenedExactPct": 73.6,
+          "traceScreened": 0,
+          "traceExactPct": null
+        },
+        "5": {
+          "n": 142,
+          "exactPct": 71.1,
+          "ratingScreened": 108,
+          "screenedExactPct": 93.5,
+          "traceScreened": 0,
+          "traceExactPct": null
+        }
+      },
+      "newLevels": {
+        "1": {
+          "n": 60,
+          "exactPct": 100,
+          "ratingScreened": 60,
+          "screenedExactPct": 100,
+          "traceScreened": 60,
+          "traceExactPct": 100
+        },
+        "2": {
+          "n": 48,
+          "exactPct": 100,
+          "ratingScreened": 48,
+          "screenedExactPct": 100,
+          "traceScreened": 48,
+          "traceExactPct": 100
+        },
+        "3": {
+          "n": 60,
+          "exactPct": 100,
+          "ratingScreened": 60,
+          "screenedExactPct": 100,
+          "traceScreened": 60,
+          "traceExactPct": 100
+        },
+        "4": {
+          "n": 211,
+          "exactPct": 32.2,
+          "ratingScreened": 72,
+          "screenedExactPct": 77.8,
+          "traceScreened": 65,
+          "traceExactPct": 100
+        },
+        "5": {
+          "n": 142,
+          "exactPct": 72.5,
+          "ratingScreened": 108,
+          "screenedExactPct": 95.4,
+          "traceScreened": 6,
+          "traceExactPct": 100
+        }
+      }
+    },
+    {
+      "split": "holdout",
+      "n": 520,
+      "oldSame": 318,
+      "newSame": 342,
+      "oldLevels": {
+        "1": {
+          "n": 60,
+          "exactPct": 75,
+          "ratingScreened": 60,
+          "screenedExactPct": 75,
+          "traceScreened": 0,
+          "traceExactPct": null
+        },
+        "2": {
+          "n": 48,
+          "exactPct": 97.9,
+          "ratingScreened": 48,
+          "screenedExactPct": 97.9,
+          "traceScreened": 0,
+          "traceExactPct": null
+        },
+        "3": {
+          "n": 60,
+          "exactPct": 100,
+          "ratingScreened": 60,
+          "screenedExactPct": 100,
+          "traceScreened": 0,
+          "traceExactPct": null
+        },
+        "4": {
+          "n": 210,
+          "exactPct": 29.5,
+          "ratingScreened": 72,
+          "screenedExactPct": 76.4,
+          "traceScreened": 0,
+          "traceExactPct": null
+        },
+        "5": {
+          "n": 142,
+          "exactPct": 73.2,
+          "ratingScreened": 108,
+          "screenedExactPct": 96.3,
+          "traceScreened": 0,
+          "traceExactPct": null
+        }
+      },
+      "newLevels": {
+        "1": {
+          "n": 60,
+          "exactPct": 100,
+          "ratingScreened": 60,
+          "screenedExactPct": 100,
+          "traceScreened": 60,
+          "traceExactPct": 100
+        },
+        "2": {
+          "n": 48,
+          "exactPct": 100,
+          "ratingScreened": 48,
+          "screenedExactPct": 100,
+          "traceScreened": 48,
+          "traceExactPct": 100
+        },
+        "3": {
+          "n": 60,
+          "exactPct": 100,
+          "ratingScreened": 60,
+          "screenedExactPct": 100,
+          "traceScreened": 60,
+          "traceExactPct": 100
+        },
+        "4": {
+          "n": 210,
+          "exactPct": 33.3,
+          "ratingScreened": 72,
+          "screenedExactPct": 80.6,
+          "traceScreened": 64,
+          "traceExactPct": 100
+        },
+        "5": {
+          "n": 142,
+          "exactPct": 73.2,
+          "ratingScreened": 108,
+          "screenedExactPct": 96.3,
+          "traceScreened": 16,
+          "traceExactPct": 100
+        }
+      }
+    }
+  ],
+  "levels": {
+    "1": {
+      "n": 750,
+      "same": 750,
+      "exact": 750,
+      "profileN": 750,
+      "profileSame": 750,
+      "scores": {
+        "12": 159,
+        "15": 159,
+        "17": 159,
+        "20": 158,
+        "23": 115
+      },
+      "hardest": {
+        "hiddenSingleBox": 159,
+        "hiddenSingleLine": 159,
+        "directPointing": 159,
+        "directHiddenPair": 158,
+        "nakedSingle": 115
+      }
+    },
+    "2": {
+      "n": 750,
+      "same": 750,
+      "exact": 750,
+      "profileN": 750,
+      "profileSame": 750,
+      "scores": {
+        "25": 187,
+        "26": 188,
+        "28": 188,
+        "30": 187
+      },
+      "hardest": {
+        "directHiddenTriple": 187,
+        "nakedPair": 187,
+        "pointing": 188,
+        "claiming": 188
+      }
+    },
+    "3": {
+      "n": 700,
+      "same": 700,
+      "exact": 700,
+      "profileN": 700,
+      "profileSame": 700,
+      "scores": {
+        "32": 137,
+        "34": 136,
+        "36": 136,
+        "38": 136,
+        "40": 155
+      },
+      "hardest": {
+        "skyscraper": 137,
+        "nakedTriple": 136,
+        "xWing": 137,
+        "swordfish": 136,
+        "hiddenPair": 136,
+        "hiddenTriple": 18
+      }
+    },
+    "4": {
+      "n": 550,
+      "same": 550,
+      "exact": 460,
+      "profileN": 550,
+      "profileSame": 550,
+      "scores": {
+        "41": 77,
+        "42": 153,
+        "43": 77,
+        "44": 77,
+        "50": 76,
+        "52": 76,
+        "54": 14
+      },
+      "hardest": {
+        "groupedTurbot": 77,
+        "turbotFish": 76,
+        "jellyfish": 76,
+        "xyWing": 77,
+        "twoStringKite": 77,
+        "nakedQuad": 76,
+        "xyzWing": 77,
+        "hiddenQuad": 14
+      }
+    },
+    "5": {
+      "n": 750,
+      "same": 749,
+      "exact": 592,
+      "profileN": 750,
+      "profileSame": 750,
+      "scores": {
+        "69": 1,
+        "71": 187,
+        "72": 188,
+        "73": 187,
+        "74": 187
+      },
+      "hardest": {
+        "aic": 749,
+        "xChain": 1
+      }
+    }
+  },
+  "packSha256": "c7cdb9ba0d08906b1e1a46d6e724cea3aaae5c503849150f9564669ddbcd0cea"
+}

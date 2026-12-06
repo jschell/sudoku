@@ -13,11 +13,12 @@ import { applyTransform, transformId, identityTransform } from './engine/transfo
 import { dailyPuzzle, localDate } from './daily.js';
 import { buildPrintSheet, grid as gridTable } from './print.js';
 import { TabLock } from './lock.js';
-import { puzzleId, generate } from './engine/generator.js';
+import { puzzleId } from './engine/generator.js';
 import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine/version.js';
+import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.2.1';
+export const APP_VERSION = '0.3.0';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n) => (n ? '★'.repeat(n) + '☆'.repeat(5 - n) : 'Unrated');
 const levelText = (n) => (n ? `${STAR_NAMES[n]} ${starText(n)}` : 'Unrated');
@@ -42,6 +43,8 @@ function syncUrl() {
 }
 
 let store, settings, source, filler, client, game = null, board = null, pack = null, salt = null;
+const packs = new Map();
+const packForPuzzle = (p) => packs.get(Number(/^p(\d+)-/.exec(p.id ?? '')?.[1])) ?? pack;
 let lock, swReg = null, updateWaiting = false, started = false;
 let ownershipReady = false, previewResume = null, storageUnavailable = false;
 const canWrite = () => ownershipReady && (!lock?.supported || lock.held);
@@ -57,7 +60,7 @@ function randomSalt() {
   return [...a].map((x) => x.toString(16).padStart(8, '0')).join('');
 }
 
-const versionsText = () => `app ${APP_VERSION} · engine ${ENGINE_VERSION} · pack ${pack ? `v${pack.header.version}` : 'not loaded'}`;
+const versionsText = () => `app ${APP_VERSION} · engine ${ENGINE_VERSION} · pack ${pack ? `v${pack.header.packVersion}` : 'not loaded'}`;
 const appBase = () => location.origin + location.pathname;
 
 // ---- Home ----
@@ -183,8 +186,9 @@ async function puzzleFromCode(text) {
   if (!d.ok) return { error: d.message };
   const code = formatCode(text);
   if (d.kind === 'pack') {
-    if (!pack || pack.header.version !== d.packVersion) return { error: `This code is from a different puzzle pack. ${USE_LINK}` };
-    const base = pack.puzzles[d.index];
+    const codePack = packs.get(d.packVersion);
+    if (!codePack) return { error: `This code is from a different puzzle pack. ${USE_LINK}` };
+    const base = codePack.puzzles[d.index];
     if (!base) return { error: 'This puzzle code isn’t right. Check it for typos.' };
     const plain = JSON.stringify(d.transform) === JSON.stringify(identityTransform());
     const solution = solutionOf(base.givens);
@@ -197,9 +201,9 @@ async function puzzleFromCode(text) {
       },
     };
   }
-  if (d.engine !== ENGINE_VERSION) return { error: `This code was made by a different version of the app. ${USE_LINK}` };
+  if (!SUPPORTED_ENGINES.includes(d.engine)) return { error: `This code was made by a different version of the app. ${USE_LINK}` };
   // Generated: make the same puzzle again from its seed (deterministic for an engine version).
-  const req = { type: 'generate', stars: d.stars, seed: d.seed, budgetMs: 60000, symmetry: 'rot180' };
+  const req = { type: 'generate', stars: d.stars, seed: d.seed, engineVersion: d.engine, budgetMs: 60000, symmetry: 'rot180' };
   filler?.stop();
   let r;
   if (client) {
@@ -209,7 +213,7 @@ async function puzzleFromCode(text) {
   }
   if (!r || (r.type === 'error' && !client)) {
     r = await onMainThread('Making the puzzle…', () => {
-      const puzzle = generate(d.stars, d.seed, { budgetMs: req.budgetMs, symmetry: req.symmetry });
+      const puzzle = generateVersion(d.stars, d.seed, { engineVersion: d.engine, budgetMs: req.budgetMs, symmetry: req.symmetry });
       return puzzle ? { type: 'generated', puzzle } : { type: 'generateFailed' };
     });
   }
@@ -353,7 +357,7 @@ function doPrint() {
   const link = buildLink(game.state.puzzle.givens, appBase());
   buildPrintSheet($('print-sheet'), {
     geo: board.geo, state: game.state, content: form.content.value, includeSolution: form.solution.checked,
-    link, code: codeFor(game.state.puzzle, pack), versions: versionsText(),
+    link, code: codeFor(game.state.puzzle, packForPuzzle(game.state.puzzle)), versions: versionsText(),
   });
   d.close('print');
   // print() returns at once on some browsers and does nothing at all in some Home Screen apps;
@@ -586,7 +590,11 @@ async function continueStartup(fallback = false) {
   store = await openStore({ bus, guardSavedAt: fallback, canWrite });               // 4
   settings = await store.loadSettings();                                  // 5
   applyTheme();
-  pack = await loadPack();                                                // 6
+  pack = await loadPack();
+  const legacyPack = await loadPack(globalThis.fetch, 'puzzles/pack-v1.txt');
+  for (const p of [legacyPack, pack]) if (p) packs.set(p.header.packVersion, p);
+  // Generated buffers are replaceable; saved games and pinned dailies retain their original rating.
+  for (const p of await store.bufferList()) if (p.engineVersion !== ENGINE_VERSION) await store.bufferDelete(p.id);
   salt = await store.getMeta('deviceSalt');
   if (!salt) { salt = randomSalt(); await store.setMeta('deviceSalt', salt); }
   source = new PuzzleSource({ pack, store, salt });

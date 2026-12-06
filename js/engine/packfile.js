@@ -22,8 +22,8 @@ export function packId(index, version = PACK_FORMAT_VERSION) {
 }
 
 /** Header fields -> header line. */
-export function headerLine({ shape = SHAPE_9x9.id, engine, created, counts }) {
-  return `#sudoku-pack v${PACK_FORMAT_VERSION} shape=${shape} engine=${engine} created=${created} counts=${counts.join(',')}`;
+export function headerLine({ shape = SHAPE_9x9.id, engine, created, counts, packVersion = 1 }) {
+  return `#sudoku-pack v${PACK_FORMAT_VERSION} shape=${shape}${packVersion === 1 ? '' : ` pack=${packVersion}`} engine=${engine} created=${created} counts=${counts.join(',')}`;
 }
 
 /** Parse only the header line (the app reads it first, spec §9.1). */
@@ -38,7 +38,9 @@ export function parseHeader(line) {
   if (counts.length === 0 || counts.some((c) => !Number.isInteger(c) || c < 0)) throw new PackFormatError('bad counts');
   const engine = Number(fields.engine);
   if (!Number.isInteger(engine)) throw new PackFormatError('bad engine version');
-  return { version, shape: fields.shape, engine, created: fields.created ?? null, counts };
+  const packVersion = fields.pack === undefined ? 1 : Number(fields.pack);
+  if (!Number.isInteger(packVersion) || packVersion < 1 || packVersion > 8) throw new PackFormatError('bad pack identity');
+  return { version, packVersion, shape: fields.shape, engine, created: fields.created ?? null, counts };
 }
 
 /**
@@ -59,7 +61,7 @@ export function parsePack(text) {
     const stars = Number(m[2]);
     if (stars > header.counts.length) throw new PackFormatError(`line ${i + 1}: stars ${stars} out of range`);
     seen[stars - 1]++;
-    puzzles.push({ id: packId(puzzles.length, header.version), givens: m[1], stars, maxScore: Number(m[3]), effort: Number(m[4]) });
+    puzzles.push({ id: packId(puzzles.length, header.packVersion), givens: m[1], stars, maxScore: Number(m[3]), effort: Number(m[4]) });
   }
   header.counts.forEach((c, k) => {
     if (seen[k] !== c) throw new PackFormatError(`header says ${c} puzzles at ${k + 1}★, found ${seen[k]}`);
@@ -73,9 +75,9 @@ export function comparePackPuzzles(a, b) {
 }
 
 /** Serialise a pack; puzzles are sorted, counts derived from them. */
-export function serializePack({ engine, created, puzzles, levels = 5, shape = SHAPE_9x9.id }) {
+export function serializePack({ engine, created, puzzles, levels = 5, shape = SHAPE_9x9.id, packVersion = 1 }) {
   const sorted = [...puzzles].sort(comparePackPuzzles);
   const counts = Array.from({ length: levels }, (_, k) => sorted.filter((p) => p.stars === k + 1).length);
   const body = sorted.map((p) => `${p.givens} ${p.stars} ${p.maxScore} ${p.effort}`);
-  return [headerLine({ shape, engine, created, counts }), ...body].join('\n') + '\n';
+  return [headerLine({ shape, engine, created, counts, packVersion }), ...body].join('\n') + '\n';
 }

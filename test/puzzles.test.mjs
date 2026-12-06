@@ -9,7 +9,7 @@ import { countSolutions } from '../js/engine/uniqueness.js';
 import { fromString } from '../js/engine/grid.js';
 import { grade } from '../js/engine/grader.js';
 
-const packText = readFileSync(new URL('../puzzles/pack-v1.txt', import.meta.url), 'utf8');
+const packText = readFileSync(new URL('../puzzles/pack-v2.txt', import.meta.url), 'utf8');
 const pack = await loadPack(async () => ({ ok: true, text: async () => packText }));
 
 function checkPuzzle(p, stars) {
@@ -22,7 +22,7 @@ function checkPuzzle(p, stars) {
 
 test('pack puzzles interleave scores, then shuffle least recently played', async () => {
   const store = await openStore({ indexedDB: null });
-  const mini = { header: pack.header, puzzles: pack.puzzles.filter((p) => p.stars === 2).slice(0, 2) };
+  const mini = { header: pack.header, puzzles: [pack.puzzles.find((p) => p.stars === 2 && p.maxScore === 30), pack.puzzles.find((p) => p.stars === 2 && p.maxScore === 26)] };
   let t = 0;
   const src = new PuzzleSource({ pack: mini, store, salt: 'abc', now: () => ++t });
   const a = await src.next(2), b = await src.next(2), c = await src.next(2), d = await src.next(2);
@@ -62,7 +62,7 @@ test('buffer filler tops up each level, then games come from the buffer', async 
   const src = new PuzzleSource({ pack, store, salt: 'z' });
   const g = await src.next(2);
   assert.equal(g.source, 'generated');
-  assert.match(g.seed, /^g2-2-[0-9a-f]{10}$/); // codeable seed (js/code.js)
+  assert.match(g.seed, /^g3-2-[0-9a-f]{10}$/); // codeable seed (js/code.js)
   checkPuzzle(g, 2);
   assert.equal((await store.bufferList()).length, 1);
 });

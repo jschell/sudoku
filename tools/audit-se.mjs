@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { parseReference } from './calibrate-lib.mjs';
 import { parsePack } from '../js/engine/packfile.js';
-import { SE_RELEASE, SE_JAR_SHA256, SE_PROFILE_MASK, parseSETraces } from './se-audit-lib.mjs';
+import { SE_RELEASE, SE_JAR_SHA256, SE_PROFILE_MASK_V2 as SE_PROFILE_MASK, parseSETracesV2 as parseSETraces } from './se-audit-lib.mjs';
 const opt = (name) => process.argv.find((x) => x.startsWith(`--${name}=`))?.slice(name.length + 3);
 const evidenceJSON = (item) => {
   const key = item.records ? 'records' : 'ratings';

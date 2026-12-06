@@ -1,0 +1,36 @@
+[
+  {
+    "name": "empty rectangle links box groups through a conjugate row",
+    "technique": "groupedTurbot",
+    "remove": [
+      "5:b1!r1c2-3,r2-3c1",
+      "5:r7!r7c1,r7c5"
+    ],
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r1c5-5"
+      ]
+    }
+  },
+  {
+    "name": "translated empty rectangle with both groups non-singleton",
+    "technique": "groupedTurbot",
+    "remove": [
+      "8:b5!r4c5-6,r5-6c4",
+      "8:r1!r1c4,r1c8"
+    ],
+    "expect": {
+      "placements": [],
+      "eliminations": [
+        "r4c8-8"
+      ]
+    }
+  },
+  {
+    "name": "unrestricted units do not supply confined group links",
+    "technique": "groupedTurbot",
+    "remove": [],
+    "expect": null
+  }
+]

@@ -1,0 +1,39 @@
+[
+  {
+    "name": "pointing creates a hidden single in another box",
+    "technique": "directPointing",
+    "remove": [
+      "5:b1!r2c1-3",
+      "5:b2!r2c4-5,r1c6"
+    ],
+    "expect": {
+      "placements": [
+        "r1c6=5"
+      ],
+      "eliminations": []
+    }
+  },
+  {
+    "name": "column pointing creates a hidden single",
+    "technique": "directPointing",
+    "remove": [
+      "8:b5!r4-5c5",
+      "8:b2!r1c5,r2c4"
+    ],
+    "expect": {
+      "placements": [
+        "r2c4=8"
+      ],
+      "eliminations": []
+    }
+  },
+  {
+    "name": "ordinary pointing and an unrelated existing single do not qualify",
+    "technique": "directPointing",
+    "remove": [
+      "5:b1!r2c1-3",
+      "9:r9!r9c9"
+    ],
+    "expect": null
+  }
+]

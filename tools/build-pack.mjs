@@ -25,9 +25,9 @@ if (!isMainThread) {
     return a ? a.slice(name.length + 3) : dflt;
   };
   const counts = opt('counts', '750,750,700,550,750').split(',').map(Number);
-  const seed = opt('seed', 'pack-v1');
+  const seed = opt('seed', 'pack-v2');
   const symmetry = opt('symmetry', 'rot180');
-  const out = opt('out', 'puzzles/pack-v1.txt');
+  const out = opt('out', 'puzzles/pack-v2.txt');
   const created = opt('created', new Date().toISOString().slice(0, 10));
   const nWorkers = Number(opt('workers', String(Math.max(1, os.availableParallelism?.() ?? os.cpus().length))));
 
@@ -67,7 +67,7 @@ if (!isMainThread) {
   const puzzles = results.filter((p) => !seen.has(p.givens) && seen.add(p.givens));
   const dupes = results.length - puzzles.length;
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, serializePack({ engine: ENGINE_VERSION, created, puzzles, levels: counts.length }));
+  writeFileSync(out, serializePack({ packVersion: 2, engine: ENGINE_VERSION, created, puzzles, levels: counts.length }));
 
   const wall = (Date.now() - t0) / 1000;
   const summary = {

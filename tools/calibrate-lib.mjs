@@ -34,7 +34,7 @@ const LABELS = [1, 2, 3, 4, 5, 'stuck'];
 const pct = (a, b) => (b ? Math.round((a / b) * 1000) / 10 : null);
 
 /** Grade every reference puzzle and compare (columns: SE stars; rows: ours). */
-export function compareReference(entries, { traces = null } = {}) {
+export function compareReference(entries, { traces = null, gradeFn = grade } = {}) {
   const matrix = Object.fromEntries(LABELS.map((a) => [a, { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }]));
   const easier = [], belowScore = [], disagreements = [];
   const bySe = {}; // Counts per published SE star level
@@ -42,7 +42,7 @@ export function compareReference(entries, { traces = null } = {}) {
   let bothSolved = 0, withinOne = 0, exactScores = 0, missingTraces = 0;
   const scores = {};
   for (const { givens, se } of entries) {
-    const g = grade(givens);
+    const g = gradeFn(givens);
     if (g.status === 'invalid') throw new Error(`invalid reference puzzle: ${givens}`);
     const seStars = starsFor(se);
     const ours = g.status === 'solved' ? g.stars : 'stuck';

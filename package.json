@@ -1,6 +1,6 @@
 {
   "name": "sudoku-pwa",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "description": "Offline vanilla-JS Sudoku PWA",
   "type": "module",
@@ -13,11 +13,11 @@
     "test": "node --test test/*.test.mjs",
     "ci": "npm run check && npm test && npm run calibrate && npm run verify-pack",
     "bench": "node tools/bench.mjs",
-    "calibrate": "node tools/calibrate.mjs && node tools/validate-calibration.mjs",
-    "build-pack": "node tools/build-pack.mjs",
-    "verify-pack": "node tools/verify-pack.mjs",
+    "calibrate": "node tools/validate-v3.mjs",
+    "build-pack": "node tools/build-diverse-pack.mjs",
+    "verify-pack": "node tools/verify-pack.mjs && node tools/verify-pack.mjs puzzles/pack-v1.txt --legacy",
     "test:browser": "playwright test",
-    "audit:se": "node tools/audit-se.mjs"
+    "audit:se": "node tools/audit-se-v3.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2"

@@ -14,11 +14,15 @@ export function starsFor(maxScore) {
 
 /** First step of the cheapest technique that has an effect, or null. */
 export function findEasiestStep(state, techniques = TECHNIQUES) {
+  let best = null;
+  // Entries are sorted by their score lower bound. Chain length may raise the
+  // returned score, so continue until no later finder can beat the actual best.
   for (const t of techniques) {
+    if (best && t.score >= best.score) break;
     const step = t.find(state);
-    if (step) return step;
+    if (step && (!best || step.score < best.score)) best = step;
   }
-  return null;
+  return best;
 }
 
 /** Apply a step: placements first, then eliminations. */
