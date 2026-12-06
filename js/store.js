@@ -166,7 +166,7 @@ export class Store {
     if (!stars) return Promise.resolve();
     return this.#write(['stats'], async (s) => {
       if (difficulty) {
-        const key = `se4:${difficulty}`, row = (await s.stats.get(key)) ?? { difficulty, played: 0, completed: 0 };
+        const key = `se5:${difficulty}`, row = (await s.stats.get(key)) ?? { difficulty, played: 0, completed: 0 };
         row.played++; await s.stats.put(key, row); return;
       }
       const st = (await s.stats.get(stars)) ?? { stars, played: 0, completed: 0 };
@@ -188,7 +188,7 @@ export class Store {
       });
       // A game finished after looking at the solution is in history but is not "completed".
       if (status === 'solved' && puzzle.stars && !state.solutionSeen) {
-        const key = puzzle.difficulty ? `se4:${puzzle.difficulty}` : puzzle.stars;
+        const key = puzzle.difficulty ? `se5:${puzzle.difficulty}` : puzzle.stars;
         const st = (await s.stats.get(key)) ?? { ...(puzzle.difficulty ? { difficulty: puzzle.difficulty } : { stars: puzzle.stars }), played: 0, completed: 0 };
         st.completed++;
         await s.stats.put(key, st);
@@ -206,7 +206,7 @@ export class Store {
 
   async loadSEStats() {
     const all = (await this.#read('stats', (s) => s.getAll())) ?? [];
-    return Object.fromEntries([1, 2, 3, 4].map((difficulty) => [difficulty, all.find((r) => r.difficulty === difficulty) ?? { difficulty, played: 0, completed: 0 }]));
+    return Object.fromEntries([1, 2, 3, 4, 5].map((difficulty) => [difficulty, all.find((r) => r.difficulty === difficulty) ?? { difficulty, played: 0, completed: 0 }]));
   }
 
   // Generated-puzzle buffer

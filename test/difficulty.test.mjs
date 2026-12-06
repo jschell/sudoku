@@ -14,11 +14,11 @@ const fetchFile = async p => ({ ok: true, text: async () => read(p), json: async
 const pack = await loadDifficultyPack(fetchFile);
 
 test('SE category boundaries and displayed star counts are exact', () => {
-  for (const [score, expected] of [[10,1],[14,1],[15,2],[24,2],[25,3],[49,3],[50,4],[110,4]]) assert.equal(difficultyForScore(score), expected);
+  for (const [score, expected] of [[10,1],[14,1],[15,2],[24,2],[25,3],[49,3],[50,4],[64,4],[65,5],[110,5]]) assert.equal(difficultyForScore(score), expected);
   for (const value of [null, undefined, 0, -1, 1.5, NaN]) assert.equal(difficultyForScore(value), null);
   assert.equal(difficultyOf({ stars: 1, maxScore: 15 }), 2);
   assert.equal(difficultyOf({ stars: null, maxScore: 70 }), null);
-  SE_LEVELS.forEach(({ id, name }) => assert.equal(difficultyLabel({ stars: 5, maxScore: [0,12,20,40,70][id] }), `${name} ${'★'.repeat(id)}`));
+  SE_LEVELS.forEach(({ id, name }) => assert.equal(difficultyLabel({ stars: 5, maxScore: [0,12,20,40,60,70][id] }), `${name} ${'★'.repeat(id)}`));
 });
 
 test('every bundled category uses independently audited SE ratings for exactly this pack', () => {
@@ -29,7 +29,7 @@ test('every bundled category uses independently audited SE ratings for exactly t
   assert.equal(evidence.release, audit.release);
   assert.equal(pack.puzzles.length, 3500);
   assert.equal(Object.keys(evidence.ratings).length, 3500);
-  const counts = [0,0,0,0,0];
+  const counts = [0,0,0,0,0,0];
   for (const p of pack.puzzles) {
     assert.equal(p.seScore, audit.ratings[p.givens]);
     counts[difficultyOf(p)]++;
@@ -45,7 +45,7 @@ test('missing or incomplete SE evidence fails closed', async () => {
 
 test('new and recycled puzzles stay in their SE category and preserve original codes', async () => {
   const store = await openStore({ indexedDB: null });
-  for (let level = 1; level <= 4; level++) {
+  for (let level = 1; level <= 5; level++) {
     const base = pack.puzzles.find(p => difficultyOf(p) === level);
     const mini = { ...pack, puzzles: [base] };
     const source = new PuzzleSource({ pack: mini, store, salt: 'se-test' });
@@ -66,10 +66,10 @@ test('new and recycled puzzles stay in their SE category and preserve original c
   assert.equal((await source.nextDifficulty(2)).stars, 1);
 });
 
-test('SE daily pins use separate keys and their printed codes reproduce all four categories', async () => {
+test('SE daily pins use separate keys and their printed codes reproduce all five levels', async () => {
   const store = await openStore({ indexedDB: null });
   await store.setMeta(dailyKey('2026-12-05', 1), { id: 'legacy-pin' });
-  for (let level = 1; level <= 4; level++) {
+  for (let level = 1; level <= 5; level++) {
     const p = await seDailyPuzzle('2026-12-05', level, { pack, store });
     assert.equal(difficultyOf(p), level);
     assert.deepEqual(await store.getMeta(seDailyKey('2026-12-05', level)), p);

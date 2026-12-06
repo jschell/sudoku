@@ -4,7 +4,7 @@ const solution = '53467891267219534819834256785976142342685379171392485696153728
 
 async function ready(page) {
   await expect(page.locator('#levels')).toBeVisible();
-  await expect(page.locator('#levels .level-row')).toHaveCount(4);
+  await expect(page.locator('#levels .level-row')).toHaveCount(5);
 }
 async function seed(page) {
   await page.goto('/'); await ready(page);
@@ -179,10 +179,10 @@ test('old printed pack and engine 2 generated codes reopen their original puzzle
 });
 
 
-test('four star levels follow SE categories for new and daily games', async ({ page }) => {
+test('five star levels follow SE categories for new and daily games', async ({ page }) => {
   await page.goto('/'); await ready(page);
-  const labels = ['Easy', 'Medium', 'Hard', 'Diabolical'];
-  for (let i = 0; i < 4; i++) {
+  const labels = ['Easy', 'Medium', 'Hard', 'Expert', 'Master'];
+  for (let i = 0; i < 5; i++) {
     const row = page.locator('#levels .level-row').nth(i);
     await expect(row).toContainText(labels[i]);
     await expect(row.locator('.stars')).toContainText('★'.repeat(i + 1));

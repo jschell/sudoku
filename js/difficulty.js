@@ -4,11 +4,12 @@ export const SE_LEVELS = Object.freeze([
   { id: 1, name: 'Easy', range: '<1.5' },
   { id: 2, name: 'Medium', range: '1.5–2.4' },
   { id: 3, name: 'Hard', range: '2.5–4.9' },
-  { id: 4, name: 'Diabolical', range: '≥5.0' },
+  { id: 4, name: 'Expert', range: '5.0–6.4' },
+  { id: 5, name: 'Master', range: '≥6.5' },
 ].map(Object.freeze));
 export function difficultyForScore(score) {
   if (!Number.isInteger(score) || score <= 0) return null;
-  return score < 15 ? 1 : score < 25 ? 2 : score < 50 ? 3 : 4;
+  return score < 15 ? 1 : score < 25 ? 2 : score < 50 ? 3 : score < 65 ? 4 : 5;
 }
 export const ratingOf = (p) => p.seScore ?? p.maxScore;
 export const difficultyOf = (p) => p.stars ? difficultyForScore(ratingOf(p)) : null;

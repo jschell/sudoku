@@ -32,7 +32,7 @@ export async function dailyPuzzle(date, stars, { pack, store }) {
   return puzzle;
 }
 
-export const seDailyKey = (date, level) => `daily-se4:${date}:${level}`;
+export const seDailyKey = (date, level) => `daily-se5:${date}:${level}`;
 export async function seDailyPuzzle(date, level, { pack, store }) {
   const key = seDailyKey(date, level), pinned = await store.getMeta(key);
   if (pinned) return pinned;

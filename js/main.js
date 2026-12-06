@@ -21,7 +21,7 @@ import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
 export const APP_VERSION = '0.4.0';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
-const starText = (n, total = 4) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
+const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
 const levelText = (p) => difficultyLabel(p);
 
 const $ = (id) => document.getElementById(id);
@@ -67,7 +67,7 @@ const appBase = () => location.origin + location.pathname;
 // ---- Home ----
 async function renderHome() {
   if (previewResume) { game = previewResume; previewResume = null; }
-  const last = (await store.getMeta('lastSEDifficulty')) ?? 1;
+  const last = (await store.getMeta('lastSE5Difficulty')) ?? 1;
   const buffered = await store.bufferList();
   const history = await store.historyList();
   const today = localDate();
@@ -109,7 +109,7 @@ async function startNew(stars) {
   const puzzle = await source.nextDifficulty(stars);
   if (!puzzle || !canWrite()) return;
   await abandonCurrent();
-  await store.setMeta('lastSEDifficulty', stars);
+  await store.setMeta('lastSE5Difficulty', stars);
   startPuzzle(puzzle);
 }
 

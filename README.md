@@ -160,15 +160,16 @@ Star thresholds, clue limits, effort weights and hard-step minimums are unchange
 
 ## SE-aligned application levels (0.4.0)
 
-| Application level | Sudoku Exchange category | SE rating | Current pack count |
-|---|---|---|---|
-| 1★ | Easy | <1.5 | 159 |
-| 2★ | Medium | 1.5–2.4 | 591 |
-| 3★ | Hard | 2.5–4.9 | 1,834 |
-| 4★ | Diabolical | ≥5.0 | 916 |
+| Application level | Sudoku Exchange category | SE rating |
+|---|---|---|
+| 1★ Easy | Easy | <1.5 |
+| 2★ Medium | Medium | 1.5–2.4 |
+| 3★ Hard | Hard | 2.5–4.9 |
+| 4★ Expert | Diabolical (lower portion) | 5.0–6.4 |
+| 5★ Master | Diabolical (upper portion) | ≥6.5 |
 
-These follow the [Sudoku Exchange puzzle bank categories](https://github.com/grantm/sudoku-exchange-puzzle-bank#puzzle-difficulty). They replace the former five application levels. New games, daily puzzles, grading labels, print sheets and new statistics use these four categories. Easy is now the narrower SE category, rather than everything below the former 2.3 threshold.
+The first three levels follow the [Sudoku Exchange puzzle bank categories](https://github.com/grantm/sudoku-exchange-puzzle-bank#puzzle-difficulty). Expert and Master subdivide its Diabolical category at the existing 6.4/6.5 boundary. All five previous names are retained. New games, daily puzzles, grading labels, print sheets and new statistics share these boundaries. Easy is now the narrower SE category, rather than everything below the former 2.3 threshold.
 
 Bundled pack-v2 puzzles use the independent default-SE ratings from `calibration/pack-se-v2.json`, published as the compact runtime sidecar `puzzles/se-ratings-v2.json`. Tests verify every rating against the audit and its exact pack SHA-256; if evidence is missing or incomplete, the app does not offer unverified pack categories. Generated, entered and legacy-pack puzzles use the local grader's **SE-style estimate**, which can differ from default SE. Stuck or ungraded puzzles remain Unrated.
 
-The engine's original five `stars` buckets remain internal generation and code-format fields; `difficulty` is the four-level application category. Frozen engine files, pack order and IDs, and old P/G codes are unchanged. Generation still fills its original buckets but selection filters by actual estimated score. New daily pins use `daily-se4:` keys and retain their precise transform for printed-code reproduction. Existing pins and in-progress games remain intact. New statistics use `se4:` keys; earlier five-star aggregates remain visible separately because they cannot be reliably redistributed without per-game ratings.
+The engine's original `stars` buckets remain internal generation and code-format fields; `difficulty` is the aligned application level. Frozen engine files, pack order and IDs, and old P/G codes are unchanged. Generation still fills its original buckets but selection filters by actual estimated score. New daily pins use `daily-se5:` keys and retain their precise transform for printed-code reproduction. Existing pins and in-progress games remain intact. New statistics use `se5:` keys; earlier aggregates remain visible separately because they cannot be reliably redistributed without per-game ratings.
