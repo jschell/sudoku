@@ -1,0 +1,857 @@
+{
+  "environment": {
+    "runtime": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logicalCPUs": 9
+  },
+  "policy": {
+    "runsPerStratum": 5,
+    "budgetMs": 8000,
+    "watchdogGraceMs": 2500,
+    "concurrency": 1,
+    "seed": "se-generation-study-1",
+    "rating": "local SE-style estimate; independent SE audit required before release",
+    "deviceValidation": "Desktop only; not evidence of iPhone performance"
+  },
+  "rows": [
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "se-generation-study-1:rot180:4:0",
+      "budgetMs": 8000,
+      "elapsedMs": 8000.52,
+      "succeeded": false,
+      "withinBudget": false,
+      "calls": 27,
+      "attempts": 921,
+      "rejectedOffTarget": 26,
+      "scores": {
+        "41": 1,
+        "42": 19,
+        "43": 3,
+        "44": 3
+      },
+      "attemptsByCall": [
+        17,
+        29,
+        5,
+        18,
+        21,
+        7,
+        103,
+        60,
+        30,
+        46,
+        15,
+        53,
+        10,
+        7,
+        23,
+        39,
+        15,
+        3,
+        8,
+        120,
+        108,
+        37,
+        18,
+        24,
+        84,
+        16,
+        5
+      ],
+      "puzzle": null
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "se-generation-study-1:rot180:4:1",
+      "budgetMs": 8000,
+      "elapsedMs": 8025.1,
+      "succeeded": false,
+      "withinBudget": false,
+      "calls": 30,
+      "attempts": 987,
+      "rejectedOffTarget": 29,
+      "scores": {
+        "41": 3,
+        "42": 20,
+        "43": 3,
+        "44": 3
+      },
+      "attemptsByCall": [
+        32,
+        23,
+        11,
+        23,
+        16,
+        18,
+        28,
+        35,
+        13,
+        4,
+        61,
+        8,
+        3,
+        17,
+        62,
+        32,
+        15,
+        35,
+        49,
+        228,
+        51,
+        17,
+        38,
+        22,
+        19,
+        81,
+        2,
+        21,
+        7,
+        16
+      ],
+      "puzzle": null
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "se-generation-study-1:rot180:4:2",
+      "budgetMs": 8000,
+      "elapsedMs": 8005.95,
+      "succeeded": false,
+      "withinBudget": false,
+      "calls": 28,
+      "attempts": 934,
+      "rejectedOffTarget": 27,
+      "scores": {
+        "41": 1,
+        "42": 13,
+        "43": 8,
+        "44": 5
+      },
+      "attemptsByCall": [
+        24,
+        38,
+        42,
+        4,
+        8,
+        34,
+        46,
+        10,
+        10,
+        80,
+        4,
+        33,
+        39,
+        45,
+        44,
+        67,
+        2,
+        26,
+        35,
+        22,
+        8,
+        10,
+        50,
+        36,
+        62,
+        21,
+        125,
+        9
+      ],
+      "puzzle": null
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "se-generation-study-1:rot180:4:3",
+      "budgetMs": 8000,
+      "elapsedMs": 8099.52,
+      "succeeded": false,
+      "withinBudget": false,
+      "calls": 25,
+      "attempts": 921,
+      "rejectedOffTarget": 24,
+      "scores": {
+        "41": 1,
+        "42": 15,
+        "43": 4,
+        "44": 4
+      },
+      "attemptsByCall": [
+        99,
+        22,
+        36,
+        87,
+        10,
+        14,
+        29,
+        6,
+        17,
+        35,
+        104,
+        4,
+        27,
+        45,
+        7,
+        46,
+        3,
+        72,
+        25,
+        13,
+        27,
+        65,
+        19,
+        75,
+        34
+      ],
+      "puzzle": null
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "se-generation-study-1:rot180:4:4",
+      "budgetMs": 8000,
+      "elapsedMs": 8004.95,
+      "succeeded": false,
+      "withinBudget": false,
+      "calls": 29,
+      "attempts": 1112,
+      "rejectedOffTarget": 28,
+      "scores": {
+        "41": 1,
+        "42": 18,
+        "43": 3,
+        "44": 6
+      },
+      "attemptsByCall": [
+        20,
+        9,
+        41,
+        17,
+        53,
+        47,
+        25,
+        34,
+        7,
+        1,
+        4,
+        1,
+        240,
+        22,
+        50,
+        31,
+        6,
+        26,
+        2,
+        110,
+        61,
+        80,
+        1,
+        152,
+        12,
+        1,
+        3,
+        44,
+        12
+      ],
+      "puzzle": null
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "se-generation-study-1:rot180:5:0",
+      "budgetMs": 8000,
+      "elapsedMs": 54.94,
+      "succeeded": true,
+      "withinBudget": true,
+      "calls": 1,
+      "attempts": 1,
+      "rejectedOffTarget": 0,
+      "scores": {
+        "71": 1
+      },
+      "attemptsByCall": [
+        1
+      ],
+      "puzzle": {
+        "id": "g-da3cd1f9c5bc5e6c",
+        "givens": "..4..6.......9..8..6.2..17.6...3..184.9...3.773..5...4.75..8.2..9..2.......5..8..",
+        "solution": "984716532127395486563284179652437918419862357738159264375948621891623745246571893",
+        "stars": 5,
+        "maxScore": 71,
+        "effort": 893,
+        "source": "generated",
+        "seed": "se-generation-study-1:rot180:5:0:call:0",
+        "engineVersion": 3
+      },
+      "independentSE": {
+        "score": 64,
+        "level": 4,
+        "matchesRequestedLevel": false
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "se-generation-study-1:rot180:5:1",
+      "budgetMs": 8000,
+      "elapsedMs": 107.75,
+      "succeeded": true,
+      "withinBudget": true,
+      "calls": 1,
+      "attempts": 5,
+      "rejectedOffTarget": 0,
+      "scores": {
+        "71": 1
+      },
+      "attemptsByCall": [
+        5
+      ],
+      "puzzle": {
+        "id": "g-f94e1dc857221257",
+        "givens": "8..1.5.7.6257.....3........1.3..2....9.....6....4..1.9........6.....8391.5.9.3..8",
+        "solution": "849135672625749813317826945173692584594381267286457139938214756462578391751963428",
+        "stars": 5,
+        "maxScore": 71,
+        "effort": 986,
+        "source": "generated",
+        "seed": "se-generation-study-1:rot180:5:1:call:0",
+        "engineVersion": 3
+      },
+      "independentSE": {
+        "score": 56,
+        "level": 4,
+        "matchesRequestedLevel": false
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "se-generation-study-1:rot180:5:2",
+      "budgetMs": 8000,
+      "elapsedMs": 150.88,
+      "succeeded": true,
+      "withinBudget": true,
+      "calls": 1,
+      "attempts": 2,
+      "rejectedOffTarget": 0,
+      "scores": {
+        "72": 1
+      },
+      "attemptsByCall": [
+        2
+      ],
+      "puzzle": {
+        "id": "g-ed21cfad1feb5dff",
+        "givens": "53...4......8..3..2.67....8.....8.97..9.7.2..14.9.....8....27.5..3..7......3...42",
+        "solution": "538264971974851326216793458652438197389175264147926583891642735423587619765319842",
+        "stars": 5,
+        "maxScore": 72,
+        "effort": 1331,
+        "source": "generated",
+        "seed": "se-generation-study-1:rot180:5:2:call:0",
+        "engineVersion": 3
+      },
+      "independentSE": {
+        "score": 72,
+        "level": 5,
+        "matchesRequestedLevel": true
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "se-generation-study-1:rot180:5:3",
+      "budgetMs": 8000,
+      "elapsedMs": 105.72,
+      "succeeded": true,
+      "withinBudget": true,
+      "calls": 1,
+      "attempts": 3,
+      "rejectedOffTarget": 0,
+      "scores": {
+        "72": 1
+      },
+      "attemptsByCall": [
+        3
+      ],
+      "puzzle": {
+        "id": "g-9d5d6ef3948cedfd",
+        "givens": ".2..9.7.......348..3.47....5....6....87...62....8....1....84.6..153.......2.5..4.",
+        "solution": "624598713759613482138472956591726834387145629246839571973284165415367298862951347",
+        "stars": 5,
+        "maxScore": 72,
+        "effort": 1301,
+        "source": "generated",
+        "seed": "se-generation-study-1:rot180:5:3:call:0",
+        "engineVersion": 3
+      },
+      "independentSE": {
+        "score": 72,
+        "level": 5,
+        "matchesRequestedLevel": true
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "se-generation-study-1:rot180:5:4",
+      "budgetMs": 8000,
+      "elapsedMs": 103.33,
+      "succeeded": true,
+      "withinBudget": true,
+      "calls": 1,
+      "attempts": 2,
+      "rejectedOffTarget": 0,
+      "scores": {
+        "72": 1
+      },
+      "attemptsByCall": [
+        2
+      ],
+      "puzzle": {
+        "id": "g-bafcfc22db06fb49",
+        "givens": ".45..6..2..3...9......12.4..2..9...8.31...45.5...6..2..7.65......4...8..1..4..67.",
+        "solution": "745936182213548967869712543426395718931827456587164329378651294654279831192483675",
+        "stars": 5,
+        "maxScore": 72,
+        "effort": 983,
+        "source": "generated",
+        "seed": "se-generation-study-1:rot180:5:4:call:0",
+        "engineVersion": 3
+      },
+      "independentSE": {
+        "score": 71,
+        "level": 5,
+        "matchesRequestedLevel": true
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "se-generation-study-1:none:4:0",
+      "budgetMs": 8000,
+      "elapsedMs": 5083.07,
+      "succeeded": true,
+      "withinBudget": true,
+      "calls": 6,
+      "attempts": 151,
+      "rejectedOffTarget": 5,
+      "scores": {
+        "42": 5,
+        "50": 1
+      },
+      "attemptsByCall": [
+        32,
+        37,
+        21,
+        10,
+        27,
+        24
+      ],
+      "puzzle": {
+        "id": "g-d5280c1b1c73afee",
+        "givens": ".3...76....9..57......9..31.5..2.3..3....1.6.4.....58...5.43.79......1..8...1....",
+        "solution": "231487695649135728578692431956824317382571964417369582165243879723958146894716253",
+        "stars": 4,
+        "maxScore": 50,
+        "effort": 1173,
+        "source": "generated",
+        "seed": "se-generation-study-1:none:4:0:call:5",
+        "engineVersion": 3
+      },
+      "independentSE": {
+        "score": 50,
+        "level": 4,
+        "matchesRequestedLevel": true
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "se-generation-study-1:none:4:1",
+      "budgetMs": 8000,
+      "elapsedMs": 8067.96,
+      "succeeded": false,
+      "withinBudget": false,
+      "calls": 14,
+      "attempts": 293,
+      "rejectedOffTarget": 13,
+      "scores": {
+        "41": 2,
+        "42": 7,
+        "43": 2,
+        "44": 2
+      },
+      "attemptsByCall": [
+        55,
+        40,
+        15,
+        34,
+        33,
+        16,
+        8,
+        23,
+        12,
+        1,
+        7,
+        17,
+        24,
+        8
+      ],
+      "puzzle": null
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "se-generation-study-1:none:4:2",
+      "budgetMs": 8000,
+      "elapsedMs": 8039.58,
+      "succeeded": false,
+      "withinBudget": false,
+      "calls": 10,
+      "attempts": 255,
+      "rejectedOffTarget": 9,
+      "scores": {
+        "41": 1,
+        "42": 7,
+        "43": 1
+      },
+      "attemptsByCall": [
+        58,
+        9,
+        15,
+        23,
+        50,
+        25,
+        58,
+        6,
+        10,
+        1
+      ],
+      "puzzle": null
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "se-generation-study-1:none:4:3",
+      "budgetMs": 8000,
+      "elapsedMs": 8062.24,
+      "succeeded": false,
+      "withinBudget": false,
+      "calls": 13,
+      "attempts": 237,
+      "rejectedOffTarget": 12,
+      "scores": {
+        "42": 9,
+        "43": 1,
+        "44": 2
+      },
+      "attemptsByCall": [
+        14,
+        13,
+        8,
+        31,
+        10,
+        71,
+        3,
+        3,
+        23,
+        3,
+        43,
+        1,
+        14
+      ],
+      "puzzle": null
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "se-generation-study-1:none:4:4",
+      "budgetMs": 8000,
+      "elapsedMs": 8013.36,
+      "succeeded": false,
+      "withinBudget": false,
+      "calls": 12,
+      "attempts": 266,
+      "rejectedOffTarget": 11,
+      "scores": {
+        "42": 6,
+        "43": 2,
+        "44": 3
+      },
+      "attemptsByCall": [
+        60,
+        17,
+        3,
+        18,
+        4,
+        21,
+        28,
+        39,
+        19,
+        6,
+        38,
+        13
+      ],
+      "puzzle": null
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "se-generation-study-1:none:5:0",
+      "budgetMs": 8000,
+      "elapsedMs": 320.01,
+      "succeeded": true,
+      "withinBudget": true,
+      "calls": 1,
+      "attempts": 7,
+      "rejectedOffTarget": 0,
+      "scores": {
+        "73": 1
+      },
+      "attemptsByCall": [
+        7
+      ],
+      "puzzle": {
+        "id": "g-5be9e5e9703d6c8c",
+        "givens": ".1..7....9.76......3..1..84.......13..9..8....53...9.24..1.....7....5.36.......4.",
+        "solution": "518374629947682351632519784264957813179238465853461972486123597791845236325796148",
+        "stars": 5,
+        "maxScore": 73,
+        "effort": 2105,
+        "source": "generated",
+        "seed": "se-generation-study-1:none:5:0:call:0",
+        "engineVersion": 3
+      },
+      "independentSE": {
+        "score": 73,
+        "level": 5,
+        "matchesRequestedLevel": true
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "se-generation-study-1:none:5:1",
+      "budgetMs": 8000,
+      "elapsedMs": 81.63,
+      "succeeded": true,
+      "withinBudget": true,
+      "calls": 1,
+      "attempts": 1,
+      "rejectedOffTarget": 0,
+      "scores": {
+        "72": 1
+      },
+      "attemptsByCall": [
+        1
+      ],
+      "puzzle": {
+        "id": "g-e8e7cd6ec4285026",
+        "givens": "..3........4..975358..4....4..2.76..6....3..8......4..852.....6.............361.5",
+        "solution": "193765284264189753587342961438257619621493578975618432852971346316524897749836125",
+        "stars": 5,
+        "maxScore": 72,
+        "effort": 1094,
+        "source": "generated",
+        "seed": "se-generation-study-1:none:5:1:call:0",
+        "engineVersion": 3
+      },
+      "independentSE": {
+        "score": 69,
+        "level": 5,
+        "matchesRequestedLevel": true
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "se-generation-study-1:none:5:2",
+      "budgetMs": 8000,
+      "elapsedMs": 158.15,
+      "succeeded": true,
+      "withinBudget": true,
+      "calls": 1,
+      "attempts": 7,
+      "rejectedOffTarget": 0,
+      "scores": {
+        "72": 1
+      },
+      "attemptsByCall": [
+        7
+      ],
+      "puzzle": {
+        "id": "g-35c129eb20adf0a3",
+        "givens": "249.....3.6.5.39.......4.....3...6....2768.............9....1.25..4.9..87.4.....6",
+        "solution": "249176853867523914135984267473291685952768431681345729398657142526419378714832596",
+        "stars": 5,
+        "maxScore": 72,
+        "effort": 1272,
+        "source": "generated",
+        "seed": "se-generation-study-1:none:5:2:call:0",
+        "engineVersion": 3
+      },
+      "independentSE": {
+        "score": 45,
+        "level": 3,
+        "matchesRequestedLevel": false
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "se-generation-study-1:none:5:3",
+      "budgetMs": 8000,
+      "elapsedMs": 101.26,
+      "succeeded": true,
+      "withinBudget": true,
+      "calls": 1,
+      "attempts": 1,
+      "rejectedOffTarget": 0,
+      "scores": {
+        "71": 1
+      },
+      "attemptsByCall": [
+        1
+      ],
+      "puzzle": {
+        "id": "g-da51eb1717b26367",
+        "givens": "2......6....7.8.....92.3..85........4.2............1.997...45.3....5..94..48....1",
+        "solution": "283415967645798312719263458531987246492631875867542139976124583128356794354879621",
+        "stars": 5,
+        "maxScore": 71,
+        "effort": 1132,
+        "source": "generated",
+        "seed": "se-generation-study-1:none:5:3:call:0",
+        "engineVersion": 3
+      },
+      "independentSE": {
+        "score": 56,
+        "level": 4,
+        "matchesRequestedLevel": false
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "se-generation-study-1:none:5:4",
+      "budgetMs": 8000,
+      "elapsedMs": 160.91,
+      "succeeded": true,
+      "withinBudget": true,
+      "calls": 1,
+      "attempts": 9,
+      "rejectedOffTarget": 0,
+      "scores": {
+        "71": 1
+      },
+      "attemptsByCall": [
+        9
+      ],
+      "puzzle": {
+        "id": "g-3a60a0db759dccd3",
+        "givens": "5.....2.7.2..1.53....3....1.....8....8.5..3..1..4......5..8..2.43...7.86....6.7..",
+        "solution": "513846297624719538978325641345678912287591364169432875756183429432957186891264753",
+        "stars": 5,
+        "maxScore": 71,
+        "effort": 998,
+        "source": "generated",
+        "seed": "se-generation-study-1:none:5:4:call:0",
+        "engineVersion": 3
+      },
+      "independentSE": {
+        "score": 64,
+        "level": 4,
+        "matchesRequestedLevel": false
+      }
+    }
+  ],
+  "summary": [
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "runs": 5,
+      "succeeded": 0,
+      "withinBudget": 0,
+      "watchdogTerminations": 0,
+      "rejectedOffTarget": 134,
+      "successMedianMs": null,
+      "successP95Ms": null,
+      "allRunP95Ms": 8099.52,
+      "maxMs": 8099.52
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "runs": 5,
+      "succeeded": 5,
+      "withinBudget": 5,
+      "watchdogTerminations": 0,
+      "rejectedOffTarget": 0,
+      "successMedianMs": 105.72,
+      "successP95Ms": 150.88,
+      "allRunP95Ms": 150.88,
+      "maxMs": 150.88
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "runs": 5,
+      "succeeded": 1,
+      "withinBudget": 1,
+      "watchdogTerminations": 0,
+      "rejectedOffTarget": 50,
+      "successMedianMs": 5083.07,
+      "successP95Ms": 5083.07,
+      "allRunP95Ms": 8067.96,
+      "maxMs": 8067.96
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "runs": 5,
+      "succeeded": 5,
+      "withinBudget": 5,
+      "watchdogTerminations": 0,
+      "rejectedOffTarget": 0,
+      "successMedianMs": 158.15,
+      "successP95Ms": 320.01,
+      "allRunP95Ms": 320.01,
+      "maxMs": 320.01
+    }
+  ],
+  "independentSummary": [
+    {
+      "level": 4,
+      "trials": 10,
+      "locallyAccepted": 1,
+      "independentMatches": 1,
+      "independentLevels": [
+        4
+      ]
+    },
+    {
+      "level": 5,
+      "trials": 10,
+      "locallyAccepted": 10,
+      "independentMatches": 5,
+      "independentLevels": [
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        3,
+        4,
+        4
+      ]
+    }
+  ]
+}
