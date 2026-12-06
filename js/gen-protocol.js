@@ -1,7 +1,7 @@
 import { difficultyForScore } from './difficulty.js';
 // Worker protocol (engine spec §7.6), kept free of worker globals so Node tests can drive it.
 import { generateVersionAsync } from './generate-version.js';
-import { grade } from './engine/grader.js';
+import { grade } from './engine-v4/grader.js';
 import { countSolutions, solve } from './engine/uniqueness.js';
 import { fromString, valuesToString, InvalidPuzzleError } from './engine/grid.js';
 import { SHAPE_9x9 } from './engine/shapes.js';
@@ -22,7 +22,7 @@ export function gradeImport(givens) {
   const n = countSolutions(state.values, 2, state.geo);
   if (n === 0) return { status: 'invalid', reason: 'no-solution' };
   if (n > 1) return { status: 'invalid', reason: 'multiple-solutions' };
-  const g = grade(state.values);
+  const g = grade(state.values, SHAPE_9x9, undefined, { verifyUnique: true });
   const { steps, solution, ...rest } = g; // steps hold engine objects; not sent across
   // A 'stuck' puzzle is still playable (unrated), so the solution always comes back.
   return { ...rest, difficulty: rest.status === 'solved' && rest.stars ? difficultyForScore(rest.maxScore) : null, solution: valuesToString(solution ?? solve(state.values, state.geo)) };

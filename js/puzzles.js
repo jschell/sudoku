@@ -7,7 +7,7 @@ import { fromString, valuesToString } from './engine/grid.js';
 import { solve } from './engine/uniqueness.js';
 import { rngFromString } from './engine/prng.js';
 import { randomTransform, applyTransform, transformId } from './engine/transforms.js';
-import { ENGINE_VERSION } from './engine/version.js';
+import { ENGINE_VERSION } from './engine-v4/version.js';
 import { genSeed } from './code.js';
 
 /** 40 random bits as 10 hex digits: the per-puzzle part of a generator seed (puzzle codes). */
@@ -17,8 +17,8 @@ export function randomHex40() {
   return [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
 }
 
-/** Levels generated on the device. 4★ joins only if M4 passes on the minimum iPhone. */
-export const GEN_LEVELS = Object.freeze([1, 2, 3]);
+/** Bounded background attempts; higher levels have a one-puzzle buffer and pack fallback. */
+export const GEN_LEVELS = Object.freeze([1, 2, 3, 4, 5]);
 export const SHAPE_ID = '9x9';
 
 export async function loadPack(fetchFn = globalThis.fetch, url = 'puzzles/pack-v3.txt') {
@@ -138,12 +138,15 @@ export class BufferFiller {
     try {
       while (this.run === me) {
         const list = await this.store.bufferList();
-        const level = this.levels.find((s) => !this.disabled.has(s) && list.filter((p) => p.stars === s).length < this.bufferSize);
+        const level = this.levels.find((s) => !this.disabled.has(s) && list.filter((p) => p.stars === s && p.engineVersion === ENGINE_VERSION).length < (s >= 4 ? Math.min(1, this.bufferSize) : this.bufferSize));
         if (level == null) break;
         // A short random seed, so a puzzle code can name the puzzle (js/code.js).
         const seed = genSeed(ENGINE_VERSION, level, this.randomHex());
         const r = await this.client.request({ type: 'generate', stars: level, seed, budgetMs: this.budgetMs, symmetry: 'rot180' });
-        if (r.type === 'generated') await this.store.bufferPut(r.puzzle);
+        if (r.type === 'generated') {
+          if (r.puzzle.engineVersion === ENGINE_VERSION && difficultyOf(r.puzzle) === level) await this.store.bufferPut(r.puzzle);
+          else this.disabled.add(level);
+        }
         else if (r.type === 'generateFailed' && r.reason === 'stopped') break;
         else this.disabled.add(level); // timeout or error: stop filling this level
       }

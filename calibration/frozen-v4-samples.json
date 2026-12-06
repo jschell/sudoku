@@ -1,0 +1,17 @@
+{
+  "bankCommit": "d8c8ebaee0c08c412cfba96af1923dfa61c83317",
+  "hashes": {
+    "development-v4": "40fd7faab96038047636327e34f367e0b774d7faa794bc5386a58a9dc0778bf3",
+    "holdout-v4": "22071a15c68d0f2398fccaff7c3292ba6de308383a407d5bd8c3d1db42c9a2a4"
+  },
+  "criteria": {
+    "noDeductionErrors": true,
+    "noAlignedCategoryRegressionAgainstV3": true,
+    "generatedTargetAgreement": 0.99,
+    "physicalIPhonePending": true
+  },
+  "sampleSizes": [
+    240,
+    240
+  ]
+}

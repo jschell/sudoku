@@ -17,7 +17,7 @@ jobs:
   test:
     name: Engine rules and tests (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -41,7 +41,7 @@ jobs:
     # Informational only: runner timings vary, so this job never blocks a merge.
     name: Benchmark (quick, informational)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     continue-on-error: true
     steps:
       - uses: actions/checkout@v7

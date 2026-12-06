@@ -1,3 +1,7 @@
+# Current engine 4
+
+See [engine-v4-release.md](engine-v4-release.md) for current generation/grading behavior, fresh independent evidence and remaining limits. The following engine-3 evidence is historical and remains a compatibility/regression gate; `npm run calibrate` checks both versions.
+
 # Difficulty validation — engine 3 / pack 2
 
 The current results are in [engine-v3-validation.md](engine-v3-validation.md). Run `npm run calibrate` to check them. Engine 3 implements direct pointing/claiming, direct hidden pairs/triples/quads, grouped two-strong-link patterns (including empty rectangles), and actual-score selection across chain finders. The star boundaries, clue ranges and minimum hard-step counts are unchanged.

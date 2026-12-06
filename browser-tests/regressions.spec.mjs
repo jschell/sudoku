@@ -216,3 +216,19 @@ test('on-device generation study starts and cancels without changing the game', 
   expect((await current(page)).puzzle.id).toBe('browser-test');
   expect((await current(page)).cells[2].value).toBe(4);
 });
+
+test('G3 and aligned G4 codes reproduce their puzzles offline', async({page,context})=>{
+ await page.goto('/');await ready(page);await page.evaluate(()=>navigator.serviceWorker.ready);
+ await expect.poll(()=>page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
+ const examples=await page.evaluate(async()=>{
+  const {generateVersion}=await import('/js/generate-version.js');const {encodeGenCode}=await import('/js/code.js');
+  return [3,4].map(engine=>{const stars=engine===4?4:2,hex='0123456789',seed=`g${engine}-${stars}-${hex}`;const p=generateVersion(stars,seed,{engineVersion:engine,maxAttempts:100000});return {engine,stars,givens:p.givens,code:encodeGenCode({engine,stars,hex})};});
+ });
+ await context.setOffline(true);await page.reload();await ready(page);
+ for(const [i,p]of examples.entries()){
+  if(i)await page.locator('#to-home').click();await page.locator('#enter').click();await page.locator('#enter-dialog textarea').fill(p.code);await page.locator('#enter-go').click();
+  if(i){await expect(page.locator('#confirm-dialog')).toBeVisible();await page.locator('#confirm-ok').click();}
+  await expect(page.locator('#play')).toBeVisible();await expect.poll(async()=>(await current(page))?.puzzle.givens).toBe(p.givens);
+  if(p.engine===4)await expect(page.locator('#level-label')).toContainText('Expert');
+ }
+});

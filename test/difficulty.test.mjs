@@ -8,7 +8,7 @@ import { openStore } from '../js/store.js';
 import { seDailyPuzzle, seDailyKey, dailyKey } from '../js/daily.js';
 import { codeFor, decodeCode } from '../js/code.js';
 import { applyTransform } from '../js/engine/transforms.js';
-import { ENGINE_VERSION } from '../js/engine/version.js';
+import { ENGINE_VERSION } from '../js/engine-v4/version.js';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const fetchFile = async p => ({ ok: true, text: async () => read(p), json: async () => JSON.parse(read(p)) });
 const pack = await loadDifficultyPack(fetchFile);

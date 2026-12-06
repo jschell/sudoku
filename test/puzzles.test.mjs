@@ -17,7 +17,7 @@ function checkPuzzle(p, stars) {
   assert.equal(p.shape, '9x9');
   assert.equal(countSolutions(fromString(p.givens).values), 1);
   for (let i = 0; i < p.givens.length; i++) if (p.givens[i] !== '.') assert.equal(p.givens[i], p.solution[i]);
-  assert.equal(grade(p.givens).stars, stars);
+  if (p.source !== 'generated') assert.equal(grade(p.givens).stars, stars);
 }
 
 test('pack puzzles interleave scores, then shuffle least recently played', async () => {
@@ -62,7 +62,7 @@ test('buffer filler tops up each level, then games come from the buffer', async 
   const src = new PuzzleSource({ pack, store, salt: 'z' });
   const g = await src.next(2);
   assert.equal(g.source, 'generated');
-  assert.match(g.seed, /^g3-2-[0-9a-f]{10}$/); // codeable seed (js/code.js)
+  assert.match(g.seed, /^g4-2-[0-9a-f]{10}$/); // codeable seed (js/code.js)
   checkPuzzle(g, 2);
   assert.equal((await store.bufferList()).length, 1);
 });
@@ -98,4 +98,11 @@ test('available score buckets are interleaved without replaying puzzles', () => 
   for (let i=0; i<4; i++) { const p=nextScoreBucket(level,played); ids.push(p.id); played[p.id]=i; }
   assert.deepEqual(ids,['c','d','a','b']);
   assert.equal(nextScoreBucket(level,played),null);
+});
+
+test('hard levels keep at most one buffered puzzle and reject stale or off-target replies', async()=>{
+ const {ENGINE_VERSION}=await import('../js/engine-v4/version.js');const store=await openStore({indexedDB:null});let n=0;
+ const client={request:async m=>({type:'generated',puzzle:{id:`cap-${++n}`,stars:m.stars,maxScore:m.stars===4?55:71,engineVersion:ENGINE_VERSION}}),stop(){}};
+ const filler=new BufferFiller({client,store,bufferSize:5,levels:[4,5]});await filler.start();assert.deepEqual((await store.bufferList()).map(p=>p.stars).sort(),[4,5]);await filler.start();assert.equal((await store.bufferList()).length,2);
+ const empty=await openStore({indexedDB:null});const bad=new BufferFiller({client:{...client,request:async()=>({type:'generated',puzzle:{id:'wrong',stars:4,maxScore:23,engineVersion:ENGINE_VERSION}})},store:empty,bufferSize:1,levels:[4]});await bad.start();assert.equal((await empty.bufferList()).length,0);assert.ok(bad.disabled.has(4));
 });

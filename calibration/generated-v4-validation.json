@@ -1,0 +1,5255 @@
+{
+  "plan": {
+    "tag": "v4-validation-1",
+    "runsPerLevelAndSymmetry": 50,
+    "budgetMs": 8000,
+    "symmetries": [
+      "rot180",
+      "none"
+    ],
+    "levels": [
+      4,
+      5
+    ],
+    "expertHardSteps": 1,
+    "mutations": 3,
+    "criteria": {
+      "minimumIndependentCategoryAgreement": 0.99
+    },
+    "sourceHashes": {
+      "generator": "aa60761b4142f06a92d5f969b765c9ce208cc5c0d74be3b61712dc39ba15ff26",
+      "grader": "dba55e59270713c8e50bda5c2e79f91feb7e9fd2715c0dc636e43a25391fd52e",
+      "wings": "215695d4e336d24ebe96bf2a98597962ad9bba446baa172badfab629851a2970",
+      "unique": "9df6339fe3ee0778dfc31076df2973b42376591ee6048441c6fface279a9e10b",
+      "strong-links": "d1cef13d71659cdcd0978155a4dc6953a9241ba7db254f347fee0f10a6a4ed8a",
+      "aligned-pairs": "d4e543b41d1388f6dc773cc2cb044bef17db64763f187e5d18117059b5a26ee9"
+    }
+  },
+  "environment": {
+    "runtime": "v24.22.3",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "platform": "linux"
+  },
+  "rows": [
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:0",
+      "puzzle": {
+        "id": "g-ec6ec7754893cb40",
+        "givens": "..2.9....3..4.8...4.1.2...3..3..7.5.8..5.6..2.1.3..4..7...5.6.4...8.4..5....6.1..",
+        "solution": "672193548359478216481625973963247851847516392215389467728951634196834725534762189",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 63,
+        "effort": 903,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:0",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 20,
+      "graded": 84,
+      "elapsedMs": 1162.330065,
+      "independentSE": {
+        "score": 63,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:1",
+      "puzzle": {
+        "id": "g-f7003e366e8b5e44",
+        "givens": "..4..8..6..29.4.1..3.1..7....82......61...97......18....7..2.8..4.8.96..9..3..1..",
+        "solution": "154738296872964513639125748498276351561483972723591864317652489245819637986347125",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 1055,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:1",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 6,
+      "graded": 22,
+      "elapsedMs": 129.43536999999992,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:2",
+      "puzzle": {
+        "id": "g-3dd5b55e08a62f87",
+        "givens": ".....6.4.2..83...6.....19..3...97.62.5.....9.92.68...5..53.....6...15..9.8.4.....",
+        "solution": "531976248279834156468251937314597862856142793927683415195328674642715389783469521",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 933,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:2",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 8,
+      "elapsedMs": 37.28734600000007,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:3",
+      "puzzle": {
+        "id": "g-aeb4bca63fad281f",
+        "givens": "38..5..4...1.....8....64.2..1.6.....6.8...1.4.....1.5..6.47....7.....4...4..2..85",
+        "solution": "386152947421397568579864321217645893658239174934781652865473219792518436143926785",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 54,
+        "effort": 880,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:3",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 20,
+      "graded": 84,
+      "elapsedMs": 502.174092,
+      "independentSE": {
+        "score": 54,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:4",
+      "puzzle": {
+        "id": "g-574cc1726f6f78bb",
+        "givens": "...61..3.....2.197.5.9.......5.62..8..4...5..9..35.2.......6.8.861.3.....4..78...",
+        "solution": "492617835638425197157983426315762948724891563986354271579146382861239754243578619",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 1121,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:4",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 5,
+      "elapsedMs": 73.00949499999979,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:5",
+      "puzzle": {
+        "id": "g-e64691638e392214",
+        "givens": "...4..3.......68.929..3..5.7.5..31..1.49.75.3..31..7.8.1..5..875.68.......9..1...",
+        "solution": "658419372437526819291738654785243196164987523923165748312654987576892431849371265",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 63,
+        "effort": 787,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:5",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 9,
+      "graded": 39,
+      "elapsedMs": 474.5695979999996,
+      "independentSE": {
+        "score": 63,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:6",
+      "puzzle": {
+        "id": "g-4b36613f833efc1b",
+        "givens": ".......4.....1.2.3...6..71.8...9...6.374.592.9...7...4.42..3...6.9.5.....7.......",
+        "solution": "761532849495817263283649715824391576137465928956278134542183697619754382378926451",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 938,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:6",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 5,
+      "graded": 17,
+      "elapsedMs": 51.80093599999964,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:7",
+      "puzzle": {
+        "id": "g-4a6abba07176aeb7",
+        "givens": "9...67.2..32..1..9....4...7...4...7...8...3...7...2...1...2....3..1..58..9.78...6",
+        "solution": "941367825732851469865249137259438671618975342473612958186524793327196584594783216",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 838,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:7",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 10,
+      "elapsedMs": 30.740371000000323,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:8",
+      "puzzle": {
+        "id": "g-c048ecead630bc78",
+        "givens": "..7.1...3.3.9....5...25...8.96.......8.1.2.9.......87.1...69...8....4.5.9...8.4..",
+        "solution": "457816923238947615619253748596478231784132596321695874142569387863724159975381462",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 57,
+        "effort": 992,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:8",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 6,
+      "elapsedMs": 161.95863800000006,
+      "independentSE": {
+        "score": 57,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:9",
+      "puzzle": {
+        "id": "g-6ced3ce61bc42c18",
+        "givens": "86.5.....1....352.....1........749.595..2..817.195........4.....738....9.....5.74",
+        "solution": "867592413149683527325417896286174935954326781731958642512749368473861259698235174",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 678,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:9",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 4,
+      "graded": 17,
+      "elapsedMs": 89.16269000000011,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:10",
+      "puzzle": {
+        "id": "g-da40864fac69e521",
+        "givens": "9.4.5.....6.....3..352........5..7.1.18...45.7.2..9........654..2.....9.....9.3.8",
+        "solution": "974358216261974835835261974496583721318627459752419683189736542623845197547192368",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 1175,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:10",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 11,
+      "elapsedMs": 59.56361100000004,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:11",
+      "puzzle": {
+        "id": "g-e719a6569af160d3",
+        "givens": ".2.31.....4.....686..98.7......9...4.3.....2.1...2......3.41..686.....4.....35.1.",
+        "solution": "728316495349752168615984732286197354537468921194523687953841276861279543472635819",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 64,
+        "effort": 827,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:11",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 12,
+      "elapsedMs": 125.46140199999991,
+      "independentSE": {
+        "score": 64,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:12",
+      "puzzle": {
+        "id": "g-96b0f7b6371d44cc",
+        "givens": "..71......629...1.15..42..98....74......5......34....86..72..93.3...928......36..",
+        "solution": "397165842462978315158342769819237456246851937573496128681724593735619284924583671",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 64,
+        "effort": 918,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:12",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 4,
+      "graded": 15,
+      "elapsedMs": 154.56462799999963,
+      "independentSE": {
+        "score": 64,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:13",
+      "puzzle": {
+        "id": "g-a1586da3140e1c06",
+        "givens": ".9.36....7....2.9...3..4....7.62...5..64.38..5...87.2....1..3...6.2....4....36.5.",
+        "solution": "192368547748512693653794218874621935926453871531987426287145369365279184419836752",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 64,
+        "effort": 920,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:13",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 7,
+      "graded": 27,
+      "elapsedMs": 105.8446570000001,
+      "independentSE": {
+        "score": 64,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:14",
+      "puzzle": {
+        "id": "g-71bf1ed8ac507ec0",
+        "givens": "37.1...2.6.29.5..3........62..4......8.....1......1..94........7..3.96.8.5...6.94",
+        "solution": "378164925642985173195732846216493587984657312537821469469578231721349658853216794",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 822,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:14",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 29,
+      "graded": 121,
+      "elapsedMs": 882.243876,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:15",
+      "puzzle": {
+        "id": "g-fbbd83ecc7711576",
+        "givens": "...3.4..5..1.8..4.6..5...81......5.9.69...83.4.7......12...7..8.9..2.4..8..1.3...",
+        "solution": "982314765571689342634572981318246579269751834457938126123497658796825413845163297",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 800,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:15",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 16,
+      "graded": 63,
+      "elapsedMs": 377.1847829999997,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:16",
+      "puzzle": {
+        "id": "g-a151851cc6f83159",
+        "givens": ".....2...1...5..79..69......51..398..8.4.5.1..978..63......94..82..3...1...5.....",
+        "solution": "978142356142356879536978142251763984683495217497821635715289463824637591369514728",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 797,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:16",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 7,
+      "elapsedMs": 28.236598999999842,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:17",
+      "puzzle": {
+        "id": "g-71cdd1d855ac4e1a",
+        "givens": "......82.3...6......24.3..97.4...2.1.8.1.6.7.1.3...6.56..5.27......4...6.59......",
+        "solution": "496715823318269547572483169764358291985126374123974685641592738237841956859637412",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 1057,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:17",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 9,
+      "graded": 43,
+      "elapsedMs": 589.0007699999996,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:18",
+      "puzzle": {
+        "id": "g-c29127cdacd53003",
+        "givens": "9...57..1.....4.9.6...9.2..7...2.3.8..1...9..8.3.6...5..6.3...7.8.9.....4..81...9",
+        "solution": "934257861512684793678193254769521348251348976843769125196432587385976412427815639",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 824,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:18",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 6,
+      "elapsedMs": 40.42891800000052,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:19",
+      "puzzle": {
+        "id": "g-1764396f3894e6fb",
+        "givens": "......32.7.1..35.9.....9.1.2.3.7..9...........5..2.8.4.4.5.....5.76..1.2.19......",
+        "solution": "498157326721863549365249718283475691174986253956321874642518937537694182819732465",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 831,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:19",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 5,
+      "elapsedMs": 17.871886999999333,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:20",
+      "puzzle": {
+        "id": "g-ae28b21af7c6a0e9",
+        "givens": "4..7.5.1.....1..8...9.862...7.6....8.6.....5.9....3.2...624.3...9..6.....2.3.9..7",
+        "solution": "482735916637912584159486273275691438361824759948573621716248395593167842824359167",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 922,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:20",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 12,
+      "elapsedMs": 75.62392999999975,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:21",
+      "puzzle": {
+        "id": "g-62f91beb0cb12f4f",
+        "givens": "6.......4....28.313..9..6.5....1..4.5.......3.1..9....1.9..4..876.38....4.......2",
+        "solution": "627135894945628731381947625873512946594876213216493587159264378762381459438759162",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 1081,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:21",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 15,
+      "graded": 58,
+      "elapsedMs": 207.1135460000005,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:22",
+      "puzzle": {
+        "id": "g-92217c97f9bc4c03",
+        "givens": "......2.92..4.8.6..1.9...8..59.4..2.3.7...4.8.6..8.59..8...3.4..4.8.5..26.2......",
+        "solution": "478516239293478165516932784859341627327659418164287593785123946941865372632794851",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 63,
+        "effort": 1142,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:22",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 7,
+      "elapsedMs": 57.97466499999973,
+      "independentSE": {
+        "score": 63,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:23",
+      "puzzle": {
+        "id": "g-a4051c1e9b22377e",
+        "givens": ".8...7.2.43..8..1..7.9.48.316.7....5.........8....1.377.98.5.6..5..7..92.1.3...7.",
+        "solution": "985137426436582719271964853163798245597243681842651937729815364358476192614329578",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 750,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:23",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 6,
+      "graded": 25,
+      "elapsedMs": 144.84733200000028,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:24",
+      "puzzle": {
+        "id": "g-4688532418fd5dde",
+        "givens": ".8....2......9...8......194.4...2.6.8..3.4..9.9.5...1.423......1...6......6....4.",
+        "solution": "589641237214793658637825194341972865865314729792586413423157986158469372976238541",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 863,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:24",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 9,
+      "elapsedMs": 27.06968599999982,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:25",
+      "puzzle": {
+        "id": "g-40a40ea4174ada5b",
+        "givens": ".8..97...2.......8..1..8.4634..1.....18...65.....7..8482.4..9..1.......5...28..6.",
+        "solution": "483697512276154398951328746345816279718942653692573184827465931164739825539281467",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 660,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:25",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 8,
+      "graded": 29,
+      "elapsedMs": 53.69122300000072,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:26",
+      "puzzle": {
+        "id": "g-82e2bf350db1b686",
+        "givens": "2.8.5.9.....2...8......87.55....34..8...2...7..61....21.93......7...9.....2.7.1.4",
+        "solution": "268751943753294681491638725527863419814925367936147852149382576675419238382576194",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 1103,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:26",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 7,
+      "elapsedMs": 102.02442900000005,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:27",
+      "puzzle": {
+        "id": "g-4708a960e6b796aa",
+        "givens": ".54..1....9.7..8......3.4..6..8.25...2..5..8...36.7..4..5.7......1..9.5....1..94.",
+        "solution": "854921376392746815716538429647892531129453687583617294935274168461389752278165943",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 1147,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:27",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 16,
+      "graded": 61,
+      "elapsedMs": 190.38028900000063,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:28",
+      "puzzle": {
+        "id": "g-94f82159de0abd9b",
+        "givens": "..4..9.3..3.7......983.45769...31..4.........6..94...74812.379......7.4..2.4..8..",
+        "solution": "754629138136758429298314576972831654843576912615942387481263795569187243327495861",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 841,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:28",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 4,
+      "graded": 15,
+      "elapsedMs": 268.90584000000035,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:29",
+      "puzzle": {
+        "id": "g-8c50c3a9ce6130d9",
+        "givens": ".....8...6..12.8.....7..32159..8.41..1..9..7..76.3..58361..2.....5.76..4...8.....",
+        "solution": "124358697637129845958764321592687413813495276476231958361542789285976134749813562",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 759,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:29",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 79,
+      "graded": 333,
+      "elapsedMs": 2284.801600999999,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:30",
+      "puzzle": {
+        "id": "g-10ed498a94a5722e",
+        "givens": "...56.4..8......9..7.9.1.....6..83.9.9.3.5.1.1.46..8.....1.9.4..1......5..2.56...",
+        "solution": "921563478865247193473981562756418329298375614134692857587139246619824735342756981",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 54,
+        "effort": 872,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:30",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 10,
+      "elapsedMs": 30.523857000000135,
+      "independentSE": {
+        "score": 54,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:31",
+      "puzzle": {
+        "id": "g-49d0460fbd5892ad",
+        "givens": "712......6..34...9.9...8....7.8....5..9.1.3..8....6.4....6...5.9...82..7......982",
+        "solution": "712569834658341279394278516471823695569417328823956741287694153935182467146735982",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 953,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:31",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 8,
+      "graded": 30,
+      "elapsedMs": 160.00123899999926,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:32",
+      "puzzle": {
+        "id": "g-d6bb93ff552f73b3",
+        "givens": "...26....6..4.1.89.5...7....9....3.4.4.....1.3.5....7....7...4.81.5.2..6....93...",
+        "solution": "184269537637451289952387461291678354748935612365124978529716843813542796476893125",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 829,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:32",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 10,
+      "graded": 47,
+      "elapsedMs": 1026.72134,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:33",
+      "puzzle": {
+        "id": "g-e912b82bf6ad9960",
+        "givens": "..7892....21.3.5...6...5.........2.4.5.9.1.7.7.2.........2...4...9.4.68....5689..",
+        "solution": "537892461421736598968415732896357214354921876712684359685279143279143685143568927",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 57,
+        "effort": 1165,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:33",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 9,
+      "graded": 36,
+      "elapsedMs": 135.31983099999889,
+      "independentSE": {
+        "score": 57,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:34",
+      "puzzle": {
+        "id": "g-53c94df5901261ef",
+        "givens": ".....62.1..2.8..6.4....27......15..7...6.9...5..34......67....2.3..5.1..2.14.....",
+        "solution": "398576241712984563465132789643815927187629354529347618856791432934258176271463895",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 752,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:34",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 9,
+      "elapsedMs": 50.67077199999949,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:35",
+      "puzzle": {
+        "id": "g-2dc5a1e895593836",
+        "givens": ".21.8.6..3.8....25..42.....1....2.39...7.9...23.1....4.....49..51....4.2..7.2.31.",
+        "solution": "721985643398461725654273198176842539485739261239156874862314957513697482947528316",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 722,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:35",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 13,
+      "graded": 54,
+      "elapsedMs": 482.73582800000077,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:36",
+      "puzzle": {
+        "id": "g-409061ed2d59b99f",
+        "givens": ".49.5....87.4.....52.3....831...5...9..1.4..5...7...167....6.51.....3.89....4.67.",
+        "solution": "649852137873419562521367948317625894986134725452798316734986251165273489298541673",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 658,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:36",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 10,
+      "graded": 53,
+      "elapsedMs": 1502.1028210000004,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:37",
+      "puzzle": {
+        "id": "g-65c2e9286cbcffaf",
+        "givens": "8...2.....318..7..9.5..1..8...1..6...5..4..8...9..5...5..3..1.7..6..483.....8...9",
+        "solution": "847923516231856794965471328472198653653742981189635472528369147796214835314587269",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 63,
+        "effort": 1100,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:37",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 8,
+      "graded": 40,
+      "elapsedMs": 546.7150949999996,
+      "independentSE": {
+        "score": 63,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:38",
+      "puzzle": {
+        "id": "g-a5b6e528a4fea0bf",
+        "givens": "..29....379...34..4......191...5.27.5.......1.83.1...532......6..18...276....41..",
+        "solution": "812945763796183452435762819169358274574629381283417695328571946941836527657294138",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 57,
+        "effort": 676,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:38",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 4,
+      "graded": 18,
+      "elapsedMs": 206.55229900000086,
+      "independentSE": {
+        "score": 57,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:39",
+      "puzzle": {
+        "id": "g-f1fcd49514af63e1",
+        "givens": "....3.85.9..1....2.3.....61...2..91.6..957..3.89..1...42.....3.8....6..5.56.1....",
+        "solution": "164732859978165342235894761547283916612957483389641527421579638893426175756318294",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 850,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:39",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 60,
+      "graded": 255,
+      "elapsedMs": 2151.3689539999996,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:40",
+      "puzzle": {
+        "id": "g-6d19ca68f54489b5",
+        "givens": "6..7..1...8.3.......2.....6..54...68..1...7..29...54..9.....2.......1.8...4..3..7",
+        "solution": "659784123187326594342159876735412968461938752298675431913867245576241389824593617",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 1010,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:40",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 5,
+      "graded": 18,
+      "elapsedMs": 269.1356390000001,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:41",
+      "puzzle": {
+        "id": "g-ddab0b98a68039bc",
+        "givens": "6...2..1....7....2.....5.9.5.4.3...1.89...62.2...9.3.4.7.5.....1....9....3..1...8",
+        "solution": "643928715895761432721345896564237981389154627217896354472583169158679243936412578",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 947,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:41",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 10,
+      "graded": 41,
+      "elapsedMs": 138.43900900000153,
+      "independentSE": {
+        "score": 57,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:42",
+      "puzzle": {
+        "id": "g-14d4d366d26cea1b",
+        "givens": "9.52...6......61..7....8.9.....8.4.62.4...5.76.7.3.....6.8....4..26......9...56.2",
+        "solution": "915243768823796145746158293139587426284961537657432981561829374372614859498375612",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 63,
+        "effort": 892,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:42",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 14,
+      "graded": 53,
+      "elapsedMs": 122.9204520000003,
+      "independentSE": {
+        "score": 63,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:43",
+      "puzzle": {
+        "id": "g-e0d4533e02dc4cc0",
+        "givens": "..52..9..4...9..2...741..3.....8.4.3.5.....1.3.8.2.....7..463...6..3...5..3..91..",
+        "solution": "135268974486397521297415836729681453654973218318524697572146389961832745843759162",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 1254,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:43",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 5,
+      "graded": 19,
+      "elapsedMs": 114.7214299999996,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:44",
+      "puzzle": {
+        "id": "g-a653092715591dc1",
+        "givens": "..1...9...536.9....4.....53.6.97...8....1....1...68.9.63.....2....1.348...8...5..",
+        "solution": "871534962253689741946721853364975218589312674127468395635847129792153486418296537",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 1143,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:44",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 14,
+      "graded": 58,
+      "elapsedMs": 378.42411399999946,
+      "independentSE": {
+        "score": 57,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:45",
+      "puzzle": {
+        "id": "g-e01bfdaea31879a6",
+        "givens": ".......7.7...32.5884...7.1...9.8...5..46.91..3...1.9...5.2...9696.54...1.2.......",
+        "solution": "231854679796132458845967312619483725574629183382715964453271896967548231128396547",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 941,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:45",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 18,
+      "graded": 77,
+      "elapsedMs": 905.2308290000001,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:46",
+      "puzzle": {
+        "id": "g-4534bff4d9ef782c",
+        "givens": "9.82......3..8.....46..1.7..8.72..3...5...8...2..53.6..1.9..25.....6..1......24.9",
+        "solution": "958276341731485692246391578689724135375619824124853967813947256492568713567132489",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 64,
+        "effort": 1040,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:46",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 7,
+      "elapsedMs": 81.35701300000073,
+      "independentSE": {
+        "score": 64,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:47",
+      "puzzle": {
+        "id": "g-8bd20d6cf6fb3439",
+        "givens": "....2.5...6.53..1...24.1........24.77.5...1.86.49........2.46...4..68.3...6.7....",
+        "solution": "138726549467539812952481376391852467725643198684917253573294681249168735816375924",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 63,
+        "effort": 971,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:47",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 13,
+      "graded": 55,
+      "elapsedMs": 420.6853809999993,
+      "independentSE": {
+        "score": 63,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:48",
+      "puzzle": {
+        "id": "g-e9548bbb02409df4",
+        "givens": "....81.4.5..9..3...8....2..9..17...8.3..5..7.8...96..4..4....2...9..5..1.6.71....",
+        "solution": "293681547517924386486537219942173658631458972875296134154869723729345861368712495",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 969,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:48",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 5,
+      "elapsedMs": 32.310764999998355,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:4:49",
+      "puzzle": {
+        "id": "g-2fb4f578b4848e51",
+        "givens": "12...8.5.5..2....4......127.835......4.....7......243.961......8....3..2.5.8...49",
+        "solution": "127498356536271894498365127283547961645139278719682435961724583874953612352816749",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 64,
+        "effort": 877,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:4:49",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 8,
+      "elapsedMs": 35.092666999997164,
+      "independentSE": {
+        "score": 64,
+        "level": 4
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:0",
+      "puzzle": {
+        "id": "g-f6efa011967159fa",
+        "givens": "8..7..6.......8.43...69.1..6.....4.9.8.....1.2.4.....8..3.25...51.9.......2..7..1",
+        "solution": "839714652176258943425693187651382479387469215294571368743125896518936724962847531",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1661,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:0",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 1,
+      "elapsedMs": 128.35013099999924,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:1",
+      "puzzle": {
+        "id": "g-9c5cf8dbaec77648",
+        "givens": "......7...5.4.7..118...3.2..1....5678.......2365....4..2.9...866..1.2.7...9......",
+        "solution": "496281753253467891187593624912348567874615932365729148521974386638152479749836215",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1191,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:1",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 7,
+      "graded": 27,
+      "elapsedMs": 144.08164100000067,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:2",
+      "puzzle": {
+        "id": "g-a038a8a99a8595d4",
+        "givens": "7..4.......5..17.3.1...9.....6..2.4.35.....76.9.5..1.....2...1.8.41..9.......3..4",
+        "solution": "789435261645821793213679458176382549352914876498567132967248315834156927521793684",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 991,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:2",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 11,
+      "elapsedMs": 244.6840050000028,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:3",
+      "puzzle": {
+        "id": "g-2f3302645136e75c",
+        "givens": ".45..236....5...2...3.46.1..87...6..3.......2..9...43..3.47.1...7...8....962..78.",
+        "solution": "145982367768513924923746518287134695314695872659827431832479156571368249496251783",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1285,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:3",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 48,
+      "graded": 189,
+      "elapsedMs": 1239.7139870000028,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:4",
+      "puzzle": {
+        "id": "g-f4e3bdc6ad0dc3cd",
+        "givens": ".5...31.....4.7.38....8.....425....7.6.....1.3....285.....6....62.7.9.....13...9.",
+        "solution": "458293176196457238273186549842531967567948312319672854934865721625719483781324695",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1197,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:4",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 8,
+      "elapsedMs": 122.38554300000033,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:5",
+      "puzzle": {
+        "id": "g-543d3759e74151e6",
+        "givens": ".3..5..9.9.1..26...689.......7.....8..32.89..8.....1.......954...45..3.9.2..3..1.",
+        "solution": "432651897951782634768943251217395468643218975895467123386179542174526389529834716",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1259,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:5",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 9,
+      "graded": 33,
+      "elapsedMs": 631.1277630000004,
+      "independentSE": {
+        "score": 66,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:6",
+      "puzzle": {
+        "id": "g-6ce389f4a95b2548",
+        "givens": "....5.36...27..15..6..43..8..7..2...2.......7...5..9..9..48..3..78..15...23.9....",
+        "solution": "794158362832769154561243798347912685259836417186574923915487236678321549423695871",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1142,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:6",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 12,
+      "graded": 45,
+      "elapsedMs": 264.98384400000214,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:7",
+      "puzzle": {
+        "id": "g-e09ca35e59de2234",
+        "givens": "....478.5..5.6...1.8.1.....89.5....2..4...5..5....9.34.....6.8.7...2.1..6.289....",
+        "solution": "163947825245368971987152346896534712324671598571289634459716283738425169612893457",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1131,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:7",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 5,
+      "elapsedMs": 149.68933200000174,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:8",
+      "puzzle": {
+        "id": "g-3250cfa0b4f49067",
+        "givens": "71.42........352.1..2.....3.....835.5.......6.865.....1.....6..4.715........92.14",
+        "solution": "713429568864735291952681473241968357579243186386517942198374625427156839635892714",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1008,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:8",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 10,
+      "elapsedMs": 69.17477199999848,
+      "independentSE": {
+        "score": 66,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:9",
+      "puzzle": {
+        "id": "g-77b81b03e2e67e3c",
+        "givens": ".4.1...2.13......4.....91...1.3...98....8....56...4.7...56.....4......57.2...8.1.",
+        "solution": "849136725136725984752849136214367598973582461568914273395671842481293657627458319",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1465,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:9",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 1,
+      "elapsedMs": 113.98496800000066,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:10",
+      "puzzle": {
+        "id": "g-da2d9251880e583f",
+        "givens": "...1...73..7.2.4......398..8....62...6.....9...45....7..894......5.6.9..79...1...",
+        "solution": "926184573387625419451739862879416235563278194214593687638942751145367928792851346",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1781,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:10",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 1,
+      "elapsedMs": 190.47035000000324,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:11",
+      "puzzle": {
+        "id": "g-ec04ef608469a22e",
+        "givens": "3.....9...6749.3...59....78.1.7.....9...1...3.....9.8.54....82...6.2453...1.....9",
+        "solution": "382567914167498352459132678614783295978215463235649187543971826796824531821356749",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1300,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:11",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 10,
+      "graded": 37,
+      "elapsedMs": 347.43206700000155,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:12",
+      "puzzle": {
+        "id": "g-062cc51641eebc43",
+        "givens": "....6...7..17.48.....85..969.....6.4.68...27.7.3.....927..48.....56.29..1...3....",
+        "solution": "854369127691724853327851496912587634568493271743216589279148365435672918186935742",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 876,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:12",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 5,
+      "elapsedMs": 45.10850300000311,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:13",
+      "puzzle": {
+        "id": "g-4a958e6979038a51",
+        "givens": ".......4.6....1..7....89.2.7.65..1...93...26...4..63.8.5.17....4..2....9.6.......",
+        "solution": "971652843682341957345789621726538194893417265514926378259173486438265719167894532",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1240,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:13",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 1,
+      "elapsedMs": 68.71305500000017,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:14",
+      "puzzle": {
+        "id": "g-471794c8146cd145",
+        "givens": ".5298....9.6......78..6....6..5..37..4.....5..23..7..6....5..84......6.9....7651.",
+        "solution": "352981467916734825784265193698542371147693258523817946261359784475128639839476512",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1196,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:14",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 9,
+      "elapsedMs": 119.12997600000017,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:15",
+      "puzzle": {
+        "id": "g-e33b4fe8d6d4eb42",
+        "givens": "..9...57....16.8.4....4..1..217.......6...2.......813..4..5....3.7.16....65...9..",
+        "solution": "419382576253167894678549312821735649736491258594628137942853761387916425165274983",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1088,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:15",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 14,
+      "graded": 54,
+      "elapsedMs": 823.4483690000015,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:16",
+      "puzzle": {
+        "id": "g-45550139051fe20d",
+        "givens": "..523.....7.....9....7.163...7..2.84..4...7..18.3..2...916.8....3.....6.....935..",
+        "solution": "615239847273846195849751632957162384324985716186374259591628473432517968768493521",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1135,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:16",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 12,
+      "elapsedMs": 107.25759899999684,
+      "independentSE": {
+        "score": 66,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:17",
+      "puzzle": {
+        "id": "g-20cde0119882c5c3",
+        "givens": "9...5....1.3...89.........14.9.38..7..2...6..3..26.9.52.........91...2.3....7...8",
+        "solution": "924851376153746892876329541469538127582197634317264985248613759791485263635972418",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 73,
+        "effort": 1327,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:17",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 13,
+      "graded": 49,
+      "elapsedMs": 362.43029500000193,
+      "independentSE": {
+        "score": 73,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:18",
+      "puzzle": {
+        "id": "g-287405ac28809387",
+        "givens": "...5...8..6...35.71..72.4......5.67...9...8...25.3......7.15..89.63...5..1...9...",
+        "solution": "794561382268493517153728496841952673379146825625837149437215968986374251512689734",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1458,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:18",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 7,
+      "graded": 28,
+      "elapsedMs": 366.39222300000256,
+      "independentSE": {
+        "score": 68,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:19",
+      "puzzle": {
+        "id": "g-79f3d08215175c17",
+        "givens": ".81..46......5..8.2.5.......2.1..5.91...4...69.6..7.1.......4.8.9..3......25..19.",
+        "solution": "381794652479652381265813947724186539138945726956327814513269478897431265642578193",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1455,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:19",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 12,
+      "elapsedMs": 328.1316050000023,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:20",
+      "puzzle": {
+        "id": "g-4f2389ea2b8a8dc5",
+        "givens": "5.17...4..8.4...1......1..8..25.8....53...86....2.31..9..3......7...4.5..4...69.3",
+        "solution": "531789246687432519294651738712568394453197862869243175926315487378924651145876923",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1418,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:20",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 5,
+      "graded": 18,
+      "elapsedMs": 143.36772999999812,
+      "independentSE": {
+        "score": 70,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:21",
+      "puzzle": {
+        "id": "g-1d911f4fb4889aeb",
+        "givens": "...2896...4..3....9.8..4.3...6....713.......981....2...9.3..7.5....9..2...2176...",
+        "solution": "153289647247635918968714532426953871375821469819467253691342785734598126582176394",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1726,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:21",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 9,
+      "graded": 36,
+      "elapsedMs": 249.23594400000002,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:22",
+      "puzzle": {
+        "id": "g-c6bef01c3b9e50a9",
+        "givens": ".2.3..719...9......1....8.5..26....8.7.....5.3....42..4.1....6......9...759..3.2.",
+        "solution": "624385719835971642917426835542637198176298354398514276481752963263149587759863421",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1128,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:22",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 5,
+      "graded": 19,
+      "elapsedMs": 215.01039700000183,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:23",
+      "puzzle": {
+        "id": "g-00f7f89bdbb1eb34",
+        "givens": ".....4..6..72.89...26....4.469.1.................3.794.7....15...89.12..9..5.....",
+        "solution": "891754326347268915526193847469817532735429681182635794274386159658941273913572468",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1501,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:23",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 32,
+      "graded": 125,
+      "elapsedMs": 480.2698240000027,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:24",
+      "puzzle": {
+        "id": "g-03858966ccdf052c",
+        "givens": ".4..7....1...5.2..5..9.8.7.46.....2.8.1...4.9.2.....86.8.2.1..5..9.8...2....6..1.",
+        "solution": "648372591197456238532918674463895127871623459925147386786231945319584762254769813",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1282,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:24",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 5,
+      "graded": 20,
+      "elapsedMs": 104.38307899999927,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:25",
+      "puzzle": {
+        "id": "g-6ccf459b3a0f926d",
+        "givens": "6...2..5..39.84...1....3..........398.6...2.747..........3....1...81.79..1..7...2",
+        "solution": "687921453539784126142653978251467839896135247473298615728349561365812794914576382",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 73,
+        "effort": 1542,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:25",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 5,
+      "graded": 19,
+      "elapsedMs": 160.34978599999886,
+      "independentSE": {
+        "score": 73,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:26",
+      "puzzle": {
+        "id": "g-4b3d4308e63aa790",
+        "givens": "..3.9...4.8.4....9...8...7..1...3.6....2.1....5.7...2..7...8...1....5.8.9...7.1..",
+        "solution": "763192854582437619491856273219583467347261598856749321675318942134925786928674135",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 990,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:26",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 10,
+      "graded": 40,
+      "elapsedMs": 360.93114700000297,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:27",
+      "puzzle": {
+        "id": "g-13fa17bb881cf90b",
+        "givens": "74........85....6.9...35.2.6....2....1..7..8....4....3.7.12...5.3....69........72",
+        "solution": "742681539385294167961735428698312754413579286527468913879126345234857691156943872",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1628,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:27",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 11,
+      "graded": 44,
+      "elapsedMs": 389.12190399999963,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:28",
+      "puzzle": {
+        "id": "g-2f5a8c128997dc7a",
+        "givens": "..5..4....7.2....8...73.95..42....6.7.......4.9....51..89.57...6....9.4....1..6..",
+        "solution": "835964271976215438124738956542391867761582394398476512489657123613829745257143689",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1257,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:28",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 14,
+      "graded": 55,
+      "elapsedMs": 375.54423099999985,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:29",
+      "puzzle": {
+        "id": "g-582e5f6e5d798e02",
+        "givens": "92....85......5623.....6....9.53..7...4...5...7..12.6....7.....7593......48....16",
+        "solution": "926473851417985623835126947692534178184697532573812469261748395759361284348259716",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1174,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:29",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 5,
+      "elapsedMs": 75.8616469999979,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:30",
+      "puzzle": {
+        "id": "g-eae5ed8b63fdbed9",
+        "givens": ".8..95..32.......61...7.9....1.....55..1.3..84.....1....4.2...16.......78..95..6.",
+        "solution": "786295413295314876143876952321789645569143728478562139954627381612438597837951264",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1178,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:30",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 6,
+      "graded": 21,
+      "elapsedMs": 115.30924099999902,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:31",
+      "puzzle": {
+        "id": "g-b7503c1e9c83c657",
+        "givens": "7..5.2.......3.1.5.4.1..8......6..1..23...79..5..2......2..3.4.4.8.7.......2.9..8",
+        "solution": "731582469689734125245196873974368512823451796156927384562813947498675231317249658",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1189,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:31",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 4,
+      "graded": 14,
+      "elapsedMs": 205.7440830000014,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:32",
+      "puzzle": {
+        "id": "g-cb8eb23c368f2c24",
+        "givens": "5....32.........31....1.8.97...4....4.82.19.5....9...48.5.6....19.........35....2",
+        "solution": "581973246946852731237416859759648123468231975312795684825164397194327568673589412",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1130,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:32",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 13,
+      "graded": 49,
+      "elapsedMs": 589.0462339999976,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:33",
+      "puzzle": {
+        "id": "g-f55bb54d1010e642",
+        "givens": "......4.25..1....8..9.4.1...627..3...859.674...1..462...7.8.2..2....1..41.8......",
+        "solution": "716398452524167938839542167462715389385926741971834625657489213293651874148273596",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 73,
+        "effort": 1752,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:33",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 7,
+      "graded": 25,
+      "elapsedMs": 380.2504740000004,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:34",
+      "puzzle": {
+        "id": "g-e44addad19f5f699",
+        "givens": ".....521.71..9..6......6..34.2.....6.7.....3.3.....7.85..2......2..1..59.436.....",
+        "solution": "936845217718392465254176983482731596675928134391564728569287341827413659143659872",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1199,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:34",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 11,
+      "elapsedMs": 82.8392849999982,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:35",
+      "puzzle": {
+        "id": "g-20c6a57b9bc375c4",
+        "givens": ".7...3...4..7....9..6.8...181.5..6..6.3...2.5..9..4.185...4.9..3....8..6...6...8.",
+        "solution": "275193864481726539936485721812539647643817295759264318568341972324978156197652483",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1882,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:35",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 14,
+      "graded": 53,
+      "elapsedMs": 547.8405349999994,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:36",
+      "puzzle": {
+        "id": "g-e224e94c678d1f57",
+        "givens": "..16.8..9....1..6..3.5....89....6..13...8...25..4....72....5.8..7..2....1..3.92..",
+        "solution": "721648359859213764436597128942756831367981542518432697293175486675824913184369275",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 73,
+        "effort": 1224,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:36",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 4,
+      "graded": 13,
+      "elapsedMs": 390.8451160000004,
+      "independentSE": {
+        "score": 73,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:37",
+      "puzzle": {
+        "id": "g-704e1b4d675f642a",
+        "givens": "3...8...29..6...4...51.....6.1.4..2...........9..7.1.5.....53...6...3..44...9...7",
+        "solution": "346987512917652843285134679631549728572318496894276135729465381168723954453891267",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1113,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:37",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 5,
+      "elapsedMs": 122.869243000001,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:38",
+      "puzzle": {
+        "id": "g-3ad090fa3ac2334b",
+        "givens": "4.......8....4..6773.1...5....9...3...5.6.9...7...4....6...3.9115..8....2.......3",
+        "solution": "416597328529348167738126459681952734345761982972834615864273591153489276297615843",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1364,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:38",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 1,
+      "elapsedMs": 118.94344099999944,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:39",
+      "puzzle": {
+        "id": "g-2d90c81c5a181445",
+        "givens": "....1458..9.7........5..7.37.6...1..94.....75..1...3.96.5..8........5.2..2947....",
+        "solution": "372914586598736214164582793786359142943621875251847369615298437437165928829473651",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1318,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:39",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 6,
+      "graded": 24,
+      "elapsedMs": 294.49043399999937,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:40",
+      "puzzle": {
+        "id": "g-f46669fa357f9872",
+        "givens": "69....4...1.7..2.63.26...8.....61....2.....1....48.....8...63.91.3..4.2...4....78",
+        "solution": "697218453418753296352649781749561832826937514531482967285176349173894625964325178",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1201,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:40",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 6,
+      "graded": 21,
+      "elapsedMs": 137.99137500000143,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:41",
+      "puzzle": {
+        "id": "g-aa1f0bac84927ceb",
+        "givens": ".2....6.35..9.....1...63....54.7...687..4..296...3.47....39...4.....1..27.8....6.",
+        "solution": "429758613536914287187263945954872136873146529612539478261397854345681792798425361",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1462,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:41",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 8,
+      "graded": 29,
+      "elapsedMs": 241.49305900000036,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:42",
+      "puzzle": {
+        "id": "g-bac4558ee645f5b1",
+        "givens": ".....7.1.4..2....6..5.3.7...3..26.48.........16.98..3...7.1.9..8....2..4.2.3.....",
+        "solution": "392867415471259386685431792739126548258743169164985237547618923813592674926374851",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 73,
+        "effort": 2027,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:42",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 6,
+      "graded": 23,
+      "elapsedMs": 357.3316080000004,
+      "independentSE": {
+        "score": 73,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:43",
+      "puzzle": {
+        "id": "g-a860fcc3dd50ab3a",
+        "givens": "3...5..18......9....9.7632......94.6.........7.81......7163.8....4......25..9...3",
+        "solution": "327954618685321947149876325512789436493265781768143592971632854834517269256498173",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 73,
+        "effort": 2143,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:43",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 7,
+      "elapsedMs": 418.79584899999827,
+      "independentSE": {
+        "score": 73,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:44",
+      "puzzle": {
+        "id": "g-cef508a91078640f",
+        "givens": "....85.3...56..7.24...1...5......2..98.....43..7......6...2...75.8..46...9.16....",
+        "solution": "276985431815643792439217865354891276982756143167432958641529387528374619793168524",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1629,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:44",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 7,
+      "graded": 25,
+      "elapsedMs": 279.1618599999965,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:45",
+      "puzzle": {
+        "id": "g-1d6e208e014c4d4f",
+        "givens": "9....641.......3.9..7.9...8..41....3.9.....5.5....29..1...8.6..7.2.......682....4",
+        "solution": "985326417416578329237491568624159873893647251571832946159784632742963185368215794",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1371,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:45",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 6,
+      "graded": 21,
+      "elapsedMs": 215.8225519999978,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:46",
+      "puzzle": {
+        "id": "g-f5523f9d179b2eac",
+        "givens": "..25...4.1.....63..7.6.....3....2..1..8...9..2..9....3.....1.8..27.....5.9...43..",
+        "solution": "632518749185479632974623518359862471748135926216947853563791284427386195891254367",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1484,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:46",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 5,
+      "elapsedMs": 111.45462100000077,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:47",
+      "puzzle": {
+        "id": "g-ed99722fa44695ad",
+        "givens": "........7....97.4319...4.8...248.6....52.13....4.798...5.7...3873.95....2........",
+        "solution": "543128967826597143197634582372485691985261374614379825459716238738952416261843759",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1775,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:47",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 25,
+      "graded": 97,
+      "elapsedMs": 1028.8112099999998,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:48",
+      "puzzle": {
+        "id": "g-1adcb30fd2e75f51",
+        "givens": ".37.6......58..3......5..96.4...5.8...3...2...6.9...3.12..8......6..17......3.45.",
+        "solution": "937162845615849372482753196741325689593678214268914537124587963356491728879236451",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 967,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:48",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 11,
+      "elapsedMs": 63.933891999997286,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "rot180",
+      "seed": "v4-validation-1:rot180:5:49",
+      "puzzle": {
+        "id": "g-ccee274ce61543d2",
+        "givens": "..9.1.82...1..5...5..3........6...322.4.8.5.161...2........4..3...2..7...58.7.2..",
+        "solution": "739416825461825397582397614875641932294783561613952478927564183146238759358179246",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1418,
+        "source": "generated",
+        "seed": "v4-validation-1:rot180:5:49",
+        "engineVersion": 4,
+        "symmetry": "rot180"
+      },
+      "reason": "ok",
+      "attempts": 13,
+      "graded": 49,
+      "elapsedMs": 299.7490030000008,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:0",
+      "puzzle": {
+        "id": "g-53f549dda2297483",
+        "givens": ".21..75........28....4.6...5.2.6.1.......8...9.8..5..7.5.....96......87....3...1.",
+        "solution": "421837569763519284895426731572963148146278953938145627254781396319654872687392415",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 865,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:0",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 1,
+      "elapsedMs": 15.712596999997913,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:1",
+      "puzzle": {
+        "id": "g-98ba6c8c8de9e0bb",
+        "givens": "2...4.89......2...6...8..52...73..647.4.9..23......9...5.369.....78.....93.27..85",
+        "solution": "275643891389512746641987352892735164764198523513426978458369217127854639936271485",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 63,
+        "effort": 1114,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:1",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 12,
+      "graded": 49,
+      "elapsedMs": 719.4102950000015,
+      "independentSE": {
+        "score": 63,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:2",
+      "puzzle": {
+        "id": "g-c1513075684cb172",
+        "givens": ".4.7.9.8.....5.1..7.32.........3.97.6....4......6..8..9........5.68...1.32.....9.",
+        "solution": "241769385869453127753218649482531976637984251195627834918345762576892413324176598",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 909,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:2",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 5,
+      "elapsedMs": 30.588807000000088,
+      "independentSE": {
+        "score": 57,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:3",
+      "puzzle": {
+        "id": "g-f1a3b39289e1916b",
+        "givens": "..4..8.....2.7..4.7...2.1...9...278.....6...2....9.......3..95.93......117....2..",
+        "solution": "314958627652173849789624135591432786843761592267895314426317958935286471178549263",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 1657,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:3",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 1,
+      "elapsedMs": 80.15221999999994,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:4",
+      "puzzle": {
+        "id": "g-e00018ca5dfd5856",
+        "givens": "..76.92..891.4.3............1..5...8.39...6....8763...1....4.2...23...84.......6.",
+        "solution": "347689215891245376265137849614952738739418652528763491176894523952376184483521967",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 807,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:4",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 10,
+      "graded": 52,
+      "elapsedMs": 1437.7753939999966,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:5",
+      "puzzle": {
+        "id": "g-b11ee05eab781ec1",
+        "givens": "8....4.9..47..........1.86.....7....9.5..6..74..1....8..165..........3....68...19",
+        "solution": "862534791147968235359712864618475923925386147473129658791653482584291376236847519",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 1249,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:5",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 10,
+      "graded": 50,
+      "elapsedMs": 2679.1440619999994,
+      "independentSE": {
+        "score": 57,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:6",
+      "puzzle": {
+        "id": "g-c55e95148347cc23",
+        "givens": "1.7.8.4...32.7....5............3...2.4.....98..8.6.1..........7.2......99..7.1.3.",
+        "solution": "167389425432675981589412376695138742341257698278964153814593267723846519956721834",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 865,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:6",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 1,
+      "elapsedMs": 13.593798000001698,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:7",
+      "puzzle": {
+        "id": "g-6643083a65a7ba7c",
+        "givens": "..6.1..5......5..4.1..94.....82.3.9.......1..74.9......9....84.....4..76.6....3..",
+        "solution": "436712958972835614815694732158263497629457183743981265397526841281349576564178329",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 64,
+        "effort": 928,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:7",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 5,
+      "elapsedMs": 42.05540500000643,
+      "independentSE": {
+        "score": 64,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:8",
+      "puzzle": {
+        "id": "g-986801a03c4e1126",
+        "givens": "..8...9...97..1..4.....758....7...2....4.9....6.3......81.4..7.7..58..........29.",
+        "solution": "658234917297851364413697582934715826872469153165328749381942675729586431546173298",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 885,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:8",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 5,
+      "graded": 24,
+      "elapsedMs": 486.52175400000124,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:9",
+      "puzzle": {
+        "id": "g-f734cd97d8bdec50",
+        "givens": ".....4..9683........5.1..3..2.7.....5...9...7.6...1.2....4.....7..2..96.23..56...",
+        "solution": "172634589683925174495817236321768495548392617967541823816479352754283961239156748",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 941,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:9",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 5,
+      "elapsedMs": 29.259063999998034,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:10",
+      "puzzle": {
+        "id": "g-388149568e48d0d9",
+        "givens": "....394...2.....1.......8.6..198.....67.51.2.5.27...8...8.9.2.....473...9...2...5",
+        "solution": "185639472623847519479215836341982657867351924592764381718596243256473198934128765",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 938,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:10",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 4,
+      "graded": 16,
+      "elapsedMs": 572.1150970000017,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:11",
+      "puzzle": {
+        "id": "g-947f9608df66b064",
+        "givens": ".9..2..8.6...3.......7.65......9..23..28.5.4..........52...3..9..9...8...1..6.2..",
+        "solution": "497521386651938472283746591875694123932815647146372958524183769369257814718469235",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 993,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:11",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 6,
+      "graded": 24,
+      "elapsedMs": 266.4909590000025,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:12",
+      "puzzle": {
+        "id": "g-be19ea2ac84512b8",
+        "givens": "..4.23.6...............8.47.63...29.9.56.43............5..46..37.8....5..1.7.....",
+        "solution": "574923168681457932392168547863571294925684371147392685259846713738219456416735829",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 54,
+        "effort": 906,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:12",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 12,
+      "graded": 56,
+      "elapsedMs": 1454.6310649999941,
+      "independentSE": {
+        "score": 54,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:13",
+      "puzzle": {
+        "id": "g-63cb7ebfd5521a2c",
+        "givens": "6.1..2..37..9.......8...26....2.159.1.......6..7.58.........7128......5.....67..9",
+        "solution": "641582973725936148938714265386241597154379826297658431463895712879123654512467389",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 63,
+        "effort": 1107,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:13",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 1,
+      "elapsedMs": 58.101909000004525,
+      "independentSE": {
+        "score": 63,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:14",
+      "puzzle": {
+        "id": "g-f651d926e629410d",
+        "givens": "..52..61...9...7...6..7...8......1..8.45.2....9..43.2......12.....9....7..8..54..",
+        "solution": "745289613389156742261374598652897134834512976197643825573461289416928357928735461",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 64,
+        "effort": 1369,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:14",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 8,
+      "graded": 45,
+      "elapsedMs": 2889.958145000004,
+      "independentSE": {
+        "score": 64,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:15",
+      "puzzle": {
+        "id": "g-f00bcafe82edb3bf",
+        "givens": "..85.1...54.........7..8.6..2...9.37..5...61....87..9...49..8.....2..1...5......2",
+        "solution": "368541729542697381197328564826159437975432618413876295234915876789264153651783942",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 1002,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:15",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 9,
+      "graded": 34,
+      "elapsedMs": 265.91492200000357,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:16",
+      "puzzle": {
+        "id": "g-2496401b93374194",
+        "givens": "5......2.2..9....3..1...6...4.16....6....5..7.3..97......74...11....98..75...8...",
+        "solution": "593681724268974513471523698947162385612835947835497162389746251124359876756218439",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 63,
+        "effort": 951,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:16",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 13,
+      "graded": 56,
+      "elapsedMs": 1221.7421299999987,
+      "independentSE": {
+        "score": 63,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:17",
+      "puzzle": {
+        "id": "g-1cd776f3448894aa",
+        "givens": ".....7..4.2..81.....62..1..3....5..6.......27..4........7....685.2176.4......3...",
+        "solution": "851697234423581679796234185318725496965418327274369851137942568582176943649853712",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 990,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:17",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 10,
+      "graded": 50,
+      "elapsedMs": 2182.798069999997,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:18",
+      "puzzle": {
+        "id": "g-fbc2b36a35db8f7f",
+        "givens": ".1...23.95....4..8...8.....861..........4..1.4...8..23.....7.9.2.945..3..5...67..",
+        "solution": "718562349532974168946813257861235974325749816497681523683127495279458631154396782",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 847,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:18",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 17,
+      "graded": 88,
+      "elapsedMs": 2788.1730620000017,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:19",
+      "puzzle": {
+        "id": "g-11ec2b3340203d49",
+        "givens": "9...351...284...3.........9...2..5....961..4......4....7....2..3......814.1.8....",
+        "solution": "946735128128496735537128469684279513759613842213854976875361294392547681461982357",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 975,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:19",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 6,
+      "graded": 25,
+      "elapsedMs": 218.0347799999945,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:20",
+      "puzzle": {
+        "id": "g-67a60a809f2f669c",
+        "givens": ".3..7.58...89..3..9...48....81..6...7.64..8..3.9....6.......4..1......7...5..9..1",
+        "solution": "234671589618952347957348216581296734726413895349785162892167453163524978475839621",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 843,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:20",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 11,
+      "graded": 52,
+      "elapsedMs": 683.0530230000004,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:21",
+      "puzzle": {
+        "id": "g-5aefeb4179543ca0",
+        "givens": "..3..........7...6.....13943....5...82........6....48...9.....3...526.....79...65",
+        "solution": "143659728982473156576281394391845672824167539765392481659718243438526917217934865",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 987,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:21",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 5,
+      "graded": 18,
+      "elapsedMs": 72.03964200000337,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:22",
+      "puzzle": {
+        "id": "g-6a52ad9f9c7716e3",
+        "givens": "2..1.7..5........24.....937...8.92..9.5.7.....6....7..5...4..8.1.....6.....6....3",
+        "solution": "239187465657394812418562937741839256985276341362415798526743189173958624894621573",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 63,
+        "effort": 927,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:22",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 4,
+      "graded": 15,
+      "elapsedMs": 95.05068200000096,
+      "independentSE": {
+        "score": 63,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:23",
+      "puzzle": {
+        "id": "g-1385165ee419a619",
+        "givens": ".8.3....6.92..6..5....4.2..2..9.1..87..........32...6....6.7.4......9.3.....8.1.7",
+        "solution": "485392716392716485176845293254961378768534921913278564531627849847159632629483157",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 899,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:23",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 17,
+      "elapsedMs": 375.3222339999993,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:24",
+      "puzzle": {
+        "id": "g-6ded8a28bfcf472d",
+        "givens": "...8.13..35...4..2.1...7...2.5..3....3......71.....6..7..1...9.....9.....83.2..46",
+        "solution": "629851374357964812418237965295673481836419257174582639762148593541396728983725146",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 840,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:24",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 1,
+      "elapsedMs": 14.028588000001037,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:25",
+      "puzzle": {
+        "id": "g-7e40e4b23460f955",
+        "givens": ".....3..5...8.1..9..5...6..4..1.2..7........4.6...73....82..5.3..1..87..6.93.....",
+        "solution": "194623875276851439385794612453162987817539264962487351748216593531948726629375148",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 64,
+        "effort": 977,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:25",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 5,
+      "graded": 21,
+      "elapsedMs": 259.9201529999991,
+      "independentSE": {
+        "score": 64,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:26",
+      "puzzle": {
+        "id": "g-6a424fd3fd8a467d",
+        "givens": "5...3....6...5..71...819.......8..3.7.5.......3.....4229.56.........8..73.....4.5",
+        "solution": "519736824683452971472819653941285736725643189836971542297564318154398267368127495",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 64,
+        "effort": 873,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:26",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 6,
+      "graded": 21,
+      "elapsedMs": 106.65488599999662,
+      "independentSE": {
+        "score": 64,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:27",
+      "puzzle": {
+        "id": "g-eebfc25c28f958e0",
+        "givens": "6....3..73.....8...79..621..278...96.5.......9.13...........1.22...5...8.......4.",
+        "solution": "618293457342571869579486213427815396853964721961327584795648132234159678186732945",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 64,
+        "effort": 947,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:27",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 10,
+      "graded": 47,
+      "elapsedMs": 2518.8023299999986,
+      "independentSE": {
+        "score": 64,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:28",
+      "puzzle": {
+        "id": "g-e940f57625334842",
+        "givens": "5......6..72.6...9.3.71......7.9..........594...28...6.1964..3......9...8..3.....",
+        "solution": "581934762472568319936712458157496283628173594394285176219647835743859621865321947",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 1205,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:28",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 6,
+      "elapsedMs": 787.2963319999981,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:29",
+      "puzzle": {
+        "id": "g-1dcfc8ed5210c80f",
+        "givens": "....854....2..3.7..5.27....4.3.....2....2..97.1...........16.8..91...26.6..8....5",
+        "solution": "736185429982463571154279638473691852568324197219758346325916784891547263647832915",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 1019,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:29",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 3,
+      "elapsedMs": 64.11847100000159,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:30",
+      "puzzle": {
+        "id": "g-001fc02141e03d91",
+        "givens": "8..67.5..7...326...........1.4.....8...8....6..2....47....14.3..5..8......35....4",
+        "solution": "841679523795432681326158479164725398937841256582963147678214935459386712213597864",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 954,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:30",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 6,
+      "graded": 21,
+      "elapsedMs": 249.2060519999941,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:31",
+      "puzzle": {
+        "id": "g-33b6b9720525c1bc",
+        "givens": ".23.........6..7.......1.......4...78..76...945...9....9..1...2.4.2.351....4..8..",
+        "solution": "123957684589624731674381925961842357832765149457139268396518472748293516215476893",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 64,
+        "effort": 932,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:31",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 10,
+      "graded": 44,
+      "elapsedMs": 2044.0344839999962,
+      "independentSE": {
+        "score": 64,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:32",
+      "puzzle": {
+        "id": "g-ffe7ac81b4720e7b",
+        "givens": "...538..93...9..........635.3......4.8.7.4..6..4.8..7.8.935.1..5.3.21.....6...5..",
+        "solution": "461538729325697418798142635137265894982714356654983271879356142543821967216479583",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 918,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:32",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 14,
+      "graded": 72,
+      "elapsedMs": 3195.260174999996,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:33",
+      "puzzle": {
+        "id": "g-78f6cc9df31f012e",
+        "givens": "7......6..52...19...4.7.8......8..53.8...92..1.....4...9.6.....5.1.......4.2..78.",
+        "solution": "718952364352468197964371825276184953485739216139526478897613542521847639643295781",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 63,
+        "effort": 908,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:33",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 9,
+      "elapsedMs": 65.26497600000584,
+      "independentSE": {
+        "score": 63,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:34",
+      "puzzle": {
+        "id": "g-7b4eefa68227d077",
+        "givens": "..3..49..89...6....2.3..8.7....6..929....53..7...........5..1...4.....256....3...",
+        "solution": "573824961891756243426391857138467592962185374754932618287549136349618725615273489",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 1120,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:34",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 4,
+      "graded": 23,
+      "elapsedMs": 743.1347519999981,
+      "independentSE": {
+        "score": 57,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:35",
+      "puzzle": {
+        "id": "g-483c5576326de93e",
+        "givens": ".536.......7..52.........8.5...3...2...1..89..91...6.....9.63.7.4.3..1.....51...8",
+        "solution": "253681974687495231419273586564839712372164895891752643128946357745328169936517428",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 64,
+        "effort": 1935,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:35",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 1,
+      "elapsedMs": 197.0207059999957,
+      "independentSE": {
+        "score": 64,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:36",
+      "puzzle": {
+        "id": "g-15b983e452541e9b",
+        "givens": "..5..1.....956...36.87.2..4..3.....7.....4.3...725..6.....1.....16....58........9",
+        "solution": "275341986149568723638792514523186497861974235497253861354819672916427358782635149",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 758,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:36",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 15,
+      "graded": 63,
+      "elapsedMs": 1933.1236540000027,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:37",
+      "puzzle": {
+        "id": "g-a7de7ba688a1bf1e",
+        "givens": "8..7..1....6..........5..36...81.....7.....4.....4629.....3.4..5.4...3.212....9..",
+        "solution": "859763124736421589241958736492817653675392841318546297967235418584179362123684975",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 730,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:37",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 12,
+      "graded": 54,
+      "elapsedMs": 1279.715234999996,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:38",
+      "puzzle": {
+        "id": "g-6246af81c3b25501",
+        "givens": "....4......6.1..5.79......8..8.71.....4..238..3....6..6..1....2.4.....69....891..",
+        "solution": "123845796486917253795236418268371945914562387537498621679154832841723569352689174",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 63,
+        "effort": 1057,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:38",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 6,
+      "graded": 33,
+      "elapsedMs": 1217.589267000003,
+      "independentSE": {
+        "score": 63,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:39",
+      "puzzle": {
+        "id": "g-cafabc1751357d51",
+        "givens": ".9.....87..56.8...............8....5....7..4..37.4..9..1.3..5..3..4...7985...16..",
+        "solution": "693154287275698413481237956942813765568972341137546892714369528326485179859721634",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 64,
+        "effort": 855,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:39",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 9,
+      "elapsedMs": 67.501145000002,
+      "independentSE": {
+        "score": 64,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:40",
+      "puzzle": {
+        "id": "g-2cb09ea41c073494",
+        "givens": "........77...41.56.15.8.3..2.7..9...........93.4.12...5..2.4.9........1.9.....6.4",
+        "solution": "439526187728341956615987342257869431186435279394712568561274893842693715973158624",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 64,
+        "effort": 986,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:40",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 6,
+      "elapsedMs": 207.90237000000343,
+      "independentSE": {
+        "score": 64,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:41",
+      "puzzle": {
+        "id": "g-0032cd31b2922748",
+        "givens": ".9.....122....5.46.5..7..3...89...6.3.2..8....65..7....39.6....6...32..7.........",
+        "solution": "897346512213895746456271839178953264342618975965427381539764128681532497724189653",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 785,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:41",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 9,
+      "elapsedMs": 41.12483400000201,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:42",
+      "puzzle": {
+        "id": "g-3b1b0a86fb0ab310",
+        "givens": "9...7...6...23.9..........4.....358.4.2.86....8...7.....8....7..9........61....5.",
+        "solution": "913475826647238915825619734176943582432586197589127643258361479794852361361794258",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 63,
+        "effort": 1288,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:42",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 3,
+      "elapsedMs": 84.9698800000042,
+      "independentSE": {
+        "score": 63,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:43",
+      "puzzle": {
+        "id": "g-db2704aee2594c77",
+        "givens": "3..4..2.1.94....3..2........1..6.....3....5.46.285......8.3..7....2......5.9..81.",
+        "solution": "386497251194582637527613489415369728839721564672854193248135976961278345753946812",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 1044,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:43",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 6,
+      "graded": 28,
+      "elapsedMs": 1554.364407999994,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:44",
+      "puzzle": {
+        "id": "g-23419262346525f2",
+        "givens": ".......53.52....1.3..5....2...6..4.881.43.......8..........9.7.2.....16.4.63.1...",
+        "solution": "948126753752943816361578942537612498819435627624897531185269374293784165476351289",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 781,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:44",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 9,
+      "graded": 44,
+      "elapsedMs": 2336.6020379999973,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:45",
+      "puzzle": {
+        "id": "g-e82b05358f6d01b2",
+        "givens": "6.1.....98..2.1...2...65..8..2...7.5....4..9.18....2.......6.7....1......54...9..",
+        "solution": "671483529845291637293765148432619785567842391189537264318956472926174853754328916",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 57,
+        "effort": 1332,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:45",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 7,
+      "graded": 30,
+      "elapsedMs": 268.8409759999922,
+      "independentSE": {
+        "score": 57,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:46",
+      "puzzle": {
+        "id": "g-8f468de386d70cb3",
+        "givens": "..294...684...1........73...3.7.8....9...2.4..2.....7.51..7.86...94........1....7",
+        "solution": "372945186846321795951867324435798612197632548628514973514273869789456231263189457",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 56,
+        "effort": 979,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:46",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 3,
+      "elapsedMs": 127.62334900000133,
+      "independentSE": {
+        "score": 56,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:47",
+      "puzzle": {
+        "id": "g-97bb7b67dc38b07f",
+        "givens": "..5.6.9.........5.7....5...8...76..4..6.........9.1.76..359........2.8..4..1....2",
+        "solution": "125763948684219753739845261891376524376452189542981376263598417917624835458137692",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 57,
+        "effort": 1239,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:47",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 13,
+      "elapsedMs": 421.0249440000043,
+      "independentSE": {
+        "score": 57,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:48",
+      "puzzle": {
+        "id": "g-43fa20928fcc6288",
+        "givens": ".7.....81...76....9......54.97..18..8.6.2.........5....1...4.....95...3.....8.1..",
+        "solution": "273459681541768392968132754397641825856923417124875963612394578489517236735286149",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 55,
+        "effort": 1179,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:48",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 8,
+      "elapsedMs": 59.263437999994494,
+      "independentSE": {
+        "score": 55,
+        "level": 4
+      }
+    },
+    {
+      "level": 4,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:4:49",
+      "puzzle": {
+        "id": "g-3b4dab6722c975e4",
+        "givens": "487..61....3.4...5....9.....9.2..3........429.....7........16.4.4.......5...6..7.",
+        "solution": "487536192913742865265198743196254387758613429324987516879321654642875931531469278",
+        "stars": 4,
+        "difficulty": 4,
+        "maxScore": 57,
+        "effort": 1114,
+        "source": "generated",
+        "seed": "v4-validation-1:none:4:49",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 4,
+      "graded": 18,
+      "elapsedMs": 392.577317999996,
+      "independentSE": {
+        "score": 57,
+        "level": 4
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:0",
+      "puzzle": {
+        "id": "g-797c54e57f05fe45",
+        "givens": ".1.74...9.3.9..2..76...3.....7..8.1....1.............4.964..532.24.1........6....",
+        "solution": "512746389438951267769823451247598613683174925951632874196487532824315796375269148",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1101,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:0",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 9,
+      "graded": 33,
+      "elapsedMs": 384.8168529999966,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:1",
+      "puzzle": {
+        "id": "g-b8bb8971ae224f7c",
+        "givens": "4.8...2......9...37...5..6.3.........29..6..4..4....792....3....3..61..5...5..1..",
+        "solution": "498637251562198743713452968375984612129376584684215379251743896937861425846529137",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1317,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:1",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 16,
+      "graded": 64,
+      "elapsedMs": 752.506423999992,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:2",
+      "puzzle": {
+        "id": "g-419a94c981a49c2e",
+        "givens": "..3.65..9...3.7...6..1....4.7..2.96..8.7....1.2..59..7......8.6......14...4.....5",
+        "solution": "813465729542397618697182534475821963986743251321659487239514876758936142164278395",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1950,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:2",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 10,
+      "graded": 37,
+      "elapsedMs": 465.53412700000627,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:3",
+      "puzzle": {
+        "id": "g-39da5f21369845cb",
+        "givens": "..5..63..3...8.75.....2....62....8..5..2.3..7.1..7..6.75....2.98.......5...4.....",
+        "solution": "985746321342981756176325984627514893598263417413879562751638249834192675269457138",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1134,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:3",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 5,
+      "elapsedMs": 257.2408790000045,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:4",
+      "puzzle": {
+        "id": "g-cbc14417ed9ae920",
+        "givens": "9....7..3.1.3..4.78..2..........57.........86....9.5....8..6...1...5....2.7....34",
+        "solution": "924567813615389427873241965481635792592174386736892541348726159169453278257918634",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1252,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:4",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 4,
+      "graded": 14,
+      "elapsedMs": 242.4784789999976,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:5",
+      "puzzle": {
+        "id": "g-26d5b56527dbe0a7",
+        "givens": "..8......5.78....3...6.4..78..4.........15...935....6.4.256.9..........5....9..7.",
+        "solution": "248371596567829143193654827821436759674915382935782461412567938789243615356198274",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1455,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:5",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 7,
+      "graded": 25,
+      "elapsedMs": 411.2100439999922,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:6",
+      "puzzle": {
+        "id": "g-b737f8e96a2d0617",
+        "givens": "3.85.6..7.5.....43..2.4.....76..8.....5.....21....795..1...3.7.8............8...4",
+        "solution": "348516297951872643762349518276958431495631782183427956514263879827194365639785124",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1143,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:6",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 10,
+      "elapsedMs": 149.02141299999494,
+      "independentSE": {
+        "score": 67,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:7",
+      "puzzle": {
+        "id": "g-d5f20e8fb1ce927e",
+        "givens": ".2....3....1.....29.....41..3..6........7..8657...4..36.7..5.....51.7.....2...59.",
+        "solution": "728416359451389672963752418839261745214573986576894123687945231395127864142638597",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1926,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:7",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 4,
+      "graded": 13,
+      "elapsedMs": 460.9558810000017,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:8",
+      "puzzle": {
+        "id": "g-7ddb17695c97ab0b",
+        "givens": "..35.......56...8..4...7..1..7...63...........362...1.....6..28.9..5......83..179",
+        "solution": "783514296125693784649827351917485632852136947436279815374961528291758463568342179",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1615,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:8",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 12,
+      "graded": 45,
+      "elapsedMs": 427.121312999996,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:9",
+      "puzzle": {
+        "id": "g-50fa1785717a4dab",
+        "givens": ".2.....5..4.89.1...51...8.9....3857.3...6.2....47..........27.5.1.4...3..9.......",
+        "solution": "928641357743895126651327849169238574375164298284759613436912785517486932892573461",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1048,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:9",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 1,
+      "elapsedMs": 56.13149599998724,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:10",
+      "puzzle": {
+        "id": "g-e5d08366ee2a3c5e",
+        "givens": "6..2.......1..3....7.94.5........18.....31.......62.93.1.69.....5....3....8...64.",
+        "solution": "645218937921753864873946512532479186469831725187562493314697258256184379798325641",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1710,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:10",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 4,
+      "graded": 13,
+      "elapsedMs": 227.0971700000082,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:11",
+      "puzzle": {
+        "id": "g-79d99d74b1521be1",
+        "givens": "...8.....65.7...8.4...5..97....2.....43.....5....95..82....145.8.......1.1...3...",
+        "solution": "371849562659732184428156397985427613743618925162395748237981456896574231514263879",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 73,
+        "effort": 1740,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:11",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 5,
+      "graded": 17,
+      "elapsedMs": 272.5912820000085,
+      "independentSE": {
+        "score": 73,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:12",
+      "puzzle": {
+        "id": "g-aa73db969a539b4d",
+        "givens": ".7.8...3.9...3.4....3.54..7..5.........2...1.7..4..8.52..3....6.....1.2..69....71",
+        "solution": "574826139986137452123954687615783294498265713732419865251378946347691528869542371",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1888,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:12",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 15,
+      "graded": 57,
+      "elapsedMs": 598.3803990000015,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:13",
+      "puzzle": {
+        "id": "g-1f296cec2aa305b5",
+        "givens": "79..1..2..3..28......6...5...9.6.28.81...4.....3...94.....76...46.5.......2......",
+        "solution": "796415328135928674284637159549763281817294536623851947958376412461582793372149865",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 73,
+        "effort": 2429,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:13",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 8,
+      "graded": 29,
+      "elapsedMs": 828.8648879999964,
+      "independentSE": {
+        "score": 73,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:14",
+      "puzzle": {
+        "id": "g-b948827e25e204cc",
+        "givens": "..4...91.....6......72..5...1...36...6.78..4.....24...5.....7...8.......37.85...6",
+        "solution": "654378912129465873837219564418593627265781349793624158542936781986147235371852496",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 73,
+        "effort": 1512,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:14",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 8,
+      "graded": 30,
+      "elapsedMs": 418.0033929999918,
+      "independentSE": {
+        "score": 73,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:15",
+      "puzzle": {
+        "id": "g-80db678264141ae9",
+        "givens": "..6....9.5..9....1...74...684.5.....1...8..3..7...4...2...1...86.....4......3.2..",
+        "solution": "426153897587926341391748526843591672165287934972364185234619758659872413718435269",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1597,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:15",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 10,
+      "elapsedMs": 212.0567549999978,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:16",
+      "puzzle": {
+        "id": "g-8fa0de3a84ec97e8",
+        "givens": "..25..98.4..8....1..6........91..7.375.....9..2..3.....4.69..........8...9...8.5.",
+        "solution": "312564987475829631986713245869145723753286194124937568548691372637452819291378456",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1105,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:16",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 2,
+      "elapsedMs": 44.24140100000659,
+      "independentSE": {
+        "score": 68,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:17",
+      "puzzle": {
+        "id": "g-c8c35d9dfe259b5f",
+        "givens": ".7.........691...59.84........8.52.1.......6..6....78...4....3..2.3......1..29..4",
+        "solution": "173256498246918375958437126739865241481792563562143789894571632625384917317629854",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1808,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:17",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 7,
+      "graded": 28,
+      "elapsedMs": 406.36789999999746,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:18",
+      "puzzle": {
+        "id": "g-a69f3ef25b92d96a",
+        "givens": "9...4...8....1...2.2.9....5.534..2..78..59..4.....7...4.26......9....8...16......",
+        "solution": "965742318374815962128936475653481297781259634249367581432678159597123846816594723",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1049,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:18",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 7,
+      "graded": 28,
+      "elapsedMs": 385.2560169999924,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:19",
+      "puzzle": {
+        "id": "g-d4a3832fd2dddd14",
+        "givens": "....683.....4.....1.......9.2.1..6.73.7.52...8....4....5..2.8....4.....5..1..9.7.",
+        "solution": "472968351598431726163275489925183647347652198816794532759326814234817965681549273",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1273,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:19",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 21,
+      "graded": 81,
+      "elapsedMs": 595.9122389999975,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:20",
+      "puzzle": {
+        "id": "g-f93b49bd42cf0aca",
+        "givens": "6...2.14....7...2...4....5........7.4..3.5...1....6..3.8.5..79......3...9.......4",
+        "solution": "635829147819754326274631958563218479498375612127496583386542791741983265952167834",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 73,
+        "effort": 1531,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:20",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 15,
+      "graded": 57,
+      "elapsedMs": 710.1576849999983,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:21",
+      "puzzle": {
+        "id": "g-8b9efeb825bcc0f3",
+        "givens": ".....4...19..5..87......16.....4..9......8....72..3....5.3..6...196....28.....91.",
+        "solution": "768134529193256487524879163381542796945768231672913854257391648419685372836427915",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1125,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:21",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 5,
+      "elapsedMs": 75.93164599999727,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:22",
+      "puzzle": {
+        "id": "g-2e690527ca263675",
+        "givens": "3....8....7..5..19.6......21.89..2..4...21.8...........5...7...9.1..5..3....1..5.",
+        "solution": "312798564874652319569143872138976245495321687627584931256437198941865723783219456",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1851,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:22",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 2,
+      "elapsedMs": 220.16937800000596,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:23",
+      "puzzle": {
+        "id": "g-f30bb26819e00ca0",
+        "givens": "...95..1.....4....9.......33....685..6..8.2.....3.5..649.......61.2...4..7.41.6..",
+        "solution": "736952418251843967984671523327196854165784239849325176492567381618239745573418692",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1947,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:23",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 1,
+      "elapsedMs": 213.27516200000537,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:24",
+      "puzzle": {
+        "id": "g-c7324e1cdc563869",
+        "givens": "..834...2..3...9..6...91....9.8......5.....34..4...1...652..4.12...1.7..........6",
+        "solution": "918347562543682917627591348192834675756129834834765129365278491289416753471953286",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1190,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:24",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 1,
+      "elapsedMs": 73.00982599999406,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:25",
+      "puzzle": {
+        "id": "g-071260b07b7645da",
+        "givens": "..7.2..4.....493....5...6..5...1...9.1.......9.3..7.1...2.54....6..7..5.4..6..8..",
+        "solution": "397526148628149375145783692576418239214395786983267514732854961861972453459631827",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1296,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:25",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 3,
+      "elapsedMs": 72.05951000000641,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:26",
+      "puzzle": {
+        "id": "g-f54beac825d483f6",
+        "givens": "..29...1...5..3...8..........7......5...712..6..3...8......4.6332...8.7.7....5..4",
+        "solution": "432956718175283649896417352287569431543871296619342587951724863324698175768135924",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1191,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:26",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 5,
+      "graded": 20,
+      "elapsedMs": 147.36297899999772,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:27",
+      "puzzle": {
+        "id": "g-10f66a015d543b3a",
+        "givens": ".1...2.3.5.9..1..8.6..........3.8......71.69.............9.....29..5.34.3...7...1",
+        "solution": "714892536539641728862537419925368174483715692671429853147983265298156347356274981",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1197,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:27",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 10,
+      "elapsedMs": 118.71826199999487,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:28",
+      "puzzle": {
+        "id": "g-2897b359dd3002df",
+        "givens": ".7..8.4.9..6...1...4..5..7..5.7...826....8..3.3.9.....2..5.....3..6....7..4...3..",
+        "solution": "173286459526479138948351276451763982697128543832945761289537614315694827764812395",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 2313,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:28",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 1,
+      "elapsedMs": 410.3113880000019,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:29",
+      "puzzle": {
+        "id": "g-6466049d0acc7f09",
+        "givens": "6.7..12......7.8....5..6.3..2.1....3......59...1...7...742..95......53...5.98....",
+        "solution": "687531249213479865945826137729154683438762591561398724874213956192645378356987412",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 73,
+        "effort": 1205,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:29",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 1,
+      "elapsedMs": 94.90454299999692,
+      "independentSE": {
+        "score": 73,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:30",
+      "puzzle": {
+        "id": "g-b1af42c8ad03ccff",
+        "givens": "....6.....819.3..2...1.89...3.48.7......19..6...5...3..13.4.8....6....7..9.6.....",
+        "solution": "952764183781953642364128957635482791478319526129576438513247869246891375897635214",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1474,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:30",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 6,
+      "elapsedMs": 114.50431400000525,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:31",
+      "puzzle": {
+        "id": "g-02a7f69d92c1a2f6",
+        "givens": "5......2.8..6..73..1.....9.7..5....8..2..19...8..9.2..13...9.8...8..3..4....4....",
+        "solution": "563987421829614735417325896791532648642871953385496217134769582978253164256148379",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 2068,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:31",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 6,
+      "graded": 21,
+      "elapsedMs": 360.62715200000093,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:32",
+      "puzzle": {
+        "id": "g-3362b93e6d249ece",
+        "givens": "8...1...5..64..1......2..83..8..73...93.42...7..3....6......7.4.5.....6..24......",
+        "solution": "849713625236485179175926483468157392593642817712398546381269754957834261624571938",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 2295,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:32",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 17,
+      "graded": 65,
+      "elapsedMs": 816.3422529999953,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:33",
+      "puzzle": {
+        "id": "g-04d0981fd9e767e1",
+        "givens": "4.......3..5.4..8....3.7......81....6...34.5...1.......6.....4.39.4.62..8...52...",
+        "solution": "429568173735941682186327594943815726678234951251679438562193847397486215814752369",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1658,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:33",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 7,
+      "graded": 27,
+      "elapsedMs": 439.36573400000634,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:34",
+      "puzzle": {
+        "id": "g-51fa52201b480c1c",
+        "givens": "534..6.7.1..4...8..2...93.....728.3..7...4..5...6.....2......4.7..2.3....16......",
+        "solution": "534816972197432586628579314965728431871394625342651897283165749759243168416987253",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1023,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:34",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 6,
+      "graded": 21,
+      "elapsedMs": 198.86534000000393,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:35",
+      "puzzle": {
+        "id": "g-7dcde387afcf3086",
+        "givens": ".9...7...564..2...........4.7..5....8.9......25...678.....6..473..1..6.....3...51",
+        "solution": "193547826564812973782693514476958132839721465251436789918265347325174698647389251",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1662,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:35",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 4,
+      "elapsedMs": 640.0635120000079,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:36",
+      "puzzle": {
+        "id": "g-f2e73313a73908d4",
+        "givens": "41..5......9..2..4.....38....6.2...32..58......5....7...89....1....3..6.....7524.",
+        "solution": "413658927859712634672493815946127583237584196185369472728946351594231768361875249",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1549,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:36",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 4,
+      "graded": 13,
+      "elapsedMs": 266.03512899999623,
+      "independentSE": {
+        "score": 67,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:37",
+      "puzzle": {
+        "id": "g-50ee16193e058fee",
+        "givens": "762........5...1.....3..9.589..3...76...128.......9.3.3.45..7.........1.2....8...",
+        "solution": "762951348935824176148367925891435267653712894427689531314596782586273419279148653",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 73,
+        "effort": 1792,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:37",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 8,
+      "graded": 29,
+      "elapsedMs": 479.8021449999942,
+      "independentSE": {
+        "score": 73,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:38",
+      "puzzle": {
+        "id": "g-471ffa722fc2dc4a",
+        "givens": "1.......8....7...4.8.69..2.9...2..8...6...3.......4.5.8.7.....22...4.9.....5...1.",
+        "solution": "192453678635278194784691523941325786526789341378164259857916432213847965469532817",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1521,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:38",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 5,
+      "graded": 17,
+      "elapsedMs": 510.1948410000041,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:39",
+      "puzzle": {
+        "id": "g-a092247e5f6db177",
+        "givens": ".2...5..74..9....2.......36..1493.6..3...87.....1........3......48.6.9....9...12.",
+        "solution": "823615497465937812197842536571493268936528741284176359712359684348261975659784123",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 73,
+        "effort": 1377,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:39",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 14,
+      "graded": 53,
+      "elapsedMs": 787.3377640000108,
+      "independentSE": {
+        "score": 73,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:40",
+      "puzzle": {
+        "id": "g-37d8b7686634e1fd",
+        "givens": "...4....38......9.9..158.....3.254........6...46.1.......8..3....1..62..2.......6",
+        "solution": "625497183817263594934158762783625419192784635546319827469872351351946278278531946",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 73,
+        "effort": 1377,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:40",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 1,
+      "elapsedMs": 122.68010399999912,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:41",
+      "puzzle": {
+        "id": "g-106122f77439cf74",
+        "givens": "..2..5..43........5.....1.3..78..9.......9.....14..8......1..5..3.....7..1.743.82",
+        "solution": "162385794349176528578294163257831946483569217691427835724618359836952471915743682",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1224,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:41",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 6,
+      "graded": 21,
+      "elapsedMs": 575.5530010000075,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:42",
+      "puzzle": {
+        "id": "g-39b28c2ed95ed6f1",
+        "givens": "......71...6..........428.3.8.3...9..5.4.9.8..4....1.579312.....2..7....8........",
+        "solution": "238965714476831529915742863182357496657419382349286175793124658524678931861593247",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1289,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:42",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 8,
+      "graded": 29,
+      "elapsedMs": 467.95957599999383,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:43",
+      "puzzle": {
+        "id": "g-a3cfd7c13d95e867",
+        "givens": ".2.7.4....73....2........86.67...1....9.2........4..65..84.......6.3..9.1....5..7",
+        "solution": "825764319673918524941352786567893142419526873382147965238479651756231498194685237",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1315,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:43",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 4,
+      "graded": 13,
+      "elapsedMs": 165.44795300000987,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:44",
+      "puzzle": {
+        "id": "g-a7ca1880662b89b7",
+        "givens": "6.98.....2.1.6.....47........2....3..7..2...1...3.5.4.9..4....5.....68...5..316..",
+        "solution": "639847152281563479547219368492178536375624981816395247963482715124756893758931624",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1187,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:44",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 3,
+      "elapsedMs": 80.34023399998841,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:45",
+      "puzzle": {
+        "id": "g-057859ee1c8d3092",
+        "givens": "...5..7.6.8..432.1......3..49.6........2...1...87....41......685.6.1........6....",
+        "solution": "913582746687943251254176389491638527765294813328751694179325468546817932832469175",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1238,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:45",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 3,
+      "graded": 12,
+      "elapsedMs": 128.23303499999747,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:46",
+      "puzzle": {
+        "id": "g-238e34e4a4723f53",
+        "givens": "......2...4..6.9..85.4....7..3...6..2....1..9....7..1....8.3..2...6.95..59.......",
+        "solution": "639187254742365981851492367173948625264531879985276413416853792327619548598724136",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1220,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:46",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 2,
+      "graded": 8,
+      "elapsedMs": 109.30212200000824,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:47",
+      "puzzle": {
+        "id": "g-b6d4bf49be8b5460",
+        "givens": ".6..58...3.87..........1.7.9......1..26...4.8.4....5...9....74.....3..622.......3",
+        "solution": "762458391318796254459321876935284617126579438847163529693812745584937162271645983",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1209,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:47",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 7,
+      "graded": 25,
+      "elapsedMs": 229.75040000000445,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:48",
+      "puzzle": {
+        "id": "g-9ffdbaff030021b0",
+        "givens": ".74.8.3.....9...71......6...9.4.....3..2......16.73....61...7.58...5....5..1.9..2",
+        "solution": "274681359638945271159327684792418563385296417416573928961832745823754196547169832",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 72,
+        "effort": 1285,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:48",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 1,
+      "graded": 2,
+      "elapsedMs": 318.3906890000071,
+      "independentSE": {
+        "score": 72,
+        "level": 5
+      }
+    },
+    {
+      "level": 5,
+      "symmetry": "none",
+      "seed": "v4-validation-1:none:5:49",
+      "puzzle": {
+        "id": "g-edd7e12c1b04a29f",
+        "givens": "4......3.5.9..64...27............9.4.8..2..1.2..5.........6....1..9....23.2.1..79",
+        "solution": "461895237539276481827134596615387924784629315293541768948762153176953842352418679",
+        "stars": 5,
+        "difficulty": 5,
+        "maxScore": 71,
+        "effort": 1098,
+        "source": "generated",
+        "seed": "v4-validation-1:none:5:49",
+        "engineVersion": 4,
+        "symmetry": "none"
+      },
+      "reason": "ok",
+      "attempts": 4,
+      "graded": 13,
+      "elapsedMs": 303.2871440000017,
+      "independentSE": {
+        "score": 71,
+        "level": 5
+      }
+    }
+  ],
+  "summary": [
+    {
+      "level": 4,
+      "runs": 100,
+      "generated": 100,
+      "independentMatches": 100,
+      "p50Ms": 197.0207059999957,
+      "p95Ms": 2336.6020379999973,
+      "maxMs": 3195.260174999996
+    },
+    {
+      "level": 5,
+      "runs": 100,
+      "generated": 100,
+      "independentMatches": 99,
+      "p50Ms": 249.23594400000002,
+      "p95Ms": 787.3377640000108,
+      "maxMs": 1239.7139870000028
+    }
+  ]
+}
