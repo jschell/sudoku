@@ -22,7 +22,7 @@ export function createGameState(puzzle, now = Date.now()) {
   });
   return {
     schemaVersion: SCHEMA_VERSION, puzzle, cells, history: [], redo: [],
-    status: 'playing', startedAt: now, firstMoveMade: false,
+    status: 'playing', startedAt: now, firstMoveMade: false, solutionSeen: false,
   };
 }
 
@@ -43,6 +43,17 @@ export class Game {
   get playing() { return this.state.status === 'playing'; }
 
   setNotesMode(on) { this.notesMode = Boolean(on); }
+
+  /** The player looked at the solution: the game no longer counts as completed in Statistics. */
+  markSolutionSeen() { this.state.solutionSeen = true; }
+
+  /** Cells whose value differs from the solution (player digits only). */
+  wrongCells() {
+    const sol = this.state.puzzle.solution;
+    const out = new Set();
+    this.state.cells.forEach((c, i) => { if (!c.given && c.value && String(c.value) !== sol[i]) out.add(i); });
+    return out;
+  }
 
   /** Digits placed in the peers of a cell, as a bitmask. */
   peerMask(cell) {

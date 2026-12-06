@@ -16,7 +16,8 @@ function formatLocal(d) {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 
-function grid(geo, values, cls) {
+/** A grid as a table: values[i] is { text, cls } or null. Used by the print sheet and the Solution dialog. */
+export function grid(geo, values, cls) {
   const t = document.createElement('table');
   t.className = `print-grid ${cls}`;
   for (let r = 0; r < geo.size; r++) {

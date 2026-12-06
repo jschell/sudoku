@@ -40,6 +40,7 @@
     <header class="bar">
       <button id="to-home" class="tool" aria-label="New game">☰ New</button>
       <button id="print" class="tool">Print</button>
+      <button id="solution" class="tool">Solution</button>
       <span id="level-label" class="level-label"></span>
     </header>
     <div class="play-area">
@@ -97,8 +98,17 @@
   <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-title">
     <form method="dialog">
       <h2 id="confirm-title"></h2>
-      <p>Your current game will be abandoned.</p>
-      <div class="row"><button value="cancel" class="tool">Cancel</button><button value="ok" class="tool primary">Start</button></div>
+      <p id="confirm-text">Your current game will be abandoned.</p>
+      <div class="row"><button value="cancel" class="tool">Cancel</button><button id="confirm-ok" value="ok" class="tool primary">Start</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="solution-dialog" class="dialog" aria-labelledby="solution-title">
+    <form method="dialog">
+      <h2 id="solution-title">Solution</h2>
+      <div id="solution-grid"></div>
+      <p id="solution-note" class="fine"></p>
+      <div class="row"><button value="close" class="tool primary">Close</button></div>
     </form>
   </dialog>
 

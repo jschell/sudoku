@@ -7,11 +7,11 @@ import { Board } from './board.js';
 import { PuzzleSource, BufferFiller, loadPack, GEN_LEVELS, SHAPE_ID, solutionOf } from './puzzles.js';
 import { WorkerClient } from './worker-client.js';
 import { gradeImport } from './gen-protocol.js';
-import { checkPuzzleString, invalidMessage, buildLink, linkFromHash, codeFromHash, unwrapLink } from './link.js';
+import { checkPuzzleString, invalidMessage, buildLink, linkFromHash, codeFromHash, unwrapLink, gameHash, entriesFromHash } from './link.js';
 import { decodeCode, formatCode, looksLikeCode, codeFor } from './code.js';
 import { applyTransform, transformId, identityTransform } from './engine/transforms.js';
 import { dailyPuzzle, localDate } from './daily.js';
-import { buildPrintSheet } from './print.js';
+import { buildPrintSheet, grid as gridTable } from './print.js';
 import { TabLock } from './lock.js';
 import { puzzleId, generate } from './engine/generator.js';
 import { makeGeometry } from './engine/shapes.js';
@@ -27,6 +27,18 @@ const screens = ['locked', 'home', 'play', 'stats', 'settings'];
 function show(name) {
   for (const s of screens) $(s).hidden = s !== name;
   document.documentElement.dataset.screen = name;
+  syncUrl();
+}
+
+/**
+ * The address names the game on screen (#p=…&e=…), so "Open in browser", sharing or a reload
+ * gives the same puzzle and digits; other screens have no fragment. replaceState: no history entries.
+ */
+function syncUrl() {
+  if (!started || $('locked').hidden === false) return;
+  // A finished game has no fragment: reopening it would only restart the puzzle.
+  const want = $('play').hidden || !game || game.state.status !== 'playing' ? '' : gameHash(game.state);
+  if (location.hash !== want) history.replaceState(null, '', location.pathname + location.search + want);
 }
 
 let store, settings, source, filler, client, game = null, board = null, pack = null, salt = null;
@@ -93,8 +105,13 @@ async function startNew(stars) {
   startPuzzle(puzzle);
 }
 
-function startPuzzle(puzzle) {
-  openGame(createGameState(puzzle));
+/** entries: optional digits from a link's e= part; givens are never overwritten. */
+function startPuzzle(puzzle, entries = null) {
+  const state = createGameState(puzzle);
+  if (entries && entries.length === state.cells.length) {
+    state.cells.forEach((c, i) => { if (!c.given && entries[i] >= '1' && entries[i] <= '9') c.value = Number(entries[i]); });
+  }
+  openGame(state);
   store.scheduleSave(game.state);
   filler?.start();
 }
@@ -199,29 +216,37 @@ async function puzzleFromCode(text) {
 }
 
 /** Start a puzzle from typed or linked text: digits, a puzzle code, or a whole link. */
-async function validateAndStart(text, sourceKind, prompt) {
+async function validateAndStart(text, sourceKind, prompt, entries = null) {
   const value = unwrapLink(text);
   const r = looksLikeCode(value) ? await puzzleFromCode(value) : await puzzleFromDigits(value, sourceKind);
   if (r.error) return r;
   if (game && game.state.status === 'playing') {
     const d = $('confirm-dialog');
     $('confirm-title').textContent = prompt;
+    $('confirm-text').textContent = 'Your current game will be abandoned.';
+    $('confirm-ok').textContent = 'Start';
     d.returnValue = '';
     d.showModal();
     const choice = await new Promise((res) => d.addEventListener('close', () => res(d.returnValue), { once: true }));
     if (choice !== 'ok') return { started: false };
   }
   await abandonCurrent();
-  startPuzzle(r.puzzle);
+  startPuzzle(r.puzzle, entries);
   return { started: true };
 }
 
-async function openLinkFromHash() {
-  const value = linkFromHash(location.hash) ?? codeFromHash(location.hash);
-  if (value == null) return;
-  history.replaceState(null, '', location.pathname + location.search); // a reload must not reopen it
-  const r = await validateAndStart(value, 'link', 'Start the linked puzzle?');
+async function openLinkFromHash(hash) {
+  const value = linkFromHash(hash) ?? codeFromHash(hash);
+  if (value == null) { syncUrl(); return; }
+  // The game already on this device (a reload, or the address the game itself wrote): continue it.
+  const local = checkPuzzleString(value);
+  if (local.ok && game?.state.status === 'playing' && game.state.puzzle.givens.replace(/0/g, '.') === local.givens) {
+    openGame(game.state);
+    return;
+  }
+  const r = await validateAndStart(value, 'link', 'Start the linked puzzle?', entriesFromHash(hash));
   if (r.error) toast(r.error, 6000);
+  syncUrl(); // cancelled or failed: the address shows the game on screen again
 }
 
 function openEnterDialog() {
@@ -273,9 +298,36 @@ function toast(text, ms = 3000) {
 }
 
 function showDone() {
-  $('done-level').textContent = levelText(game.state.puzzle.stars);
+  $('done-level').textContent = levelText(game.state.puzzle.stars) + (game.state.solutionSeen ? ' · solution seen' : '');
   $('done').hidden = false;
   $('done-new').focus();
+}
+
+// ---- Solution ----
+async function openSolution() {
+  const s = game.state;
+  if (s.status === 'playing' && !s.solutionSeen) {
+    const d = $('confirm-dialog');
+    $('confirm-title').textContent = 'Show the solution?';
+    $('confirm-text').textContent = 'You can keep playing afterwards, but this game won’t count as completed in Statistics.';
+    $('confirm-ok').textContent = 'Show';
+    d.returnValue = '';
+    d.showModal();
+    const choice = await new Promise((res) => d.addEventListener('close', () => res(d.returnValue), { once: true }));
+    if (choice !== 'ok') return;
+    game.markSolutionSeen();
+    store.scheduleSave(s);
+  }
+  const wrong = game.wrongCells();
+  const values = [...s.puzzle.solution].map((ch, i) => ({
+    text: ch,
+    cls: s.cells[i].given ? 'g' : wrong.has(i) ? 'wrong' : s.cells[i].value ? 'e' : '',
+  }));
+  $('solution-grid').replaceChildren(gridTable(board.geo, values, 'solution'));
+  $('solution-note').textContent = wrong.size
+    ? `${wrong.size} of your digits ${wrong.size === 1 ? 'differs' : 'differ'} from the solution (marked).`
+    : 'Bold digits are the givens; blue ones you have placed correctly.';
+  $('solution-dialog').showModal();
 }
 
 // ---- Printing ----
@@ -326,11 +378,13 @@ bus.addEventListener('game:changed', (e) => {
   if (first) store.recordPlayed(game.state.puzzle.stars);
   store.scheduleSave(game.state);
   render(kind !== 'apply');
+  syncUrl();
 });
 bus.addEventListener('game:fullButWrong', () => toast('Not quite — something doesn’t fit.'));
 bus.addEventListener('game:solved', async () => {
   await store.finishGame(game.state, 'solved');
   render();
+  syncUrl();
   showDone();
   if (!(await store.getMeta('persistAsked'))) {
     await store.setMeta('persistAsked', true);
@@ -431,6 +485,7 @@ function wire() {
   $('erase').addEventListener('click', () => game?.erase(board.selected));
   $('fill').addEventListener('click', () => game?.fillCandidates());
   $('print').addEventListener('click', openPrintDialog);
+  $('solution').addEventListener('click', openSolution);
   $('print-go').addEventListener('click', (e) => { e.preventDefault(); doPrint(); });
   $('pf-copy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText($('pf-open').href); $('pf-copy').textContent = 'Copied'; } catch { $('pf-copy').textContent = 'Copy failed'; }
@@ -464,7 +519,7 @@ function wire() {
     applyTheme();
     await store.saveSettings(settings);
   });
-  window.addEventListener('hashchange', () => { if (started && $('locked').hidden) openLinkFromHash(); });
+  window.addEventListener('hashchange', () => { if (started && $('locked').hidden) openLinkFromHash(location.hash); });
   document.addEventListener('visibilitychange', async () => {
     if (!started) return;
     if (document.visibilityState === 'hidden') {                          // shutdown 1–2
@@ -519,7 +574,7 @@ async function continueStartup(fallback = false) {
   if (current && current.status === 'playing') openGame(current);
   else await renderHome();
   started = true;
-  openLinkFromHash();
+  openLinkFromHash(location.hash);
   setTimeout(() => { if (document.visibilityState === 'visible') filler?.start(); }, 1000); // 8
 }
 

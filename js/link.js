@@ -57,6 +57,24 @@ export function buildLink(givens, base) {
   return `${base}#p=${givens.replace(/\./g, '0')}`;
 }
 
+/**
+ * The fragment that names a game: '#p=<givens>' plus '&e=<entries>' when the player has placed
+ * digits. Entries are one character per cell: the player's digit, or 0 (givens are 0 here too).
+ * The address bar shows it while a game is on screen, so "Open in browser" or sharing the page
+ * carries the same puzzle and digits.
+ */
+export function gameHash(state) {
+  const p = `#p=${state.puzzle.givens.replace(/\./g, '0')}`;
+  const e = state.cells.map((c) => (c.given || !c.value ? '0' : String(c.value))).join('');
+  return /[1-9]/.test(e) ? `${p}&e=${e}` : p;
+}
+
+/** The e= value of a location hash (the player's digits), or null. */
+export function entriesFromHash(hash) {
+  const m = /^#(?:.*&)?e=([0-9]*)(?:&|$)/.exec(hash ?? '');
+  return m ? m[1] : null;
+}
+
 /** The p= value of a location hash, or null. */
 export function linkFromHash(hash) {
   const m = /^#(?:.*&)?p=([^&]*)/.exec(hash ?? '');
