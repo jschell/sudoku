@@ -6,13 +6,13 @@ function fixture(){const calls=[],cache=new MemoryContentCache(),meta=new Map();
  const fetchFn=async(path,options)=>{calls.push(path);if(fail&&!['puzzles/library-bootstrap-v1.json','puzzles/starter-v1.json'].includes(path))throw Error('offline');return new Response(path===corrupt?'corrupt':read(path));};
  const options={cache,fetchFn,store:{getMeta:async k=>meta.get(k),setMeta:async(k,v)=>meta.set(k,v)}};return{calls,cache,meta,options,offline:v=>fail=v,corrupt:v=>corrupt=v};}
 
-test('catalog partitions distinct audited bases, meets all quotas, and every new Easy has 36+ givens',async()=>{
+test('catalog partitions distinct audited bases, meets all quotas, and Easy has 36+ givens except the explicit 32+ Challenging pool',async()=>{
  validateCatalog(catalog);const all=[],ids=new Set(),givens=new Set();
  for(const descriptor of [catalog.starter,...catalog.entries]){const rows=await decodeChunk(read(descriptor.url),descriptor);all.push(...rows);for(const p of rows){assert.ok(!ids.has(p.id));ids.add(p.id);assert.ok(!givens.has(p.givens));givens.add(p.givens);}}
- assert.equal(all.length,4834);assert.equal(catalog.entries.length,20);
+ assert.equal(all.length,5149);assert.equal(catalog.entries.length,22);
  const banks=new Map([3,4].map(v=>[v,parsePack(read(`puzzles/pack-v${v}.txt`))])),audits=new Map([3,4].map(v=>[v,JSON.parse(read(`calibration/pack-se-v${v}.json`))]));
- const counts=[0,0,0,0,0,0];for(const p of all){const [version,index]=p.id.slice(1).split('-').map(Number),base=banks.get(version).puzzles[index-1];assert.equal(p.givens,base.givens);assert.equal(p.maxScore,base.maxScore);assert.equal(p.effort,base.effort);assert.equal(p.seScore,audits.get(version).ratings[p.givens]);const level=p.seScore<15?1:p.seScore<25?2:p.seScore<50?3:p.seScore<65?4:5;counts[level]++;if(level===1)assert.ok(clueCount(p)>=36);}
- assert.deepEqual(counts.slice(1),[750,750,1834,750,750]);const starter=await decodeChunk(read(catalog.starter.url),catalog.starter);assert.equal(starter.length,250);assert.ok(starter.filter(p=>p.seScore<15).every(p=>clueCount(p)>=40));
+ const counts=[0,0,0,0,0,0];for(const p of all){const [version,index]=p.id.slice(1).split('-').map(Number),base=banks.get(version).puzzles[index-1];assert.equal(p.givens,base.givens);assert.equal(p.maxScore,base.maxScore);assert.equal(p.effort,base.effort);assert.equal(p.seScore,audits.get(version).ratings[p.givens]);const level=p.seScore<15?1:p.seScore<25?2:p.seScore<50?3:p.seScore<65?4:5;counts[level]++;if(level===1)assert.ok(clueCount(p)>=(catalog.entries.some(e=>e.challengeOnly&&e.bankVersion===version&&e.indices.includes(index-1))?32:36));}
+ assert.deepEqual(counts.slice(1),[1065,750,1834,750,750]);const starter=await decodeChunk(read(catalog.starter.url),catalog.starter);assert.equal(starter.length,250);assert.ok(starter.filter(p=>p.seScore<15).every(p=>clueCount(p)>=40));
 });
 
 test('startup fetches only bootstrap, starter and challenge metadata, with all five levels usable offline',async()=>{

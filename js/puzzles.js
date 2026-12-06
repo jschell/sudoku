@@ -67,7 +67,7 @@ export class PuzzleSource {
   async next(stars) { return this.choose(stars, false); }
 
   availableDifficulty(level, buffered = [], preference = 'any') {
-    return Boolean(this.pack?.puzzles.some((p) => selectable(p, level) && matchesChallenge(p,preference))) || (preference === 'any' && this.useGenerated() && buffered.some((p) => selectable(p, level)));
+    return Boolean(this.pack?.puzzles.some((p) => selectable(p, level, preference) && matchesChallenge(p,preference))) || (preference === 'any' && this.useGenerated() && buffered.some((p) => selectable(p, level)));
   }
 
   async nextDifficulty(level, preference = 'any') { return this.choose(level, true, preference); }
@@ -81,7 +81,7 @@ export class PuzzleSource {
         return { id: g.id, shape: SHAPE_ID, givens: g.givens, solution: g.solution, stars: g.stars, maxScore: g.maxScore, effort: g.effort, source: 'generated', seed: g.seed, dailyDate: null };
       }
     }
-    const level = this.pack?.puzzles.filter((p) => aligned ? selectable(p, stars) && matchesChallenge(p,preference) : p.stars === stars) ?? [];
+    const level = this.pack?.puzzles.filter((p) => aligned ? selectable(p, stars, preference) && matchesChallenge(p,preference) : p.stars === stars) ?? [];
     if (level.length === 0) return null;
     const played = (await this.store.getMeta('playedPack')) ?? {};
     if (stars !== 5) {

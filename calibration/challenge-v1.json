@@ -38,7 +38,7 @@
         ]
       },
       "challenging": {
-        "count": 250,
+        "count": 565,
         "minSE": 1.2,
         "maxSE": 1.2,
         "minKey": [
@@ -48,10 +48,10 @@
           40
         ],
         "maxKey": [
-          15.177777777777777,
-          7,
-          15,
-          45
+          21.23333333333333,
+          14,
+          21,
+          49
         ]
       }
     },
@@ -9789,6 +9789,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-555",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 8,
+        "scarcity": 3.918650793650794,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        3.918650793650794,
+        0,
+        8,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-395",
       "level": 1,
       "seScore": 12,
@@ -9842,6 +9861,25 @@
         1,
         10,
         40
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-383",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 7,
+        "scarcity": 3.9623015873015874,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        3.9623015873015874,
+        0,
+        7,
+        49
       ],
       "tier": "challenging"
     },
@@ -10036,6 +10074,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-333",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 8,
+        "scarcity": 4.039285714285715,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        4.039285714285715,
+        0,
+        8,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-26",
       "level": 1,
       "seScore": 12,
@@ -10055,6 +10112,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-336",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 4.043386243386243,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        4.043386243386243,
+        0,
+        9,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-105",
       "level": 1,
       "seScore": 12,
@@ -10070,6 +10146,25 @@
         0,
         7,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-512",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 4.0459523809523805,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.0459523809523805,
+        0,
+        10,
+        49
       ],
       "tier": "challenging"
     },
@@ -10188,6 +10283,63 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-519",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 8,
+        "scarcity": 4.066071428571428,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.066071428571428,
+        0,
+        8,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-410",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 4.066883116883117,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        4.066883116883117,
+        2,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-623",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 4.067777777777778,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.067777777777778,
+        0,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-388",
       "level": 1,
       "seScore": 12,
@@ -10222,6 +10374,25 @@
         0,
         8,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-498",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 4.07636684303351,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        4.07636684303351,
+        2,
+        9,
+        49
       ],
       "tier": "challenging"
     },
@@ -10264,6 +10435,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-443",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 8,
+        "scarcity": 4.084970238095238,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.084970238095238,
+        0,
+        8,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-178",
       "level": 1,
       "seScore": 12,
@@ -10283,6 +10473,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-630",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 4.097857142857142,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        4.097857142857142,
+        1,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-509",
       "level": 1,
       "seScore": 12,
@@ -10298,6 +10507,44 @@
         0,
         7,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-384",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 8,
+        "scarcity": 4.102926587301587,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.102926587301587,
+        0,
+        8,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-338",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 4.105555555555556,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        4.105555555555556,
+        0,
+        9,
+        48
       ],
       "tier": "challenging"
     },
@@ -10336,6 +10583,25 @@
         1,
         10,
         44
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-532",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 8,
+        "scarcity": 4.123263888888889,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        4.123263888888889,
+        1,
+        8,
+        49
       ],
       "tier": "challenging"
     },
@@ -10454,6 +10720,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-349",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 4.183333333333334,
+        "bottlenecks": 1,
+        "steps": 48
+      },
+      "key": [
+        4.183333333333334,
+        1,
+        9,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-365",
       "level": 1,
       "seScore": 12,
@@ -10492,6 +10777,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-241",
+      "level": 1,
+      "seScore": 12,
+      "givens": 34,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 4.187023809523809,
+        "bottlenecks": 1,
+        "steps": 47
+      },
+      "key": [
+        4.187023809523809,
+        1,
+        10,
+        47
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-224",
       "level": 1,
       "seScore": 12,
@@ -10526,6 +10830,25 @@
         0,
         8,
         44
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-539",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 4.205681818181818,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        4.205681818181818,
+        1,
+        10,
+        49
       ],
       "tier": "challenging"
     },
@@ -10583,6 +10906,25 @@
         0,
         7,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-259",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 8,
+        "scarcity": 4.229761904761904,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        4.229761904761904,
+        0,
+        8,
+        48
       ],
       "tier": "challenging"
     },
@@ -10701,6 +11043,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-283",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 4.307142857142857,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        4.307142857142857,
+        0,
+        9,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-151",
       "level": 1,
       "seScore": 12,
@@ -10739,6 +11100,63 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-537",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 4.3167857142857144,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.3167857142857144,
+        0,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-476",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 7,
+        "scarcity": 4.319047619047619,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.319047619047619,
+        0,
+        7,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-501",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 4.31968253968254,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        4.31968253968254,
+        3,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-115",
       "level": 1,
       "seScore": 12,
@@ -10773,6 +11191,25 @@
         0,
         9,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-280",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 4.334848484848485,
+        "bottlenecks": 2,
+        "steps": 48
+      },
+      "key": [
+        4.334848484848485,
+        2,
+        11,
+        48
       ],
       "tier": "challenging"
     },
@@ -10872,6 +11309,44 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-449",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 4.356944444444444,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        4.356944444444444,
+        1,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-600",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 4.36468253968254,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.36468253968254,
+        0,
+        9,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-92",
       "level": 1,
       "seScore": 12,
@@ -10948,6 +11423,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-628",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 4.375000000000001,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        4.375000000000001,
+        2,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-313",
       "level": 1,
       "seScore": 12,
@@ -10963,6 +11457,44 @@
         1,
         9,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-490",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 8,
+        "scarcity": 4.386309523809524,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.386309523809524,
+        0,
+        8,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-696",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 4.398412698412698,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.398412698412698,
+        0,
+        10,
+        49
       ],
       "tier": "challenging"
     },
@@ -11020,6 +11552,82 @@
         1,
         9,
         40
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-268",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 7,
+        "scarcity": 4.42972582972583,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        4.42972582972583,
+        0,
+        7,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-627",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 7,
+        "scarcity": 4.438095238095238,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.438095238095238,
+        0,
+        7,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-323",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 4.439047619047619,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        4.439047619047619,
+        0,
+        10,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-455",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 4.451659451659451,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        4.451659451659451,
+        3,
+        11,
+        49
       ],
       "tier": "challenging"
     },
@@ -11157,6 +11765,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-619",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 4.483333333333333,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.483333333333333,
+        0,
+        9,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-523",
       "level": 1,
       "seScore": 12,
@@ -11172,6 +11799,44 @@
         2,
         9,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-527",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 4.499494949494949,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        4.499494949494949,
+        2,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-441",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 4.503439153439154,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        4.503439153439154,
+        1,
+        9,
+        49
       ],
       "tier": "challenging"
     },
@@ -11233,6 +11898,44 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-566",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 8,
+        "scarcity": 4.535416666666666,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.535416666666666,
+        0,
+        8,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-314",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 8,
+        "scarcity": 4.541071428571429,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        4.541071428571429,
+        0,
+        8,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-95",
       "level": 1,
       "seScore": 12,
@@ -11248,6 +11951,44 @@
         4,
         10,
         44
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-269",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 4.552248677248677,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        4.552248677248677,
+        0,
+        9,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-542",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 4.554206349206349,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.554206349206349,
+        0,
+        10,
+        49
       ],
       "tier": "challenging"
     },
@@ -11286,6 +12027,25 @@
         1,
         7,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-564",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 4.56,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.56,
+        0,
+        10,
+        49
       ],
       "tier": "challenging"
     },
@@ -11347,6 +12107,63 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-529",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 8,
+        "scarcity": 4.589583333333334,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.589583333333334,
+        0,
+        8,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-312",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 7,
+        "scarcity": 4.589795918367346,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        4.589795918367346,
+        0,
+        7,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-302",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 4.590909090909091,
+        "bottlenecks": 1,
+        "steps": 48
+      },
+      "key": [
+        4.590909090909091,
+        1,
+        11,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-427",
       "level": 1,
       "seScore": 12,
@@ -11404,6 +12221,101 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-253",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 4.626666666666667,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        4.626666666666667,
+        0,
+        10,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-444",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 4.629047619047619,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.629047619047619,
+        0,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-438",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 8,
+        "scarcity": 4.654450757575757,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.654450757575757,
+        0,
+        8,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-334",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 4.658922558922559,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        4.658922558922559,
+        0,
+        9,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-643",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 8,
+        "scarcity": 4.662698412698413,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.662698412698413,
+        0,
+        8,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-104",
       "level": 1,
       "seScore": 12,
@@ -11438,6 +12350,25 @@
         0,
         8,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-254",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 4.666666666666667,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        4.666666666666667,
+        0,
+        9,
+        48
       ],
       "tier": "challenging"
     },
@@ -11499,6 +12430,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-343",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 4.695887445887447,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        4.695887445887447,
+        0,
+        11,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-112",
       "level": 1,
       "seScore": 12,
@@ -11556,6 +12506,63 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-281",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 4.719444444444444,
+        "bottlenecks": 1,
+        "steps": 48
+      },
+      "key": [
+        4.719444444444444,
+        1,
+        9,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-332",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 4.7233333333333345,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        4.7233333333333345,
+        0,
+        10,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-408",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 4.7330246913580245,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.7330246913580245,
+        0,
+        9,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-46",
       "level": 1,
       "seScore": 12,
@@ -11571,6 +12578,25 @@
         0,
         7,
         40
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-468",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 4.738452380952381,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        4.738452380952381,
+        1,
+        10,
+        49
       ],
       "tier": "challenging"
     },
@@ -11613,6 +12639,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-431",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 4.779999999999999,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        4.779999999999999,
+        1,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-10",
       "level": 1,
       "seScore": 12,
@@ -11628,6 +12673,25 @@
         1,
         10,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-247",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 7,
+        "scarcity": 4.79795918367347,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        4.79795918367347,
+        0,
+        7,
+        48
       ],
       "tier": "challenging"
     },
@@ -11689,6 +12753,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-278",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 8,
+        "scarcity": 4.843601190476191,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        4.843601190476191,
+        0,
+        8,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-213",
       "level": 1,
       "seScore": 12,
@@ -11704,6 +12787,25 @@
         0,
         9,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-309",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 4.883333333333334,
+        "bottlenecks": 2,
+        "steps": 48
+      },
+      "key": [
+        4.883333333333334,
+        2,
+        12,
+        48
       ],
       "tier": "challenging"
     },
@@ -11765,6 +12867,139 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-318",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 4.895502645502645,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        4.895502645502645,
+        0,
+        9,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-693",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 4.945119047619047,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        4.945119047619047,
+        1,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-430",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 4.951851851851853,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.951851851851853,
+        0,
+        9,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-456",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 4.962081128747796,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.962081128747796,
+        0,
+        9,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-422",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 4.96986531986532,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.96986531986532,
+        0,
+        9,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-497",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 4.9756613756613755,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        4.9756613756613755,
+        0,
+        9,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-534",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 4.985281385281385,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        4.985281385281385,
+        4,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-197",
       "level": 1,
       "seScore": 12,
@@ -11803,6 +13038,63 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-614",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 5.008982683982684,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        5.008982683982684,
+        1,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-558",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 5.031313131313132,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        5.031313131313132,
+        1,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-284",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 5.031428571428571,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        5.031428571428571,
+        0,
+        10,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-445",
       "level": 1,
       "seScore": 12,
@@ -11818,6 +13110,44 @@
         1,
         9,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-300",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 5.033333333333333,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        5.033333333333333,
+        0,
+        10,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-251",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 5.036363636363636,
+        "bottlenecks": 1,
+        "steps": 48
+      },
+      "key": [
+        5.036363636363636,
+        1,
+        11,
+        48
       ],
       "tier": "challenging"
     },
@@ -11856,6 +13186,25 @@
         2,
         10,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-344",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 7,
+        "scarcity": 5.065476190476192,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        5.065476190476192,
+        0,
+        7,
+        48
       ],
       "tier": "challenging"
     },
@@ -12050,6 +13399,44 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-340",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 5.131818181818182,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        5.131818181818182,
+        0,
+        11,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-398",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 7,
+        "scarcity": 5.132683982683983,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        5.132683982683983,
+        0,
+        7,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-223",
       "level": 1,
       "seScore": 12,
@@ -12145,6 +13532,101 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-252",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 5.199999999999999,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        5.199999999999999,
+        0,
+        9,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-265",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 5.212820512820513,
+        "bottlenecks": 4,
+        "steps": 48
+      },
+      "key": [
+        5.212820512820513,
+        4,
+        13,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-339",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 5.2138888888888895,
+        "bottlenecks": 2,
+        "steps": 48
+      },
+      "key": [
+        5.2138888888888895,
+        2,
+        12,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-550",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 5.2295454545454545,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        5.2295454545454545,
+        0,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-608",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 8,
+        "scarcity": 5.238888888888889,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        5.238888888888889,
+        0,
+        8,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-351",
       "level": 1,
       "seScore": 12,
@@ -12160,6 +13642,82 @@
         1,
         11,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-535",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 5.246666666666667,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        5.246666666666667,
+        1,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-485",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 5.24954304954305,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        5.24954304954305,
+        1,
+        9,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-301",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 5.2592592592592595,
+        "bottlenecks": 2,
+        "steps": 48
+      },
+      "key": [
+        5.2592592592592595,
+        2,
+        9,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-266",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 5.260317460317461,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        5.260317460317461,
+        0,
+        9,
+        48
       ],
       "tier": "challenging"
     },
@@ -12183,6 +13741,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-620",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 5.281283068783068,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        5.281283068783068,
+        2,
+        12,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-64",
       "level": 1,
       "seScore": 12,
@@ -12198,6 +13775,25 @@
         1,
         11,
         44
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-279",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 5.318333333333333,
+        "bottlenecks": 1,
+        "steps": 48
+      },
+      "key": [
+        5.318333333333333,
+        1,
+        10,
+        48
       ],
       "tier": "challenging"
     },
@@ -12221,6 +13817,44 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-415",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 5.364197530864198,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        5.364197530864198,
+        0,
+        9,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-635",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 5.364393939393938,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        5.364393939393938,
+        0,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-73",
       "level": 1,
       "seScore": 12,
@@ -12236,6 +13870,44 @@
         0,
         10,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-526",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 5.396969696969697,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        5.396969696969697,
+        0,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-373",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 5.412770562770562,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        5.412770562770562,
+        1,
+        11,
+        49
       ],
       "tier": "challenging"
     },
@@ -12259,6 +13931,44 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-305",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 5.446666666666666,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        5.446666666666666,
+        0,
+        10,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-400",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 5.449999999999999,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        5.449999999999999,
+        2,
+        13,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-63",
       "level": 1,
       "seScore": 12,
@@ -12274,6 +13984,44 @@
         0,
         10,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-244",
+      "level": 1,
+      "seScore": 12,
+      "givens": 34,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 5.488095238095238,
+        "bottlenecks": 1,
+        "steps": 47
+      },
+      "key": [
+        5.488095238095238,
+        1,
+        10,
+        47
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-637",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 5.48888888888889,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        5.48888888888889,
+        1,
+        12,
+        49
       ],
       "tier": "challenging"
     },
@@ -12297,6 +14045,139 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-528",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 5.49978354978355,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        5.49978354978355,
+        0,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-544",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 5.500925925925927,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        5.500925925925927,
+        2,
+        12,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-543",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 5.519444444444445,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        5.519444444444445,
+        2,
+        12,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-377",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 5.519708994708996,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        5.519708994708996,
+        0,
+        9,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-295",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 5.546296296296296,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        5.546296296296296,
+        0,
+        9,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-436",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 5.5525,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        5.5525,
+        0,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-494",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 5.56891971664699,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        5.56891971664699,
+        1,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-89",
       "level": 1,
       "seScore": 12,
@@ -12312,6 +14193,139 @@
         0,
         10,
         44
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-260",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 5.575925925925926,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        5.575925925925926,
+        0,
+        9,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-322",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 5.602857142857142,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        5.602857142857142,
+        0,
+        10,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-391",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 5.618181818181818,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        5.618181818181818,
+        0,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-325",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 5.645238095238096,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        5.645238095238096,
+        0,
+        9,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-644",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 5.656709956709957,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        5.656709956709957,
+        0,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-432",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 5.659722222222221,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        5.659722222222221,
+        2,
+        12,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-642",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 8,
+        "scarcity": 5.674305555555556,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        5.674305555555556,
+        0,
+        8,
+        49
       ],
       "tier": "challenging"
     },
@@ -12335,6 +14349,63 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-452",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 5.691666666666667,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        5.691666666666667,
+        1,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-560",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 5.692380952380953,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        5.692380952380953,
+        0,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-531",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 5.69531746031746,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        5.69531746031746,
+        1,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-127",
       "level": 1,
       "seScore": 12,
@@ -12350,6 +14421,25 @@
         5,
         12,
         44
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-303",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 5.708333333333333,
+        "bottlenecks": 1,
+        "steps": 48
+      },
+      "key": [
+        5.708333333333333,
+        1,
+        12,
+        48
       ],
       "tier": "challenging"
     },
@@ -12373,6 +14463,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-271",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 5.73015873015873,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        5.73015873015873,
+        0,
+        9,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-175",
       "level": 1,
       "seScore": 12,
@@ -12388,6 +14497,25 @@
         2,
         10,
         45
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-330",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 5.748626373626374,
+        "bottlenecks": 5,
+        "steps": 48
+      },
+      "key": [
+        5.748626373626374,
+        5,
+        13,
+        48
       ],
       "tier": "challenging"
     },
@@ -12411,6 +14539,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-491",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 8,
+        "scarcity": 5.782954545454546,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        5.782954545454546,
+        0,
+        8,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-502",
       "level": 1,
       "seScore": 12,
@@ -12426,6 +14573,44 @@
         2,
         11,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-311",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 5.798095238095238,
+        "bottlenecks": 1,
+        "steps": 48
+      },
+      "key": [
+        5.798095238095238,
+        1,
+        10,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-458",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 5.800000000000001,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        5.800000000000001,
+        0,
+        12,
+        49
       ],
       "tier": "challenging"
     },
@@ -12468,6 +14653,234 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-293",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 5.826923076923077,
+        "bottlenecks": 3,
+        "steps": 48
+      },
+      "key": [
+        5.826923076923077,
+        3,
+        13,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-598",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 5.835858585858586,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        5.835858585858586,
+        1,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-475",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 5.853611111111112,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        5.853611111111112,
+        0,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-617",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 5.855411255411256,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        5.855411255411256,
+        1,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-596",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 5.86461038961039,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        5.86461038961039,
+        1,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-392",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 5.865151515151515,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        5.865151515151515,
+        1,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-413",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 5.870238095238094,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        5.870238095238094,
+        3,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-556",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 5.877722277722277,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        5.877722277722277,
+        3,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-515",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 5.89537037037037,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        5.89537037037037,
+        0,
+        9,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-511",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 5.9245238095238095,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        5.9245238095238095,
+        0,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-607",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 5.925,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        5.925,
+        3,
+        12,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-379",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 5.927513227513227,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        5.927513227513227,
+        0,
+        9,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-83",
       "level": 1,
       "seScore": 12,
@@ -12483,6 +14896,25 @@
         6,
         12,
         44
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-378",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 5.943333333333333,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        5.943333333333333,
+        0,
+        10,
+        49
       ],
       "tier": "challenging"
     },
@@ -12540,6 +14972,25 @@
         1,
         12,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-571",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 5.968055555555556,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        5.968055555555556,
+        1,
+        12,
+        49
       ],
       "tier": "challenging"
     },
@@ -12658,6 +15109,63 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-402",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 6.043831168831169,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        6.043831168831169,
+        3,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-317",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 6.05054945054945,
+        "bottlenecks": 2,
+        "steps": 48
+      },
+      "key": [
+        6.05054945054945,
+        2,
+        13,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-486",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 6.057738095238095,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        6.057738095238095,
+        0,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-366",
       "level": 1,
       "seScore": 12,
@@ -12715,6 +15223,44 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-574",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 6.175925925925926,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        6.175925925925926,
+        0,
+        9,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-304",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 6.176406926406926,
+        "bottlenecks": 1,
+        "steps": 48
+      },
+      "key": [
+        6.176406926406926,
+        1,
+        11,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-91",
       "level": 1,
       "seScore": 12,
@@ -12730,6 +15276,25 @@
         1,
         8,
         44
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-609",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 6.180555555555556,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        6.180555555555556,
+        2,
+        12,
+        49
       ],
       "tier": "challenging"
     },
@@ -12753,6 +15318,63 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-473",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 6.196825396825397,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        6.196825396825397,
+        4,
+        13,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-505",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 6.223015873015873,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        6.223015873015873,
+        0,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-538",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 6.235714285714286,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        6.235714285714286,
+        2,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-255",
       "level": 1,
       "seScore": 12,
@@ -12768,6 +15390,25 @@
         4,
         10,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-313",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 6.2430555555555545,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        6.2430555555555545,
+        0,
+        12,
+        48
       ],
       "tier": "challenging"
     },
@@ -12829,6 +15470,44 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-470",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 6.248888888888889,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        6.248888888888889,
+        0,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-240",
+      "level": 1,
+      "seScore": 12,
+      "givens": 34,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 6.251666666666667,
+        "bottlenecks": 1,
+        "steps": 47
+      },
+      "key": [
+        6.251666666666667,
+        1,
+        10,
+        47
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-301",
       "level": 1,
       "seScore": 12,
@@ -12844,6 +15523,63 @@
         4,
         11,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-324",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 6.273571428571429,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        6.273571428571429,
+        0,
+        10,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-562",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 6.290151515151516,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        6.290151515151516,
+        2,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-522",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 6.293181818181819,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        6.293181818181819,
+        0,
+        11,
+        49
       ],
       "tier": "challenging"
     },
@@ -12886,6 +15622,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-689",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 6.3518849206349195,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        6.3518849206349195,
+        3,
+        12,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-203",
       "level": 1,
       "seScore": 12,
@@ -12901,6 +15656,25 @@
         3,
         11,
         45
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-397",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 6.370833333333334,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        6.370833333333334,
+        0,
+        10,
+        49
       ],
       "tier": "challenging"
     },
@@ -12924,6 +15698,120 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-549",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 6.390043290043289,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        6.390043290043289,
+        0,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-375",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 6.445,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        6.445,
+        1,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-401",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 6.454545454545454,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        6.454545454545454,
+        1,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-425",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 6.472435897435897,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        6.472435897435897,
+        2,
+        13,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-393",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 6.475694444444444,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        6.475694444444444,
+        1,
+        12,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-695",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 6.478388278388279,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        6.478388278388279,
+        3,
+        13,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-81",
       "level": 1,
       "seScore": 12,
@@ -12939,6 +15827,44 @@
         4,
         12,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-447",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 6.496527777777778,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        6.496527777777778,
+        3,
+        12,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-484",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 6.508333333333335,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        6.508333333333335,
+        2,
+        13,
+        49
       ],
       "tier": "challenging"
     },
@@ -13000,6 +15926,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-442",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 6.520512820512821,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        6.520512820512821,
+        2,
+        13,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-148",
       "level": 1,
       "seScore": 12,
@@ -13015,6 +15960,25 @@
         0,
         11,
         45
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-426",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 6.5336580086580085,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        6.5336580086580085,
+        0,
+        11,
+        49
       ],
       "tier": "challenging"
     },
@@ -13057,6 +16021,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-276",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 6.574999999999999,
+        "bottlenecks": 1,
+        "steps": 48
+      },
+      "key": [
+        6.574999999999999,
+        1,
+        12,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-225",
       "level": 1,
       "seScore": 12,
@@ -13095,6 +16078,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-353",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 6.638528138528138,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        6.638528138528138,
+        0,
+        11,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-221",
       "level": 1,
       "seScore": 12,
@@ -13110,6 +16112,25 @@
         4,
         10,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-374",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 6.666666666666667,
+        "bottlenecks": 5,
+        "steps": 49
+      },
+      "key": [
+        6.666666666666667,
+        5,
+        14,
+        49
       ],
       "tier": "challenging"
     },
@@ -13171,6 +16192,82 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-499",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 6.731746031746032,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        6.731746031746032,
+        3,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-307",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 6.744871794871794,
+        "bottlenecks": 2,
+        "steps": 48
+      },
+      "key": [
+        6.744871794871794,
+        2,
+        13,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-337",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 6.756410256410257,
+        "bottlenecks": 3,
+        "steps": 48
+      },
+      "key": [
+        6.756410256410257,
+        3,
+        13,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-694",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 6.76111111111111,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        6.76111111111111,
+        2,
+        12,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-196",
       "level": 1,
       "seScore": 12,
@@ -13186,6 +16283,25 @@
         1,
         10,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-335",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 6.799537037037037,
+        "bottlenecks": 1,
+        "steps": 48
+      },
+      "key": [
+        6.799537037037037,
+        1,
+        12,
+        48
       ],
       "tier": "challenging"
     },
@@ -13228,6 +16344,63 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-290",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 6.821587301587302,
+        "bottlenecks": 5,
+        "steps": 48
+      },
+      "key": [
+        6.821587301587302,
+        5,
+        15,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-381",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 6.826556776556776,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        6.826556776556776,
+        4,
+        13,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-308",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 6.834047619047619,
+        "bottlenecks": 1,
+        "steps": 48
+      },
+      "key": [
+        6.834047619047619,
+        1,
+        10,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-389",
       "level": 1,
       "seScore": 12,
@@ -13243,6 +16416,44 @@
         2,
         11,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-448",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 6.8538461538461535,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        6.8538461538461535,
+        4,
+        13,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-306",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 6.866666666666666,
+        "bottlenecks": 1,
+        "steps": 48
+      },
+      "key": [
+        6.866666666666666,
+        1,
+        12,
+        48
       ],
       "tier": "challenging"
     },
@@ -13323,6 +16534,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-319",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 6.935555555555554,
+        "bottlenecks": 3,
+        "steps": 48
+      },
+      "key": [
+        6.935555555555554,
+        3,
+        15,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-479",
       "level": 1,
       "seScore": 12,
@@ -13338,6 +16568,63 @@
         2,
         10,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-289",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 6.963636363636363,
+        "bottlenecks": 1,
+        "steps": 48
+      },
+      "key": [
+        6.963636363636363,
+        1,
+        11,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-414",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 6.978021978021977,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        6.978021978021977,
+        3,
+        13,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-282",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 7.001282051282051,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        7.001282051282051,
+        0,
+        13,
+        48
       ],
       "tier": "challenging"
     },
@@ -13399,6 +16686,82 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-275",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 7.063888888888887,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        7.063888888888887,
+        0,
+        12,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-602",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 7.064625850340136,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        7.064625850340136,
+        3,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-258",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 7.069444444444443,
+        "bottlenecks": 1,
+        "steps": 48
+      },
+      "key": [
+        7.069444444444443,
+        1,
+        12,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-263",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 7.08670634920635,
+        "bottlenecks": 2,
+        "steps": 48
+      },
+      "key": [
+        7.08670634920635,
+        2,
+        12,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-416",
       "level": 1,
       "seScore": 12,
@@ -13414,6 +16777,25 @@
         1,
         10,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-570",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 7.139430014430014,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        7.139430014430014,
+        3,
+        11,
+        49
       ],
       "tier": "challenging"
     },
@@ -13456,6 +16838,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-553",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 7.208333333333333,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        7.208333333333333,
+        4,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-320",
       "level": 1,
       "seScore": 12,
@@ -13490,6 +16891,25 @@
         6,
         15,
         45
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-437",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 7.247222222222223,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        7.247222222222223,
+        2,
+        12,
+        49
       ],
       "tier": "challenging"
     },
@@ -13570,6 +16990,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-262",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 7.328571428571427,
+        "bottlenecks": 1,
+        "steps": 48
+      },
+      "key": [
+        7.328571428571427,
+        1,
+        10,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-410",
       "level": 1,
       "seScore": 12,
@@ -13589,6 +17028,101 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-288",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 7.376071428571427,
+        "bottlenecks": 1,
+        "steps": 48
+      },
+      "key": [
+        7.376071428571427,
+        1,
+        10,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-453",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 7.380476190476189,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        7.380476190476189,
+        1,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-605",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 7.3972727272727266,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        7.3972727272727266,
+        2,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-516",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 7.423412698412697,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        7.423412698412697,
+        1,
+        12,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-612",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 7.433796296296297,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        7.433796296296297,
+        2,
+        12,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-129",
       "level": 1,
       "seScore": 12,
@@ -13604,6 +17138,25 @@
         2,
         13,
         44
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-296",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 7.45,
+        "bottlenecks": 0,
+        "steps": 48
+      },
+      "key": [
+        7.45,
+        0,
+        10,
+        48
       ],
       "tier": "challenging"
     },
@@ -13646,6 +17199,120 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-548",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 7.562301587301587,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        7.562301587301587,
+        1,
+        12,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-272",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 7.567283950617284,
+        "bottlenecks": 1,
+        "steps": 48
+      },
+      "key": [
+        7.567283950617284,
+        1,
+        9,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-454",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 7.577777777777778,
+        "bottlenecks": 7,
+        "steps": 49
+      },
+      "key": [
+        7.577777777777778,
+        7,
+        15,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-291",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 7.6380952380952385,
+        "bottlenecks": 4,
+        "steps": 48
+      },
+      "key": [
+        7.6380952380952385,
+        4,
+        14,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-465",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 9,
+        "scarcity": 7.678395061728395,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        7.678395061728395,
+        0,
+        9,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-493",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 7.700396825396823,
+        "bottlenecks": 6,
+        "steps": 49
+      },
+      "key": [
+        7.700396825396823,
+        6,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-288",
       "level": 1,
       "seScore": 12,
@@ -13661,6 +17328,44 @@
         8,
         13,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-634",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 7.72986111111111,
+        "bottlenecks": 0,
+        "steps": 49
+      },
+      "key": [
+        7.72986111111111,
+        0,
+        12,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-298",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 7.737777777777777,
+        "bottlenecks": 4,
+        "steps": 48
+      },
+      "key": [
+        7.737777777777777,
+        4,
+        15,
+        48
       ],
       "tier": "challenging"
     },
@@ -13703,6 +17408,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-684",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 7.776587301587301,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        7.776587301587301,
+        2,
+        12,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-505",
       "level": 1,
       "seScore": 12,
@@ -13741,6 +17465,82 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-557",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 7.8003663003663,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        7.8003663003663,
+        3,
+        13,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-285",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 7.8328282828282845,
+        "bottlenecks": 1,
+        "steps": 48
+      },
+      "key": [
+        7.8328282828282845,
+        1,
+        11,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-487",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 7.83881673881674,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        7.83881673881674,
+        3,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-394",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 7.838888888888889,
+        "bottlenecks": 5,
+        "steps": 49
+      },
+      "key": [
+        7.838888888888889,
+        5,
+        15,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-161",
       "level": 1,
       "seScore": 12,
@@ -13756,6 +17556,25 @@
         5,
         13,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-678",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 7.865079365079366,
+        "bottlenecks": 6,
+        "steps": 49
+      },
+      "key": [
+        7.865079365079366,
+        6,
+        15,
+        49
       ],
       "tier": "challenging"
     },
@@ -13798,6 +17617,44 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-404",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 10,
+        "scarcity": 7.878968253968255,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        7.878968253968255,
+        2,
+        10,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-277",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 7.939999999999999,
+        "bottlenecks": 5,
+        "steps": 48
+      },
+      "key": [
+        7.939999999999999,
+        5,
+        15,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-140",
       "level": 1,
       "seScore": 12,
@@ -13817,6 +17674,63 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-496",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 8.04047619047619,
+        "bottlenecks": 5,
+        "steps": 49
+      },
+      "key": [
+        8.04047619047619,
+        5,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-446",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 8.053333333333335,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        8.053333333333335,
+        4,
+        15,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-245",
+      "level": 1,
+      "seScore": 12,
+      "givens": 34,
+      "metrics": {
+        "rounds": 17,
+        "scarcity": 8.06421568627451,
+        "bottlenecks": 9,
+        "steps": 47
+      },
+      "key": [
+        8.06421568627451,
+        9,
+        17,
+        47
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-401",
       "level": 1,
       "seScore": 12,
@@ -13832,6 +17746,25 @@
         5,
         12,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-541",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 8.075091575091575,
+        "bottlenecks": 1,
+        "steps": 49
+      },
+      "key": [
+        8.075091575091575,
+        1,
+        13,
+        49
       ],
       "tier": "challenging"
     },
@@ -13912,6 +17845,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-677",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 8.145238095238096,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        8.145238095238096,
+        4,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-335",
       "level": 1,
       "seScore": 12,
@@ -13950,6 +17902,82 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-372",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 8.212121212121211,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        8.212121212121211,
+        2,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-524",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 8.275555555555556,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        8.275555555555556,
+        4,
+        15,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-412",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 8.297916666666667,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        8.297916666666667,
+        2,
+        12,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-509",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 8.303663003663006,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        8.303663003663006,
+        3,
+        13,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-189",
       "level": 1,
       "seScore": 12,
@@ -13965,6 +17993,82 @@
         3,
         11,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-399",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 8.355555555555556,
+        "bottlenecks": 7,
+        "steps": 49
+      },
+      "key": [
+        8.355555555555556,
+        7,
+        15,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-406",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 8.379761904761905,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        8.379761904761905,
+        2,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-546",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 8.39074074074074,
+        "bottlenecks": 6,
+        "steps": 49
+      },
+      "key": [
+        8.39074074074074,
+        6,
+        15,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-495",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 8.418055555555556,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        8.418055555555556,
+        3,
+        12,
+        49
       ],
       "tier": "challenging"
     },
@@ -13988,6 +18092,82 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-507",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 17,
+        "scarcity": 8.450420168067227,
+        "bottlenecks": 7,
+        "steps": 49
+      },
+      "key": [
+        8.450420168067227,
+        7,
+        17,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-440",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 8.537770562770563,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        8.537770562770563,
+        3,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-429",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 8.566017316017314,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        8.566017316017314,
+        2,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-248",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 16,
+        "scarcity": 8.570833333333331,
+        "bottlenecks": 8,
+        "steps": 48
+      },
+      "key": [
+        8.570833333333331,
+        8,
+        16,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-103",
       "level": 1,
       "seScore": 12,
@@ -14003,6 +18183,25 @@
         4,
         13,
         44
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-380",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 18,
+        "scarcity": 8.597222222222223,
+        "bottlenecks": 9,
+        "steps": 49
+      },
+      "key": [
+        8.597222222222223,
+        9,
+        18,
+        49
       ],
       "tier": "challenging"
     },
@@ -14045,6 +18244,44 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-315",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 8.827564102564104,
+        "bottlenecks": 2,
+        "steps": 48
+      },
+      "key": [
+        8.827564102564104,
+        2,
+        13,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-326",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 8.838827838827838,
+        "bottlenecks": 3,
+        "steps": 48
+      },
+      "key": [
+        8.838827838827838,
+        3,
+        13,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-102",
       "level": 1,
       "seScore": 12,
@@ -14064,6 +18301,101 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-477",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 8.877777777777776,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        8.877777777777776,
+        2,
+        15,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-687",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 8.895238095238096,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        8.895238095238096,
+        3,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-606",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 8.89642857142857,
+        "bottlenecks": 7,
+        "steps": 49
+      },
+      "key": [
+        8.89642857142857,
+        7,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-428",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 17,
+        "scarcity": 8.938235294117646,
+        "bottlenecks": 8,
+        "steps": 49
+      },
+      "key": [
+        8.938235294117646,
+        8,
+        17,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-445",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 8.992857142857142,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        8.992857142857142,
+        3,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-36",
       "level": 1,
       "seScore": 12,
@@ -14079,6 +18411,44 @@
         6,
         13,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-567",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 9.096336996336996,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        9.096336996336996,
+        4,
+        13,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-563",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 9.14095238095238,
+        "bottlenecks": 6,
+        "steps": 49
+      },
+      "key": [
+        9.14095238095238,
+        6,
+        15,
+        49
       ],
       "tier": "challenging"
     },
@@ -14159,6 +18529,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-419",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 9.24404761904762,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        9.24404761904762,
+        4,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-382",
       "level": 1,
       "seScore": 12,
@@ -14178,6 +18567,63 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-626",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 16,
+        "scarcity": 9.291666666666668,
+        "bottlenecks": 5,
+        "steps": 49
+      },
+      "key": [
+        9.291666666666668,
+        5,
+        16,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-517",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 19,
+        "scarcity": 9.331578947368422,
+        "bottlenecks": 9,
+        "steps": 49
+      },
+      "key": [
+        9.331578947368422,
+        9,
+        19,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-508",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 16,
+        "scarcity": 9.518750000000002,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        9.518750000000002,
+        4,
+        16,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-195",
       "level": 1,
       "seScore": 12,
@@ -14193,6 +18639,158 @@
         4,
         14,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-396",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 9.547619047619047,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        9.547619047619047,
+        3,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-354",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 9.607653061224493,
+        "bottlenecks": 5,
+        "steps": 48
+      },
+      "key": [
+        9.607653061224493,
+        5,
+        14,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-423",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 9.69183673469388,
+        "bottlenecks": 5,
+        "steps": 49
+      },
+      "key": [
+        9.69183673469388,
+        5,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-467",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 9.718956043956045,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        9.718956043956045,
+        4,
+        13,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-625",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 9.753333333333334,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        9.753333333333334,
+        3,
+        15,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-540",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 16,
+        "scarcity": 9.804166666666667,
+        "bottlenecks": 5,
+        "steps": 49
+      },
+      "key": [
+        9.804166666666667,
+        5,
+        16,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-568",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 9.858888888888888,
+        "bottlenecks": 5,
+        "steps": 49
+      },
+      "key": [
+        9.858888888888888,
+        5,
+        15,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-533",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 16,
+        "scarcity": 9.869791666666668,
+        "bottlenecks": 5,
+        "steps": 49
+      },
+      "key": [
+        9.869791666666668,
+        5,
+        16,
+        49
       ],
       "tier": "challenging"
     },
@@ -14235,6 +18833,25 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-469",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 9.935555555555556,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        9.935555555555556,
+        3,
+        15,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-52",
       "level": 1,
       "seScore": 12,
@@ -14269,6 +18886,25 @@
         12,
         18,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-264",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 9.97718253968254,
+        "bottlenecks": 2,
+        "steps": 48
+      },
+      "key": [
+        9.97718253968254,
+        2,
+        12,
+        48
       ],
       "tier": "challenging"
     },
@@ -14311,6 +18947,63 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-320",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 10.14047619047619,
+        "bottlenecks": 4,
+        "steps": 48
+      },
+      "key": [
+        10.14047619047619,
+        4,
+        14,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-518",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 10.142857142857142,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        10.142857142857142,
+        4,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-551",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 10.197817460317461,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        10.197817460317461,
+        3,
+        12,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-216",
       "level": 1,
       "seScore": 12,
@@ -14326,6 +19019,139 @@
         7,
         17,
         45
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-464",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 10.282738095238093,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        10.282738095238093,
+        4,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-631",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 10.291666666666666,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        10.291666666666666,
+        2,
+        13,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-561",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 10.302083333333334,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        10.302083333333334,
+        2,
+        12,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-636",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 10.335858585858587,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        10.335858585858587,
+        2,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-457",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 10.349983349983349,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        10.349983349983349,
+        4,
+        13,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-645",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 10.355311355311356,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        10.355311355311356,
+        3,
+        13,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-565",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 20,
+        "scarcity": 10.364999999999998,
+        "bottlenecks": 11,
+        "steps": 49
+      },
+      "key": [
+        10.364999999999998,
+        11,
+        20,
+        49
       ],
       "tier": "challenging"
     },
@@ -14349,6 +19175,177 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-621",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 10.394897959183675,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        10.394897959183675,
+        3,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-351",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 17,
+        "scarcity": 10.53921568627451,
+        "bottlenecks": 8,
+        "steps": 48
+      },
+      "key": [
+        10.53921568627451,
+        8,
+        17,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-382",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 10.551388888888889,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        10.551388888888889,
+        2,
+        12,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-242",
+      "level": 1,
+      "seScore": 12,
+      "givens": 34,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 10.552380952380952,
+        "bottlenecks": 4,
+        "steps": 47
+      },
+      "key": [
+        10.552380952380952,
+        4,
+        14,
+        47
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-552",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 10.566666666666665,
+        "bottlenecks": 7,
+        "steps": 49
+      },
+      "key": [
+        10.566666666666665,
+        7,
+        15,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-462",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 10.613553113553111,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        10.613553113553111,
+        2,
+        13,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-610",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 18,
+        "scarcity": 10.61574074074074,
+        "bottlenecks": 8,
+        "steps": 49
+      },
+      "key": [
+        10.61574074074074,
+        8,
+        18,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-577",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 10.622619047619049,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        10.622619047619049,
+        4,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-418",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 10.660714285714288,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        10.660714285714288,
+        2,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-372",
       "level": 1,
       "seScore": 12,
@@ -14364,6 +19361,25 @@
         7,
         15,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-463",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 16,
+        "scarcity": 10.7125,
+        "bottlenecks": 8,
+        "steps": 49
+      },
+      "key": [
+        10.7125,
+        8,
+        16,
+        49
       ],
       "tier": "challenging"
     },
@@ -14387,6 +19403,196 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-629",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 18,
+        "scarcity": 10.73425925925926,
+        "bottlenecks": 6,
+        "steps": 49
+      },
+      "key": [
+        10.73425925925926,
+        6,
+        18,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-503",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 16,
+        "scarcity": 10.7375,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        10.7375,
+        4,
+        16,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-573",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 10.76888888888889,
+        "bottlenecks": 6,
+        "steps": 49
+      },
+      "key": [
+        10.76888888888889,
+        6,
+        15,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-417",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 10.800595238095237,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        10.800595238095237,
+        3,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-506",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 16,
+        "scarcity": 10.829166666666667,
+        "bottlenecks": 6,
+        "steps": 49
+      },
+      "key": [
+        10.829166666666667,
+        6,
+        16,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-256",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 17,
+        "scarcity": 10.926470588235293,
+        "bottlenecks": 6,
+        "steps": 48
+      },
+      "key": [
+        10.926470588235293,
+        6,
+        17,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-341",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 16,
+        "scarcity": 11.091666666666669,
+        "bottlenecks": 6,
+        "steps": 48
+      },
+      "key": [
+        11.091666666666669,
+        6,
+        16,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-461",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 16,
+        "scarcity": 11.10863095238095,
+        "bottlenecks": 5,
+        "steps": 49
+      },
+      "key": [
+        11.10863095238095,
+        5,
+        16,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-603",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 11.157142857142857,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        11.157142857142857,
+        4,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-416",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 17,
+        "scarcity": 11.173669467787114,
+        "bottlenecks": 8,
+        "steps": 49
+      },
+      "key": [
+        11.173669467787114,
+        8,
+        17,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-121",
       "level": 1,
       "seScore": 12,
@@ -14406,6 +19612,272 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-638",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 11.367399267399268,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        11.367399267399268,
+        4,
+        13,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-255",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 11.380782312925168,
+        "bottlenecks": 4,
+        "steps": 48
+      },
+      "key": [
+        11.380782312925168,
+        4,
+        14,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-545",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 11.41959706959707,
+        "bottlenecks": 2,
+        "steps": 49
+      },
+      "key": [
+        11.41959706959707,
+        2,
+        13,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-450",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 11.519841269841269,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        11.519841269841269,
+        4,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-525",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 11.578888888888889,
+        "bottlenecks": 6,
+        "steps": 49
+      },
+      "key": [
+        11.578888888888889,
+        6,
+        15,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-536",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 17,
+        "scarcity": 11.63921568627451,
+        "bottlenecks": 7,
+        "steps": 49
+      },
+      "key": [
+        11.63921568627451,
+        7,
+        17,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-342",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 11.661224489795918,
+        "bottlenecks": 5,
+        "steps": 48
+      },
+      "key": [
+        11.661224489795918,
+        5,
+        14,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-249",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 11.737606837606835,
+        "bottlenecks": 2,
+        "steps": 48
+      },
+      "key": [
+        11.737606837606835,
+        2,
+        13,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-597",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 11.772619047619049,
+        "bottlenecks": 5,
+        "steps": 49
+      },
+      "key": [
+        11.772619047619049,
+        5,
+        14,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-451",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 16,
+        "scarcity": 11.77797619047619,
+        "bottlenecks": 7,
+        "steps": 49
+      },
+      "key": [
+        11.77797619047619,
+        7,
+        16,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-434",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 11.911111111111108,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        11.911111111111108,
+        4,
+        15,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-641",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 16,
+        "scarcity": 11.919791666666667,
+        "bottlenecks": 7,
+        "steps": 49
+      },
+      "key": [
+        11.919791666666667,
+        7,
+        16,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-250",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 11.982905982905985,
+        "bottlenecks": 5,
+        "steps": 48
+      },
+      "key": [
+        11.982905982905985,
+        5,
+        13,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-433",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 18,
+        "scarcity": 12.023148148148147,
+        "bottlenecks": 8,
+        "steps": 49
+      },
+      "key": [
+        12.023148148148147,
+        8,
+        18,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p4-508",
       "level": 1,
       "seScore": 12,
@@ -14421,6 +19893,63 @@
         4,
         12,
         41
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-474",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 22,
+        "scarcity": 12.196969696969695,
+        "bottlenecks": 14,
+        "steps": 49
+      },
+      "key": [
+        12.196969696969695,
+        14,
+        22,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-389",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 11,
+        "scarcity": 12.414935064935065,
+        "bottlenecks": 3,
+        "steps": 49
+      },
+      "key": [
+        12.414935064935065,
+        3,
+        11,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-246",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 21,
+        "scarcity": 12.445238095238093,
+        "bottlenecks": 12,
+        "steps": 48
+      },
+      "key": [
+        12.445238095238093,
+        12,
+        21,
+        48
       ],
       "tier": "challenging"
     },
@@ -14463,6 +19992,82 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-350",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 20,
+        "scarcity": 12.625,
+        "bottlenecks": 13,
+        "steps": 48
+      },
+      "key": [
+        12.625,
+        13,
+        20,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-559",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 18,
+        "scarcity": 12.689814814814815,
+        "bottlenecks": 9,
+        "steps": 49
+      },
+      "key": [
+        12.689814814814815,
+        9,
+        18,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-299",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 16,
+        "scarcity": 12.853273809523808,
+        "bottlenecks": 8,
+        "steps": 48
+      },
+      "key": [
+        12.853273809523808,
+        8,
+        16,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-575",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 12.937179487179488,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        12.937179487179488,
+        4,
+        13,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-152",
       "level": 1,
       "seScore": 12,
@@ -14478,6 +20083,139 @@
         7,
         17,
         45
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-286",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 13.499489795918368,
+        "bottlenecks": 3,
+        "steps": 48
+      },
+      "key": [
+        13.499489795918368,
+        3,
+        14,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-409",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 13.601666666666668,
+        "bottlenecks": 7,
+        "steps": 49
+      },
+      "key": [
+        13.601666666666668,
+        7,
+        15,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-616",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 13,
+        "scarcity": 13.669230769230769,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        13.669230769230769,
+        4,
+        13,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-520",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 13.902777777777777,
+        "bottlenecks": 4,
+        "steps": 49
+      },
+      "key": [
+        13.902777777777777,
+        4,
+        12,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-471",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 18,
+        "scarcity": 14.109259259259257,
+        "bottlenecks": 6,
+        "steps": 49
+      },
+      "key": [
+        14.109259259259257,
+        6,
+        18,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-615",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 17,
+        "scarcity": 14.12450980392157,
+        "bottlenecks": 8,
+        "steps": 49
+      },
+      "key": [
+        14.12450980392157,
+        8,
+        17,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-578",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 14,
+        "scarcity": 14.198299319727893,
+        "bottlenecks": 6,
+        "steps": 49
+      },
+      "key": [
+        14.198299319727893,
+        6,
+        14,
+        49
       ],
       "tier": "challenging"
     },
@@ -14501,6 +20239,44 @@
       "tier": "challenging"
     },
     {
+      "id": "p3-640",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 19,
+        "scarcity": 14.56549707602339,
+        "bottlenecks": 10,
+        "steps": 49
+      },
+      "key": [
+        14.56549707602339,
+        10,
+        19,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-459",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 18,
+        "scarcity": 15.08888888888889,
+        "bottlenecks": 9,
+        "steps": 49
+      },
+      "key": [
+        15.08888888888889,
+        9,
+        18,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
       "id": "p3-217",
       "level": 1,
       "seScore": 12,
@@ -14516,6 +20292,215 @@
         7,
         15,
         45
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-595",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 20,
+        "scarcity": 15.501666666666669,
+        "bottlenecks": 9,
+        "steps": 49
+      },
+      "key": [
+        15.501666666666669,
+        9,
+        20,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-387",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 19,
+        "scarcity": 15.726315789473684,
+        "bottlenecks": 10,
+        "steps": 49
+      },
+      "key": [
+        15.726315789473684,
+        10,
+        19,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-686",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 19,
+        "scarcity": 15.733333333333334,
+        "bottlenecks": 12,
+        "steps": 49
+      },
+      "key": [
+        15.733333333333334,
+        12,
+        19,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-569",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 15,
+        "scarcity": 16.45777777777778,
+        "bottlenecks": 6,
+        "steps": 49
+      },
+      "key": [
+        16.45777777777778,
+        6,
+        15,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-530",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 18,
+        "scarcity": 16.45833333333333,
+        "bottlenecks": 10,
+        "steps": 49
+      },
+      "key": [
+        16.45833333333333,
+        10,
+        18,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-424",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 19,
+        "scarcity": 16.468045112781954,
+        "bottlenecks": 11,
+        "steps": 49
+      },
+      "key": [
+        16.468045112781954,
+        11,
+        19,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-321",
+      "level": 1,
+      "seScore": 12,
+      "givens": 33,
+      "metrics": {
+        "rounds": 12,
+        "scarcity": 16.724999999999998,
+        "bottlenecks": 5,
+        "steps": 48
+      },
+      "key": [
+        16.724999999999998,
+        5,
+        12,
+        48
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-489",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 19,
+        "scarcity": 17.106140350877194,
+        "bottlenecks": 9,
+        "steps": 49
+      },
+      "key": [
+        17.106140350877194,
+        9,
+        19,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-521",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 16,
+        "scarcity": 18.136805555555558,
+        "bottlenecks": 7,
+        "steps": 49
+      },
+      "key": [
+        18.136805555555558,
+        7,
+        16,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-411",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 20,
+        "scarcity": 18.526904761904763,
+        "bottlenecks": 12,
+        "steps": 49
+      },
+      "key": [
+        18.526904761904763,
+        12,
+        20,
+        49
+      ],
+      "tier": "challenging"
+    },
+    {
+      "id": "p3-513",
+      "level": 1,
+      "seScore": 12,
+      "givens": 32,
+      "metrics": {
+        "rounds": 21,
+        "scarcity": 21.23333333333333,
+        "bottlenecks": 14,
+        "steps": 49
+      },
+      "key": [
+        21.23333333333333,
+        14,
+        21,
+        49
       ],
       "tier": "challenging"
     },

@@ -271,4 +271,8 @@ test('challenge preference selects matching Easy, persists offline, and leaves D
  await context.setOffline(true);await page.reload();await expect(page.locator('#play')).toBeVisible();expect((await current(page)).puzzle.givens).toBe(puzzle.givens);
  await page.locator('#to-home').click();await expect(page.locator('#challenge')).toHaveValue('challenging');
  const dailyAfter=await page.evaluate(async()=>{const {openLibrary}=await import('/js/library.js');const {openStore}=await import('/js/store.js');const {seDailyPuzzle}=await import('/js/daily.js');const s=await openStore(),library=await openLibrary();return (await seDailyPuzzle('2026-12-09',1,{pack:library.pack,store:s})).givens;});expect(dailyAfter).toBe(dailyBefore);
+ // Exhaust the dense matches; a cached sparse Challenging game must work offline.
+ await page.evaluate(async()=>{const {openLibrary}=await import('/js/library.js');const {openStore}=await import('/js/store.js');const store=await openStore(),library=await openLibrary();const sparse=new Set(library.catalog.entries.filter(e=>e.challengeOnly).flatMap(e=>e.indices.map(i=>`p${e.bankVersion}-${i+1}`)));await store.setMeta('playedPack',Object.fromEntries(Object.keys(library.profiles.profiles).filter(id=>!sparse.has(id)).map(id=>[id,1])));});
+ await page.locator('#levels .level-row button').first().click();await expect(page.locator('#play')).toBeVisible();await expect.poll(async()=>(await current(page))?.puzzle.id).not.toBe(puzzle.id);
+ const sparse=(await current(page)).puzzle;expect(sparse.challenge).toBe('challenging');expect(sparse.seScore).toBe(12);expect(sparse.givens.replace(/\./g,'').length).toBeGreaterThanOrEqual(32);expect(sparse.givens.replace(/\./g,'').length).toBeLessThan(36);
 });

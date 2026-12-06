@@ -2,7 +2,7 @@
 import {matchesChallenge,validateProfiles} from './challenge.js';
 import {parsePack} from './engine/packfile.js';
 import {difficultyOf} from './difficulty.js';
-import {DATA_CACHE,decodeChunk,sha256,validateCatalog} from './library-format.js';
+import {DATA_CACHE,decodeChunk,sha256,validateCatalog,selectable} from './library-format.js';
 export {DATA_CACHE};
 const baseURL=new URL('../',import.meta.url).href;
 export class MemoryContentCache{
@@ -45,7 +45,7 @@ export class PuzzleLibrary{
   this.updateView();return this;
  }
  updateView(){this.pack.header={packVersion:this.catalog.bankVersion};this.pack.puzzles=[...this.starter,...this.resident.values()].flat();for(const p of this.pack.puzzles)p.challenge=this.profiles?.profiles[p.id];this.onChange(this.status());}
- status(){const counts={};for(let n=1;n<=5;n++)counts[n]=this.pack?.puzzles.filter(p=>difficultyOf(p)===n).length??0;const challengeCounts={};for(let n=1;n<=5;n++)challengeCounts[n]=this.pack?.puzzles.filter(p=>difficultyOf(p)===n&&matchesChallenge(p,this.preference())).length??0;return{challengeCounts,preference:this.preference(),counts,total:Object.values(counts).reduce((a,b)=>a+b,0),downloaded:this.resident.size,persistent:this.cache.persistent,busy:this.running,error:this.lastError};}
+ status(){const counts={};for(let n=1;n<=5;n++)counts[n]=this.pack?.puzzles.filter(p=>difficultyOf(p)===n).length??0;const challengeCounts={};for(let n=1;n<=5;n++)challengeCounts[n]=this.pack?.puzzles.filter(p=>selectable(p,n,this.preference())&&matchesChallenge(p,this.preference())).length??0;return{challengeCounts,preference:this.preference(),counts,total:Object.values(counts).reduce((a,b)=>a+b,0),downloaded:this.resident.size,persistent:this.cache.persistent,busy:this.running,error:this.lastError};}
  packForVersion(version){const descriptor=this.catalog?.banks[version];if(!descriptor)return null;return{header:{packVersion:version,engine:descriptor.engine,counts:descriptor.counts},puzzles:this.pack.puzzles.filter(p=>p.id.startsWith(`p${version}-`))};}
  async refreshCatalog(epoch=this.epoch){
   try{const text=await this.fetchText('packs/catalog.json'),next=validateCatalog(JSON.parse(text),this.catalog);if(!this.canWrite()||epoch!==this.epoch)return false;if(next.challenge){const d=next.challenge,cached=await this.cache.get(d.url).catch(()=>null),text=cached&&await sha256(cached)===d.sha256?cached:await this.fetchText(d.url);if(new TextEncoder().encode(text).length!==d.bytes||await sha256(text)!==d.sha256)throw Error('Challenge integrity');const profiles=validateProfiles(JSON.parse(text),this.profiles);if(epoch!==this.epoch||!this.canWrite())return false;this.profiles=profiles;await this.cache.put(d.url,text).catch(()=>{});}
@@ -88,9 +88,10 @@ export class PuzzleLibrary{
    const played=await this.store?.getMeta('playedPack')??{};
    for(let level=1;level<=5&&epoch===this.epoch;level++){
     if(requestedLevel&&requestedLevel!==level)continue;
-    const fresh=this.pack.puzzles.filter(p=>difficultyOf(p)===level&&matchesChallenge(p,preference)&&!Object.hasOwn(played,p.id)).length;
+    const fresh=this.pack.puzzles.filter(p=>selectable(p,level,preference)&&matchesChallenge(p,preference)&&!Object.hasOwn(played,p.id)).length;
     const cached=this.catalog.entries.some(e=>e.level===level&&this.resident.has(e.id));if(!force&&cached&&fresh>=25)continue;
-    const available=this.catalog.entries.filter(e=>e.level===level&&!this.resident.has(e.id)&&e.indices.some(i=>!Object.hasOwn(played,`p${e.bankVersion}-${i+1}`)&&(preference==='any'||this.profiles?.profiles[`p${e.bankVersion}-${i+1}`]===preference)));
+    const available=this.catalog.entries.filter(e=>e.level===level&&(!e.challengeOnly||e.challengeOnly===preference)&&!this.resident.has(e.id)&&e.indices.some(i=>!Object.hasOwn(played,`p${e.bankVersion}-${i+1}`)&&(preference==='any'||this.profiles?.profiles[`p${e.bankVersion}-${i+1}`]===preference)));
+    available.sort((a,b)=>Number(Boolean(b.challengeOnly))-Number(Boolean(a.challengeOnly)));
     const next=available.find(e=>!this.downloaded.has(e.id))??available[0];
     if(next&&!await this.loadEntry(next)){if(epoch===this.epoch)this.halted=true;break;}
    }

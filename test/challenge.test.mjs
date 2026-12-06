@@ -11,13 +11,13 @@ async function library(preference='any'){
 }
 test('every selectable base has exactly one relative group; all groups preserve SE and Easy minimum',()=>{
  assert.equal(Object.keys(data.profiles).length,all.length);assert.deepEqual(new Set(report.puzzles.map(p=>p.id)),new Set(all.map(p=>p.id)));
- for(let level=1;level<=5;level++)for(const tier of ['gentle','standard','challenging']){const rows=all.filter(p=>difficultyOf(p)===level&&p.challenge===tier);assert.ok(rows.length>=200);if(level===1)assert.ok(rows.every(p=>p.seScore===12&&p.givens.replace(/\./g,'').length>=36));}
+ for(let level=1;level<=5;level++)for(const tier of ['gentle','standard','challenging']){const rows=all.filter(p=>difficultyOf(p)===level&&p.challenge===tier);assert.ok(rows.length>=200);if(level===1)assert.ok(rows.every(p=>p.seScore===12&&p.givens.replace(/\./g,'').length>=(tier==='challenging'?32:36)));}
  for(const row of report.puzzles)assert.equal(row.tier,data.profiles[row.id]);
  // Highest key in one group must not exceed the lowest in the next; ties stay together.
  const compare=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0;};
  for(const groups of Object.values(report.summary)){assert.ok(compare(groups.gentle.maxKey,groups.standard.minKey)<0);assert.ok(compare(groups.standard.maxKey,groups.challenging.minKey)<0);}
 });
-test('Easy trace reproduces all 750 published metrics and is invariant under shuffling',()=>{
+test('Easy trace reproduces all published metrics and is invariant under shuffling',()=>{
  for(const row of report.puzzles.filter(p=>p.level===1)){const p=all.find(p=>p.id===row.id);assert.deepEqual(easyTrace(p.givens),row.metrics);}
  for(const tier of ['gentle','standard','challenging'])for(const p of all.filter(p=>difficultyOf(p)===1&&p.challenge===tier).slice(0,5)){
   const expected=easyTrace(p.givens);for(let n=0;n<3;n++)assert.deepEqual(easyTrace(applyTransform(randomTransform(rngFromString(`${tier}:${n}`)),p.givens)),expected);
@@ -42,4 +42,13 @@ test('targeted downloads contain the requested group, survive offline restore, a
 test('profile updates reject changed identities, malformed tiers and integrity failures',async()=>{
  const changed=structuredClone(data);changed.profiles[all[0].id]='invalid';assert.throws(()=>validateProfiles(changed),/Invalid/);changed.profiles[all[0].id]=all[0].challenge==='gentle'?'challenging':'gentle';assert.throws(()=>validateProfiles(changed,data),/changed/);
  const {l}=await library();l.fetchFn=async p=>new Response(p===catalog.challenge.url?'corrupt':read(p));assert.equal(await l.refreshCatalog(),false);assert.equal(l.pack.puzzles.length,250);
+});
+
+test('32-given Easy expansion is exclusive to Challenging; Any and other groups retain 36',async()=>{
+ const sparse=all.filter(p=>difficultyOf(p)===1&&p.givens.replace(/\./g,'').length<36);assert.equal(sparse.length,315);assert.ok(sparse.every(p=>p.challenge==='challenging'&&p.givens.replace(/\./g,'').length>=32));
+ const store=await openStore({indexedDB:null}),source=new PuzzleSource({pack:{puzzles:sparse},store,salt:'sparse'});
+ for(const tier of ['any','gentle','standard']){assert.equal(source.availableDifficulty(1,[],tier),false);assert.equal(await source.nextDifficulty(1,tier),null);}
+ assert.equal((await source.nextDifficulty(1,'challenging')).challenge,'challenging');
+ const {l,calls}=await library('challenging');await l.start({force:true,level:1});assert.ok(calls.some(p=>p.includes('b3-l1-challenging-')));
+ for(const tier of ['any','gentle','standard']){const {l,calls}=await library(tier);await l.start({force:true,level:1});assert.ok(!calls.some(p=>p.includes('b3-l1-challenging-')));}
 });
