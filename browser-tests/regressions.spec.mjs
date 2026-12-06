@@ -4,7 +4,7 @@ const solution = '53467891267219534819834256785976142342685379171392485696153728
 
 async function ready(page) {
   await expect(page.locator('#levels')).toBeVisible();
-  await expect(page.locator('#levels .level-row')).toHaveCount(5);
+  await expect(page.locator('#levels .level-row')).toHaveCount(4);
 }
 async function seed(page) {
   await page.goto('/'); await ready(page);
@@ -47,8 +47,8 @@ test('completed daily preview retains the unfinished game', async ({ page }) => 
   await seed(page); await move(page, 4);
   await page.evaluate(async () => {
     const store = await (await import('/js/store.js')).openStore();
-    const { dailyPuzzle, localDate } = await import('/js/daily.js');
-    const pack = await (await import('/js/puzzles.js')).loadPack();
+    const { seDailyPuzzle: dailyPuzzle, localDate } = await import('/js/daily.js');
+    const pack = await (await import('/js/puzzles.js')).loadDifficultyPack();
     const p = await dailyPuzzle(localDate(), 1, { pack, store });
     // Seed a previously completed daily without deleting the unfinished current game.
     await store.backend.run(['history'], 'readwrite', (s) => s.history.put('daily-fixture', {
@@ -176,4 +176,22 @@ test('old printed pack and engine 2 generated codes reopen their original puzzle
   await expect(page.locator('#play')).toBeVisible();
   await expect.poll(async () => (await current(page))?.puzzle.givens).toBe(old.genGivens);
   expect((await current(page)).puzzle.seed).toBe('g2-2-0123456789');
+});
+
+
+test('four star levels follow SE categories for new and daily games', async ({ page }) => {
+  await page.goto('/'); await ready(page);
+  const labels = ['Easy', 'Medium', 'Hard', 'Diabolical'];
+  for (let i = 0; i < 4; i++) {
+    const row = page.locator('#levels .level-row').nth(i);
+    await expect(row).toContainText(labels[i]);
+    await expect(row.locator('.stars')).toContainText('★'.repeat(i + 1));
+    await row.locator('button').first().click();
+    await expect(page.locator('#level-label')).toHaveText(`${labels[i]} ${'★'.repeat(i + 1)}`);
+    await expect.poll(async () => (await current(page))?.puzzle.difficulty).toBe(i + 1);
+    await page.locator('#to-home').click();
+    await page.locator('#levels .daily').nth(i).click();
+    await expect(page.locator('#level-label')).toHaveText(`Daily · ${labels[i]} ${'★'.repeat(i + 1)}`);
+    await page.locator('#to-home').click();
+  }
 });

@@ -156,3 +156,19 @@ Version 0.3.0 uses engine 3 and the more varied pack 2. The [release report](cal
 Pack format and content identity are separate: `#sudoku-pack v1 ... pack=2 ...` still uses format 1, but its IDs and codes begin with pack identity 2. The original pack file, IDs and codes are unchanged. Old generated codes explicitly run the frozen engine under `js/legacy/engine-v2/`; new codes use engine 3. Both paths work offline. Existing saved games and pinned daily puzzles keep their original board, rating and history; only replaceable generated buffers from the old engine are discarded. Printing an old pinned daily selects its original pack when rebuilding its code.
 
 Star thresholds, clue limits, effort weights and hard-step minimums are unchanged. The new pack's agreement with independent SE is 100% by stars through Expert and 749/750 for Master; its source was deliberately curated, so this is not a claim of universal agreement or human difficulty validation. See the release report for the fresh holdout results, numeric-score differences, rare hidden-quad quota and remaining chain-family coverage limits.
+
+
+## SE-aligned application levels (0.4.0)
+
+| Application level | Sudoku Exchange category | SE rating | Current pack count |
+|---|---|---|---|
+| 1★ | Easy | <1.5 | 159 |
+| 2★ | Medium | 1.5–2.4 | 591 |
+| 3★ | Hard | 2.5–4.9 | 1,834 |
+| 4★ | Diabolical | ≥5.0 | 916 |
+
+These follow the [Sudoku Exchange puzzle bank categories](https://github.com/grantm/sudoku-exchange-puzzle-bank#puzzle-difficulty). They replace the former five application levels. New games, daily puzzles, grading labels, print sheets and new statistics use these four categories. Easy is now the narrower SE category, rather than everything below the former 2.3 threshold.
+
+Bundled pack-v2 puzzles use the independent default-SE ratings from `calibration/pack-se-v2.json`, published as the compact runtime sidecar `puzzles/se-ratings-v2.json`. Tests verify every rating against the audit and its exact pack SHA-256; if evidence is missing or incomplete, the app does not offer unverified pack categories. Generated, entered and legacy-pack puzzles use the local grader's **SE-style estimate**, which can differ from default SE. Stuck or ungraded puzzles remain Unrated.
+
+The engine's original five `stars` buckets remain internal generation and code-format fields; `difficulty` is the four-level application category. Frozen engine files, pack order and IDs, and old P/G codes are unchanged. Generation still fills its original buckets but selection filters by actual estimated score. New daily pins use `daily-se4:` keys and retain their precise transform for printed-code reproduction. Existing pins and in-progress games remain intact. New statistics use `se4:` keys; earlier five-star aggregates remain visible separately because they cannot be reliably redistributed without per-game ratings.

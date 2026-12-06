@@ -117,11 +117,12 @@
   <main id="stats" class="screen" hidden>
     <header class="bar"><button class="tool back">‹ Back</button><h1>Statistics</h1></header>
     <table class="stats"><thead><tr><th>Level</th><th>Played</th><th>Completed</th></tr></thead><tbody id="stats-body"></tbody></table>
+    <details id="legacy-stats" hidden><summary>Earlier five-star statistics</summary><table class="stats"><thead><tr><th>Earlier level</th><th>Played</th><th>Completed</th></tr></thead><tbody id="legacy-stats-body"></tbody></table></details>
   </main>
 
   <main id="settings" class="screen" hidden>
     <header class="bar"><button class="tool back">‹ Back</button><h1>Settings</h1>
-    <p class="fine">Stars describe the hardest technique used by this app. Ratings can differ from other Sudoku apps; they do not predict solving time.</p></header>
+    <p class="fine">Levels follow Sudoku Exchange’s SE ranges: Easy ★ &lt;1.5, Medium ★★ 1.5–2.4, Hard ★★★ 2.5–4.9, Diabolical ★★★★ ≥5.0. Bundled puzzles use independent SE ratings; generated and entered puzzles use this app’s SE-style estimate.</p></header>
     <form id="settings-form" class="settings">
       <label>Theme
         <select name="theme"><option value="system">Match system</option><option value="light">Light</option><option value="dark">Dark</option></select>
