@@ -1,4 +1,5 @@
 // Print sheet (README "Printing"): a hidden container that only @media print shows.
+import { qrSvg } from './qr.js';
 const SOURCE_NAMES = { pack: 'Pack', shuffled: 'Shuffled', generated: 'Generated', daily: 'Daily', link: 'From link', imported: 'Imported' };
 
 export function sourceLabel(p) {
@@ -33,9 +34,9 @@ function grid(geo, values, cls) {
 
 /**
  * Fill `el` with the sheet. opts: { geo, state, content: 'blank' | 'progress', includeSolution,
- * link, versions, now }.
+ * link, code, versions, now }. code is the puzzle code or null; the QR code holds the link.
  */
-export function buildPrintSheet(el, { geo, state, content, includeSolution, link, versions, now = new Date() }) {
+export function buildPrintSheet(el, { geo, state, content, includeSolution, link, code = null, versions, now = new Date() }) {
   const p = state.puzzle;
   const values = state.cells.map((c, i) => {
     if (c.given) return { text: p.givens[i], cls: 'g' };
@@ -53,6 +54,7 @@ export function buildPrintSheet(el, { geo, state, content, includeSolution, link
   // Two pairs per line, then the long fields on lines of their own: the sheet must fit one page
   // even when the browser scales it up (iPhone Safari prints about 18% larger).
   const rows = [
+    ...(code ? [['Code', code, true]] : []),
     ['Puzzle ID', p.id], ['Source', sourceLabel(p)], ['Seed', p.seed ?? '—'], ['Givens', `${givensCount} givens`],
     ['Difficulty', difficultyLabel(p)], ['Printed', formatLocal(now)], ['Version', versions, true], ['Link', link, true],
   ];
@@ -62,13 +64,23 @@ export function buildPrintSheet(el, { geo, state, content, includeSolution, link
     const dt = document.createElement('dt'); dt.textContent = k;
     const dd = document.createElement('dd'); dd.textContent = v;
     if (k === 'Link' || k === 'Seed' || k === 'Puzzle ID') dd.classList.add('mono');
+    if (k === 'Code') dd.classList.add('code');
     if (wide) dd.classList.add('span-row');
     dl.append(dt, dd);
   }
   const head = document.createElement('header');
   head.className = 'print-head';
   head.append(h, sub);
-  page.append(head, grid(geo, values, 'main'), dl);
+  const qr = document.createElement('figure');
+  qr.className = 'print-qr';
+  qr.innerHTML = qrSvg(link, 'QR code: link to this puzzle');
+  const cap = document.createElement('figcaption');
+  cap.textContent = 'Scan to open';
+  qr.append(cap);
+  const foot = document.createElement('div');
+  foot.className = 'print-foot';
+  foot.append(dl, qr);
+  page.append(head, grid(geo, values, 'main'), foot);
   el.replaceChildren(page);
   if (includeSolution) {
     const sol = document.createElement('section');
