@@ -1,5 +1,6 @@
 // Partition audited immutable banks into optional downloads; leave old code identities intact.
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';import {createHash} from 'node:crypto';
+import {validateProfiles} from '../js/challenge.js';
 import {parsePack} from '../js/engine/packfile.js';import {difficultyOf} from '../js/difficulty.js';import {selectable,clueCount,validateCatalog} from '../js/library-format.js';
 const hash=text=>createHash('sha256').update(text).digest('hex'),read=p=>readFileSync(p,'utf8');mkdirSync('packs',{recursive:true});
 const all=[],banks={};for(const version of [1,2,3,4]){
@@ -27,7 +28,13 @@ for(let level=1;level<=5;level++)for(const bankVersion of [3,4]){
   writeFileSync(url,text);entries.push({id,bankVersion,level,url,sha256,bytes:Buffer.byteLength(text),count:rows.length,indices:rows.map(p=>Number(p.id.split('-')[1])-1)});
  }
 }
-const catalog={format:1,revision:'2026-12-06',bankVersion:4,policy:{easyMinGivens:36},starter:descriptor,banks,counts,entries};
+// Keep appended challenge-only chunks separate from the immutable general pool.
+if(existsSync('packs/catalog.json'))for(const e of JSON.parse(read('packs/catalog.json')).entries.filter(e=>e.challengeOnly)){entries.push(e);counts[e.level]+=e.count;}
+const profileText=read('puzzles/challenge-v1.json'),profiles=validateProfiles(JSON.parse(profileText));
+for(const p of all)if(!profiles.profiles[p.id])throw Error('Missing challenge profile '+p.id);
+const profileHash=hash(profileText),profileURL=`packs/challenge-${profileHash.slice(0,12)}.json`;writeFileSync(profileURL,profileText);
+const challenge={url:profileURL,sha256:profileHash,bytes:Buffer.byteLength(profileText)};
+const catalog={challenge,format:1,revision:'2026-12-06',bankVersion:4,policy:{easyMinGivens:36,challengingEasyMinGivens:32},starter:descriptor,banks,counts,entries};
 if(existsSync('packs/catalog.json'))validateCatalog(catalog,JSON.parse(read('packs/catalog.json')));
 writeFileSync('packs/catalog.json',JSON.stringify(catalog)+'\n');if(!existsSync('puzzles/library-bootstrap-v1.json'))writeFileSync('puzzles/library-bootstrap-v1.json',JSON.stringify(catalog)+'\n');else validateCatalog(catalog,JSON.parse(read('puzzles/library-bootstrap-v1.json')));
 console.log({starter:starter.length,optionalPuzzles:remaining.length,chunks:entries.length,counts,starterBytes:descriptor.bytes});

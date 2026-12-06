@@ -1,7 +1,8 @@
 // Optional puzzle content is kept outside the versioned application cache.
+import {matchesChallenge,validateProfiles} from './challenge.js';
 import {parsePack} from './engine/packfile.js';
 import {difficultyOf} from './difficulty.js';
-import {DATA_CACHE,decodeChunk,sha256,validateCatalog} from './library-format.js';
+import {DATA_CACHE,decodeChunk,sha256,validateCatalog,selectable} from './library-format.js';
 export {DATA_CACHE};
 const baseURL=new URL('../',import.meta.url).href;
 export class MemoryContentCache{
@@ -25,8 +26,8 @@ export class BrowserContentCache{
 }
 export async function contentCache(){try{if(globalThis.caches)return new BrowserContentCache(await caches.open(DATA_CACHE));}catch{}return new MemoryContentCache();}
 export class PuzzleLibrary{
- constructor({fetchFn=(...args)=>globalThis.fetch(...args),cache,store=null,canWrite=()=>true,onChange=()=>{},maxPerLevel=2,maxBytes=2*1024*1024,timeoutMs=8000}={}){
-  Object.assign(this,{fetchFn,cache,store,canWrite,onChange,maxPerLevel,maxBytes,timeoutMs});this.resident=new Map();this.inflight=new Map();this.controllers=new Set();this.downloaded=new Set();this.epoch=0;this.runId=0;this.running=false;this.halted=false;this.lastError=null;this.lastCatalogCheck=0;
+ constructor({fetchFn=(...args)=>globalThis.fetch(...args),cache,store=null,canWrite=()=>true,onChange=()=>{},preference=()=> 'any',maxPerLevel=2,maxBytes=2*1024*1024,timeoutMs=8000}={}){
+  Object.assign(this,{fetchFn,cache,store,canWrite,onChange,preference,maxPerLevel,maxBytes,timeoutMs});this.resident=new Map();this.inflight=new Map();this.controllers=new Set();this.downloaded=new Set();this.epoch=0;this.runId=0;this.running=false;this.halted=false;this.lastError=null;this.lastCatalogCheck=0;
  }
  async fetchText(url){const controller=new AbortController();this.controllers.add(controller);const timer=setTimeout(()=>controller.abort(),this.timeoutMs);
   try{const r=await this.fetchFn(url,{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('Puzzle download unavailable');return await r.text();}finally{clearTimeout(timer);this.controllers.delete(controller);}
@@ -39,13 +40,16 @@ export class PuzzleLibrary{
   this.pack={header:{packVersion:this.catalog.bankVersion},puzzles:[...this.starter],dailyPuzzles:[...this.starter]};
   await this.prune();
   for(const e of this.catalog.entries){const text=await this.cache.get(e.url).catch(()=>null);if(!text)continue;try{this.resident.set(e.id,await decodeChunk(text,e));}catch{await this.cache.remove(e.url).catch(()=>{});}}
+  try {const response=await this.fetchFn('puzzles/challenge-v1.json');if(response.ok)this.profiles=validateProfiles(await response.json());}catch{}
+  if(this.catalog.challenge){try{const d=this.catalog.challenge,text=await this.cache.get(d.url);if(text&&new TextEncoder().encode(text).length===d.bytes&&await sha256(text)===d.sha256)this.profiles=validateProfiles(JSON.parse(text),this.profiles);}catch{}}
   this.updateView();return this;
  }
- updateView(){this.pack.header={packVersion:this.catalog.bankVersion};this.pack.puzzles=[...this.starter,...this.resident.values()].flat();this.onChange(this.status());}
- status(){const counts={};for(let n=1;n<=5;n++)counts[n]=this.pack?.puzzles.filter(p=>difficultyOf(p)===n).length??0;return{counts,total:Object.values(counts).reduce((a,b)=>a+b,0),downloaded:this.resident.size,persistent:this.cache.persistent,busy:this.running,error:this.lastError};}
+ updateView(){this.pack.header={packVersion:this.catalog.bankVersion};this.pack.puzzles=[...this.starter,...this.resident.values()].flat();for(const p of this.pack.puzzles)p.challenge=this.profiles?.profiles[p.id];this.onChange(this.status());}
+ status(){const counts={};for(let n=1;n<=5;n++)counts[n]=this.pack?.puzzles.filter(p=>difficultyOf(p)===n).length??0;const challengeCounts={};for(let n=1;n<=5;n++)challengeCounts[n]=this.pack?.puzzles.filter(p=>selectable(p,n,this.preference())&&matchesChallenge(p,this.preference())).length??0;return{challengeCounts,preference:this.preference(),counts,total:Object.values(counts).reduce((a,b)=>a+b,0),downloaded:this.resident.size,persistent:this.cache.persistent,busy:this.running,error:this.lastError};}
  packForVersion(version){const descriptor=this.catalog?.banks[version];if(!descriptor)return null;return{header:{packVersion:version,engine:descriptor.engine,counts:descriptor.counts},puzzles:this.pack.puzzles.filter(p=>p.id.startsWith(`p${version}-`))};}
  async refreshCatalog(epoch=this.epoch){
-  try{const text=await this.fetchText('packs/catalog.json'),next=validateCatalog(JSON.parse(text),this.catalog);if(!this.canWrite()||epoch!==this.epoch)return false;this.catalog=next;await this.cache.put('packs/catalog.json',text).catch(()=>{});this.updateView();return true;}
+  try{const text=await this.fetchText('packs/catalog.json'),next=validateCatalog(JSON.parse(text),this.catalog);if(!this.canWrite()||epoch!==this.epoch)return false;if(next.challenge){const d=next.challenge,cached=await this.cache.get(d.url).catch(()=>null),text=cached&&await sha256(cached)===d.sha256?cached:await this.fetchText(d.url);if(new TextEncoder().encode(text).length!==d.bytes||await sha256(text)!==d.sha256)throw Error('Challenge integrity');const profiles=validateProfiles(JSON.parse(text),this.profiles);if(epoch!==this.epoch||!this.canWrite())return false;this.profiles=profiles;await this.cache.put(d.url,text).catch(()=>{});}
+   this.catalog=next;await this.cache.put('packs/catalog.json',text).catch(()=>{});this.updateView();return true;}
   catch{if(epoch===this.epoch)this.lastError='More puzzles will download when connected.';return false;}
  }
  async prune(){
@@ -80,12 +84,14 @@ export class PuzzleLibrary{
   const run=++this.runId;this.running=true;this.halted=false;this.lastError=null;const epoch=this.epoch;this.onChange(this.status());
   try{
    if(force||Date.now()-this.lastCatalogCheck>15*60*1000){if(!await this.refreshCatalog(epoch)){if(epoch===this.epoch)this.halted=true;return;}this.lastCatalogCheck=Date.now();}
+   const preference=this.preference();
    const played=await this.store?.getMeta('playedPack')??{};
    for(let level=1;level<=5&&epoch===this.epoch;level++){
     if(requestedLevel&&requestedLevel!==level)continue;
-    const fresh=this.pack.puzzles.filter(p=>difficultyOf(p)===level&&!Object.hasOwn(played,p.id)).length;
+    const fresh=this.pack.puzzles.filter(p=>selectable(p,level,preference)&&matchesChallenge(p,preference)&&!Object.hasOwn(played,p.id)).length;
     const cached=this.catalog.entries.some(e=>e.level===level&&this.resident.has(e.id));if(!force&&cached&&fresh>=25)continue;
-    const available=this.catalog.entries.filter(e=>e.level===level&&!this.resident.has(e.id)&&e.indices.some(i=>!Object.hasOwn(played,`p${e.bankVersion}-${i+1}`)));
+    const available=this.catalog.entries.filter(e=>e.level===level&&(!e.challengeOnly||e.challengeOnly===preference)&&!this.resident.has(e.id)&&e.indices.some(i=>!Object.hasOwn(played,`p${e.bankVersion}-${i+1}`)&&(preference==='any'||this.profiles?.profiles[`p${e.bankVersion}-${i+1}`]===preference)));
+    available.sort((a,b)=>Number(Boolean(b.challengeOnly))-Number(Boolean(a.challengeOnly)));
     const next=available.find(e=>!this.downloaded.has(e.id))??available[0];
     if(next&&!await this.loadEntry(next)){if(epoch===this.epoch)this.halted=true;break;}
    }

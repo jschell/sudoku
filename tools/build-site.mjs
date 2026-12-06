@@ -20,7 +20,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 for (const f of SITE_FILES) cpSync(join(root, f), join(out, f), { recursive: true });
 
-const files = walk(out).map((p) => relative(out, p)).filter(f=>!f.startsWith('packs/')&&(!f.startsWith('puzzles/')||['puzzles/starter-v1.json','puzzles/library-bootstrap-v1.json'].includes(f))).sort();
+const files = walk(out).map((p) => relative(out, p)).filter(f=>!f.startsWith('packs/')&&(!f.startsWith('puzzles/')||['puzzles/starter-v1.json','puzzles/library-bootstrap-v1.json','puzzles/challenge-v1.json'].includes(f))).sort();
 const hash = createHash('sha256');
 for (const f of files) hash.update(f).update(readFileSync(join(out, f)));
 const version = hash.digest('hex').slice(0, 12);

@@ -21,7 +21,7 @@ import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine-v4/version.js';
 import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.6.0';
+export const APP_VERSION = '0.7.0';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
 const levelText = (p) => difficultyLabel(p);
@@ -45,6 +45,7 @@ function syncUrl() {
   if (location.hash !== want) history.replaceState(null, '', location.pathname + location.search + want);
 }
 
+let startingNew = false;
 let store, settings, source, filler, client, library, game = null, board = null, pack = null, salt = null;
 const packs = new Map();
 const packForPuzzle = (p) => library?.packForVersion(Number(/^p(\d+)-/.exec(p.id ?? '')?.[1])) ?? packs.get(Number(/^p(\d+)-/.exec(p.id ?? '')?.[1])) ?? pack;
@@ -69,6 +70,8 @@ const appBase = () => location.origin + location.pathname;
 // ---- Home ----
 async function renderHome() {
   if (previewResume) { game = previewResume; previewResume = null; }
+  $('challenge').value = settings.challenge;
+  $('challenge-status').textContent = settings.challenge === 'any' ? '' : 'Download more puzzles in Settings if your preferred challenge is unavailable offline.';
   const last = (await store.getMeta('lastSE5Difficulty')) ?? 1;
   const buffered = await store.bufferList();
   const history = await store.historyList();
@@ -80,10 +83,10 @@ async function renderHome() {
     row.className = 'level-row';
     const b = document.createElement('button');
     b.type = 'button';
-    const ok = source.availableDifficulty(s, buffered);
+    const ok = source.availableDifficulty(s, buffered, settings.challenge);
     b.innerHTML = `<span>${name}<small class="level-range">SE ${range}</small></span><span class="stars" aria-label="${s} stars">${starText(s)}</span>`;
     if (s === last) b.setAttribute('aria-current', 'true');
-    if (!ok) { b.disabled = true; b.querySelector('span').textContent += ' — not available offline yet'; }
+    if (!ok && !(navigator.onLine && library)) { b.disabled = true; b.querySelector('span').textContent += ' — not available offline yet'; }
     b.addEventListener('click', () => startNew(s));
     const d = document.createElement('button');
     d.type = 'button';
@@ -107,13 +110,28 @@ async function abandonCurrent() {
 }
 
 async function startNew(stars) {
-  if (!canWrite()) return;
-  const puzzle = await source.nextDifficulty(stars);
-  library?.start();
-  if (!puzzle || !canWrite()) return;
-  await abandonCurrent();
-  await store.setMeta('lastSE5Difficulty', stars);
-  startPuzzle(puzzle);
+  if (!canWrite() || startingNew) return;
+  startingNew = true;
+  const preference = settings.challenge;
+  try {
+    let puzzle = await source.nextDifficulty(stars, preference);
+    if (!puzzle && library && navigator.onLine) {
+      $('challenge-status').textContent = 'Downloading puzzles for your preference…';
+      library.stop();
+      await library.start({force:true,level:stars});
+      if (!canWrite() || settings.challenge !== preference) return;
+      puzzle = await source.nextDifficulty(stars, preference);
+    }
+    if (!puzzle) {
+      $('challenge-status').textContent = 'No puzzles available for this preference. Connect and download more, or choose Any.';
+      return;
+    }
+    library?.start();
+    if (!canWrite() || settings.challenge !== preference) return;
+    await abandonCurrent();
+    await store.setMeta('lastSE5Difficulty', stars);
+    startPuzzle(puzzle);
+  } finally { startingNew = false; }
 }
 
 /** entries: optional digits from a link's e= part; givens are never overwritten. */
@@ -290,7 +308,7 @@ function openGame(state) {
   });
   board.selected = Math.max(0, state.cells.findIndex((c) => !c.value));
   const p = state.puzzle;
-  $('level-label').textContent = `${p.source === 'daily' ? 'Daily · ' : ''}${levelText(p)}`;
+  $('level-label').textContent = `${p.source === 'daily' ? 'Daily · ' : ''}${levelText(p)}${p.challenge && p.source !== 'daily' ? ' · ' + p.challenge[0].toUpperCase() + p.challenge.slice(1) : ''}`;
   $('done').hidden = true;
   $('toast').hidden = true;
   show('play');
@@ -434,7 +452,7 @@ document.addEventListener('keydown', (e) => {
 
 function renderPackStatus(){
   const element=$('pack-status');if(!element)return;if(!library){element.textContent='Starter puzzles could not load. Connect and reload; saved games remain available.';$('download-packs').disabled=true;return;}const status=library.status();
-  element.textContent=`${status.total} puzzles available offline (${[1,2,3,4,5].map(n=>status.counts[n]).join(' / ')} from Easy to Master).`+(status.busy?' Downloading more…':'')+(!status.persistent?' Extra downloads last for this visit only.':'')+(status.error?' '+status.error:'');
+  element.textContent=`${status.total} puzzles available offline (${[1,2,3,4,5].map(n=>status.counts[n]).join(' / ')} from Easy to Master).`+(status.preference!=='any'?` ${status.preference[0].toUpperCase()+status.preference.slice(1)} available: ${Object.values(status.challengeCounts).join(' / ')}.`:'')+(status.busy?' Downloading more…':'')+(!status.persistent?' Extra downloads last for this visit only.':'')+(status.error?' '+status.error:'');
   $('download-packs').disabled=status.busy||!canWrite();
 }
 
@@ -559,6 +577,7 @@ function wire() {
     await store.saveSettings(settings);
     if(filler){filler.bufferSize=settings.generateOffline?settings.bufferSize:0;if(settings.generateOffline)filler.start();else filler.stop();}
   });
+  $('challenge').addEventListener('change',async()=>{if(!canWrite())return;library?.stop();settings={...settings,challenge:$('challenge').value};await store.saveSettings(settings);await renderHome();library?.start();});
   $('download-packs').addEventListener('click', () => library?.start({force:true,level:Number($('download-level').value)||null}));
   window.addEventListener('online', () => { if(started&&canWrite()&&document.visibilityState==='visible'&&!navigator.connection?.saveData) library?.start({force:true}); });
   window.addEventListener('hashchange', () => { if (started && $('locked').hidden) openLinkFromHash(location.hash); });
@@ -618,7 +637,7 @@ async function continueStartup(fallback = false) {
   store = await openStore({ bus, guardSavedAt: fallback, canWrite });               // 4
   settings = await store.loadSettings();                                  // 5
   applyTheme();
-  try { library = await openLibrary({store,canWrite,onChange:()=>renderPackStatus()});pack = library.pack; }
+  try { library = await openLibrary({store,canWrite,preference:()=>settings.challenge,onChange:()=>renderPackStatus()});pack = library.pack; }
   catch { library=null;pack={header:{packVersion:4},puzzles:[],dailyPuzzles:[]}; }
   // Generated buffers are replaceable; saved games and pinned dailies retain their original rating.
   for (const p of await store.bufferList()) if (p.engineVersion !== ENGINE_VERSION || !selectable(p)) await store.bufferDelete(p.id);

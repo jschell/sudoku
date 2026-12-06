@@ -59,7 +59,7 @@ export function buildPrintSheet(el, { geo, state, content, includeSolution, link
     ...(code ? [['Code', code, true]] : []),
     ['Puzzle ID', p.id], ['Source', sourceLabel(p)],
     ...(p.seed != null ? [['Seed', p.seed]] : []), ['Givens', `${givensCount} givens`],
-    ['Difficulty', difficultyLabel(p)], ['Printed', formatLocal(now)], ['Version', versions, true], ['Link', link, true],
+    ['Difficulty', difficultyLabel(p) + (p.challenge && p.source !== 'daily' ? ` · ${p.challenge}` : '')], ['Printed', formatLocal(now)], ['Version', versions, true], ['Link', link, true],
   ];
   const dl = document.createElement('dl');
   dl.className = 'print-details';
