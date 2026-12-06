@@ -1,0 +1,1851 @@
+{
+  "release": "v1.18.1",
+  "jarSha256": "37831647bf1727be02c159f25aefd8602918185d79d4aee73472eff40cd6736c",
+  "note": "The 76 previously unexplained star disagreements. Observed outside-profile steps are evidence of differing paths, not proof that those steps are necessary.",
+  "records": [
+    {
+      "givens": "6...5...7.3........8.4.92...153.......8...3.......759...95.1.3........8.2...7...4",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 26,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 26,
+        "steps": 60,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "...4.1.....3...9...61...24...7.9.4...5.....1...87.35...8..3..6.1.......35...2...4",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 26,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 26,
+        "steps": 59,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            17,
+            "Direct Pointing"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "....5..8.47.3...5....471.....1...53.9.6...8.4.48...7.....265....9...3.28.6..9....",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 30,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 30,
+        "steps": 58,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": ".8..2..7..........7.61.54.39..3.2..64...7...1.13.5.29..4.....6.2..4.8..5....3....",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 30,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 30,
+        "steps": 55,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "7.35....9..53..7...12...365...1.6.42.........24.9.7...567...23...4..35..1....54.6",
+      "ours": 5,
+      "se": 4,
+      "oursScore": 67,
+      "seScore": 44,
+      "oursTechnique": "xChain",
+      "explained": null,
+      "trace": {
+        "se": 44,
+        "steps": 56,
+        "outsideProfile": [
+          [
+            43,
+            "Grouped 2 Strong links 101"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "85..9..14....6......4...9..23.....78....4.......8.3....1.4.8.6...8...7..34.6.7.21",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 28,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 28,
+        "steps": 56,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "27..6..389..4.3..6..41.79....95.16......4......3...8...1.....9...7...5.....736...",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 30,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 30,
+        "steps": 56,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": ".5..7..9..4.2.5.7.3..4.1..5...9.3.....9...1..7.4...9.8.2.6.4.1...8...2......1....",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 30,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 30,
+        "steps": 57,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "..7...4....14.23..8...9...276..4..53.39...84....9.3.....62317..2...8...1.........",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 30,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 30,
+        "steps": 62,
+        "outsideProfile": [
+          [
+            25,
+            "Direct Hidden Triplet"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "4.76.21.8...7.8.....1.9.7..18.....763.6...2.9..2...8..6..2.3..5...8.4...7.......3",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 32,
+      "seScore": 25,
+      "oursTechnique": "xWing",
+      "explained": null,
+      "trace": {
+        "se": 25,
+        "steps": 52,
+        "outsideProfile": [
+          [
+            25,
+            "Direct Hidden Triplet"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "..95.2.3.65.....9...2..6..1..7.25...1.......5...38.9..7..2..3...9.....24.2.4.35..",
+      "ours": 5,
+      "se": 4,
+      "oursScore": 67,
+      "seScore": 44,
+      "oursTechnique": "xChain",
+      "explained": null,
+      "trace": {
+        "se": 44,
+        "steps": 64,
+        "outsideProfile": [
+          [
+            43,
+            "Grouped Skyscraper 111"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "..95...3.6432...9.....3..24.......49..4...3..51.......28..1.....3...5271.5...79..",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 26,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 26,
+        "steps": 54,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "5.39..8.2.6...8.1.2.......4.4.283..6...1.6...6..794.8.3.......8.9.8...7.8.1..29.3",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 25,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 25,
+        "steps": 49,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            25,
+            "Direct Hidden Triplet"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": ".1.8.4.7...31.68...8.....5..2..3..8.85..6..19...9.7....4.....6.7.......85.8...1.2",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 28,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 28,
+        "steps": 56,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "9......1...4...8...78..4.2....9.7..3..26.34..3..5.8....4.8..57...1...6...8......9",
+      "ours": 5,
+      "se": 4,
+      "oursScore": 67,
+      "seScore": 44,
+      "oursTechnique": "xChain",
+      "explained": null,
+      "trace": {
+        "se": 44,
+        "steps": 61,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            43,
+            "Grouped Skyscraper 111"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "7.52.31.8...6.5................5....1.......9..47.13..5.1.3.9.46.......14.9...7.5",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 30,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 30,
+        "steps": 61,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "..9.2.6..3.......74.5.7.1.29..5.7..6.5.3.2.1...1.9.4.....938...5.......1..7...9..",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 32,
+      "seScore": 30,
+      "oursTechnique": "xWing",
+      "explained": null,
+      "trace": {
+        "se": 30,
+        "steps": 56,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "7..9.4..13...7...9...5.3....27...94..1.....5.4..2.7..6..68297...48...62..........",
+      "ours": 5,
+      "se": 4,
+      "oursScore": 71,
+      "seScore": 44,
+      "oursTechnique": "aic",
+      "explained": null,
+      "trace": {
+        "se": 44,
+        "steps": 65,
+        "outsideProfile": [
+          [
+            43,
+            "Grouped Skyscraper 111"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "..5...3..69..3..5171.....96.2..4..6.....6....9..5.2..3....7....8.......5.6.4.9.2.",
+      "ours": 5,
+      "se": 4,
+      "oursScore": 67,
+      "seScore": 44,
+      "oursTechnique": "xChain",
+      "explained": null,
+      "trace": {
+        "se": 44,
+        "steps": 63,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            43,
+            "Grouped Skyscraper 111"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": ".318..4.9.......7.64..9...3..2....5.8...1...6.7....9..7...8..32.5.......3.9..614.",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 36,
+      "seScore": 25,
+      "oursTechnique": "nakedTriple",
+      "explained": null,
+      "trace": {
+        "se": 25,
+        "steps": 54,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            25,
+            "Direct Hidden Triplet"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "....5....1..2.3..75.68.92.4..4...8............2.7.5.4.64..9..28.5.....1.9.......6",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 28,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 28,
+        "steps": 60,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "..3.8..5965.7..3....7..4.8....2.5..32.5...4.83..4.8....7.9..8....9..3.2783..4.6..",
+      "ours": 5,
+      "se": 4,
+      "oursScore": 67,
+      "seScore": 44,
+      "oursTechnique": "xChain",
+      "explained": null,
+      "trace": {
+        "se": 44,
+        "steps": 56,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            43,
+            "Grouped 2 Strong links 101"
+          ],
+          [
+            43,
+            "Grouped Skyscraper 111"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": ".52...1..9......4.....3.2..76..95..1.95...47.8..14..95..6.5.....3......8..9...75.",
+      "ours": 5,
+      "se": 4,
+      "oursScore": 67,
+      "seScore": 44,
+      "oursTechnique": "xChain",
+      "explained": null,
+      "trace": {
+        "se": 44,
+        "steps": 58,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            43,
+            "Grouped Skyscraper 111"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "1.......4.9.....5..3.6.8.7...6.8.7..3.......6745...9386.1.2.3.74..567..1.........",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 32,
+      "seScore": 30,
+      "oursTechnique": "xWing",
+      "explained": null,
+      "trace": {
+        "se": 30,
+        "steps": 54,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "8..6.4..92..3.9..7....5.....2.1.6.4..14...32..9.....1..428.516..83...59..........",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 25,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 25,
+        "steps": 52,
+        "outsideProfile": [
+          [
+            17,
+            "Direct Pointing"
+          ],
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            25,
+            "Direct Hidden Triplet"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": ".692.851..8.....2.....5.....7.1.5.8..2.6.3.7..........5.3...8.9.4.....5...8.3.7..",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 30,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 30,
+        "steps": 64,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "..5.96...9...13.5472.............32..1.....7..98.............6867.38...2...16.5..",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 26,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 26,
+        "steps": 59,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            25,
+            "Direct Hidden Triplet"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "..8...6..1.......3.9..2..4....574.....12.89...6..3..8..19...52.42.....96....5....",
+      "ours": 5,
+      "se": 4,
+      "oursScore": 71,
+      "seScore": 44,
+      "oursTechnique": "aic",
+      "explained": null,
+      "trace": {
+        "se": 44,
+        "steps": 69,
+        "outsideProfile": [
+          [
+            43,
+            "Grouped 2 Strong links 101"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "4...6.12.........4...29..8.98634...2.........1...28359.1..79...5.........63.5...1",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 36,
+      "seScore": 25,
+      "oursTechnique": "nakedTriple",
+      "explained": null,
+      "trace": {
+        "se": 25,
+        "steps": 53,
+        "outsideProfile": [
+          [
+            25,
+            "Direct Hidden Triplet"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "....9....2.4...3.5..9...2..478...5325.......7.63...81.3..7.4..96...8...3...6.9...",
+      "ours": 5,
+      "se": 4,
+      "oursScore": 67,
+      "seScore": 44,
+      "oursTechnique": "xChain",
+      "explained": null,
+      "trace": {
+        "se": 44,
+        "steps": 67,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            43,
+            "Grouped 2-String Kite 112"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "71.....8423...5.76..6...2...6.428......1.9......573.6...7...8..62.3...5735.....91",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 32,
+      "seScore": 25,
+      "oursTechnique": "xWing",
+      "explained": null,
+      "trace": {
+        "se": 25,
+        "steps": 49,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            25,
+            "Direct Hidden Triplet"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "6.3.8...9...1.......4.372.8..8....9.2.6.5.7.3.3....8..3.752.6.......4...1...6.4.5",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 36,
+      "seScore": 25,
+      "oursTechnique": "nakedTriple",
+      "explained": null,
+      "trace": {
+        "se": 25,
+        "steps": 52,
+        "outsideProfile": [
+          [
+            25,
+            "Direct Hidden Triplet"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "..2.4.7....7.5.9..1.......23.......6.7..3..4....516............93.....21.248.139.",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 25,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 25,
+        "steps": 55,
+        "outsideProfile": [
+          [
+            25,
+            "Direct Hidden Triplet"
+          ],
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "....4.3.......2.97...17..4.5.8....2...26.87...4....8.5.8..29...92.5.......7.3....",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 26,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 26,
+        "steps": 57,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "..1.3.2..65.....48.7.....5..137.589..94...13.....1.....2.....8...5.6.4..8.......9",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 32,
+      "seScore": 30,
+      "oursTechnique": "xWing",
+      "explained": null,
+      "trace": {
+        "se": 30,
+        "steps": 58,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": ".......51.1..45......6..79.13..5..8...5.3.1...9..2..35.47..8......59..2.98.......",
+      "ours": 5,
+      "se": 4,
+      "oursScore": 71,
+      "seScore": 44,
+      "oursTechnique": "aic",
+      "explained": null,
+      "trace": {
+        "se": 44,
+        "steps": 63,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            43,
+            "Grouped 2 Strong links 101"
+          ],
+          [
+            43,
+            "Grouped Skyscraper 111"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": ".7..9..6..23...79.4.......8..5...3.....9.2.....4.7.8..1.8.2.4.3...6.4....4.....5.",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 36,
+      "seScore": 28,
+      "oursTechnique": "nakedTriple",
+      "explained": null,
+      "trace": {
+        "se": 28,
+        "steps": 62,
+        "outsideProfile": [
+          [
+            25,
+            "Direct Hidden Triplet"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "3.98...2...5.1....1..37...56...4.8.............2.3...79...53..1....9.4...1...49.6",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 28,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 28,
+        "steps": 61,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            25,
+            "Direct Hidden Triplet"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "..32...8...19.8...57.3............63.1..8..4.25............4.31...1.96...6...37..",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 30,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 30,
+        "steps": 62,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            17,
+            "Direct Pointing"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "...782....6.....2.9...5...1..8...2..4...6...96.......8..7...9..2.31.85.6...2.3...",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 30,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 30,
+        "steps": 66,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": ".24...83..7.4.2.6....9.7...2.38.41.6..9...4.....5.3....4..5..9....2.6...1.......8",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 36,
+      "seScore": 25,
+      "oursTechnique": "nakedTriple",
+      "explained": null,
+      "trace": {
+        "se": 25,
+        "steps": 54,
+        "outsideProfile": [
+          [
+            25,
+            "Direct Hidden Triplet"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": ".....3.21..2.164.........7.4..6..5.8....3....7.9..5..6.7.........524.3..98.5.....",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 30,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 30,
+        "steps": 66,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "34..6175...5.......7..8...6.83....6.....1.....5....27.7...2..1.......5...1263..48",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 30,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 30,
+        "steps": 59,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": ".43..9......8.36..97......5...4...5.5.2...3.4.1...8...4......63..69.7......3..87.",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 28,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 28,
+        "steps": 60,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": ".....42...1.6....7.4..8...5..5.91.....67.54.....42.7..8...6..7.3....7.2...73.....",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 28,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 28,
+        "steps": 60,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "...6.9...8...4...5.4.....1...3...8...892.647.4.......6.268.354..3.9.7.2..........",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 32,
+      "seScore": 30,
+      "oursTechnique": "xWing",
+      "explained": null,
+      "trace": {
+        "se": 30,
+        "steps": 57,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            25,
+            "Direct Hidden Triplet"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "....8.......4.6....819.376.1..6.4..77.6...3.1..5.1.6..8.3...2.6..........4.2.1.7.",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 32,
+      "seScore": 26,
+      "oursTechnique": "xWing",
+      "explained": null,
+      "trace": {
+        "se": 26,
+        "steps": 56,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "............891...2.37.58.972.....98.8.9.7.5.1.......7..........4..5..6.8..176..4",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 28,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 28,
+        "steps": 59,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "5.7.9.6.33.......8.6.7.4.5.8.2...3.1..9...7.....3.2.......4....2...5...4...218...",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 36,
+      "seScore": 25,
+      "oursTechnique": "nakedTriple",
+      "explained": null,
+      "trace": {
+        "se": 25,
+        "steps": 55,
+        "outsideProfile": [
+          [
+            25,
+            "Direct Hidden Triplet"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": ".....12..3..8.......829.4.3.3......864.....175......9.9.3.687.......7..1..65.....",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 28,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 28,
+        "steps": 62,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "69..2..35...5.7....5..9..2..4.....9.9.2.8.4.38.1...7.2.2.....1.....4.......6.8...",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 32,
+      "seScore": 30,
+      "oursTechnique": "xWing",
+      "explained": null,
+      "trace": {
+        "se": 30,
+        "steps": 66,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "..95.3...456.1........49.....1..4.6.5.7...2.4.3.6..8.....92........7.982...3.67..",
+      "ours": 5,
+      "se": 4,
+      "oursScore": 67,
+      "seScore": 44,
+      "oursTechnique": "xChain",
+      "explained": null,
+      "trace": {
+        "se": 44,
+        "steps": 57,
+        "outsideProfile": [
+          [
+            43,
+            "Grouped 2 Strong links 101"
+          ],
+          [
+            17,
+            "Direct Pointing"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "42.51.6...5...43..............46..8..7.....1..9..28..............98...5...6.39.24",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 30,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 30,
+        "steps": 63,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            25,
+            "Direct Hidden Triplet"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "9..236..77.......8.1.....2.....6......89215.....4.3...43.....191.5.8.4.6.........",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 30,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 30,
+        "steps": 59,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "...3..97.4792.8.1.1...4..8..2.....63..8...1..91.....5..9..3...8.4.8.5291.81..4...",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 25,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 25,
+        "steps": 49,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            25,
+            "Direct Hidden Triplet"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "..6...4...4.136.9..7.8.5.2...7...9..31.6.8.54..2...6......9......1...2.....5.2...",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 32,
+      "seScore": 25,
+      "oursTechnique": "xWing",
+      "explained": null,
+      "trace": {
+        "se": 25,
+        "steps": 55,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            25,
+            "Direct Hidden Triplet"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": ".5...4..8..13..5....32..1.9........2.3.5.8.1.7........6.7..32....8..79..5..4...8.",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 30,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 30,
+        "steps": 61,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "...........32.48....2.5.1...6.7.8.3.3...4...7.89.3.46.....9.....36...25...46.23..",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 32,
+      "seScore": 30,
+      "oursTechnique": "xWing",
+      "explained": null,
+      "trace": {
+        "se": 30,
+        "steps": 56,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "..9.....11...376..7...9.4.......4.1...19632...4.5.......6.8...5..365...78.....9..",
+      "ours": 3,
+      "se": 2,
+      "oursScore": 34,
+      "seScore": 25,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 25,
+        "steps": 54,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            25,
+            "Direct Hidden Triplet"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "61........4.6..5..3.7..9..4..38.4..1....5....4..9.36..9..4..2.7..8..5.3........56",
+      "ours": "stuck",
+      "se": 5,
+      "oursScore": 72,
+      "seScore": 71,
+      "oursTechnique": "aic",
+      "explained": null,
+      "trace": {
+        "se": 71,
+        "steps": 69,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            43,
+            "Grouped Skyscraper 111"
+          ],
+          [
+            63,
+            "VWXYZ-Wing 1412"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "...1.3......469...4...7...1.83...24.5..8.2..9.9.....5..2..9..1.8..6.4..5..65218..",
+      "ours": "stuck",
+      "se": 5,
+      "oursScore": 72,
+      "seScore": 74,
+      "oursTechnique": "aic",
+      "explained": null,
+      "trace": {
+        "se": 74,
+        "steps": 59,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            45,
+            "Unique Rectangle type 4"
+          ],
+          [
+            55,
+            "WXYZ-Wing 1410"
+          ],
+          [
+            66,
+            "UVWXYZ-Wing 1416"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "..3.26.9.5.....6........2.4....638..9..5.8..3..879....1.2........5.....6.6.41.3..",
+      "ours": "stuck",
+      "se": 5,
+      "oursScore": 73,
+      "seScore": 73,
+      "oursTechnique": "aic",
+      "explained": null,
+      "trace": {
+        "se": 73,
+        "steps": 88,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            43,
+            "Grouped Skyscraper 111"
+          ],
+          [
+            63,
+            "VWXYZ-Wing 2413"
+          ],
+          [
+            43,
+            "Grouped 2 Strong links 101"
+          ],
+          [
+            56,
+            "WXYZ-Wing 137"
+          ],
+          [
+            56,
+            "WXYZ-Wing 138"
+          ],
+          [
+            64,
+            "VWXYZ-Wing 1310"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": ".1...9.6...8.3....93.5.2...5.....7..2.3...6.8..4.....1...6.3.85....9.3...5.8...2.",
+      "ours": "stuck",
+      "se": 5,
+      "oursScore": 73,
+      "seScore": 73,
+      "oursTechnique": "aic",
+      "explained": null,
+      "trace": {
+        "se": 73,
+        "steps": 75,
+        "outsideProfile": [
+          [
+            43,
+            "Grouped Skyscraper 111"
+          ],
+          [
+            66,
+            "UVWXYZ-Wing 1415"
+          ],
+          [
+            43,
+            "Grouped 2 Strong links 101"
+          ],
+          [
+            56,
+            "WXYZ-Wing 137"
+          ],
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "7..4....9..8...2......53...48.93.6....5...4....6.74.15...31......9...3..5....6..4",
+      "ours": "stuck",
+      "se": 5,
+      "oursScore": 72,
+      "seScore": 73,
+      "oursTechnique": "aic",
+      "explained": null,
+      "trace": {
+        "se": 73,
+        "steps": 91,
+        "outsideProfile": [
+          [
+            43,
+            "Grouped 2 Strong links 101"
+          ],
+          [
+            63,
+            "VWXYZ-Wing 1413"
+          ],
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            56,
+            "WXYZ-Wing 138"
+          ],
+          [
+            66,
+            "UVWXYZ-Wing 1313"
+          ],
+          [
+            63,
+            "VWXYZ-Wing 1411"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": ".195...3..7348.5.........7...8..6.5.1.......7.5.9..3...3.........1.9384..4...592.",
+      "ours": "stuck",
+      "se": 5,
+      "oursScore": 71,
+      "seScore": 71,
+      "oursTechnique": "aic",
+      "explained": null,
+      "trace": {
+        "se": 71,
+        "steps": 65,
+        "outsideProfile": [
+          [
+            57,
+            "Grouped 3-String Kite 2112"
+          ],
+          [
+            63,
+            "VWXYZ-Wing 1412"
+          ],
+          [
+            43,
+            "Grouped Skyscraper 111"
+          ],
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            54,
+            "3 Skyscrapers 0111"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": ".4.59.2...2...1.358.........8..1...36..3.2..43...4..9.........226.7...5...5.28.7.",
+      "ours": "stuck",
+      "se": 5,
+      "oursScore": 44,
+      "seScore": 72,
+      "oursTechnique": "xyzWing",
+      "explained": null,
+      "trace": {
+        "se": 72,
+        "steps": 74,
+        "outsideProfile": [
+          [
+            43,
+            "Grouped Skyscraper 111"
+          ],
+          [
+            57,
+            "Grouped 3-String Kite 1112"
+          ],
+          [
+            56,
+            "WXYZ-Wing 139"
+          ],
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "4..3.5..1..7.1.6...8..6..7....6.9.....84273..6.......58.......412.....87....8....",
+      "ours": "stuck",
+      "se": 5,
+      "oursScore": 34,
+      "seScore": 72,
+      "oursTechnique": "hiddenPair",
+      "explained": null,
+      "trace": {
+        "se": 72,
+        "steps": 79,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            43,
+            "Grouped 2 Strong links 101"
+          ],
+          [
+            63,
+            "VWXYZ-Wing 128"
+          ],
+          [
+            55,
+            "WXYZ-Wing 126"
+          ],
+          [
+            56,
+            "WXYZ-Wing 137"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "..6.7.2.....9.5....19...85...24513.....2.7...5...3...22.......3...784....68...71.",
+      "ours": "stuck",
+      "se": 5,
+      "oursScore": 42,
+      "seScore": 73,
+      "oursTechnique": "xyWing",
+      "explained": null,
+      "trace": {
+        "se": 73,
+        "steps": 78,
+        "outsideProfile": [
+          [
+            43,
+            "Grouped Skyscraper 111"
+          ],
+          [
+            56,
+            "WXYZ-Wing 139"
+          ],
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            57,
+            "Grouped 3-String Kite 2121"
+          ],
+          [
+            56,
+            "WXYZ-Wing 137"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "2.9..1....58.439....49.....6.24...8...........4...61.7.....46....617.89....3..5.1",
+      "ours": "stuck",
+      "se": 5,
+      "oursScore": 72,
+      "seScore": 74,
+      "oursTechnique": "aic",
+      "explained": null,
+      "trace": {
+        "se": 74,
+        "steps": 89,
+        "outsideProfile": [
+          [
+            43,
+            "Grouped 2 Strong links 101"
+          ],
+          [
+            55,
+            "WXYZ-Wing 249"
+          ],
+          [
+            63,
+            "VWXYZ-Wing 1413"
+          ],
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            55,
+            "WXYZ-Wing 126"
+          ],
+          [
+            63,
+            "VWXYZ-Wing 228"
+          ],
+          [
+            64,
+            "VWXYZ-Wing 1311"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "..5..97..2....5.1....7145.2.87......5.......3......98.7.1483....4.2....1..65..4..",
+      "ours": "stuck",
+      "se": 5,
+      "oursScore": 73,
+      "seScore": 72,
+      "oursTechnique": "aic",
+      "explained": null,
+      "trace": {
+        "se": 72,
+        "steps": 73,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            43,
+            "Grouped Skyscraper 111"
+          ],
+          [
+            61,
+            "Grouped 4 Strong links 20120"
+          ],
+          [
+            66,
+            "UVWXYZ-Wing 1415"
+          ],
+          [
+            63,
+            "VWXYZ-Wing 1412"
+          ],
+          [
+            64,
+            "VWXYZ-Wing 1310"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": ".........54.....1838.241.65..........3.6.8.2.2...9...1.7.319.8..........92..5..36",
+      "ours": "stuck",
+      "se": 5,
+      "oursScore": 71,
+      "seScore": 71,
+      "oursTechnique": "aic",
+      "explained": null,
+      "trace": {
+        "se": 71,
+        "steps": 71,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            63,
+            "VWXYZ-Wing 1412"
+          ],
+          [
+            64,
+            "VWXYZ-Wing 1310"
+          ],
+          [
+            64,
+            "VWXYZ-Wing 1311"
+          ],
+          [
+            57,
+            "BUG type 2"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "3...8...4..7..93...9...7.1..42.1....6..2.8..7....6.12..6.1...5...98..7..2...7...1",
+      "ours": "stuck",
+      "se": 5,
+      "oursScore": 74,
+      "seScore": 74,
+      "oursTechnique": "aic",
+      "explained": null,
+      "trace": {
+        "se": 74,
+        "steps": 79,
+        "outsideProfile": [
+          [
+            43,
+            "Grouped 2 Strong links 101"
+          ],
+          [
+            56,
+            "WXYZ-Wing 138"
+          ],
+          [
+            64,
+            "VWXYZ-Wing 1310"
+          ],
+          [
+            45,
+            "Unique Rectangle type 4"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "9..1....3.1.6...5...63.29....1...285.........895...3....49.51...6...4.3.5....3..9",
+      "ours": "stuck",
+      "se": 5,
+      "oursScore": 71,
+      "seScore": 73,
+      "oursTechnique": "aic",
+      "explained": null,
+      "trace": {
+        "se": 73,
+        "steps": 86,
+        "outsideProfile": [
+          [
+            43,
+            "Grouped 2-String Kite 212"
+          ],
+          [
+            45,
+            "Unique Rectangle type 4"
+          ],
+          [
+            55,
+            "WXYZ-Wing 249"
+          ],
+          [
+            17,
+            "Direct Pointing"
+          ],
+          [
+            45,
+            "Unique Rectangle type 1"
+          ],
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            43,
+            "Grouped Skyscraper 111"
+          ],
+          [
+            57,
+            "Grouped 3-String Kite 3121"
+          ],
+          [
+            66,
+            "UVWXYZ-Wing 2312"
+          ],
+          [
+            63,
+            "VWXYZ-Wing 128"
+          ],
+          [
+            56,
+            "BUG type 1"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "1.......6.9..4..7....1.7....6..2..5....3.5.....9.1.2..64.....97.1..9..2...7.5.4..",
+      "ours": "stuck",
+      "se": 5,
+      "oursScore": 26,
+      "seScore": 71,
+      "oursTechnique": "pointing",
+      "explained": null,
+      "trace": {
+        "se": 71,
+        "steps": 75,
+        "outsideProfile": [
+          [
+            43,
+            "Grouped Skyscraper 111"
+          ],
+          [
+            43,
+            "Grouped 2-String Kite 112"
+          ],
+          [
+            57,
+            "Grouped 3 Strong links 1101"
+          ],
+          [
+            55,
+            "3-String Kite 0112"
+          ],
+          [
+            55,
+            "WXYZ-Wing 1410"
+          ],
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": "4..6..8.3.1..3..7...6..2..1....49....4.7.6.9....21....5..1..4...2..6..3.6.8..4..5",
+      "ours": "stuck",
+      "se": 5,
+      "oursScore": 67,
+      "seScore": 74,
+      "oursTechnique": "xChain",
+      "explained": null,
+      "trace": {
+        "se": 74,
+        "steps": 72,
+        "outsideProfile": [
+          [
+            43,
+            "Grouped Skyscraper 111"
+          ],
+          [
+            55,
+            "WXYZ-Wing 148"
+          ],
+          [
+            63,
+            "VWXYZ-Wing 1411"
+          ],
+          [
+            56,
+            "WXYZ-Wing 137"
+          ],
+          [
+            20,
+            "Direct Hidden Pair"
+          ]
+        ]
+      }
+    },
+    {
+      "givens": ".1...86.3.............1.452.6.5...4.4...8...1.5...2.7.674.3.............3.59...1.",
+      "ours": "stuck",
+      "se": 5,
+      "oursScore": 41,
+      "seScore": 73,
+      "oursTechnique": "twoStringKite",
+      "explained": null,
+      "trace": {
+        "se": 73,
+        "steps": 86,
+        "outsideProfile": [
+          [
+            20,
+            "Direct Hidden Pair"
+          ],
+          [
+            55,
+            "WXYZ-Wing 249"
+          ],
+          [
+            64,
+            "VWXYZ-Wing 1312"
+          ],
+          [
+            56,
+            "WXYZ-Wing 137"
+          ],
+          [
+            43,
+            "Grouped Skyscraper 111"
+          ]
+        ]
+      }
+    }
+  ]
+}

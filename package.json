@@ -13,10 +13,11 @@
     "test": "node --test test/*.test.mjs",
     "ci": "npm run check && npm test && npm run calibrate && npm run verify-pack",
     "bench": "node tools/bench.mjs",
-    "calibrate": "node tools/calibrate.mjs",
+    "calibrate": "node tools/calibrate.mjs && node tools/validate-calibration.mjs",
     "build-pack": "node tools/build-pack.mjs",
     "verify-pack": "node tools/verify-pack.mjs",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "audit:se": "node tools/audit-se.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2"

@@ -43,7 +43,7 @@ function syncUrl() {
 
 let store, settings, source, filler, client, game = null, board = null, pack = null, salt = null;
 let lock, swReg = null, updateWaiting = false, started = false;
-let ownershipReady = false, previewResume = null;
+let ownershipReady = false, previewResume = null, storageUnavailable = false;
 const canWrite = () => ownershipReady && (!lock?.supported || lock.held);
 
 function applyTheme() {
@@ -93,7 +93,7 @@ async function renderHome() {
   }
   $('continue').hidden = !(game && game.state.status === 'playing');
   $('update').hidden = !updateWaiting;
-  show('home');
+  if (canWrite()) show('home');
 }
 
 async function abandonCurrent() {
@@ -127,6 +127,7 @@ async function openDaily(stars) {
   if (!puzzle || !canWrite()) return;
   if (game && game.state.puzzle.id === puzzle.id && game.state.status === 'playing') { openGame(game.state); return; }
   const solved = (await store.historyList()).find((h) => h.puzzleId === puzzle.id && h.status === 'solved');
+  if (!canWrite()) return;
   if (solved) {
     // A completed daily is a preview; keep the unfinished game resumable.
     if (game?.playing) { await store.flush(); previewResume = game; }
@@ -301,7 +302,7 @@ function toast(text, ms = 3000) {
   const t = $('toast');
   t.textContent = text;
   t.hidden = false;
-  if (!$('home').hidden) { const b = $('banner'); b.textContent = text; b.hidden = false; setTimeout(() => { if (b.textContent === text) b.hidden = true; }, ms); }
+  if (!$('home').hidden && !storageUnavailable) { const b = $('banner'); b.textContent = text; b.hidden = false; setTimeout(() => { if (b.textContent === text) b.hidden = true; }, ms); }
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { t.hidden = true; }, ms);
 }
@@ -400,8 +401,8 @@ bus.addEventListener('game:solved', async () => {
     navigator.storage?.persist?.().catch(() => {});
   }
 });
-bus.addEventListener('store:warning', () => { const b = $('banner'); b.textContent = 'Progress isn’t being saved — storage is unavailable.'; b.hidden = false; });
-bus.addEventListener('store:recovered', () => { $('banner').hidden = true; });
+bus.addEventListener('store:warning', () => { storageUnavailable = true; const b = $('banner'); b.textContent = 'Progress isn’t being saved — storage is unavailable.'; b.hidden = false; });
+bus.addEventListener('store:recovered', () => { storageUnavailable = false; $('banner').hidden = true; });
 bus.addEventListener('store:stale', () => location.reload());
 bus.addEventListener('app:updateReady', () => { updateWaiting = true; if (!$('home').hidden) $('update').hidden = false; });
 bus.addEventListener('lock:lost', () => {
@@ -599,6 +600,7 @@ async function continueStartup(fallback = false) {
     filler = new BufferFiller({ client, store, bufferSize: settings.bufferSize, levels: GEN_LEVELS });
   } catch { /* play continues from the pack */ }
   const current = await store.loadCurrent();                              // 7
+  if (!canWrite()) return;
   if (current && current.status === 'playing') openGame(current);
   else await renderHome();
   started = true;

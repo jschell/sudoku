@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseReference, compareReference, referenceMarkdown, seNotOurs } from '../tools/calibrate-lib.mjs';
+import { parseReference, compareReference, referenceMarkdown, possibleSEProfileDifference } from '../tools/calibrate-lib.mjs';
 import { grade } from '../js/engine/grader.js';
 import { lengthIncrement } from '../js/engine/techniques/chains.js';
 
@@ -13,19 +13,20 @@ test('parseReference', () => {
   assert.throws(() => parseReference('123 4.5'), SyntaxError);
 });
 
-test('seNotOurs marks ratings only other techniques produce', () => {
-  assert.equal(seNotOurs(42), null);
-  assert.equal(seNotOurs(44), null);
-  assert.match(seNotOurs(43).reason, /empty rectangle/);
-  assert.match(seNotOurs(45).reason, /unique/);
-  assert.match(seNotOurs(84).reason, /forcing/);
+test('rating screening does not exclude supported naked quads at SE 5.0', () => {
+  assert.equal(possibleSEProfileDifference(42), null);
+  assert.equal(possibleSEProfileDifference(44), null);
+  assert.equal(possibleSEProfileDifference(50), null);
+  assert.match(possibleSEProfileDifference(43).reason, /empty rectangle/);
+  assert.match(possibleSEProfileDifference(45).reason, /unique/);
+  assert.match(possibleSEProfileDifference(84).reason, /forcing/);
 });
 
 test('compareReference: checks catch a grader that is easier than SE', () => {
   const ours = grade(WIKI).maxScore;
   const ok = compareReference([{ givens: WIKI, se: ours }]);
   assert.ok(ok.pass);
-  assert.equal(ok.levels[1].comparableExactPct, 100);
+  assert.equal(ok.levels[1].screenedExactPct, 100);
   const bad = compareReference([{ givens: WIKI, se: 50 }]); // pretend SE needed 5.0
   assert.equal(bad.checks.neverEasier.pass, false);
   assert.equal(bad.checks.scoreFloor.pass, false);
