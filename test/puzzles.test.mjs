@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { PuzzleSource, BufferFiller, loadPack } from '../js/puzzles.js';
+import { PuzzleSource, BufferFiller, loadPack, nextScoreBucket } from '../js/puzzles.js';
 import { openStore } from '../js/store.js';
 import { createGenWorkerHandler } from '../js/gen-protocol.js';
 import { WorkerClient } from '../js/worker-client.js';
@@ -20,16 +20,16 @@ function checkPuzzle(p, stars) {
   assert.equal(grade(p.givens).stars, stars);
 }
 
-test('pack puzzles first, in pack order, then shuffled least recently played', async () => {
+test('pack puzzles interleave scores, then shuffle least recently played', async () => {
   const store = await openStore({ indexedDB: null });
   const mini = { header: pack.header, puzzles: pack.puzzles.filter((p) => p.stars === 2).slice(0, 2) };
   let t = 0;
   const src = new PuzzleSource({ pack: mini, store, salt: 'abc', now: () => ++t });
   const a = await src.next(2), b = await src.next(2), c = await src.next(2), d = await src.next(2);
   assert.deepEqual([a.source, b.source, c.source, d.source], ['pack', 'pack', 'shuffled', 'shuffled']);
-  assert.equal(a.id, mini.puzzles[0].id);
-  assert.ok(c.id.startsWith(`${mini.puzzles[0].id}~`)); // least recently played
-  assert.ok(d.id.startsWith(`${mini.puzzles[1].id}~`));
+  assert.equal(a.id, mini.puzzles[1].id); // lower score first, then the other score bucket
+  assert.ok(c.id.startsWith(`${mini.puzzles[1].id}~`)); // least recently played
+  assert.ok(d.id.startsWith(`${mini.puzzles[0].id}~`));
   assert.equal(c.seed, 'xf:abc:1');
   checkPuzzle(a, 2); checkPuzzle(c, 2);
 });
@@ -89,4 +89,13 @@ test('stop then start again: one fill loop, and the stopped request never hangs'
   await second;
   assert.equal(filler.running, false);
   assert.equal((await store.bufferList()).length, 1);
+});
+
+
+test('available score buckets are interleaved without replaying puzzles', () => {
+  const level = [{id:'a',maxScore:40},{id:'b',maxScore:40},{id:'c',maxScore:32},{id:'d',maxScore:34}];
+  const played = {}, ids = [];
+  for (let i=0; i<4; i++) { const p=nextScoreBucket(level,played); ids.push(p.id); played[p.id]=i; }
+  assert.deepEqual(ids,['c','d','a','b']);
+  assert.equal(nextScoreBucket(level,played),null);
 });

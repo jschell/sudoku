@@ -17,12 +17,12 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 | 4 | Generator, transforms, worker, benchmarks | Done (iPhone measurements pending: run `bench.html`) |
 | 5 | Calibration against published SE ratings | Done: JS check in CI (`calibration/README.md`) |
 | 6 | Pack builder, `pack-v1.txt` | Done: 3,500 puzzles (750/750/700/550/750) |
-| 7 | UI | Parts 1–2 done: playable game, offline/install, daily puzzles, links, Enter a puzzle, print, single window. Part 3 (browser tests in CI) to come |
+| 7 | UI | Parts 1–3 done: playable game, offline/install, daily puzzles, links, Enter a puzzle, print, single window, Chromium/WebKit regression tests in CI |
 | 8 | Hints (later stage) | Not started |
 
 ## Development
 
-Requires Node 22 or later. There are no dependencies and no build step.
+Requires Node 22 or later. There are no runtime dependencies and no app build step. Browser regression tests use a pinned Playwright development dependency (`npm ci`).
 
 ```
 npm test        # runs node --test over test/*.test.mjs
@@ -32,6 +32,8 @@ npm run bench   # M1–M4, M7 timings (quick); add -- --full for the full run
 npm run calibrate   # M6: grades vs published SE ratings (calibration/README.md)
 npm run build-pack  # rebuild puzzles/pack-v1.txt (about 40 s on 4 cores; deterministic)
 npm run verify-pack # header, counts, engine version, order, uniqueness, re-grade
+npm ci && npx playwright install --with-deps chromium webkit
+npm run test:browser # browser regressions, including mobile WebKit
 node tools/build-site.mjs <dir>  # assemble the Pages site (precache.json, stamped sw.js)
 ```
 
@@ -43,15 +45,15 @@ On a phone, open [`bench.html`](https://jschell.github.io/sudoku/bench.html) on 
 
 ## CI
 
-`.github/workflows/ci.yml` runs `npm run check`, `npm test`, the SE reference check (`npm run calibrate`) and pack verification (`npm run verify-pack`) on Node 22, 24 and 26 for every pull request and every push to `main`. A separate benchmark job runs `tools/bench.mjs` (quick) and uploads `bench-node.json` as an artifact; it never fails the build, because CI timing is not the phone measurement.
+`.github/workflows/ci.yml` runs `npm run check`, `npm test`, the SE reference check (`npm run calibrate`) and pack verification (`npm run verify-pack`) on Node 22, 24 and 26 for every pull request and every push to `main`. A browser job installs the pinned test dependencies and runs Chromium and mobile WebKit regressions. A separate benchmark job runs `tools/bench.mjs` (quick) and uploads `bench-node.json` as an artifact; it never fails the build, because CI timing is not the phone measurement.
 
 `.github/workflows/pages.yml` runs `npm run ci`, then `node tools/build-site.mjs _site`, and deploys the game (`index.html`, `app.css`, `manifest.webmanifest`, `icons/`, `sw.js`, `precache.json`), `check.html`, `bench.html`, `js/` and `puzzles/` to GitHub Pages on every push to `main`. The service worker's version is a hash of the site's files, so any change is a new version.
 
-Planned additions, by phase:
+Browser validation:
 
 | Phase | Addition |
 |---|---|
-| 7 | Playwright end-to-end tests in Chromium and WebKit: play, undo, offline reload, `@media print` |
+| 7 | Playwright tests in Chromium and mobile WebKit: play, notes, undo/redo, reload, takeover, completed daily previews, storage/worker failures, restored-page handlers, offline reload and print-sheet preparation. Chromium also checks `@media print`. Runs in CI |
 
 The iPhone checks (airplane-mode cold launch, printing from the Home Screen app, M1–M4 timings) stay manual. Desktop and CI checks supplement them; they don't replace them.
 
@@ -134,3 +136,11 @@ Each file in `test/fixtures/` holds 2–3 positive cases and one not-applicable 
 - Never use `Math.random` in the engine. Use `prng.js` with a seed string.
 - The golden PRNG test pins the random sequence. Changing it changes every daily puzzle.
 - A change that alters grades needs an `ENGINE_VERSION` bump and a pack rebuild (`npm run build-pack`); CI fails until the pack matches.
+
+## Difficulty validation and progress safety
+
+Stars represent this app's hardest required technique on its chosen solving path; different apps can rate the same puzzle differently. Printing calls the numeric value a technique score. See [calibration/README.md](calibration/README.md) for the independent default-SE audit, the restricted-profile comparison, score-stratified/holdout samples and remaining limits.
+
+Saved-game writes require active window ownership. Window takeover revokes all writes from the old window, including lifecycle saves; a restored page reloads persisted state before play. A completed daily is a preview that retains the unfinished game for Continue. Memory-only storage keeps its warning visible, and failed workers settle outstanding requests and enable the existing main-thread fallback.
+
+The browser restoration test dispatches lifecycle events to exercise the application handlers deterministically. Actual iOS back/forward-cache eligibility, process eviction, Home Screen behavior and physical AirPrint still require device checks.

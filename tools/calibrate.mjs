@@ -11,7 +11,8 @@ const opt = (name, dflt) => {
   return a ? a.slice(name.length + 3) : dflt;
 };
 const file = opt('file', new URL('../calibration/reference-se-v1.txt', import.meta.url).pathname);
-const report = compareReference(parseReference(readFileSync(file, 'utf8')));
+const traces = JSON.parse(readFileSync(new URL('../calibration/reference-traces-v2.json', import.meta.url), 'utf8')).records;
+const report = compareReference(parseReference(readFileSync(file, 'utf8')), { traces });
 const md = referenceMarkdown(report, `SE reference check (${file.split('/').pop()})`);
 if (opt('md')) writeFileSync(opt('md'), md);
 if (opt('json')) writeFileSync(opt('json'), JSON.stringify(report, null, 2) + '\n');

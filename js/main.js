@@ -17,7 +17,7 @@ import { puzzleId, generate } from './engine/generator.js';
 import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine/version.js';
 
-export const APP_VERSION = '0.2.0';
+export const APP_VERSION = '0.2.1';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n) => (n ? '★'.repeat(n) + '☆'.repeat(5 - n) : 'Unrated');
 const levelText = (n) => (n ? `${STAR_NAMES[n]} ${starText(n)}` : 'Unrated');
@@ -43,6 +43,8 @@ function syncUrl() {
 
 let store, settings, source, filler, client, game = null, board = null, pack = null, salt = null;
 let lock, swReg = null, updateWaiting = false, started = false;
+let ownershipReady = false, previewResume = null, storageUnavailable = false;
+const canWrite = () => ownershipReady && (!lock?.supported || lock.held);
 
 function applyTheme() {
   if (settings.theme === 'system') delete document.documentElement.dataset.theme;
@@ -60,6 +62,7 @@ const appBase = () => location.origin + location.pathname;
 
 // ---- Home ----
 async function renderHome() {
+  if (previewResume) { game = previewResume; previewResume = null; }
   const last = (await store.getMeta('lastDifficulty')) ?? 1;
   const buffered = await store.bufferList();
   const history = await store.historyList();
@@ -90,7 +93,7 @@ async function renderHome() {
   }
   $('continue').hidden = !(game && game.state.status === 'playing');
   $('update').hidden = !updateWaiting;
-  show('home');
+  if (canWrite()) show('home');
 }
 
 async function abandonCurrent() {
@@ -98,8 +101,9 @@ async function abandonCurrent() {
 }
 
 async function startNew(stars) {
+  if (!canWrite()) return;
   const puzzle = await source.next(stars);
-  if (!puzzle) return;
+  if (!puzzle || !canWrite()) return;
   await abandonCurrent();
   await store.setMeta('lastDifficulty', stars);
   startPuzzle(puzzle);
@@ -107,6 +111,7 @@ async function startNew(stars) {
 
 /** entries: optional digits from a link's e= part; givens are never overwritten. */
 function startPuzzle(puzzle, entries = null) {
+  if (!canWrite()) return;
   const state = createGameState(puzzle);
   if (entries && entries.length === state.cells.length) {
     state.cells.forEach((c, i) => { if (!c.given && entries[i] >= '1' && entries[i] <= '9') c.value = Number(entries[i]); });
@@ -117,12 +122,15 @@ function startPuzzle(puzzle, entries = null) {
 }
 
 async function openDaily(stars) {
+  if (!canWrite()) return;
   const puzzle = await dailyPuzzle(localDate(), stars, { pack, store });
-  if (!puzzle) return;
+  if (!puzzle || !canWrite()) return;
   if (game && game.state.puzzle.id === puzzle.id && game.state.status === 'playing') { openGame(game.state); return; }
   const solved = (await store.historyList()).find((h) => h.puzzleId === puzzle.id && h.status === 'solved');
+  if (!canWrite()) return;
   if (solved) {
-    // Show the solved board read-only.
+    // A completed daily is a preview; keep the unfinished game resumable.
+    if (game?.playing) { await store.flush(); previewResume = game; }
     const state = createGameState(puzzle, solved.startedAt);
     state.cells.forEach((c, i) => { c.value = Number(puzzle.solution[i]); });
     state.status = 'solved';
@@ -153,7 +161,7 @@ async function puzzleFromDigits(text, sourceKind) {
   filler?.stop(); // the worker handles one request at a time; grading should not wait
   let r;
   if (client) r = await client.request({ type: 'grade', givens: local.givens });
-  else r = await onMainThread('Checking…', () => { try { return { type: 'graded', result: gradeImport(local.givens) }; } catch { return { type: 'error' }; } });
+  if (!r || (r.type === 'error' && !client)) r = await onMainThread('Checking…', () => { try { return { type: 'graded', result: gradeImport(local.givens) }; } catch { return { type: 'error' }; } });
   filler?.start();
   if (r.type !== 'graded') return { error: 'This puzzle could not be checked right now. Try again.' };
   const g = r.result;
@@ -198,7 +206,8 @@ async function puzzleFromCode(text) {
     toast('Making the puzzle…', 60000);
     r = await client.request(req);
     $('toast').hidden = true;
-  } else {
+  }
+  if (!r || (r.type === 'error' && !client)) {
     r = await onMainThread('Making the puzzle…', () => {
       const puzzle = generate(d.stars, d.seed, { budgetMs: req.budgetMs, symmetry: req.symmetry });
       return puzzle ? { type: 'generated', puzzle } : { type: 'generateFailed' };
@@ -230,6 +239,7 @@ async function validateAndStart(text, sourceKind, prompt, entries = null) {
     const choice = await new Promise((res) => d.addEventListener('close', () => res(d.returnValue), { once: true }));
     if (choice !== 'ok') return { started: false };
   }
+  if (!canWrite()) return { started: false };
   await abandonCurrent();
   startPuzzle(r.puzzle, entries);
   return { started: true };
@@ -292,7 +302,7 @@ function toast(text, ms = 3000) {
   const t = $('toast');
   t.textContent = text;
   t.hidden = false;
-  if (!$('home').hidden) { const b = $('banner'); b.textContent = text; b.hidden = false; setTimeout(() => { if (b.textContent === text) b.hidden = true; }, ms); }
+  if (!$('home').hidden && !storageUnavailable) { const b = $('banner'); b.textContent = text; b.hidden = false; setTimeout(() => { if (b.textContent === text) b.hidden = true; }, ms); }
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { t.hidden = true; }, ms);
 }
@@ -391,11 +401,14 @@ bus.addEventListener('game:solved', async () => {
     navigator.storage?.persist?.().catch(() => {});
   }
 });
-bus.addEventListener('store:warning', () => { const b = $('banner'); b.textContent = 'Progress isn’t being saved — storage is unavailable.'; b.hidden = false; });
-bus.addEventListener('store:recovered', () => { $('banner').hidden = true; });
+bus.addEventListener('store:warning', () => { storageUnavailable = true; const b = $('banner'); b.textContent = 'Progress isn’t being saved — storage is unavailable.'; b.hidden = false; });
+bus.addEventListener('store:recovered', () => { storageUnavailable = false; $('banner').hidden = true; });
 bus.addEventListener('store:stale', () => location.reload());
 bus.addEventListener('app:updateReady', () => { updateWaiting = true; if (!$('home').hidden) $('update').hidden = false; });
 bus.addEventListener('lock:lost', () => {
+  ownershipReady = false;
+  store?.cancelPending();
+  for (const d of document.querySelectorAll('dialog[open]')) d.close('cancel');
   filler?.stop();
   $('locked-text').textContent = 'Sudoku is open in another window.';
   $('use-here').hidden = false;
@@ -479,7 +492,7 @@ async function checkOffline() {
 // ---- Wiring ----
 function wire() {
   $('to-home').addEventListener('click', () => renderHome());
-  $('continue').addEventListener('click', () => { show('play'); render(true); });
+  $('continue').addEventListener('click', () => openGame(game.state));
   $('undo').addEventListener('click', () => game?.undo());
   $('redo').addEventListener('click', () => game?.redo());
   $('erase').addEventListener('click', () => game?.erase(board.selected));
@@ -501,7 +514,7 @@ function wire() {
     d.querySelector('textarea').value = '';
     d.close('done');
   });
-  $('done-new').addEventListener('click', () => { game = null; renderHome(); });
+  $('done-new').addEventListener('click', () => { if (!previewResume) game = null; renderHome(); });
   $('done-back').addEventListener('click', () => { $('done').hidden = true; });
   $('to-stats').addEventListener('click', renderStats);
   $('to-settings').addEventListener('click', renderSettings);
@@ -521,7 +534,7 @@ function wire() {
   });
   window.addEventListener('hashchange', () => { if (started && $('locked').hidden) openLinkFromHash(location.hash); });
   document.addEventListener('visibilitychange', async () => {
-    if (!started) return;
+    if (!started || !canWrite()) return;
     if (document.visibilityState === 'hidden') {                          // shutdown 1–2
       if (game?.state.status === 'playing') store.scheduleSave(game.state);
       store.flush();
@@ -531,11 +544,23 @@ function wire() {
       swReg?.update().catch(() => {});
     }
   });
-  window.addEventListener('pagehide', () => { if (started) { store?.flush(); lock?.drop(); } });  // shutdown 3
+  window.addEventListener('pagehide', () => {
+    if (!started) return;
+    if (canWrite()) store?.flush();
+    ownershipReady = false;
+    store?.cancelPending();
+    filler?.stop();
+    lock?.drop();
+  });  // shutdown 3
   window.addEventListener('pageshow', async (e) => {                      // resume 1
     if (!e.persisted || !started) return;
     const r = await lock.acquire();
     if (r === 'busy') emit(bus, 'lock:lost', {});
+    else {
+      // A cached page may predate another window's moves. Load from storage, not its old URL.
+      history.replaceState(null, '', location.pathname + location.search);
+      location.reload();
+    }
   });
 }
 
@@ -557,7 +582,8 @@ async function start() {
 }
 
 async function continueStartup(fallback = false) {
-  store = await openStore({ bus, guardSavedAt: fallback });               // 4
+  ownershipReady = true;
+  store = await openStore({ bus, guardSavedAt: fallback, canWrite });               // 4
   settings = await store.loadSettings();                                  // 5
   applyTheme();
   pack = await loadPack();                                                // 6
@@ -566,11 +592,15 @@ async function continueStartup(fallback = false) {
   source = new PuzzleSource({ pack, store, salt });
   try {                                                                   // worker for 7 and 8
     const worker = new Worker(new URL('./gen-worker.js', import.meta.url), { type: 'module' });
-    client = new WorkerClient(worker);
+    client = new WorkerClient(worker, { onFailure: () => {
+      filler?.stop();
+      filler = null;
+      client = null;
+    } });
     filler = new BufferFiller({ client, store, bufferSize: settings.bufferSize, levels: GEN_LEVELS });
-    worker.addEventListener('error', () => filler.stop());
   } catch { /* play continues from the pack */ }
   const current = await store.loadCurrent();                              // 7
+  if (!canWrite()) return;
   if (current && current.status === 'playing') openGame(current);
   else await renderHome();
   started = true;

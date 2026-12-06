@@ -1,0 +1,151 @@
+import { test, expect } from '@playwright/test';
+const givens = '53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79';
+const solution = '534678912672195348198342567859761423426853791713924856961537284287419635345286179';
+
+async function ready(page) {
+  await expect(page.locator('#levels')).toBeVisible();
+  await expect(page.locator('#levels .level-row')).toHaveCount(5);
+}
+async function seed(page) {
+  await page.goto('/'); await ready(page);
+  await page.evaluate(async ({ givens, solution }) => {
+    const { openStore } = await import('/js/store.js');
+    const { createGameState } = await import('/js/game.js');
+    const s = await openStore();
+    await s.saveSettings({ bufferSize: 0 });
+    for (const p of await s.bufferList()) await s.bufferDelete(p.id);
+    const state = createGameState({ id: 'browser-test', shape: '9x9', givens, solution, stars: 1, source: 'imported' });
+    s.scheduleSave(state); await s.flush();
+  }, { givens, solution });
+  await page.reload(); await expect(page.locator('#play')).toBeVisible();
+}
+async function current(page) {
+  return page.evaluate(async () => (await (await import('/js/store.js')).openStore()).loadCurrent());
+}
+async function move(page, digit) {
+  await page.locator('#board .cell').nth(2).click();
+  await page.locator('#pad button').nth(digit - 1).click();
+  await expect.poll(async () => (await current(page))?.cells[2].value).toBe(digit);
+}
+
+test('play, notes, undo and reload preserve progress', async ({ page }) => {
+  await seed(page); await move(page, 4);
+  await page.locator('#undo').click();
+  await expect(page.locator('#board .cell').nth(2).locator('.v')).toHaveText('');
+  await page.locator('#redo').click();
+  await page.locator('#board .cell').nth(3).click();
+  await page.locator('.notes-toggle').click();
+  await page.locator('#pad button').nth(1).click();
+  await expect(page.locator('#board .cell').nth(3)).toHaveAttribute('aria-label', /notes 2/);
+  await expect.poll(async () => (await current(page))?.cells[3].notes).toBe(2);
+  await page.reload();
+  await expect(page.locator('#board .cell').nth(2).locator('.v')).toHaveText('4');
+  await expect(page.locator('#board .cell').nth(3)).toHaveAttribute('aria-label', /notes 2/);
+});
+
+test('completed daily preview retains the unfinished game', async ({ page }) => {
+  await seed(page); await move(page, 4);
+  await page.evaluate(async () => {
+    const store = await (await import('/js/store.js')).openStore();
+    const { dailyPuzzle, localDate } = await import('/js/daily.js');
+    const pack = await (await import('/js/puzzles.js')).loadPack();
+    const p = await dailyPuzzle(localDate(), 1, { pack, store });
+    // Seed a previously completed daily without deleting the unfinished current game.
+    await store.backend.run(['history'], 'readwrite', (s) => s.history.put('daily-fixture', {
+      puzzleId: p.id, stars: 1, status: 'solved', startedAt: 1,
+    }));
+  });
+  await page.locator('#to-home').click();
+  await page.locator('#levels .daily').first().click();
+  await expect(page.locator('#done')).toBeVisible();
+  await page.locator('#done-new').click();
+  await expect(page.locator('#continue')).toBeVisible();
+  await page.locator('#continue').click();
+  await expect(page.locator('#board .cell').nth(2).locator('.v')).toHaveText('4');
+  expect((await current(page)).puzzle.id).toBe('browser-test');
+});
+
+test('window takeover revokes lifecycle writes from the old window', async ({ page, context }) => {
+  await seed(page);
+  const other = await context.newPage(); await other.goto('/');
+  await expect(other.locator('#locked')).toBeVisible();
+  await other.locator('#use-here').click();
+  await expect(other.locator('#play')).toBeVisible();
+  await expect(page.locator('#locked')).toBeVisible();
+  await move(other, 4);
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+    document.dispatchEvent(new Event('visibilitychange'));
+    window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }));
+  });
+  await page.waitForTimeout(350);
+  expect((await current(other)).cells[2].value).toBe(4);
+});
+
+test('restored page reloads the newer persisted state', async ({ page, context }) => {
+  await seed(page);
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+  const other = await context.newPage(); await other.goto('/');
+  await expect(other.locator('#play')).toBeVisible(); await move(other, 4);
+  await other.close();
+  // Closing a tab and releasing its Web Lock are asynchronous in WebKit.
+  await expect.poll(() => page.evaluate(async () => (await navigator.locks.query()).held.length)).toBe(0);
+  await Promise.all([
+    page.waitForEvent('load'),
+    page.evaluate(() => {
+      const event = new Event('pageshow');
+      Object.defineProperty(event, 'persisted', { value: true });
+      window.dispatchEvent(event);
+    }),
+  ]);
+  await expect(page.locator('#board .cell').nth(2).locator('.v')).toHaveText('4');
+});
+
+test('memory fallback keeps its storage warning after successful memory writes', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(globalThis, 'indexedDB', { value: {
+      open() { const r = {}; setTimeout(() => { r.error = new Error('unavailable'); r.onerror?.(); }, 0); return r; },
+    } });
+  });
+  await page.goto('/'); await ready(page);
+  await expect(page.locator('#banner')).toContainText('Progress isn’t being saved');
+  await page.locator('#levels .level-row button').first().click();
+  await page.locator('#pad button').first().click();
+  await page.waitForTimeout(350);
+  await expect(page.locator('#banner')).toBeVisible();
+});
+
+test('failed worker falls back when checking an imported puzzle', async ({ page }) => {
+  await page.addInitScript(() => {
+    globalThis.Worker = class extends EventTarget {
+      constructor() { super(); setTimeout(() => this.dispatchEvent(new Event('error')), 0); }
+      postMessage() {}
+      terminate() {}
+    };
+  });
+  await page.goto('/'); await ready(page);
+  await page.locator('#enter').click();
+  await page.locator('#enter-dialog textarea').fill(givens);
+  await page.locator('#enter-go').click();
+  await expect(page.locator('#play')).toBeVisible();
+  await expect(page.locator('#level-label')).toContainText('Easy');
+});
+
+test('built site supports an offline reload and prepares the print sheet', async ({ page, context }) => {
+  await seed(page);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  await move(page, 4);
+  await context.setOffline(true); await page.reload();
+  await expect(page.locator('#board .cell').nth(2).locator('.v')).toHaveText('4');
+  await context.setOffline(false);
+  await page.evaluate(() => { window.print = () => window.dispatchEvent(new Event('beforeprint')); });
+  await page.locator('#print').click(); await page.locator('#print-go').click();
+  await expect(page.locator('#print-sheet .print-grid.main td')).toHaveCount(81);
+  // emulation is supported by Chromium; WebKit still checks the generated print content.
+  if (test.info().project.name === 'chromium') {
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('#print-sheet')).toBeVisible();
+    await expect(page.locator('#play')).toBeHidden();
+  }
+});
