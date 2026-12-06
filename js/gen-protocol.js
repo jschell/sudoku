@@ -1,3 +1,4 @@
+import { difficultyForScore } from './difficulty.js';
 // Worker protocol (engine spec §7.6), kept free of worker globals so Node tests can drive it.
 import { generateVersionAsync } from './generate-version.js';
 import { grade } from './engine/grader.js';
@@ -24,7 +25,7 @@ export function gradeImport(givens) {
   const g = grade(state.values);
   const { steps, solution, ...rest } = g; // steps hold engine objects; not sent across
   // A 'stuck' puzzle is still playable (unrated), so the solution always comes back.
-  return { ...rest, solution: valuesToString(solution ?? solve(state.values, state.geo)) };
+  return { ...rest, difficulty: rest.status === 'solved' && rest.stars ? difficultyForScore(rest.maxScore) : null, solution: valuesToString(solution ?? solve(state.values, state.geo)) };
 }
 
 /**

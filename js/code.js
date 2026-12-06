@@ -153,6 +153,7 @@ export function codeFor(puzzle, pack) {
     if (puzzle.source === 'daily' && puzzle.dailyDate && pack) {
       const original = packRef(puzzle.id);
       if (pack.header && original?.packVersion !== pack.header.packVersion) return null;
+      if (puzzle.transform && original) return encodePackCode({ ...original, transform: puzzle.transform });
       const level = pack.puzzles.filter((p) => p.stars === puzzle.stars);
       const { index, transform } = dailyChoice(puzzle.dailyDate, puzzle.stars, level.length);
       const base = level[index];

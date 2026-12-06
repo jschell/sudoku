@@ -56,12 +56,14 @@ test('grade → graded: solved, and each invalid reason', async () => {
   assert.equal(out[0].type, 'graded');
   assert.equal(out[0].result.status, 'solved');
   assert.equal(out[0].result.stars, 1);
+  assert.equal(out[0].result.difficulty, 1);
   assert.equal(out[0].result.solution.length, 81);
   assert.equal(out[0].result.steps, undefined);
   assert.equal(gradeImport('12').reason, 'malformed');
   assert.equal(gradeImport('55' + WIKI.slice(2)).reason, 'no-solution');
   assert.equal(gradeImport('.'.repeat(81)).reason, 'multiple-solutions');
   const esc = gradeImport('1....7.9..3..2...8..96..5....53..9...1..8...26....4...3......1..4......7..7...3..');
+  assert.equal(esc.difficulty, null);
   assert.equal(esc.status, 'stuck'); // needs excluded techniques, still playable
   assert.equal(esc.solution.length, 81);
 });

@@ -1,16 +1,17 @@
+import { SE_LEVELS, difficultyOf, difficultyLabel, withPackRating } from './difficulty.js';
 // Boot, screens and wiring (README "Startup sequence", "Resume", "Shutdown", "Updates",
 // "Single-instance behaviour").
 import { bus, emit } from './events.js';
 import { openStore } from './store.js';
 import { Game, createGameState, shapeById } from './game.js';
 import { Board } from './board.js';
-import { PuzzleSource, BufferFiller, loadPack, GEN_LEVELS, SHAPE_ID, solutionOf } from './puzzles.js';
+import { PuzzleSource, BufferFiller, loadPack, loadDifficultyPack, GEN_LEVELS, SHAPE_ID, solutionOf } from './puzzles.js';
 import { WorkerClient } from './worker-client.js';
 import { gradeImport } from './gen-protocol.js';
 import { checkPuzzleString, invalidMessage, buildLink, linkFromHash, codeFromHash, unwrapLink, gameHash, entriesFromHash } from './link.js';
 import { decodeCode, formatCode, looksLikeCode, codeFor } from './code.js';
 import { applyTransform, transformId, identityTransform } from './engine/transforms.js';
-import { dailyPuzzle, localDate } from './daily.js';
+import { seDailyPuzzle as dailyPuzzle, seDailyKey, localDate } from './daily.js';
 import { buildPrintSheet, grid as gridTable } from './print.js';
 import { TabLock } from './lock.js';
 import { puzzleId } from './engine/generator.js';
@@ -18,10 +19,10 @@ import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine/version.js';
 import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.3.0';
+export const APP_VERSION = '0.4.0';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
-const starText = (n) => (n ? '★'.repeat(n) + '☆'.repeat(5 - n) : 'Unrated');
-const levelText = (n) => (n ? `${STAR_NAMES[n]} ${starText(n)}` : 'Unrated');
+const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
+const levelText = (p) => difficultyLabel(p);
 
 const $ = (id) => document.getElementById(id);
 const screens = ['locked', 'home', 'play', 'stats', 'settings'];
@@ -66,19 +67,19 @@ const appBase = () => location.origin + location.pathname;
 // ---- Home ----
 async function renderHome() {
   if (previewResume) { game = previewResume; previewResume = null; }
-  const last = (await store.getMeta('lastDifficulty')) ?? 1;
+  const last = (await store.getMeta('lastSE5Difficulty')) ?? 1;
   const buffered = await store.bufferList();
   const history = await store.historyList();
   const today = localDate();
   const levels = $('levels');
   levels.replaceChildren();
-  for (let s = 1; s <= 5; s++) {
+  for (const { id: s, name, range } of SE_LEVELS) {
     const row = document.createElement('div');
     row.className = 'level-row';
     const b = document.createElement('button');
     b.type = 'button';
-    const ok = source.available(s, buffered.filter((p) => p.stars === s).length);
-    b.innerHTML = `<span>${STAR_NAMES[s]}</span><span class="stars" aria-label="${s} stars">${starText(s)}</span>`;
+    const ok = source.availableDifficulty(s, buffered);
+    b.innerHTML = `<span>${name}<small class="level-range">SE ${range}</small></span><span class="stars" aria-label="${s} stars">${starText(s)}</span>`;
     if (s === last) b.setAttribute('aria-current', 'true');
     if (!ok) { b.disabled = true; b.querySelector('span').textContent += ' — not available offline yet'; }
     b.addEventListener('click', () => startNew(s));
@@ -86,10 +87,10 @@ async function renderHome() {
     d.type = 'button';
     d.className = 'daily';
     d.textContent = 'Daily';
-    d.setAttribute('aria-label', `Daily ${STAR_NAMES[s]} puzzle for ${today}`);
-    const pinned = await store.getMeta(`daily:${today}:${s}`);
+    d.setAttribute('aria-label', `Daily ${name} puzzle for ${today}`);
+    const pinned = await store.getMeta(seDailyKey(today, s));
     if (pinned && history.some((h) => h.puzzleId === pinned.id && h.status === 'solved')) d.classList.add('done');
-    d.disabled = !pack?.puzzles.some((p) => p.stars === s);
+    d.disabled = !pack?.puzzles.some((p) => difficultyOf(p) === s);
     d.addEventListener('click', () => openDaily(s));
     row.append(b, d);
     levels.append(row);
@@ -105,16 +106,17 @@ async function abandonCurrent() {
 
 async function startNew(stars) {
   if (!canWrite()) return;
-  const puzzle = await source.next(stars);
+  const puzzle = await source.nextDifficulty(stars);
   if (!puzzle || !canWrite()) return;
   await abandonCurrent();
-  await store.setMeta('lastDifficulty', stars);
+  await store.setMeta('lastSE5Difficulty', stars);
   startPuzzle(puzzle);
 }
 
 /** entries: optional digits from a link's e= part; givens are never overwritten. */
 function startPuzzle(puzzle, entries = null) {
   if (!canWrite()) return;
+  puzzle = { ...puzzle, difficulty: difficultyOf(puzzle) };
   const state = createGameState(puzzle);
   if (entries && entries.length === state.cells.length) {
     state.cells.forEach((c, i) => { if (!c.given && entries[i] >= '1' && entries[i] <= '9') c.value = Number(entries[i]); });
@@ -196,7 +198,7 @@ async function puzzleFromCode(text) {
       puzzle: {
         id: plain ? base.id : transformId(base.id, d.transform), shape: SHAPE_ID,
         givens: applyTransform(d.transform, base.givens), solution: applyTransform(d.transform, solution),
-        stars: base.stars, maxScore: base.maxScore, effort: base.effort, source: plain ? 'pack' : 'shuffled',
+        stars: base.stars, seScore: base.seScore, maxScore: base.maxScore, effort: base.effort, source: plain ? 'pack' : 'shuffled',
         seed: null, dailyDate: null, code,
       },
     };
@@ -272,6 +274,7 @@ function openEnterDialog() {
 
 // ---- Play ----
 function openGame(state) {
+  state.puzzle = withPackRating(state.puzzle, packForPuzzle(state.puzzle));
   if (!game || game.state !== state) game = new Game(state, { bus, settings: () => settings });
   const geo = makeGeometry(shapeById(state.puzzle.shape));
   board = new Board($('board'), $('pad'), geo, {
@@ -284,7 +287,7 @@ function openGame(state) {
   });
   board.selected = Math.max(0, state.cells.findIndex((c) => !c.value));
   const p = state.puzzle;
-  $('level-label').textContent = `${p.source === 'daily' ? 'Daily · ' : ''}${levelText(p.stars)}`;
+  $('level-label').textContent = `${p.source === 'daily' ? 'Daily · ' : ''}${levelText(p)}`;
   $('done').hidden = true;
   $('toast').hidden = true;
   show('play');
@@ -312,7 +315,7 @@ function toast(text, ms = 3000) {
 }
 
 function showDone() {
-  $('done-level').textContent = levelText(game.state.puzzle.stars) + (game.state.solutionSeen ? ' · solution seen' : '');
+  $('done-level').textContent = levelText(game.state.puzzle) + (game.state.solutionSeen ? ' · solution seen' : '');
   $('done').hidden = false;
   $('done-new').focus();
 }
@@ -389,7 +392,7 @@ bus.addEventListener('game:changed', (e) => {
     board.selected = move.changes[0].cell;
     board.flashCells(move.changes.map((c) => c.cell));
   }
-  if (first) store.recordPlayed(game.state.puzzle.stars);
+  if (first) store.recordPlayed(game.state.puzzle.stars, game.state.puzzle.difficulty);
   store.scheduleSave(game.state);
   render(kind !== 'apply');
   syncUrl();
@@ -427,12 +430,19 @@ document.addEventListener('keydown', (e) => {
 
 // ---- Stats and settings ----
 async function renderStats() {
-  const stats = await store.loadStats();
-  $('stats-body').replaceChildren(...[1, 2, 3, 4, 5].map((s) => {
+  const stats = await store.loadSEStats();
+  $('stats-body').replaceChildren(...SE_LEVELS.map(({ id: s, name }) => {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${STAR_NAMES[s]} <span aria-label="${s} stars">${starText(s)}</span></td><td>${stats[s].played}</td><td>${stats[s].completed}</td>`;
+    tr.innerHTML = `<td>${name} ${starText(s)}</td><td>${stats[s].played}</td><td>${stats[s].completed}</td>`;
     return tr;
   }));
+  const older = await store.loadStats();
+  $('legacy-stats-body').replaceChildren(...[1, 2, 3, 4, 5].map((s) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${STAR_NAMES[s]} ${starText(s, 5)}</td><td>${older[s].played}</td><td>${older[s].completed}</td>`;
+    return tr;
+  }));
+  $('legacy-stats').hidden = !Object.values(older).some((s) => s.played || s.completed);
   show('stats');
 }
 
@@ -590,7 +600,7 @@ async function continueStartup(fallback = false) {
   store = await openStore({ bus, guardSavedAt: fallback, canWrite });               // 4
   settings = await store.loadSettings();                                  // 5
   applyTheme();
-  pack = await loadPack();
+  pack = await loadDifficultyPack();
   const legacyPack = await loadPack(globalThis.fetch, 'puzzles/pack-v1.txt');
   for (const p of [legacyPack, pack]) if (p) packs.set(p.header.packVersion, p);
   // Generated buffers are replaceable; saved games and pinned dailies retain their original rating.

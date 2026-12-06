@@ -162,9 +162,13 @@ export class Store {
   }
 
   /** Count a game as played (its first move). Unrated games are not counted. */
-  recordPlayed(stars) {
+  recordPlayed(stars, difficulty = null) {
     if (!stars) return Promise.resolve();
     return this.#write(['stats'], async (s) => {
+      if (difficulty) {
+        const key = `se5:${difficulty}`, row = (await s.stats.get(key)) ?? { difficulty, played: 0, completed: 0 };
+        row.played++; await s.stats.put(key, row); return;
+      }
       const st = (await s.stats.get(stars)) ?? { stars, played: 0, completed: 0 };
       st.played++;
       await s.stats.put(stars, st);
@@ -180,13 +184,14 @@ export class Store {
     return this.#write(['history', 'stats', 'current'], async (s) => {
       await s.history.put(`${state.startedAt}-${puzzle.id}`, {
         puzzleId: puzzle.id, stars: puzzle.stars, source: puzzle.source, status, startedAt: state.startedAt, endedAt,
-        solutionSeen: Boolean(state.solutionSeen),
+        solutionSeen: Boolean(state.solutionSeen), difficulty: puzzle.difficulty ?? null,
       });
       // A game finished after looking at the solution is in history but is not "completed".
       if (status === 'solved' && puzzle.stars && !state.solutionSeen) {
-        const st = (await s.stats.get(puzzle.stars)) ?? { stars: puzzle.stars, played: 0, completed: 0 };
+        const key = puzzle.difficulty ? `se5:${puzzle.difficulty}` : puzzle.stars;
+        const st = (await s.stats.get(key)) ?? { ...(puzzle.difficulty ? { difficulty: puzzle.difficulty } : { stars: puzzle.stars }), played: 0, completed: 0 };
         st.completed++;
-        await s.stats.put(puzzle.stars, st);
+        await s.stats.put(key, st);
       }
       await s.current.delete('current');
     });
@@ -197,6 +202,11 @@ export class Store {
   async loadStats() {
     const all = (await this.#read('stats', (s) => s.getAll())) ?? [];
     return Object.fromEntries([1, 2, 3, 4, 5].map((k) => [k, all.find((x) => x.stars === k) ?? { stars: k, played: 0, completed: 0 }]));
+  }
+
+  async loadSEStats() {
+    const all = (await this.#read('stats', (s) => s.getAll())) ?? [];
+    return Object.fromEntries([1, 2, 3, 4, 5].map((difficulty) => [difficulty, all.find((r) => r.difficulty === difficulty) ?? { difficulty, played: 0, completed: 0 }]));
   }
 
   // Generated-puzzle buffer

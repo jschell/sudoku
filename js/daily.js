@@ -1,3 +1,4 @@
+import { difficultyOf } from './difficulty.js';
 // Daily puzzle per star level (README "Daily puzzle", engine §8). Always a shuffled pack puzzle,
 // chosen from seed 'daily:<YYYY-MM-DD>:<stars>' and pinned in meta the first time it is opened.
 import { fromString, valuesToString } from './engine/grid.js';
@@ -26,6 +27,24 @@ export async function dailyPuzzle(date, stars, { pack, store }) {
     id: transformId(base.id, transform), shape: '9x9',
     givens: applyTransform(transform, base.givens), solution: applyTransform(transform, solution),
     stars, maxScore: base.maxScore, effort: base.effort, source: 'daily', seed: key, dailyDate: date,
+  };
+  await store.setMeta(key, puzzle);
+  return puzzle;
+}
+
+export const seDailyKey = (date, level) => `daily-se5:${date}:${level}`;
+export async function seDailyPuzzle(date, level, { pack, store }) {
+  const key = seDailyKey(date, level), pinned = await store.getMeta(key);
+  if (pinned) return pinned;
+  const eligible = pack?.puzzles.filter((p) => difficultyOf(p) === level) ?? [];
+  if (!eligible.length) return null;
+  const { index, transform } = dailyChoice(date, level, eligible.length);
+  const base = eligible[index];
+  const puzzle = {
+    id: transformId(base.id, transform), shape: '9x9',
+    givens: applyTransform(transform, base.givens), solution: applyTransform(transform, valuesToString(solve(fromString(base.givens).values))),
+    stars: base.stars, seScore: base.seScore, maxScore: base.maxScore, effort: base.effort,
+    source: 'daily', seed: key, dailyDate: date, transform,
   };
   await store.setMeta(key, puzzle);
   return puzzle;

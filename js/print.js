@@ -1,3 +1,4 @@
+import { difficultyLabel as categoryLabel, difficultyOf, ratingOf } from './difficulty.js';
 // Print sheet (README "Printing"): a hidden container that only @media print shows.
 import { qrSvg } from './qr.js';
 const SOURCE_NAMES = { pack: 'Pack', shuffled: 'Shuffled', generated: 'Generated', daily: 'Daily', link: 'From link', imported: 'Imported' };
@@ -7,8 +8,8 @@ export function sourceLabel(p) {
 }
 
 export function difficultyLabel(p) {
-  if (!p.stars) return 'Unrated';
-  return `${'★'.repeat(p.stars)}${'☆'.repeat(5 - p.stars)} (${p.stars} of 5) · technique score ${(p.maxScore / 10).toFixed(1)}`;
+  if (!difficultyOf(p)) return 'Unrated';
+  return `${categoryLabel(p)} · ${p.seScore ? 'SE' : 'SE-style'} ${(ratingOf(p) / 10).toFixed(1)}`;
 }
 
 function formatLocal(d) {
