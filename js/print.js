@@ -8,7 +8,7 @@ export function sourceLabel(p) {
 
 export function difficultyLabel(p) {
   if (!p.stars) return 'Unrated';
-  return `${'★'.repeat(p.stars)}${'☆'.repeat(5 - p.stars)} (${p.stars} of 5) · SE ${(p.maxScore / 10).toFixed(1)}`;
+  return `${'★'.repeat(p.stars)}${'☆'.repeat(5 - p.stars)} (${p.stars} of 5) · technique score ${(p.maxScore / 10).toFixed(1)}`;
 }
 
 function formatLocal(d) {

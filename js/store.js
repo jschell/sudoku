@@ -71,7 +71,7 @@ function openIdb(idb) {
 }
 
 /** Open the store. options: { indexedDB, bus }. Never throws: falls back to memory. */
-export async function openStore({ indexedDB = globalThis.indexedDB, bus = new EventTarget(), guardSavedAt = false } = {}) {
+export async function openStore({ indexedDB = globalThis.indexedDB, bus = new EventTarget(), guardSavedAt = false, canWrite = () => true } = {}) {
   let backend;
   let warned = false;
   if (indexedDB) {
@@ -79,9 +79,12 @@ export async function openStore({ indexedDB = globalThis.indexedDB, bus = new Ev
     catch { backend = memoryBackend(); warned = true; emit(bus, 'store:warning', { reason: 'open-failed' }); }
   } else {
     backend = memoryBackend();
+    warned = true;
+    emit(bus, 'store:warning', { reason: 'unavailable' });
   }
   const store = new Store(backend, bus, warned);
   store.guard = guardSavedAt;
+  store.canWrite = canWrite;
   return store;
 }
 
@@ -96,14 +99,16 @@ export class Store {
     // writing, check that no other window saved after this page last loaded or saved.
     this.guard = false;
     this.lastSeen = Date.now();
+    this.canWrite = () => true;
   }
 
   get kind() { return this.backend.kind; }
 
   async #write(names, fn) {
+    if (!this.canWrite()) return undefined;
     try {
       const r = await this.backend.run(names, 'readwrite', fn);
-      if (this.warned) { this.warned = false; emit(this.bus, 'store:recovered', {}); }
+      if (this.warned && this.backend.kind !== 'memory') { this.warned = false; emit(this.bus, 'store:recovered', {}); }
       return r;
     } catch (err) {
       if (!this.warned) {
@@ -129,6 +134,7 @@ export class Store {
   loadCurrent() { return this.#read('current', (s) => s.get('current')); }
   /** Debounced save of the game in progress (about 250 ms). */
   scheduleSave(state) {
+    if (!this.canWrite()) return;
     this.pending = state;
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.flush(), SAVE_DEBOUNCE_MS);
@@ -138,7 +144,7 @@ export class Store {
     clearTimeout(this.timer);
     const state = this.pending;
     this.pending = null;
-    if (state && state.status === 'playing') {
+    if (this.canWrite() && state && state.status === 'playing') {
       if (this.guard) {
         const stored = await this.#read('current', (s) => s.get('current'));
         if (stored?.savedAt > this.lastSeen) { emit(this.bus, 'store:stale', {}); return; }
@@ -147,6 +153,12 @@ export class Store {
       this.lastSeen = state.savedAt;
       await this.#write(['current'], (s) => s.current.put('current', state));
     }
+  }
+
+  /** Discard work owned by a window that has handed control to another window. */
+  cancelPending() {
+    clearTimeout(this.timer);
+    this.pending = null;
   }
 
   /** Count a game as played (its first move). Unrated games are not counted. */

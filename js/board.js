@@ -108,7 +108,7 @@ export class Board {
         });
       }
       const r = Math.floor(i / geo.size) + 1, c = (i % geo.size) + 1;
-      b.setAttribute('aria-label', `Row ${r}, column ${c}${cs.value ? `, ${cs.value}${cs.given ? ' (given)' : ''}${clashes.has(i) ? ', clashes' : ''}` : ', empty'}`);
+      b.setAttribute('aria-label', `Row ${r}, column ${c}${cs.value ? `, ${cs.value}${cs.given ? ' (given)' : ''}${clashes.has(i) ? ', clashes' : ''}` : `, empty${cs.notes ? ', notes ' + [...notes.children].map((s) => s.textContent).filter(Boolean).join(', ') : ''}`}`);
       b.setAttribute('aria-selected', String(i === sel));
     });
     if (this.flash.size) {

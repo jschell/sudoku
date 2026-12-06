@@ -85,3 +85,33 @@ test('a game solved after seeing the solution is in history but not counted as c
   assert.equal(h[0].status, 'solved');
   assert.equal(h[0].solutionSeen, true);
 });
+
+test('memory writes never claim that durable storage recovered', async () => {
+  const bus = new EventTarget(), events = [];
+  for (const type of ['store:warning', 'store:recovered']) bus.addEventListener(type, () => events.push(type));
+  const broken = { open() { const r = {}; queueMicrotask(() => { r.error = new Error('no'); r.onerror(); }); return r; } };
+  const s = await openStore({ indexedDB: broken, bus });
+  await s.setMeta('deviceSalt', 'salt');
+  s.scheduleSave(state('a')); await s.flush();
+  assert.deepEqual(events, ['store:warning']);
+  assert.equal(s.warned, true);
+  assert.equal((await s.loadCurrent()).puzzle.id, 'a');
+});
+
+test('a window that loses ownership cannot save, finish, or alter metadata', async () => {
+  let owns = true;
+  const s = await openStore({ indexedDB: null, canWrite: () => owns });
+  s.scheduleSave(state('new-window')); await s.flush();
+  await s.setMeta('deviceSalt', 'unchanged');
+  s.scheduleSave(state('old-pending'));
+  owns = false;
+  s.cancelPending();
+  s.scheduleSave(state('old-window')); await s.flush();
+  await s.finishGame(state('old-window'), 'solved');
+  await s.setMeta('deviceSalt', 'wrong');
+  await s.recordPlayed(2);
+  assert.equal((await s.loadCurrent()).puzzle.id, 'new-window');
+  assert.equal(await s.getMeta('deviceSalt'), 'unchanged');
+  assert.equal((await s.loadStats())[2].played, 0);
+  assert.deepEqual(await s.historyList(), []);
+});

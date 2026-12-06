@@ -32,6 +32,20 @@ export async function loadPack(fetchFn = globalThis.fetch, url = 'puzzles/pack-v
 
 export const solutionOf = (givens) => valuesToString(solve(fromString(givens).values));
 
+// Interleave the available maximum-score buckets instead of exhausting the easiest first.
+// Puzzle content/ids, daily choices, and deterministic generated codes stay unchanged.
+export function nextScoreBucket(level, played) {
+  const fresh = level.filter((p) => !Object.hasOwn(played, p.id));
+  const scores = [...new Set(level.map((p) => p.maxScore))].sort((a, b) => a - b);
+  const seen = level.filter((p) => Object.hasOwn(played, p.id)).length;
+  for (let offset = 0; offset < scores.length; offset++) {
+    const score = scores[(seen + offset) % scores.length];
+    const next = fresh.find((p) => p.maxScore === score);
+    if (next) return next;
+  }
+  return null;
+}
+
 export class PuzzleSource {
   /** pack: parsed pack or null; store: Store; salt: device salt string. */
   constructor({ pack, store, salt, now = () => Date.now() }) {
@@ -59,15 +73,17 @@ export class PuzzleSource {
     if (level.length === 0) return null;
     const played = (await this.store.getMeta('playedPack')) ?? {};
     if (stars !== 5) {
-      const fresh = level.find((p) => !played[p.id]);
+      const fresh = nextScoreBucket(level, played);
       if (fresh) {
         await this.#markPlayed(played, fresh.id);
         return { id: fresh.id, shape: SHAPE_ID, givens: fresh.givens, solution: solutionOf(fresh.givens), stars, maxScore: fresh.maxScore, effort: fresh.effort, source: 'pack', seed: null, dailyDate: null };
       }
     }
     // Least recently played (never played counts as oldest); ties keep pack order.
-    let base = level[0];
-    for (const p of level) if ((played[p.id] ?? 0) < (played[base.id] ?? 0)) base = p;
+    let base = nextScoreBucket(level, played) ?? level[0];
+    if (!nextScoreBucket(level, played)) {
+      for (const p of level) if ((played[p.id] ?? 0) < (played[base.id] ?? 0)) base = p;
+    }
     await this.#markPlayed(played, base.id);
     const n = ((await this.store.getMeta('shuffleCounter')) ?? 0) + 1;
     await this.store.setMeta('shuffleCounter', n);
