@@ -25,7 +25,7 @@ export class BrowserContentCache{
 }
 export async function contentCache(){try{if(globalThis.caches)return new BrowserContentCache(await caches.open(DATA_CACHE));}catch{}return new MemoryContentCache();}
 export class PuzzleLibrary{
- constructor({fetchFn=globalThis.fetch,cache,store=null,canWrite=()=>true,onChange=()=>{},maxPerLevel=2,maxBytes=2*1024*1024,timeoutMs=8000}={}){
+ constructor({fetchFn=(...args)=>globalThis.fetch(...args),cache,store=null,canWrite=()=>true,onChange=()=>{},maxPerLevel=2,maxBytes=2*1024*1024,timeoutMs=8000}={}){
   Object.assign(this,{fetchFn,cache,store,canWrite,onChange,maxPerLevel,maxBytes,timeoutMs});this.resident=new Map();this.inflight=new Map();this.controllers=new Set();this.downloaded=new Set();this.epoch=0;this.runId=0;this.running=false;this.halted=false;this.lastError=null;this.lastCatalogCheck=0;
  }
  async fetchText(url){const controller=new AbortController();this.controllers.add(controller);const timer=setTimeout(()=>controller.abort(),this.timeoutMs);
