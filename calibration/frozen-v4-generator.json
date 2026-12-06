@@ -1,0 +1,26 @@
+{
+  "tag": "v4-validation-1",
+  "runsPerLevelAndSymmetry": 50,
+  "budgetMs": 8000,
+  "symmetries": [
+    "rot180",
+    "none"
+  ],
+  "levels": [
+    4,
+    5
+  ],
+  "expertHardSteps": 1,
+  "mutations": 3,
+  "criteria": {
+    "minimumIndependentCategoryAgreement": 0.99
+  },
+  "sourceHashes": {
+    "generator": "aa60761b4142f06a92d5f969b765c9ce208cc5c0d74be3b61712dc39ba15ff26",
+    "grader": "dba55e59270713c8e50bda5c2e79f91feb7e9fd2715c0dc636e43a25391fd52e",
+    "wings": "215695d4e336d24ebe96bf2a98597962ad9bba446baa172badfab629851a2970",
+    "unique": "9df6339fe3ee0778dfc31076df2973b42376591ee6048441c6fface279a9e10b",
+    "strong-links": "d1cef13d71659cdcd0978155a4dc6953a9241ba7db254f347fee0f10a6a4ed8a",
+    "aligned-pairs": "d4e543b41d1388f6dc773cc2cb044bef17db64763f187e5d18117059b5a26ee9"
+  }
+}

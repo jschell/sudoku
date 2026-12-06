@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createGenWorkerHandler, gradeImport } from '../js/gen-protocol.js';
-import { generate } from '../js/engine/generator.js';
+import { generate } from '../js/engine-v4/generator.js';
 
 const WIKI = '53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79';
 

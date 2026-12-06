@@ -1,0 +1,98 @@
+{
+  "evaluation": [
+    {
+      "name": "development-v4",
+      "summary": [
+        {
+          "level": 1,
+          "n": 6,
+          "current": 6,
+          "old": 6
+        },
+        {
+          "level": 2,
+          "n": 24,
+          "current": 24,
+          "old": 24
+        },
+        {
+          "level": 3,
+          "n": 96,
+          "current": 92,
+          "old": 78
+        },
+        {
+          "level": 4,
+          "n": 60,
+          "current": 60,
+          "old": 11
+        },
+        {
+          "level": 5,
+          "n": 54,
+          "current": 54,
+          "old": 51
+        }
+      ]
+    },
+    {
+      "name": "holdout-v4",
+      "summary": [
+        {
+          "level": 1,
+          "n": 6,
+          "current": 6,
+          "old": 6
+        },
+        {
+          "level": 2,
+          "n": 24,
+          "current": 24,
+          "old": 24
+        },
+        {
+          "level": 3,
+          "n": 96,
+          "current": 93,
+          "old": 78
+        },
+        {
+          "level": 4,
+          "n": 60,
+          "current": 60,
+          "old": 11
+        },
+        {
+          "level": 5,
+          "n": 54,
+          "current": 54,
+          "old": 52
+        }
+      ]
+    }
+  ],
+  "generated": [
+    {
+      "level": 4,
+      "runs": 100,
+      "generated": 100,
+      "independentMatches": 100,
+      "p50Ms": 197.0207059999957,
+      "p95Ms": 2336.6020379999973,
+      "maxMs": 3195.260174999996
+    },
+    {
+      "level": 5,
+      "runs": 100,
+      "generated": 100,
+      "independentMatches": 99,
+      "p50Ms": 249.23594400000002,
+      "p95Ms": 787.3377640000108,
+      "maxMs": 1239.7139870000028
+    }
+  ],
+  "transforms": 400,
+  "numericDrift": 0,
+  "physicalIPhone": "pending; desktop and WebKit CI do not certify physical-device timings",
+  "limitations": "SE-style estimates remain imperfect; 99% observed target agreement is not universal accuracy"
+}

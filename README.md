@@ -14,9 +14,9 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 | 1 | Grid shapes, grid, PRNG, uniqueness solver, grid fill | Done |
 | 2 | Techniques 1–12, grader, star mapping | Done |
 | 3 | Techniques 13–21, chain search | Done |
-| 4 | Generator, transforms, worker, benchmarks | Done (iPhone measurements pending: run `bench.html`) |
+| 4 | Generator, transforms, worker, benchmarks | Done: engine 4 aligned generation and bounded workers; physical iPhone measurements pending (`generation-study.html`) |
 | 5 | Calibration against published SE ratings | Done: JS check in CI (`calibration/README.md`) |
-| 6 | Pack builder, `pack-v1.txt` | Done: current pack v2 has 3,500 puzzles (750/750/700/550/750); pack v1 retained for old codes |
+| 6 | Pack builder, `pack-v1.txt` | Done: pack 3 has 4,834 bases (750/750/1834/750/750 aligned levels); packs 1/2 retained for old codes |
 | 7 | UI | Parts 1–3 done: playable game, offline/install, daily puzzles, links, Enter a puzzle, print, single window, Chromium/WebKit regression tests in CI |
 | 8 | Hints (later stage) | Not started |
 
@@ -187,3 +187,12 @@ For on-device generation investigation, open [generation-study.html](https://jsc
 The same trials run on Node with `node tools/study-generation.mjs --runs=5 --budget=8000 --out=calibration/generation-study-node.json`. Reports include failures, off-target local scores, deadline overruns and watchdog terminations. Successful-only p95 values are explicitly separate from the all-run values. Desktop results do not validate iPhone speed, battery cost or thermal behavior. Local scores remain SE-style estimates until generated samples receive an independent SE audit.
 
 The first measured investigation and independent audit are documented in [generation-investigation.md](calibration/generation-investigation.md). Expert succeeded in 1/10 desktop trials under eight seconds; Master generated quickly but only 5/10 outputs independently matched the Master category. Hard-level background generation remains disabled pending rating/search improvements and physical iPhone measurements.
+
+
+## Engine 4 / app 0.5.0
+
+Current generation and import grading use the SE-aligned engine 4 under `js/engine-v4/`. The original `js/engine/` directory remains engine 3 for G3 reproduction and frozen calibration; engine 2 remains under `js/legacy/engine-v2/`. Pack 3 and all previous packs are unchanged. New G4 codes reproduce aligned generation.
+
+Expert and Master now make bounded background generation attempts, one buffered puzzle per level, with an eight-second target, parent-side worker termination/restart, per-session timeout disabling and immediate pack fallback. The grader adds ALS wings, longer strong links, aligned pair exclusion, and uniqueness deductions gated by an actual uniqueness proof. Physical iPhone p95 and battery/thermal validation remain pending; no device-speed guarantee is implied. Generated/imported difficulty remains an SE-style estimate.
+
+The [engine-4 release report](calibration/engine-v4-release.md) records the proofs, preserved-code compatibility, fresh development/holdout results and independent audit of 200 new generated puzzles. Expert generation reached 100/100 requested SE categories; Master reached 99/100. Both met the frozen sample gate. The remaining mismatch is disclosed. Run [the device study](https://jschell.github.io/sudoku/generation-study.html) to compare old/new engines and search policies on real hardware.

@@ -16,10 +16,10 @@ import { buildPrintSheet, grid as gridTable } from './print.js';
 import { TabLock } from './lock.js';
 import { puzzleId } from './engine/generator.js';
 import { makeGeometry } from './engine/shapes.js';
-import { ENGINE_VERSION } from './engine/version.js';
+import { ENGINE_VERSION } from './engine-v4/version.js';
 import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.4.1';
+export const APP_VERSION = '0.5.0';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
 const levelText = (p) => difficultyLabel(p);
@@ -610,8 +610,9 @@ async function continueStartup(fallback = false) {
   if (!salt) { salt = randomSalt(); await store.setMeta('deviceSalt', salt); }
   source = new PuzzleSource({ pack, store, salt });
   try {                                                                   // worker for 7 and 8
-    const worker = new Worker(new URL('./gen-worker.js', import.meta.url), { type: 'module' });
-    client = new WorkerClient(worker, { onFailure: () => {
+    const workerFactory = () => new Worker(new URL('./gen-worker.js', import.meta.url), { type: 'module' });
+    const worker = workerFactory();
+    client = new WorkerClient(worker, { workerFactory, onFailure: () => {
       filler?.stop();
       filler = null;
       client = null;

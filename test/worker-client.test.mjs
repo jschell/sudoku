@@ -41,3 +41,14 @@ test('postMessage failures and silent worker timeouts settle requests', async ()
   const silent = new WorkerClient(worker(), { timeoutMs: 5 });
   assert.match((await silent.request({ type: 'grade' })).message, /timed out/);
 });
+
+test('parent terminates and replaces an unresponsive generation worker on deadline', async()=>{
+ const first=worker(),next=worker(),c=new WorkerClient(first,{workerFactory:()=>next,generationGraceMs:1});
+ const r=await c.request({type:'generate',budgetMs:5});assert.equal(r.type,'generateFailed');assert.equal(r.reason,'timeout');assert.ok(first.terminated);assert.equal(c.worker,next);
+ const grade=c.request({type:'grade'});first.onmessage({data:{type:'graded',requestId:'r2'}});assert.equal(c.pending.size,1);
+ next.onmessage({data:{type:'graded',requestId:'r2'}});assert.equal((await grade).type,'graded');
+});
+test('stop immediately kills a busy worker and settles all queued generation', async()=>{
+ const first=worker(),c=new WorkerClient(first,{workerFactory:worker});const a=c.request({type:'generate'}),b=c.request({type:'generate'});c.stop();
+ assert.ok(first.terminated);for(const r of await Promise.all([a,b]))assert.deepEqual({type:r.type,reason:r.reason},{type:'generateFailed',reason:'stopped'});assert.equal(c.pending.size,0);assert.equal(c.failed,null);
+});

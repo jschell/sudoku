@@ -1,0 +1,4717 @@
+{
+  "name": "holdout-v4",
+  "rows": [
+    {
+      "givens": "4......6..9...2..35....8..1..15..9...3.....7...5..72..1..8....62..4...8..6......2",
+      "se": 12,
+      "score": 12,
+      "status": "solved",
+      "level": 1,
+      "oldLevel": 1,
+      "ms": 20.150643000000002,
+      "techniques": {
+        "hiddenSingleBox": 36,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": ".....2.9.874..321..19.5.37.34.619.....14.85.....735.41.38.9.12..263..859.5.2.....",
+      "se": 12,
+      "score": 12,
+      "status": "solved",
+      "level": 1,
+      "oldLevel": 1,
+      "ms": 5.859583000000015,
+      "techniques": {
+        "fullHouse": 20,
+        "hiddenSingleBox": 21
+      }
+    },
+    {
+      "givens": "..2.6.....7.12.65..6...4..3..1.3..6.68.5.2.31.4..9.8..5..9...4..19.56.8.....1.5..",
+      "se": 12,
+      "score": 12,
+      "status": "solved",
+      "level": 1,
+      "oldLevel": 1,
+      "ms": 6.355834000000016,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": "......5.6....758.2..8..4.9...7.2...368.....795...4.6...7.9..2..8.146....3.9......",
+      "se": 12,
+      "score": 12,
+      "status": "solved",
+      "level": 1,
+      "oldLevel": 1,
+      "ms": 7.125281000000001,
+      "techniques": {
+        "hiddenSingleBox": 32,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": "4....25.3..19..2..82.63..7.5.....38...7.2.4...38.....7.9..76.52..6..17..7.32....9",
+      "se": 12,
+      "score": 12,
+      "status": "solved",
+      "level": 1,
+      "oldLevel": 1,
+      "ms": 1.2815570000000207,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "fullHouse": 19
+      }
+    },
+    {
+      "givens": "...671.....98.21..3.......84..153..2...2.4....8.....3..5..4..1.7.8...3.5.9.....7.",
+      "se": 12,
+      "score": 12,
+      "status": "solved",
+      "level": 1,
+      "oldLevel": 1,
+      "ms": 3.504636000000005,
+      "techniques": {
+        "hiddenSingleBox": 33,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": ".1.642.....7..9..8.....5.6.748.2...63..4.7..52...9.437.6.1.....1..9..3.....254.8.",
+      "se": 15,
+      "score": 15,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 1.0041390000000092,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "hiddenSingleLine": 3,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": "..9..6.5.2.4...8...7...4.964.8.7.......3.1.......9.7.582.1...4...6...3.2.3.2..5..",
+      "se": 15,
+      "score": 15,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 1.752808000000016,
+      "techniques": {
+        "hiddenSingleBox": 32,
+        "hiddenSingleLine": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": "..32...1....6..2.9..8......7.9.6..5.51.....42.4..3.9.7......4..6.1..7....2...97..",
+      "se": 15,
+      "score": 15,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 1.2356220000000064,
+      "techniques": {
+        "hiddenSingleBox": 34,
+        "fullHouse": 19,
+        "hiddenSingleLine": 2
+      }
+    },
+    {
+      "givens": "3.1...4......2......97.8..65.89..1...4.6.7.2...6..17.48..2.95......8......2...6.8",
+      "se": 15,
+      "score": 15,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 0.880437999999998,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "fullHouse": 21,
+        "hiddenSingleLine": 3
+      }
+    },
+    {
+      "givens": "..8.72.9.3..65.........3..18.4....1.69.....74.3....6.89..1.........26..5.1.73.2..",
+      "se": 15,
+      "score": 15,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 1.2665059999999926,
+      "techniques": {
+        "hiddenSingleBox": 33,
+        "fullHouse": 19,
+        "hiddenSingleLine": 1
+      }
+    },
+    {
+      "givens": "...542....1.....7..28...35..71...56............62917....4.5.6.....1.9.....9.3.8..",
+      "se": 15,
+      "score": 15,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 0.9142229999999927,
+      "techniques": {
+        "hiddenSingleBox": 32,
+        "hiddenSingleLine": 3,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": ".........8..4.2..637.....921..3.6..5....1.....63...92..8.7.4.1...........95...78.",
+      "se": 17,
+      "score": 17,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 2.143279000000007,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "hiddenSingleLine": 5,
+        "fullHouse": 20,
+        "directPointing": 2
+      }
+    },
+    {
+      "givens": ".5.7..6........2.3382.9.1.....1.8..9..4...8..7..4.9.....6.8.9248.5........9..2.8.",
+      "se": 17,
+      "score": 17,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 1.230795999999998,
+      "techniques": {
+        "hiddenSingleBox": 34,
+        "fullHouse": 18,
+        "directPointing": 1
+      }
+    },
+    {
+      "givens": "..9.217.45......1.7.....2.8.8..3...9..7.8.6..3...7..8.1.3.....7.5......12.481.3..",
+      "se": 17,
+      "score": 17,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 2.0408060000000035,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "hiddenSingleLine": 2,
+        "directPointing": 1,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": ".........698.......2..4.6788....17.3.74.3.82.2.17....5382.6..9.......357.........",
+      "se": 17,
+      "score": 17,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 2.884748000000002,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "fullHouse": 21,
+        "hiddenSingleLine": 5,
+        "directPointing": 1
+      }
+    },
+    {
+      "givens": "85.7..36.6....5.4..9...6.....6.742.............235.8.....1...8..1.5....4.73..8.95",
+      "se": 17,
+      "score": 17,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 3.571487999999988,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "hiddenSingleLine": 5,
+        "fullHouse": 21,
+        "directPointing": 1
+      }
+    },
+    {
+      "givens": ".5..7..4.6...9...77.9...5.8.6.2.1.8.....5.....4.....2....135...1..9.8..6.9.....3.",
+      "se": 17,
+      "score": 17,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 4.721089000000006,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "hiddenSingleLine": 8,
+        "fullHouse": 21,
+        "directPointing": 1
+      }
+    },
+    {
+      "givens": "....2....39..8..712...7...86.3...5.9.5.....2....9.5....26...39.7..4.6..2...192...",
+      "se": 20,
+      "score": 20,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 5.275925000000001,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 5,
+        "fullHouse": 20,
+        "directHiddenPair": 1
+      }
+    },
+    {
+      "givens": ".2.5.4.1..58.9.64..1.....5..79.2.38...58.39..1...7...4..72.14..8.......5...3.6...",
+      "se": 20,
+      "score": 20,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 8.29326900000001,
+      "techniques": {
+        "hiddenSingleBox": 24,
+        "fullHouse": 21,
+        "hiddenSingleLine": 3,
+        "directHiddenPair": 2
+      }
+    },
+    {
+      "givens": "279.31....41.627...........63..8.9...1.....8...8.2..73...........681.25....29.146",
+      "se": 20,
+      "score": 20,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 2.5917560000000037,
+      "techniques": {
+        "hiddenSingleBox": 23,
+        "hiddenSingleLine": 6,
+        "fullHouse": 21,
+        "directHiddenPair": 1
+      }
+    },
+    {
+      "givens": "..6...5...5.....2....795...9.1.2.7.5.8.....1.6.5...3.4.18...46..7.2.6.3....138...",
+      "se": 20,
+      "score": 20,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 3.9244040000000098,
+      "techniques": {
+        "hiddenSingleBox": 24,
+        "hiddenSingleLine": 7,
+        "fullHouse": 20,
+        "directHiddenPair": 1
+      }
+    },
+    {
+      "givens": ".....79....7....3.46..3.71..53.6...4...5.9...6...1.25..91.5..48.3....5....67.....",
+      "se": 20,
+      "score": 20,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 3.0193370000000073,
+      "techniques": {
+        "hiddenSingleBox": 30,
+        "hiddenSingleLine": 3,
+        "fullHouse": 19,
+        "directHiddenPair": 1
+      }
+    },
+    {
+      "givens": "54....821........4.73..2..5....6.9.....254.....1.3....7..4..28.2........198....47",
+      "se": 20,
+      "score": 20,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 4.295472000000018,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "hiddenSingleLine": 5,
+        "fullHouse": 21,
+        "directHiddenPair": 2
+      }
+    },
+    {
+      "givens": "6.2...7.18.3...2.5.5..1..3.2...8...4..65.28......9......73.94...........5..721..3",
+      "se": 23,
+      "score": 23,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 8.860388999999998,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "nakedSingle": 1,
+        "hiddenSingleLine": 3,
+        "directHiddenPair": 2,
+        "directPointing": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": ".56.9.4...8...1.3.1.....92......87.....536.....49......98.....4.4.7...5...1.5.68.",
+      "se": 23,
+      "score": 23,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 4.185925999999995,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 6,
+        "fullHouse": 20,
+        "nakedSingle": 1
+      }
+    },
+    {
+      "givens": "..5...6..4..1.5..2.7.2.9.1..1.7.3.9...8...7..2.......4...3.1.......5....5.26.49.1",
+      "se": 23,
+      "score": 23,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 9.35595699999999,
+      "techniques": {
+        "hiddenSingleBox": 30,
+        "nakedSingle": 2,
+        "fullHouse": 21,
+        "hiddenSingleLine": 1
+      }
+    },
+    {
+      "givens": "..1...8..6.......5..96.74.....9.2....13...65...2...9...7..6..3.3...4...8.2..9..1.",
+      "se": 23,
+      "score": 23,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 3.3626629999999977,
+      "techniques": {
+        "hiddenSingleBox": 32,
+        "fullHouse": 20,
+        "directHiddenPair": 1,
+        "nakedSingle": 1,
+        "hiddenSingleLine": 2
+      }
+    },
+    {
+      "givens": "..5.8..743....15..4.........5.86.2.7..2...9..6.3.72.1.........3..86....994..5.8..",
+      "se": 23,
+      "score": 23,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 2.8155930000000353,
+      "techniques": {
+        "hiddenSingleBox": 23,
+        "hiddenSingleLine": 9,
+        "fullHouse": 20,
+        "nakedSingle": 1
+      }
+    },
+    {
+      "givens": "...........1.5.2..59.3.1.473.......192.....76.5.6.3.2.....3.......4.8...46.2.7.18",
+      "se": 23,
+      "score": 23,
+      "status": "solved",
+      "level": 2,
+      "oldLevel": 2,
+      "ms": 5.405499999999961,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "hiddenSingleLine": 4,
+        "fullHouse": 20,
+        "nakedSingle": 1
+      }
+    },
+    {
+      "givens": "53.....47.9.246.5.8...5...1.4.9.7.8.71.....93............1.4.....3...6......3....",
+      "se": 25,
+      "score": 25,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 7.238493000000005,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "fullHouse": 21,
+        "hiddenSingleLine": 5,
+        "directHiddenPair": 1,
+        "directHiddenTriple": 1
+      }
+    },
+    {
+      "givens": "2.......1...163.....15.84..7...5...6..6.4.3.....2.6....4.7.2.8..3.....9..78...51.",
+      "se": 25,
+      "score": 25,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 6.1016329999999925,
+      "techniques": {
+        "hiddenSingleBox": 30,
+        "fullHouse": 19,
+        "directPointing": 1,
+        "hiddenSingleLine": 2,
+        "directHiddenPair": 1,
+        "directHiddenTriple": 1
+      }
+    },
+    {
+      "givens": ".37...52....59.8.38....39...2.......3..456..2.......3...57....16.8.19....73...69.",
+      "se": 25,
+      "score": 25,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 6.740499,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "fullHouse": 19,
+        "hiddenSingleLine": 2,
+        "directHiddenPair": 1,
+        "directHiddenTriple": 1
+      }
+    },
+    {
+      "givens": ".9..6..2...4...8..63.2.4.95...........31726.....3.9....7.....5.3.9...2.4.8.4.5.3.",
+      "se": 25,
+      "score": 25,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 5.736374000000012,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "hiddenSingleLine": 4,
+        "fullHouse": 19,
+        "directHiddenTriple": 1
+      }
+    },
+    {
+      "givens": "....3.67.61.978.2.2..4......3....25.12.....47.84....6......3..6.9.627.31.61.4....",
+      "se": 25,
+      "score": 25,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 5.396579999999972,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "hiddenSingleLine": 2,
+        "directHiddenTriple": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": "..2.....8.9...26....7546....1....2.9..6.2.8..9.4....5....8314....37...1.1.....7..",
+      "se": 25,
+      "score": 25,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 8.972031000000015,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 6,
+        "nakedSingle": 1,
+        "directHiddenTriple": 1,
+        "fullHouse": 19
+      }
+    },
+    {
+      "givens": "..47.58..2..3.6..1.8.2.4.7..........9.8.5.4.2..2.3.1...27...59.5.......3..3...7..",
+      "se": 26,
+      "score": 26,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 6.399542999999994,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "fullHouse": 20,
+        "hiddenSingleLine": 2,
+        "directHiddenPair": 2,
+        "pointing": 1
+      }
+    },
+    {
+      "givens": "24..6..3.....3..748..1..2..18..........3.2..........68..3..8..592..7.....5..9..27",
+      "se": 26,
+      "score": 26,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 2.6412320000000022,
+      "techniques": {
+        "hiddenSingleBox": 32,
+        "fullHouse": 20,
+        "hiddenSingleLine": 3,
+        "pointing": 1
+      }
+    },
+    {
+      "givens": "29..3...6.3...1.92...7.9....89...1..4...7...9..3...45....9.2...81.5...7.9...1..25",
+      "se": 26,
+      "score": 26,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 11.690172000000018,
+      "techniques": {
+        "hiddenSingleBox": 30,
+        "hiddenSingleLine": 3,
+        "pointing": 2,
+        "nakedSingle": 1,
+        "fullHouse": 18
+      }
+    },
+    {
+      "givens": ".6.....2.7.1...5.839.....61.5.....7.9...3...5..3...4....7.5.2...4.6.8.5....4.1...",
+      "se": 26,
+      "score": 26,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 9.408454000000006,
+      "techniques": {
+        "directPointing": 1,
+        "nakedSingle": 2,
+        "pointing": 2,
+        "hiddenSingleLine": 1,
+        "hiddenSingleBox": 31,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": "6....132...9.....78.37.....9.215.....6.....1.....326.8.....47.14.....9...916....2",
+      "se": 26,
+      "score": 26,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 10.004212999999993,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "hiddenSingleLine": 5,
+        "fullHouse": 19,
+        "pointing": 2,
+        "directHiddenPair": 1
+      }
+    },
+    {
+      "givens": ".........5.7...6.3...263...1.4...8.96.54.82.1....1.....6.5.2.8..58.7.46...2.8.9..",
+      "se": 26,
+      "score": 26,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 5.852162999999962,
+      "techniques": {
+        "hiddenSingleBox": 24,
+        "hiddenSingleLine": 3,
+        "directHiddenPair": 3,
+        "pointing": 1,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": ".1....46......52.36..7....9...2..3....5.3.8....8..9...9....7..51.43......76....2.",
+      "se": 28,
+      "score": 28,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 28.777247999999986,
+      "techniques": {
+        "hiddenSingleBox": 33,
+        "fullHouse": 19,
+        "directHiddenPair": 2,
+        "pointing": 4,
+        "nakedSingle": 1,
+        "claiming": 2,
+        "hiddenSingleLine": 1
+      }
+    },
+    {
+      "givens": "57.....468..2.7..14.......3...4.6...35.....67..1...3..2...1...9..7.2.4.....973...",
+      "se": 28,
+      "score": 28,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 11.906536000000017,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 4,
+        "directHiddenTriple": 2,
+        "pointing": 1,
+        "claiming": 1,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": ".2.9.......6.82..4..8..632..93.....1.8..1..5.7.....24..376..4..2..17.8.......8.3.",
+      "se": 28,
+      "score": 28,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 20.61958599999997,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "hiddenSingleLine": 2,
+        "pointing": 4,
+        "claiming": 1,
+        "directHiddenPair": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": "7.......16...8...41.32.48.6...692.............3.....8.....4.....67...53...18.36..",
+      "se": 28,
+      "score": 28,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 14.226889999999969,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 8,
+        "directHiddenPair": 1,
+        "pointing": 3,
+        "claiming": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": "..2.8.5............9.253.6..........6.17.42.92..1.5..774.....26..9...7...8..7..5.",
+      "se": 28,
+      "score": 28,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 13.664576999999952,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "hiddenSingleLine": 4,
+        "fullHouse": 20,
+        "directHiddenPair": 3,
+        "pointing": 2,
+        "claiming": 1,
+        "nakedSingle": 1
+      }
+    },
+    {
+      "givens": ".23...1...5.71..2.8.......9.8612........6........5829.3.......5.1..75.6...5...87.",
+      "se": 28,
+      "score": 28,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 3.930230999999992,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "hiddenSingleLine": 5,
+        "claiming": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": "3...6...8..1.8.7...9.3.5.1..2.4.9.5..84...29..........8...7...95.92.61.7.........",
+      "se": 30,
+      "score": 30,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 23.50133900000003,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "hiddenSingleLine": 4,
+        "pointing": 3,
+        "claiming": 2,
+        "nakedPair": 1,
+        "directHiddenPair": 2,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": "8..71..3...3..9..71.4.....9..71.3..8....5....4..9.87..7.....3.46..3..2...2..64..1",
+      "se": 30,
+      "score": 30,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 16.36079000000001,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "fullHouse": 20,
+        "directPointing": 1,
+        "directHiddenPair": 2,
+        "pointing": 2,
+        "nakedPair": 1,
+        "hiddenSingleLine": 2
+      }
+    },
+    {
+      "givens": "..73.......9..8....82.1...64...9..7.2..6.5..1.6..4...81...2.58....4..3.......61..",
+      "se": 30,
+      "score": 30,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 21.642534000000012,
+      "techniques": {
+        "hiddenSingleBox": 30,
+        "hiddenSingleLine": 4,
+        "pointing": 3,
+        "nakedSingle": 1,
+        "directHiddenPair": 2,
+        "claiming": 2,
+        "nakedPair": 1,
+        "fullHouse": 18
+      }
+    },
+    {
+      "givens": ".9..2..1...3...5...1.....6...52.69.....8.5....29...67...2.8.4..3.8.6.1.9...3.7...",
+      "se": 30,
+      "score": 30,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 11.031183000000055,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "hiddenSingleLine": 3,
+        "fullHouse": 20,
+        "directHiddenPair": 2,
+        "pointing": 1,
+        "nakedPair": 1,
+        "directPointing": 1
+      }
+    },
+    {
+      "givens": "6.3...8.4.1..2..7....3.8...93.4.5.62...1.2.......6.............345...786.2.7.3.4.",
+      "se": 30,
+      "score": 30,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 20.387326999999914,
+      "techniques": {
+        "hiddenSingleBox": 23,
+        "hiddenSingleLine": 5,
+        "directHiddenPair": 4,
+        "pointing": 4,
+        "claiming": 1,
+        "nakedPair": 1,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": "..18.4.....9.65.3..4..9..2.95......3....7....6......54.7..5..4..1.48.6.....3.75..",
+      "se": 30,
+      "score": 30,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 18.16506000000004,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "hiddenSingleLine": 4,
+        "pointing": 3,
+        "claiming": 1,
+        "nakedPair": 1,
+        "directHiddenPair": 1,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": "......3..63...7....18..4.978.7..9.1...6...9...5.8..7.217.6..85....1...39..3......",
+      "se": 32,
+      "score": 32,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 28.728688000000034,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "hiddenSingleLine": 3,
+        "directHiddenPair": 2,
+        "pointing": 4,
+        "claiming": 1,
+        "nakedPair": 1,
+        "xWing": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": "3..6....86..4.82....8.9......723....96.....32....564......7.6....39.4..14....2..9",
+      "se": 32,
+      "score": 32,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 15.402797000000078,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 4,
+        "fullHouse": 20,
+        "nakedSingle": 1,
+        "pointing": 1,
+        "nakedPair": 2,
+        "directHiddenPair": 1,
+        "xWing": 1
+      }
+    },
+    {
+      "givens": ".1...3.....2.1.3.7.8.4...5.6...9.5...5.8.4.9...4.6...8.2...1.6.7.9.4.1.....5...7.",
+      "se": 32,
+      "score": 32,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 28.166008999999917,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "hiddenSingleLine": 3,
+        "directHiddenPair": 2,
+        "pointing": 3,
+        "claiming": 2,
+        "xWing": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": ".9.2.3.8..8.....3...4...1....98.73...42...67...3.2.5...3.1.2.5.6...3...1..1.5.8..",
+      "se": 32,
+      "score": 32,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 10.442486999999915,
+      "techniques": {
+        "hiddenSingleBox": 22,
+        "directHiddenPair": 3,
+        "hiddenSingleLine": 5,
+        "fullHouse": 21,
+        "pointing": 1,
+        "xWing": 1,
+        "directPointing": 1
+      }
+    },
+    {
+      "givens": "....1......1298.....5..4..9..9....6.8..7.6..3.4....1..3..4..8.....6294......7....",
+      "se": 32,
+      "score": 32,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 20.670894999999973,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "fullHouse": 21,
+        "hiddenSingleLine": 3,
+        "directHiddenPair": 4,
+        "pointing": 1,
+        "claiming": 1,
+        "nakedPair": 1,
+        "xWing": 1
+      }
+    },
+    {
+      "givens": ".698.........19.....12..93.4....6.2.8.6...5.1.7.1....6.28..41.....62.........179.",
+      "se": 32,
+      "score": 32,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 9.686634000000026,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "hiddenSingleLine": 4,
+        "fullHouse": 19,
+        "nakedPair": 1,
+        "xWing": 1,
+        "directHiddenPair": 1
+      }
+    },
+    {
+      "givens": "..42.36..38.6.5.71............428....7.....4.....6....2.......8.6.....1...83.15..",
+      "se": 34,
+      "score": 34,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 21.79416100000003,
+      "techniques": {
+        "hiddenSingleBox": 31,
+        "hiddenSingleLine": 4,
+        "fullHouse": 20,
+        "directHiddenPair": 1,
+        "pointing": 2,
+        "hiddenPair": 1,
+        "claiming": 1,
+        "xWing": 1,
+        "nakedSingle": 1
+      }
+    },
+    {
+      "givens": "..13..2.4...6...9..527...1.8.3.......7.....4.......8.9.1...245..2...7...5.6..49..",
+      "se": 34,
+      "score": 34,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 40.48518100000001,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "pointing": 5,
+        "hiddenPair": 3,
+        "hiddenSingleLine": 8,
+        "claiming": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": "8...7...1..92.53..3.......2.3.5.8.1...8...9....7.9.5.............1.4.2...6.719.4.",
+      "se": 34,
+      "score": 34,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 55.0736609999999,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 4,
+        "directHiddenPair": 2,
+        "nakedSingle": 1,
+        "pointing": 6,
+        "claiming": 1,
+        "hiddenPair": 3,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": "..3...6..8...9...4.2..7..8.4..9.2..1..28.79......4....6..5.9..7.5.7.3.2.2...1...5",
+      "se": 34,
+      "score": 34,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 18.167500000000018,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "pointing": 4,
+        "hiddenPair": 1,
+        "hiddenSingleLine": 5,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": "7.8...4.......75......96...5..8..91..8..4..2..19..2..7...61......59.......4...2.8",
+      "se": 34,
+      "score": 34,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 10.997732999999926,
+      "techniques": {
+        "hiddenSingleBox": 31,
+        "fullHouse": 19,
+        "hiddenSingleLine": 4,
+        "directHiddenPair": 2,
+        "pointing": 1,
+        "hiddenPair": 1
+      }
+    },
+    {
+      "givens": "...24.......9...42......35.8...1..7...34725...9..8...1.12......64...3.......54...",
+      "se": 34,
+      "score": 34,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 12.97337200000004,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "fullHouse": 21,
+        "directHiddenPair": 3,
+        "pointing": 2,
+        "hiddenPair": 1,
+        "hiddenSingleLine": 3
+      }
+    },
+    {
+      "givens": "3.8..61.7....4....5.218.3.44.....6...16...78...7.....36.3.749.8....1....1.96..4.5",
+      "se": 36,
+      "score": 36,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 19.820291999999995,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "fullHouse": 21,
+        "directHiddenPair": 2,
+        "pointing": 2,
+        "nakedPair": 2,
+        "nakedTriple": 1
+      }
+    },
+    {
+      "givens": "..2.....4.39.7.....4.96..5.9.....5..35..4..82..8.....3.2..83.4.....9.23.1.....7..",
+      "se": 36,
+      "score": 36,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 11.53227199999992,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "hiddenSingleLine": 5,
+        "fullHouse": 20,
+        "directHiddenPair": 1,
+        "hiddenPair": 1,
+        "nakedTriple": 1,
+        "nakedSingle": 2
+      }
+    },
+    {
+      "givens": ".26.9.85..5.8.3.1.8...4...2...........75.43..6..9.8..1.6.3.2.7.1.......9..8...2..",
+      "se": 36,
+      "score": 36,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 5.91074500000002,
+      "techniques": {
+        "hiddenSingleBox": 33,
+        "pointing": 2,
+        "nakedTriple": 1,
+        "hiddenSingleLine": 2,
+        "fullHouse": 18
+      }
+    },
+    {
+      "givens": ".15.7.2....298..1....2..6...2..93.5...3...1...5.84..3...8..1....3..698....6.3.57.",
+      "se": 36,
+      "score": 36,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 23.696011,
+      "techniques": {
+        "hiddenSingleBox": 21,
+        "fullHouse": 20,
+        "hiddenSingleLine": 8,
+        "directHiddenPair": 2,
+        "nakedPair": 1,
+        "hiddenPair": 1,
+        "pointing": 1,
+        "nakedTriple": 1
+      }
+    },
+    {
+      "givens": "....4...22.57...1...3..67...8...4..13.2...4.71..2...9...78..9...1...25.66...5....",
+      "se": 36,
+      "score": 36,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 28.36395200000004,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "hiddenSingleLine": 4,
+        "directHiddenPair": 1,
+        "pointing": 3,
+        "hiddenPair": 1,
+        "claiming": 1,
+        "nakedTriple": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": ".....657.87..59.4.4........68.3.2....3..9..6....6.7.13........1.4.76..29.918.....",
+      "se": 36,
+      "score": 36,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 16.41058099999998,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "hiddenSingleLine": 4,
+        "pointing": 5,
+        "claiming": 1,
+        "nakedTriple": 1,
+        "fullHouse": 19
+      }
+    },
+    {
+      "givens": ".........9..153..2.52.4.81..........1.94.56.7.6.....9..986.412.6..9.1..8..1...4..",
+      "se": 38,
+      "score": 38,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 18.391969000000017,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "hiddenSingleLine": 4,
+        "fullHouse": 21,
+        "pointing": 1,
+        "xWing": 1,
+        "swordfish": 1,
+        "directHiddenPair": 1
+      }
+    },
+    {
+      "givens": "..2.561...43....2.5....3.746.5.4....8..675..2....2.6.946.5....8.5....26...896.4..",
+      "se": 38,
+      "score": 38,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 27.449327999999923,
+      "techniques": {
+        "hiddenSingleBox": 24,
+        "directHiddenPair": 2,
+        "hiddenSingleLine": 3,
+        "pointing": 3,
+        "claiming": 2,
+        "swordfish": 1,
+        "fullHouse": 19
+      }
+    },
+    {
+      "givens": "4..6....3..2.9.7...864..........9.52..3.2.4..25.8..........482...7.3.1..1....7..6",
+      "se": 38,
+      "score": 38,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 29.246277000000077,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "pointing": 3,
+        "hiddenSingleLine": 5,
+        "nakedPair": 2,
+        "swordfish": 1,
+        "hiddenPair": 1,
+        "fullHouse": 20,
+        "directHiddenPair": 1
+      }
+    },
+    {
+      "givens": "...........42.83..61..5..24.2.416.9.9..7.3..1.........2.......7.3.....6..6.8.7.4.",
+      "se": 38,
+      "score": 38,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 23.889446000000135,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 3,
+        "directHiddenPair": 2,
+        "pointing": 2,
+        "swordfish": 1,
+        "nakedSingle": 2,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": ".3..52.1.6..7....3..5..34..4.1....9.9...8...4.6....3.1..68..5..1....4..7.8.59..4.",
+      "se": 38,
+      "score": 38,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 18.617128999999977,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "hiddenSingleLine": 4,
+        "pointing": 3,
+        "nakedTriple": 1,
+        "swordfish": 1,
+        "directHiddenPair": 1,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": ".932...4.4..6..3.9.5...4..2..98.3.51....2....36.1.98..8..9...3.9.5..6..8.3...879.",
+      "se": 38,
+      "score": 38,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 13.32814499999995,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "fullHouse": 20,
+        "hiddenSingleLine": 2,
+        "pointing": 2,
+        "xWing": 1,
+        "hiddenPair": 1,
+        "swordfish": 1,
+        "nakedSingle": 1
+      }
+    },
+    {
+      "givens": "91..7.6.5..7..5..35....4.8..492.3...8...1...2...7.851..9.5....43..4..9..2.4.9..51",
+      "se": 40,
+      "score": 40,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 19.43481100000008,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "fullHouse": 19,
+        "directHiddenPair": 1,
+        "pointing": 1,
+        "nakedPair": 1,
+        "skyscraper": 1,
+        "hiddenSingleLine": 1
+      }
+    },
+    {
+      "givens": ".5..63.9.9..7....8..39..5..2...8.13.6..3.5..9.38.9...5..2..69..3....1..7.1.27..4.",
+      "se": 40,
+      "score": 40,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 24.553899,
+      "techniques": {
+        "hiddenSingleBox": 23,
+        "hiddenSingleLine": 5,
+        "fullHouse": 20,
+        "directHiddenPair": 1,
+        "claiming": 1,
+        "nakedPair": 1,
+        "skyscraper": 1
+      }
+    },
+    {
+      "givens": ".8.6.9.3.....2....5..1.8..993.....242.......8....6....3...9...646.5.2.93.29...15.",
+      "se": 40,
+      "score": 40,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 5.29018300000007,
+      "techniques": {
+        "hiddenSingleBox": 31,
+        "fullHouse": 21,
+        "skyscraper": 1
+      }
+    },
+    {
+      "givens": ".93.78........27.5.2.63...183....1..7.5.9.2.3..2....576...21.7.3.15........78.31.",
+      "se": 40,
+      "score": 40,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 14.755619999999908,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 2,
+        "fullHouse": 19,
+        "pointing": 1,
+        "skyscraper": 1
+      }
+    },
+    {
+      "givens": "...16..9.2...941...4.5......8....6.916.....275.9....4......5.7...531...4.2..89...",
+      "se": 40,
+      "score": 40,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 27.652842999999848,
+      "techniques": {
+        "hiddenSingleBox": 30,
+        "hiddenSingleLine": 2,
+        "pointing": 1,
+        "claiming": 2,
+        "nakedSingle": 1,
+        "skyscraper": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": ".15...48..8.....5.76.....92.2.8.5.7.....6.......2.1......593....3.....2.94.6.7.35",
+      "se": 40,
+      "score": 40,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 6.047555000000102,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "fullHouse": 21,
+        "hiddenSingleLine": 4,
+        "directHiddenPair": 2,
+        "nakedPair": 1,
+        "skyscraper": 1
+      }
+    },
+    {
+      "givens": "..38.12..6..5.3..4..1.2.8..9.......8.5.9.6.2..2.....6.8...7...5..4.8.7.....4.9...",
+      "se": 41,
+      "score": 41,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 15.237752,
+      "techniques": {
+        "hiddenSingleBox": 21,
+        "hiddenSingleLine": 10,
+        "fullHouse": 20,
+        "directHiddenPair": 3,
+        "twoStringKite": 3,
+        "xWing": 2,
+        "skyscraper": 1
+      }
+    },
+    {
+      "givens": ".1.....9.4.......2.62.8.73.8..493..5..6...4...4.1.5.7...4...2...8.7.6.4....8.4...",
+      "se": 41,
+      "score": 41,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 11.088124999999991,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "fullHouse": 21,
+        "hiddenSingleLine": 4,
+        "nakedSingle": 1,
+        "directHiddenTriple": 1,
+        "nakedPair": 1,
+        "xWing": 2,
+        "twoStringKite": 1,
+        "directHiddenPair": 1
+      }
+    },
+    {
+      "givens": ".92.....51.84.2...5.7.19.2.......81....287....25.......5.16.9.3...9.45.69.....24.",
+      "se": 41,
+      "score": 41,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 18.109883999999965,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 2,
+        "fullHouse": 20,
+        "pointing": 3,
+        "nakedPair": 1,
+        "twoStringKite": 2,
+        "directHiddenPair": 1
+      }
+    },
+    {
+      "givens": "..3..57...6.97..3.2..3....91.....85..5..8..7..36.....16....4..3.1..39.8...58..9..",
+      "se": 41,
+      "score": 41,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 13.368638000000146,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "hiddenSingleLine": 4,
+        "fullHouse": 19,
+        "pointing": 1,
+        "claiming": 1,
+        "twoStringKite": 1,
+        "swordfish": 1,
+        "nakedSingle": 1,
+        "nakedPair": 1
+      }
+    },
+    {
+      "givens": "...368....6.....2....1.4....29...71.....7....1.38.24.9..5.8.2...4.....7...24.63..",
+      "se": 41,
+      "score": 41,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 21.763587000000143,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "fullHouse": 21,
+        "nakedSingle": 1,
+        "directHiddenTriple": 1,
+        "nakedPair": 3,
+        "hiddenPair": 1,
+        "skyscraper": 1,
+        "twoStringKite": 1,
+        "directHiddenPair": 1,
+        "hiddenSingleLine": 1
+      }
+    },
+    {
+      "givens": "..5.8..9.6..4.57...2...7..6.68....2.2.......5.4....83.1..3...7...61.9..2.3..5.9..",
+      "se": 41,
+      "score": 41,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 41.37706900000012,
+      "techniques": {
+        "hiddenSingleBox": 24,
+        "directHiddenPair": 4,
+        "pointing": 3,
+        "claiming": 2,
+        "hiddenSingleLine": 4,
+        "nakedPair": 2,
+        "hiddenPair": 1,
+        "nakedTriple": 1,
+        "skyscraper": 2,
+        "twoStringKite": 1,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": ".829.145...........5.....9..6.....1.2.9...8.65...2...4..58.23...74.3.52...37.46..",
+      "se": 42,
+      "score": 42,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 6.723641999999927,
+      "techniques": {
+        "hiddenSingleBox": 24,
+        "hiddenSingleLine": 6,
+        "fullHouse": 20,
+        "directHiddenPair": 1,
+        "pointing": 1,
+        "twoStringKite": 1,
+        "xyWing": 1
+      }
+    },
+    {
+      "givens": "........13...8.5....5..48.7.87.53...41..7..53...62.78.1.47..3....8.3...97........",
+      "se": 42,
+      "score": 42,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 29.627529000000095,
+      "techniques": {
+        "hiddenSingleBox": 30,
+        "hiddenSingleLine": 1,
+        "pointing": 4,
+        "nakedPair": 2,
+        "hiddenPair": 1,
+        "nakedTriple": 1,
+        "xWing": 2,
+        "xyWing": 1,
+        "fullHouse": 20,
+        "directHiddenPair": 1
+      }
+    },
+    {
+      "givens": "..5.8..3.7.9.5.6...6.....78...831...93.7.5.82...249...17.....4...8.1.7.6.4..7.2..",
+      "se": 42,
+      "score": 42,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 13.1179810000001,
+      "techniques": {
+        "fullHouse": 20,
+        "hiddenSingleBox": 24,
+        "hiddenSingleLine": 4,
+        "nakedSingle": 1,
+        "pointing": 2,
+        "xyWing": 1
+      }
+    },
+    {
+      "givens": "34.2....1..8.4...2....19.8...1.....7.75...14.2.....8...9.86....4...9.3..8....5.94",
+      "se": 42,
+      "score": 42,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 26.924698000000035,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 5,
+        "fullHouse": 20,
+        "nakedSingle": 1,
+        "pointing": 4,
+        "claiming": 2,
+        "nakedPair": 1,
+        "xWing": 1,
+        "hiddenPair": 1,
+        "turbotFish": 1,
+        "xyWing": 1
+      }
+    },
+    {
+      "givens": "2.9...6.5..4...792..7.2..1..3.8.2..1.........4..5.6.7..7..5.8..148...3..6.2...1.7",
+      "se": 42,
+      "score": 42,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 6.116966000000048,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "fullHouse": 21,
+        "directHiddenPair": 4,
+        "xyWing": 1
+      }
+    },
+    {
+      "givens": "..1.9..3.4....1.....32.51.9.395.24..7.......1..69.735.9.58.36.....1....3.8..6.2..",
+      "se": 42,
+      "score": 42,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 18.870435000000043,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "hiddenSingleLine": 2,
+        "fullHouse": 19,
+        "directHiddenPair": 2,
+        "pointing": 1,
+        "nakedPair": 2,
+        "skyscraper": 1,
+        "xyWing": 1
+      }
+    },
+    {
+      "givens": ".3.....5.86.3.4.215..1.8..67...3...22.6...5.9...........5.6.2......8....1.97.58.3",
+      "se": 43,
+      "score": 43,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 45.807587999999896,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "hiddenSingleLine": 3,
+        "fullHouse": 20,
+        "pointing": 4,
+        "directHiddenPair": 3,
+        "xWing": 1,
+        "hiddenPair": 1,
+        "skyscraper": 1,
+        "nakedPair": 1,
+        "xyWing": 1,
+        "twoStringKite": 2,
+        "nakedSingle": 1,
+        "groupedTurbot": 1
+      }
+    },
+    {
+      "givens": "..5.7.1..6.......4.41...37.5.48.37.9..........9.5.6.8...2.4.5...........8...6...2",
+      "se": 43,
+      "score": 42,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 18.08119899999997,
+      "techniques": {
+        "hiddenSingleBox": 32,
+        "hiddenSingleLine": 1,
+        "directHiddenPair": 1,
+        "nakedSingle": 1,
+        "pointing": 2,
+        "nakedPair": 2,
+        "xWing": 1,
+        "twoStringKite": 1,
+        "xyWing": 1,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": ".5..24.3.8..1....5..3...6..5..3.1.6.3...9...2.9.5.2..7..9...5..7....6..4.1.25..8.",
+      "se": 43,
+      "score": 42,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 20.487540999999965,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "directHiddenPair": 1,
+        "pointing": 3,
+        "nakedPair": 2,
+        "claiming": 1,
+        "skyscraper": 2,
+        "hiddenSingleLine": 3,
+        "xyWing": 1,
+        "nakedTriple": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": ".7..9.4..1.....8.9..87.....2....9..8.95...76.4..2....3.....51..8.4.....5..2.1..9.",
+      "se": 43,
+      "score": 43,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 11.268946000000142,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "fullHouse": 20,
+        "hiddenSingleLine": 4,
+        "directHiddenPair": 2,
+        "claiming": 1,
+        "nakedPair": 1,
+        "twoStringKite": 1,
+        "groupedTurbot": 1
+      }
+    },
+    {
+      "givens": ".5.76.4....1.4...78..9...3.......3.879.....525.6.......1...7..34...1.7....7.56.8.",
+      "se": 43,
+      "score": 43,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 33.92575600000009,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "directHiddenPair": 4,
+        "pointing": 4,
+        "claiming": 1,
+        "nakedPair": 1,
+        "hiddenPair": 1,
+        "xyWing": 1,
+        "groupedTurbot": 1,
+        "nakedSingle": 2,
+        "fullHouse": 20,
+        "hiddenSingleLine": 1,
+        "skyscraper": 1,
+        "directPointing": 1
+      }
+    },
+    {
+      "givens": "..1.7.....3....26...5..43.1.....5..85..4.1..99..8.....4.93..8...78....9.....1.4..",
+      "se": 43,
+      "score": 42,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 13.563128000000006,
+      "techniques": {
+        "hiddenSingleBox": 35,
+        "pointing": 1,
+        "nakedSingle": 1,
+        "claiming": 1,
+        "twoStringKite": 2,
+        "xyWing": 1,
+        "fullHouse": 18,
+        "hiddenSingleLine": 1
+      }
+    },
+    {
+      "givens": "..45.17...7..6..1.1..8.9..68..7.4..3....9.....1.....8.5...3...7..........23...94.",
+      "se": 44,
+      "score": 44,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 42.94143299999996,
+      "techniques": {
+        "hiddenSingleBox": 31,
+        "fullHouse": 21,
+        "hiddenSingleLine": 2,
+        "directHiddenTriple": 1,
+        "nakedPair": 3,
+        "pointing": 2,
+        "swordfish": 1,
+        "claiming": 2,
+        "xyWing": 2,
+        "xyzWing": 2,
+        "nakedSingle": 1
+      }
+    },
+    {
+      "givens": "9...8...17..4.1..9...3.2.......7......98.64..8.6...3.7..2...8..31.....96.5.....7.",
+      "se": 44,
+      "score": 44,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 22.352386999999908,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "hiddenSingleLine": 7,
+        "pointing": 5,
+        "nakedSingle": 2,
+        "fullHouse": 19,
+        "hiddenPair": 1,
+        "skyscraper": 2,
+        "directPointing": 1,
+        "xyWing": 1,
+        "xyzWing": 1
+      }
+    },
+    {
+      "givens": "4......67...5...499.3...8.1.....895....349....196.....3.5...1.424...7...19......5",
+      "se": 44,
+      "score": 44,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 19.456625999999915,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "fullHouse": 20,
+        "hiddenSingleLine": 4,
+        "pointing": 4,
+        "xyWing": 1,
+        "xyzWing": 1
+      }
+    },
+    {
+      "givens": ".7.....1.5.2...6.3.9.3.5.8...6.9.7.....1.3.....5.4.3...6.4.7.2.4.8...1.9.5.....3.",
+      "se": 44,
+      "score": 44,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 42.88456300000007,
+      "techniques": {
+        "hiddenSingleLine": 2,
+        "hiddenSingleBox": 28,
+        "directHiddenPair": 1,
+        "nakedSingle": 1,
+        "pointing": 3,
+        "claiming": 3,
+        "hiddenPair": 1,
+        "nakedTriple": 2,
+        "xyzWing": 1,
+        "nakedPair": 1,
+        "xyWing": 1,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": "...31..4.63.7...1...29..7........8755.......9483........1..96...6...5.24.7..63...",
+      "se": 44,
+      "score": 44,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 34.137770000000046,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "hiddenSingleLine": 5,
+        "directHiddenPair": 2,
+        "claiming": 2,
+        "groupedTurbot": 1,
+        "xyzWing": 1,
+        "pointing": 1,
+        "xWing": 2,
+        "nakedSingle": 1,
+        "fullHouse": 20,
+        "xyWing": 1
+      }
+    },
+    {
+      "givens": "5.....4.9.......8.4.958...22...3.8.....946.....3.1...66...982.5.7.......8.2.....3",
+      "se": 44,
+      "score": 44,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 3,
+      "ms": 27.804181999999855,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "fullHouse": 21,
+        "hiddenSingleLine": 6,
+        "claiming": 1,
+        "nakedPair": 3,
+        "pointing": 1,
+        "twoStringKite": 1,
+        "xWing": 1,
+        "xyzWing": 1,
+        "nakedSingle": 1,
+        "swordfish": 1,
+        "directHiddenPair": 1,
+        "xyWing": 1
+      }
+    },
+    {
+      "givens": "1..5...6...4.3..9..6...7.....6.4...9.12...63.3...8.2.....9...8..8..1.3...7...8..5",
+      "se": 45,
+      "score": 45,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 5,
+      "ms": 60.20817299999999,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "directHiddenPair": 2,
+        "nakedSingle": 3,
+        "hiddenSingleLine": 2,
+        "directHiddenTriple": 1,
+        "pointing": 2,
+        "claiming": 1,
+        "nakedPair": 1,
+        "twoStringKite": 1,
+        "hiddenPair": 1,
+        "xyWing": 1,
+        "uniqueRectangle1": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": "..5..9.7.3..7..8...8..14..52.9....4...6...5...5....1.24..59..8...1..8..9.2.3..4..",
+      "se": 45,
+      "score": 45,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 5,
+      "ms": 15.279062999999951,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 5,
+        "fullHouse": 20,
+        "directHiddenPair": 1,
+        "pointing": 1,
+        "nakedPair": 1,
+        "uniqueRectangle1": 1,
+        "xyWing": 1
+      }
+    },
+    {
+      "givens": ".........4.9...7.1..16.45....6...2..1..2.9..77.8...3.6..43956......7....8.......5",
+      "se": 45,
+      "score": 45,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 5,
+      "ms": 36.85681899999986,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 5,
+        "fullHouse": 20,
+        "directHiddenPair": 3,
+        "pointing": 2,
+        "uniqueRectangle4": 1,
+        "xyWing": 1
+      }
+    },
+    {
+      "givens": ".69.3.57..1.....4.3..6.1..9....1.....4.8.5.1...5...2.....5.6....27...45.....2....",
+      "se": 45,
+      "score": 45,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 5,
+      "ms": 62.36993899999993,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "hiddenSingleLine": 5,
+        "directHiddenPair": 1,
+        "fullHouse": 21,
+        "pointing": 4,
+        "claiming": 1,
+        "hiddenPair": 1,
+        "nakedPair": 1,
+        "xyzWing": 1,
+        "uniqueRectangle1": 1
+      }
+    },
+    {
+      "givens": "...23..16......5..27.....93.3..1.9.....387.....4.9..5.95.....71..6......41..69...",
+      "se": 45,
+      "score": 45,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 5,
+      "ms": 21.462843999999905,
+      "techniques": {
+        "hiddenSingleBox": 22,
+        "hiddenSingleLine": 10,
+        "fullHouse": 21,
+        "nakedSingle": 1,
+        "pointing": 4,
+        "xyWing": 1,
+        "uniqueRectangle1": 1
+      }
+    },
+    {
+      "givens": ".8.....5....391...2.......1.3..7..6.5..6.9..8...4.2....1.....9...67.85..3.7.2.8.4",
+      "se": 45,
+      "score": 45,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 5,
+      "ms": 27.25295200000005,
+      "techniques": {
+        "hiddenSingleBox": 30,
+        "fullHouse": 20,
+        "directHiddenPair": 2,
+        "hiddenSingleLine": 2,
+        "pointing": 3,
+        "nakedPair": 3,
+        "swordfish": 1,
+        "hiddenPair": 1,
+        "twoStringKite": 1,
+        "uniqueRectangle1": 1
+      }
+    },
+    {
+      "givens": "..1.69.4.46.8...1.........67...4..3.6..357..4.9..8...15.........2...6.57.7.21.4..",
+      "se": 46,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 83.09645099999989,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "fullHouse": 20,
+        "hiddenSingleLine": 3,
+        "pointing": 2,
+        "claiming": 1,
+        "xyzWing": 2,
+        "directHiddenPair": 1,
+        "aic": 1,
+        "nakedPair": 1,
+        "skyscraper": 1
+      }
+    },
+    {
+      "givens": "...3.2.8......51..1.58...7.9..7..8...42...79...7..1..3.9...32.5..42......8.4.9...",
+      "se": 46,
+      "score": 46,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 5,
+      "ms": 31.473645999999917,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "fullHouse": 21,
+        "hiddenSingleLine": 4,
+        "directHiddenPair": 2,
+        "pointing": 1,
+        "nakedPair": 1,
+        "turbotFish": 2,
+        "groupedTurbot": 1,
+        "uniqueLoop1": 1
+      }
+    },
+    {
+      "givens": "..5.9.6..89.....13.4.....7....1.4...6...2...5..45691....2...8.....648.....92.37..",
+      "se": 46,
+      "score": 46,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 5,
+      "ms": 33.61911999999984,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "directHiddenPair": 5,
+        "fullHouse": 21,
+        "pointing": 2,
+        "claiming": 1,
+        "nakedPair": 1,
+        "hiddenPair": 1,
+        "swordfish": 1,
+        "uniqueLoop1": 1,
+        "hiddenSingleLine": 2
+      }
+    },
+    {
+      "givens": "..........59.6.28.6..1.5..4..26.81..48.2.7.59.........8...9...5..7...9...9.581.6.",
+      "se": 46,
+      "score": 46,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 5,
+      "ms": 20.93661899999961,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 4,
+        "fullHouse": 21,
+        "pointing": 5,
+        "claiming": 2,
+        "twoStringKite": 1,
+        "uniqueLoop1": 1
+      }
+    },
+    {
+      "givens": "4.2.7.1.6...........1.9.5...........3.4.8.7.1...163...9.......81.3...9.254.9.2.67",
+      "se": 46,
+      "score": 46,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 5,
+      "ms": 21.7308280000002,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "fullHouse": 21,
+        "directHiddenPair": 3,
+        "hiddenSingleLine": 3,
+        "pointing": 2,
+        "hiddenPair": 1,
+        "nakedPair": 1,
+        "skyscraper": 1,
+        "uniqueLoop1": 1
+      }
+    },
+    {
+      "givens": "6.....5...4.1..3.6....624.7...5..6..2.8.4.7.5..4..9...4.983....8.1..5.6...6.....3",
+      "se": 46,
+      "score": 47,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 5,
+      "ms": 48.11632700000018,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "hiddenSingleLine": 4,
+        "directHiddenPair": 2,
+        "pointing": 2,
+        "claiming": 3,
+        "nakedPair": 2,
+        "skyscraper": 2,
+        "uniqueRectangle1": 1,
+        "nakedSingle": 1,
+        "uniqueRectangle3": 1,
+        "xyWing": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": ".8.1......61..7..5..4....6..3.5..6.....4.9.....9..3.2..4....8..3..7..54......2.7.",
+      "se": 47,
+      "score": 55,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 70.06445100000019,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 6,
+        "directHiddenPair": 2,
+        "nakedSingle": 3,
+        "pointing": 5,
+        "fullHouse": 19,
+        "nakedPair": 4,
+        "nakedTriple": 1,
+        "skyscraper": 2,
+        "twoStringKite": 3,
+        "turbotFish": 1,
+        "xyWing": 3,
+        "strongLinks3": 1
+      }
+    },
+    {
+      "givens": "9.......64.13.72.8..8...3...9.....5..2.1.5.8....6.8...3...7...5..4...1.....426...",
+      "se": 47,
+      "score": 47,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 5,
+      "ms": 31.92224299999998,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 9,
+        "fullHouse": 19,
+        "pointing": 4,
+        "twoStringKite": 1,
+        "uniqueRectangle3": 1,
+        "xyWing": 1,
+        "nakedPair": 1
+      }
+    },
+    {
+      "givens": "89..3.2...2......6..6427...4..8......5.2.4.6......6..9...3821..9......7...1.4..52",
+      "se": 47,
+      "score": 47,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 5,
+      "ms": 38.77884200000017,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "fullHouse": 20,
+        "hiddenSingleLine": 4,
+        "twoStringKite": 1,
+        "turbotFish": 1,
+        "groupedTurbot": 2,
+        "pointing": 2,
+        "uniqueRectangle3": 2,
+        "nakedSingle": 1,
+        "xyWing": 2,
+        "xWing": 1,
+        "xyzWing": 1
+      }
+    },
+    {
+      "givens": "..2....6.914.6.82..7.....59...6.2....8..5..3....8.3...49.....8..51.3.942.6....7..",
+      "se": 47,
+      "score": 47,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 5,
+      "ms": 29.635350000000017,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "fullHouse": 21,
+        "hiddenSingleLine": 2,
+        "directHiddenPair": 2,
+        "pointing": 1,
+        "nakedTriple": 1,
+        "swordfish": 1,
+        "nakedSingle": 1,
+        "xyWing": 1,
+        "uniqueRectangle3": 1,
+        "uniqueRectangle2": 1
+      }
+    },
+    {
+      "givens": "8.24....9.6....2..3.7....1...1.2...7..3.1.8..5...9.6...4....1.8..6....5.2....57.4",
+      "se": 47,
+      "score": 47,
+      "status": "solved",
+      "level": 3,
+      "oldLevel": 5,
+      "ms": 72.05968899999971,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 4,
+        "pointing": 3,
+        "skyscraper": 1,
+        "xyWing": 1,
+        "directHiddenPair": 2,
+        "uniqueRectangle3": 1,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": "41..2.3...7.........6..3.7....6..92...82597...97..1....4.7..5.........1...5.9..67",
+      "se": 47,
+      "score": 55,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 40.80992400000014,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "hiddenSingleLine": 4,
+        "directHiddenPair": 1,
+        "fullHouse": 20,
+        "pointing": 2,
+        "groupedTurbot": 1,
+        "xyWing": 1,
+        "wxyzWing": 1
+      }
+    },
+    {
+      "givens": ".3.5.7...1.7.....5.5.6...2.54..6.29...........76.2..34.9...2.5.7.....4.3...8.5.7.",
+      "se": 50,
+      "score": 50,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 4,
+      "ms": 70.53517899999997,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "hiddenSingleLine": 3,
+        "pointing": 4,
+        "claiming": 2,
+        "nakedPair": 1,
+        "xyWing": 1,
+        "directHiddenPair": 1,
+        "nakedQuad": 1,
+        "twoStringKite": 1,
+        "xyzWing": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": "..6...1...8.2.7.5..14...37...17.35...........97.5.4.81.97...84...58.96......4....",
+      "se": 50,
+      "score": 50,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 3,
+      "ms": 33.944748999999774,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "hiddenSingleLine": 5,
+        "fullHouse": 21,
+        "pointing": 1,
+        "uniqueRectangle4": 1,
+        "nakedQuad": 1
+      }
+    },
+    {
+      "givens": "1...8...5..2.5....6.54...8.27....93...4...7...63....28.5...16.2....2.8..4...6...9",
+      "se": 50,
+      "score": 50,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 4,
+      "ms": 28.288942000000134,
+      "techniques": {
+        "hiddenSingleBox": 30,
+        "claiming": 1,
+        "nakedQuad": 1,
+        "nakedSingle": 2,
+        "pointing": 3,
+        "directHiddenPair": 1,
+        "fullHouse": 20,
+        "xyWing": 1
+      }
+    },
+    {
+      "givens": "5...78..6.9..45.3....3.....13....9..82.....53..4....62.....7....4.29..1.3..58...4",
+      "se": 50,
+      "score": 50,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 4,
+      "ms": 48.29670299999998,
+      "techniques": {
+        "hiddenSingleBox": 30,
+        "directHiddenPair": 3,
+        "pointing": 4,
+        "nakedPair": 1,
+        "hiddenPair": 2,
+        "nakedQuad": 1,
+        "claiming": 2,
+        "skyscraper": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": "41.3.9.72..2...3...........6.74.18.3.235.814.....6.....4.....2....7.6...5.......8",
+      "se": 50,
+      "score": 50,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 4,
+      "ms": 42.106686999999965,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "fullHouse": 21,
+        "nakedSingle": 2,
+        "xWing": 2,
+        "xyWing": 2,
+        "nakedQuad": 1,
+        "twoStringKite": 1,
+        "claiming": 1,
+        "directHiddenPair": 2
+      }
+    },
+    {
+      "givens": ".4.....9.9.7...1.5....2....3..7.4..8..53.64............3..7..5.2.4.1.9.37.......2",
+      "se": 50,
+      "score": 50,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 4,
+      "ms": 49.248371000000134,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "pointing": 7,
+        "nakedPair": 1,
+        "xWing": 1,
+        "hiddenPair": 1,
+        "xyWing": 1,
+        "nakedQuad": 1,
+        "directPointing": 1,
+        "hiddenSingleLine": 5,
+        "claiming": 1,
+        "nakedSingle": 1,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": ".7...5.3.5...21..9..87..1..38.5.67...2.....5...52.4.13..3..75..8..65...7.5.3...8.",
+      "se": 52,
+      "score": 52,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 4,
+      "ms": 73.5911570000003,
+      "techniques": {
+        "hiddenSingleBox": 24,
+        "hiddenSingleLine": 3,
+        "pointing": 2,
+        "claiming": 3,
+        "swordfish": 1,
+        "skyscraper": 2,
+        "directPointing": 1,
+        "fullHouse": 20,
+        "uniqueRectangle3": 1,
+        "jellyfish": 1,
+        "directHiddenPair": 1,
+        "nakedPair": 1,
+        "hiddenPair": 1,
+        "xyWing": 1
+      }
+    },
+    {
+      "givens": "..6.8..2...5..2..9.4.6.7...2.8..6..4...714...4..8..3.6...4.1.6.8..2..9...9..6.1..",
+      "se": 52,
+      "score": 52,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 4,
+      "ms": 21.430605999999898,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "hiddenSingleLine": 2,
+        "pointing": 3,
+        "xWing": 1,
+        "jellyfish": 1,
+        "directHiddenPair": 1,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": "1.......6....1......79.51.....3.2.....6...4...43.6.91..9.....3..14.3.79....6.4...",
+      "se": 52,
+      "score": 52,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 4,
+      "ms": 52.13944300000003,
+      "techniques": {
+        "hiddenSingleBox": 31,
+        "hiddenSingleLine": 4,
+        "fullHouse": 21,
+        "pointing": 4,
+        "skyscraper": 2,
+        "jellyfish": 1,
+        "xyWing": 2,
+        "swordfish": 1
+      }
+    },
+    {
+      "givens": "63.4...2..256...4...1.9......8.....1...215...4.....6......5.4...8...457..5...8.92",
+      "se": 52,
+      "score": 52,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 4,
+      "ms": 44.27566399999978,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "hiddenSingleLine": 4,
+        "fullHouse": 20,
+        "claiming": 2,
+        "skyscraper": 1,
+        "twoStringKite": 1,
+        "directHiddenPair": 1,
+        "groupedTurbot": 1,
+        "jellyfish": 1,
+        "xyWing": 2,
+        "xWing": 1
+      }
+    },
+    {
+      "givens": ".5.4.6.8.....7.......5.2....6.....3..82.5.76.53.....98..7...3...4.685.7....7.9...",
+      "se": 52,
+      "score": 52,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 4,
+      "ms": 49.44213600000012,
+      "techniques": {
+        "hiddenSingleBox": 30,
+        "hiddenSingleLine": 3,
+        "directPointing": 1,
+        "pointing": 3,
+        "nakedPair": 3,
+        "xWing": 1,
+        "hiddenPair": 2,
+        "twoStringKite": 1,
+        "xyWing": 2,
+        "nakedTriple": 1,
+        "jellyfish": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": "...1......8..4512..12.837...39.....7.71.9.43.8.....91...597.34..4731..5......4...",
+      "se": 52,
+      "score": 52,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 4,
+      "ms": 27.483598999999685,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "fullHouse": 21,
+        "pointing": 1,
+        "hiddenPair": 1,
+        "skyscraper": 2,
+        "xWing": 1,
+        "xyzWing": 1,
+        "jellyfish": 1
+      }
+    },
+    {
+      "givens": "...79....69..2.5..2.7..48...3.2..9.5.7..3..2.5.2..8.7...93..4.6..6.8..53....76...",
+      "se": 54,
+      "score": 54,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 59.04387199999974,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "hiddenSingleLine": 2,
+        "pointing": 3,
+        "hiddenPair": 1,
+        "skyscraper": 1,
+        "xyWing": 1,
+        "directHiddenPair": 2,
+        "turbotFish": 1,
+        "groupedTurbot": 1,
+        "uniqueRectangle1": 1,
+        "strongLinks3": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": ".6.4.2.7....1.6.......7....9.67.15.3..3.5.7...85...49...9...8....16.79..3.......5",
+      "se": 54,
+      "score": 54,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 34.24093600000015,
+      "techniques": {
+        "hiddenSingleBox": 23,
+        "hiddenSingleLine": 7,
+        "fullHouse": 21,
+        "directHiddenPair": 2,
+        "nakedPair": 1,
+        "skyscraper": 1,
+        "turbotFish": 2,
+        "groupedTurbot": 1,
+        "strongLinks3": 1
+      }
+    },
+    {
+      "givens": ".7..65.2.8.....1..1.....3.6..12.3....5..1..3....4.96..5.6.....7..4.....2.1.79..6.",
+      "se": 54,
+      "score": 54,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 46.32150599999977,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "hiddenSingleLine": 7,
+        "fullHouse": 20,
+        "directHiddenPair": 1,
+        "pointing": 3,
+        "groupedTurbot": 1,
+        "strongLinks3": 1
+      }
+    },
+    {
+      "givens": "6......2.283..16...97..2.....59.386...........165.84.....6..18...83..247.4......6",
+      "se": 54,
+      "score": 54,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 48.41091000000006,
+      "techniques": {
+        "hiddenSingleBox": 24,
+        "hiddenSingleLine": 4,
+        "directHiddenPair": 1,
+        "fullHouse": 21,
+        "nakedSingle": 1,
+        "pointing": 2,
+        "nakedPair": 2,
+        "twoStringKite": 1,
+        "strongLinks3": 1
+      }
+    },
+    {
+      "givens": "6.7.8.9.3....7.8..34.6....7......6..43.....79..9......8....2.54..5.3....7.4.9.3.6",
+      "se": 54,
+      "score": 54,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 90.53020100000003,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "hiddenSingleLine": 5,
+        "pointing": 2,
+        "claiming": 1,
+        "hiddenPair": 3,
+        "nakedTriple": 2,
+        "groupedTurbot": 2,
+        "turbotFish": 4,
+        "xyzWing": 1,
+        "xWing": 1,
+        "strongLinks3": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": ".8.7.2...42..19.8731.4.....67.......2..3.8..1.......68.....3.2484.12..79...8.7.1.",
+      "se": 54,
+      "score": 54,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 26.729137999999693,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "pointing": 3,
+        "claiming": 1,
+        "xWing": 1,
+        "strongLinks3": 1,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": "..2..968.4..7..3..98..1...57......5...4.5.7...6......48...7..36..3..4..9.791..5..",
+      "se": 55,
+      "score": 55,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 14.161633999999594,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "fullHouse": 20,
+        "hiddenSingleLine": 2,
+        "directHiddenPair": 1,
+        "claiming": 1,
+        "wxyzWing": 1
+      }
+    },
+    {
+      "givens": "..2...6..9..1.8..44.......871..9..63...367.......8.....3.426.5.6...7...9.4.....2.",
+      "se": 55,
+      "score": 55,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 24.539303000000018,
+      "techniques": {
+        "hiddenSingleBox": 30,
+        "hiddenSingleLine": 5,
+        "fullHouse": 19,
+        "twoStringKite": 1,
+        "claiming": 1,
+        "wxyzWing": 1
+      }
+    },
+    {
+      "givens": "..6..1.7.9...52.....4.6.2.543........27...83........417.3.2.1.....91...8.9.6..5..",
+      "se": 55,
+      "score": 55,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 10.501679999999851,
+      "techniques": {
+        "hiddenSingleBox": 31,
+        "hiddenSingleLine": 1,
+        "fullHouse": 20,
+        "directHiddenPair": 1,
+        "wxyzWing": 1
+      }
+    },
+    {
+      "givens": "3..4....8....123...52.7.1...8......6.71.3.48.5......1...9.8.75...526....8....5..1",
+      "se": 55,
+      "score": 55,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 240.9635860000003,
+      "techniques": {
+        "hiddenSingleBox": 31,
+        "pointing": 3,
+        "nakedPair": 1,
+        "xWing": 1,
+        "hiddenPair": 4,
+        "skyscraper": 1,
+        "claiming": 1,
+        "strongLinks3": 1,
+        "wxyzWing": 1,
+        "directHiddenPair": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": "3...7...6..9...4...7..6..5...7.1.6..19.....45.43...29.4..7.8..9.3.....8.9..3.2..7",
+      "se": 55,
+      "score": 55,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 42.25451100000009,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "fullHouse": 20,
+        "hiddenSingleLine": 2,
+        "directPointing": 1,
+        "directHiddenPair": 1,
+        "pointing": 1,
+        "nakedPair": 1,
+        "uniqueRectangle4": 1,
+        "wxyzWing": 1
+      }
+    },
+    {
+      "givens": "2...91.378.7..4......6...2.32.4.67..4...5...6..59.8.43.4...9......1..5.471.34...9",
+      "se": 55,
+      "score": 55,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 38.688416999999845,
+      "techniques": {
+        "hiddenSingleBox": 21,
+        "hiddenSingleLine": 5,
+        "fullHouse": 20,
+        "directHiddenPair": 2,
+        "pointing": 2,
+        "hiddenPair": 1,
+        "xyWing": 2,
+        "wxyzWing": 1
+      }
+    },
+    {
+      "givens": "....18..9.297.....5...2...7..6...7.4.5..4..3.8.4...2..6...7...3.....286.4..98....",
+      "se": 56,
+      "score": 56,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 102.236672,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 5,
+        "directHiddenPair": 1,
+        "pointing": 4,
+        "nakedPair": 3,
+        "hiddenPair": 3,
+        "xyWing": 1,
+        "groupedTurbot": 1,
+        "wxyzWing": 2,
+        "fullHouse": 20,
+        "xWing": 1,
+        "bug1": 1
+      }
+    },
+    {
+      "givens": "...2.147..2..4.....5...81.9.6...7.....3.8.6.....3...1.2.16...4.....3..9..891.4...",
+      "se": 56,
+      "score": 56,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 31.54463100000021,
+      "techniques": {
+        "hiddenSingleBox": 30,
+        "hiddenSingleLine": 2,
+        "fullHouse": 20,
+        "directHiddenPair": 1,
+        "nakedSingle": 1,
+        "pointing": 2,
+        "skyscraper": 1,
+        "xyWing": 1,
+        "uniqueRectangle1": 1,
+        "wxyzWing": 1
+      }
+    },
+    {
+      "givens": ".1.3.9..774..289....91.........825..28.....74..475.........51....864..531..8.7.4.",
+      "se": 56,
+      "score": 56,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 19.715455999999904,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "fullHouse": 19,
+        "nakedPair": 2,
+        "twoStringKite": 1,
+        "wxyzWing": 1,
+        "hiddenSingleLine": 2,
+        "skyscraper": 1
+      }
+    },
+    {
+      "givens": "9...82..1..19..5...6.15..2.5.....41.4.7...8.5.96.....2.5..29.8...9..52..8..31...9",
+      "se": 56,
+      "score": 56,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 27.248125999999957,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 3,
+        "claiming": 1,
+        "skyscraper": 1,
+        "xyWing": 1,
+        "xyzWing": 1,
+        "wxyzWing": 1,
+        "fullHouse": 19
+      }
+    },
+    {
+      "givens": "43.9..5..6.......37..6.4.9..6.41.9.8....5....1.7.96.3..4.7.5..99.......6..6..9.14",
+      "se": 56,
+      "score": 56,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 26.264785000000302,
+      "techniques": {
+        "hiddenSingleBox": 22,
+        "hiddenSingleLine": 5,
+        "fullHouse": 20,
+        "skyscraper": 1,
+        "pointing": 1,
+        "twoStringKite": 4,
+        "directHiddenPair": 1,
+        "claiming": 2,
+        "nakedSingle": 1,
+        "bug1": 1
+      }
+    },
+    {
+      "givens": "4.9.1532......7.14......9..3..7....5..4...1..9....2..8..3......65.3......4152.6.9",
+      "se": 56,
+      "score": 56,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 34.597315999999864,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "hiddenSingleLine": 4,
+        "fullHouse": 20,
+        "pointing": 1,
+        "xyzWing": 1,
+        "wxyzWing": 1
+      }
+    },
+    {
+      "givens": "..71...6.24.....8...1..62.7..4.5...1...368...7...1.6..6.98..7...7.....46.2...53..",
+      "se": 57,
+      "score": 57,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 73.9032729999999,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "hiddenSingleLine": 4,
+        "fullHouse": 19,
+        "directHiddenPair": 1,
+        "pointing": 5,
+        "claiming": 2,
+        "hiddenPair": 1,
+        "uniqueRectangle4": 1,
+        "wxyzWing": 2,
+        "nakedSingle": 2,
+        "strongLinks3": 1,
+        "bug2": 1,
+        "directPointing": 1
+      }
+    },
+    {
+      "givens": "..2....4.5.64..7...3..5..68....4..7...81965...5..7....26..3..9...7..43.2.9....4..",
+      "se": 57,
+      "score": 57,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 50.611793000000034,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 3,
+        "fullHouse": 20,
+        "directHiddenPair": 2,
+        "twoStringKite": 4,
+        "turbotFish": 1,
+        "strongLinks3": 1,
+        "skyscraper": 1,
+        "pointing": 1,
+        "bug2": 1
+      }
+    },
+    {
+      "givens": "...9.5.8...1..4..34....6..2.3.2...9...6...7...4...1.3.3..1....51..4..8...2.8.9...",
+      "se": 57,
+      "score": 57,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 16.19927800000005,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "hiddenSingleLine": 6,
+        "fullHouse": 21,
+        "directHiddenPair": 2,
+        "nakedPair": 1,
+        "hiddenPair": 2,
+        "skyscraper": 1,
+        "bug2": 1
+      }
+    },
+    {
+      "givens": "5..2.9..4..........38...51...4.3.9...95...38.3.......6..91.27...6.....2....467...",
+      "se": 57,
+      "score": 57,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 38.04778099999976,
+      "techniques": {
+        "hiddenSingleBox": 24,
+        "hiddenSingleLine": 5,
+        "pointing": 3,
+        "directHiddenTriple": 1,
+        "directHiddenPair": 4,
+        "claiming": 2,
+        "nakedPair": 1,
+        "xWing": 1,
+        "fullHouse": 21,
+        "hiddenPair": 2,
+        "twoStringKite": 1,
+        "xyWing": 2,
+        "skyscraper": 1,
+        "bug2": 1
+      }
+    },
+    {
+      "givens": ".57.3.81.8.......5..9...2....49753...6.2.4.9.7.......2...713.....3...1...7..9..5.",
+      "se": 57,
+      "score": 57,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 69.5924130000003,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "fullHouse": 21,
+        "pointing": 2,
+        "hiddenSingleLine": 3,
+        "groupedTurbot": 3,
+        "wxyzWing": 3,
+        "strongLinks3": 1,
+        "nakedPair": 1,
+        "claiming": 2,
+        "nakedSingle": 2,
+        "xyWing": 1,
+        "directHiddenPair": 2,
+        "xWing": 1,
+        "twoStringKite": 1
+      }
+    },
+    {
+      "givens": "..62.1.4.9..7..1...7...5..37.2....19....2....61....8.55..8...3...4..3..1.3.9.25..",
+      "se": 57,
+      "score": 55,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 41.041747000000214,
+      "techniques": {
+        "hiddenSingleBox": 30,
+        "directHiddenPair": 1,
+        "pointing": 3,
+        "claiming": 1,
+        "nakedPair": 1,
+        "wxyzWing": 1,
+        "skyscraper": 1,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": "..34.85....2...1...4.....9.8.......3..61.79.....239....98.1.63...4...8...6.8.3.7.",
+      "se": 58,
+      "score": 58,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 71.44293199999993,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 6,
+        "pointing": 4,
+        "skyscraper": 1,
+        "xyWing": 2,
+        "nakedPair": 1,
+        "groupedTurbot": 1,
+        "wxyzWing": 1,
+        "directHiddenPair": 1,
+        "xWing": 1,
+        "bug3": 1,
+        "fullHouse": 19
+      }
+    },
+    {
+      "givens": "..3.6...9.2..715...6.3.9.8.29....8.............6....92.4.6.2.5...978..4.5...1.3..",
+      "se": 58,
+      "score": 58,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 54.37777600000027,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "fullHouse": 21,
+        "hiddenSingleLine": 4,
+        "pointing": 2,
+        "claiming": 2,
+        "wxyzWing": 3,
+        "bug3": 1
+      }
+    },
+    {
+      "givens": "6.2...73...1.7.9.2..7.....5.....5.4..63.4.25..2.6.....9.....3..3.5.1.6...16...5.4",
+      "se": 58,
+      "score": 58,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 30.162846000000172,
+      "techniques": {
+        "hiddenSingleBox": 21,
+        "hiddenSingleLine": 7,
+        "fullHouse": 20,
+        "directHiddenPair": 2,
+        "claiming": 1,
+        "skyscraper": 1,
+        "nakedSingle": 2,
+        "uniqueRectangle2": 1,
+        "nakedTriple": 1,
+        "xyWing": 1,
+        "bug3": 1
+      }
+    },
+    {
+      "givens": ".......1.8...2.9..34.8.6..5......328....7....536......6..3.9.87..7.4...6.5.......",
+      "se": 58,
+      "score": 58,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 83.733475,
+      "techniques": {
+        "hiddenSingleBox": 34,
+        "fullHouse": 20,
+        "pointing": 2,
+        "nakedPair": 1,
+        "wxyzWing": 2,
+        "twoStringKite": 1,
+        "directHiddenPair": 1,
+        "uniqueRectangle4": 1,
+        "hiddenSingleLine": 1,
+        "bug3": 1
+      }
+    },
+    {
+      "givens": "1...3...4..2...8..45.....17.6.....9..1..5..3....4.8...54.1.9.82....4....9.1...5.3",
+      "se": 58,
+      "score": 58,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 36.76115800000025,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "directPointing": 1,
+        "fullHouse": 20,
+        "hiddenSingleLine": 2,
+        "directHiddenPair": 2,
+        "pointing": 3,
+        "twoStringKite": 1,
+        "claiming": 1,
+        "nakedPair": 1,
+        "skyscraper": 1,
+        "xyWing": 2,
+        "nakedSingle": 1,
+        "uniqueRectangle4": 1,
+        "bug3": 1
+      }
+    },
+    {
+      "givens": "..39.4..8....62.41..8....2...6.2..39.........42..9.1...8....6..79.23....3..1.57..",
+      "se": 58,
+      "score": 58,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 17.586089000000356,
+      "techniques": {
+        "hiddenSingleBox": 31,
+        "fullHouse": 20,
+        "hiddenSingleLine": 2,
+        "nakedPair": 1,
+        "hiddenPair": 1,
+        "wxyzWing": 1,
+        "bug3": 1
+      }
+    },
+    {
+      "givens": ".2.4.8.5...9.6.3....8...6.....6.5............7.5.9.1.3.37.1.59.54.3.9.18.........",
+      "se": 62,
+      "score": 62,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 62.48190700000032,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "hiddenSingleLine": 5,
+        "pointing": 2,
+        "nakedPair": 2,
+        "hiddenPair": 1,
+        "swordfish": 1,
+        "skyscraper": 1,
+        "twoStringKite": 1,
+        "groupedTurbot": 1,
+        "strongLinks3": 1,
+        "vwxyzWing": 1,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": "83.7....1......7.4.69..42....7.4...9...8.1...2...9.1....14..87.4.6......3....2.15",
+      "se": 62,
+      "score": 62,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 110.3207680000005,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "hiddenSingleLine": 4,
+        "directHiddenPair": 1,
+        "pointing": 5,
+        "claiming": 2,
+        "vwxyzWing": 1,
+        "hiddenPair": 1,
+        "wxyzWing": 1,
+        "fullHouse": 19
+      }
+    },
+    {
+      "givens": "..21..94.76..3..2.1.......6...4.6..5.5..7..8.4..5.8...8.......4.2..4..18.41..97..",
+      "se": 62,
+      "score": 62,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 87.65262699999948,
+      "techniques": {
+        "hiddenSingleBox": 23,
+        "hiddenSingleLine": 4,
+        "nakedSingle": 4,
+        "pointing": 3,
+        "xWing": 1,
+        "wxyzWing": 4,
+        "twoStringKite": 1,
+        "vwxyzWing": 1,
+        "directHiddenPair": 1,
+        "claiming": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": "....6....7.6...1.983.....65.9.634.1.4.......8...5.8............68.9.7.54..13.27..",
+      "se": 62,
+      "score": 62,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 93.05786399999943,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "hiddenSingleLine": 3,
+        "pointing": 5,
+        "nakedPair": 2,
+        "xWing": 1,
+        "fullHouse": 21,
+        "hiddenPair": 1,
+        "twoStringKite": 1,
+        "xyzWing": 1,
+        "strongLinks3": 1,
+        "vwxyzWing": 1
+      }
+    },
+    {
+      "givens": "6.9......4..3...9..7..9.2.4.....21.9.9..3..5.7.56.....9.1.7..2..8...4..1......7.8",
+      "se": 62,
+      "score": 62,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": null,
+      "ms": 69.83231899999919,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "pointing": 6,
+        "nakedSingle": 2,
+        "swordfish": 1,
+        "skyscraper": 1,
+        "vwxyzWing": 1,
+        "hiddenSingleLine": 5,
+        "nakedPair": 2,
+        "twoStringKite": 2,
+        "nakedTriple": 1,
+        "claiming": 1,
+        "xyWing": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": ".8.2..1....9.3...71....8.5...78.3..6.4.....3.6..1.47...6.9....43...8.2....4..6.7.",
+      "se": 62,
+      "score": 62,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 86.14475099999981,
+      "techniques": {
+        "hiddenSingleBox": 23,
+        "twoStringKite": 2,
+        "groupedTurbot": 1,
+        "vwxyzWing": 1,
+        "nakedSingle": 1,
+        "xyWing": 2,
+        "hiddenSingleLine": 5,
+        "fullHouse": 21,
+        "directHiddenPair": 3,
+        "pointing": 2
+      }
+    },
+    {
+      "givens": "...2.3....8..5..6.5..1.6..24...6...589..1..47...4.5...91.....2423.....51.........",
+      "se": 63,
+      "score": 63,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 93.99145599999974,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "hiddenSingleLine": 3,
+        "fullHouse": 20,
+        "pointing": 4,
+        "claiming": 1,
+        "xWing": 1,
+        "xyWing": 2,
+        "groupedTurbot": 1,
+        "vwxyzWing": 1,
+        "wxyzWing": 1,
+        "directHiddenPair": 2,
+        "turbotFish": 1,
+        "nakedSingle": 1
+      }
+    },
+    {
+      "givens": "...29.7....8.13...6..7...3..1.8.59.758.....137.69.1.2..6...8..2...37.8....7.42...",
+      "se": 63,
+      "score": 63,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 48.95661099999961,
+      "techniques": {
+        "hiddenSingleBox": 23,
+        "fullHouse": 21,
+        "hiddenSingleLine": 3,
+        "pointing": 2,
+        "nakedPair": 1,
+        "skyscraper": 1,
+        "nakedSingle": 1,
+        "vwxyzWing": 1,
+        "bug1": 1
+      }
+    },
+    {
+      "givens": "...41..6.9.....8...679..2......8.7.25..7.6..92.4.9......8..139...2.....1.9..73...",
+      "se": 63,
+      "score": 63,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 59.55109099999936,
+      "techniques": {
+        "hiddenSingleBox": 30,
+        "hiddenSingleLine": 1,
+        "directHiddenPair": 3,
+        "pointing": 4,
+        "claiming": 1,
+        "xyzWing": 1,
+        "wxyzWing": 1,
+        "vwxyzWing": 1,
+        "fullHouse": 19
+      }
+    },
+    {
+      "givens": "...369.......2.......8.5.....9...2..217...6856.......15.21.87.97..6.2..3.93...12.",
+      "se": 63,
+      "score": 63,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 35.10061700000006,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "fullHouse": 20,
+        "wxyzWing": 1,
+        "vwxyzWing": 1,
+        "nakedSingle": 1,
+        "twoStringKite": 1,
+        "xyzWing": 1,
+        "hiddenSingleLine": 2,
+        "directHiddenPair": 1
+      }
+    },
+    {
+      "givens": ".437......6...4...9...3.85.6..3.5..2....6....4..2.7..9.87.9...6...8...3......392.",
+      "se": 63,
+      "score": 63,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 33.42281399999956,
+      "techniques": {
+        "hiddenSingleBox": 24,
+        "hiddenSingleLine": 8,
+        "directHiddenPair": 2,
+        "fullHouse": 19,
+        "nakedSingle": 1,
+        "pointing": 1,
+        "nakedPair": 1,
+        "xyWing": 1,
+        "vwxyzWing": 1
+      }
+    },
+    {
+      "givens": ".74...3....5.4...79....2.58..89.6....3.....2....2.37..16.8....54...6.8....7...91.",
+      "se": 63,
+      "score": 63,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 52.947032000000036,
+      "techniques": {
+        "hiddenSingleBox": 30,
+        "fullHouse": 20,
+        "hiddenSingleLine": 1,
+        "nakedSingle": 1,
+        "pointing": 2,
+        "nakedPair": 2,
+        "xWing": 1,
+        "nakedTriple": 1,
+        "uniqueRectangle4": 1,
+        "directHiddenPair": 1,
+        "hiddenPair": 1,
+        "vwxyzWing": 1
+      }
+    },
+    {
+      "givens": ".1..9..8.3.6.....2..9..341...1734...9..1.2..4...9581...954..2..8.....9.1.4..1..6.",
+      "se": 64,
+      "score": 64,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 32.08229299999948,
+      "techniques": {
+        "fullHouse": 20,
+        "hiddenSingleBox": 25,
+        "hiddenSingleLine": 4,
+        "pointing": 2,
+        "xyWing": 1,
+        "vwxyzWing": 1
+      }
+    },
+    {
+      "givens": "....2..6.2..1.75...18..63...94....7.8.......5.7....41...38..64...96.3..2.6..1....",
+      "se": 64,
+      "score": 64,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 81.3580379999994,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "hiddenSingleLine": 5,
+        "nakedSingle": 1,
+        "pointing": 3,
+        "twoStringKite": 2,
+        "wxyzWing": 2,
+        "hiddenPair": 1,
+        "claiming": 1,
+        "nakedTriple": 1,
+        "vwxyzWing": 1,
+        "directHiddenPair": 1,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": "...2.1...1..875..9....9.......617...719...462..3...7...4.756.2.6...3...4.9.....8.",
+      "se": 64,
+      "score": 64,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 58.71812800000043,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "fullHouse": 19,
+        "hiddenSingleLine": 4,
+        "skyscraper": 1,
+        "wxyzWing": 1,
+        "pointing": 1,
+        "groupedTurbot": 1,
+        "vwxyzWing": 1,
+        "directHiddenPair": 1,
+        "claiming": 1,
+        "strongLinks3": 1,
+        "nakedSingle": 1,
+        "xWing": 1,
+        "xyWing": 1
+      }
+    },
+    {
+      "givens": ".4.....5..2..5..6.1..8.2..3...1.7.....1...5..48.....39....2....9..6.3..46...9...8",
+      "se": 64,
+      "score": 64,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 74.34981199999947,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "hiddenSingleLine": 8,
+        "fullHouse": 21,
+        "directHiddenPair": 1,
+        "pointing": 6,
+        "nakedPair": 1,
+        "twoStringKite": 1,
+        "xyWing": 1,
+        "vwxyzWing": 1,
+        "wxyzWing": 1
+      }
+    },
+    {
+      "givens": ".5..239...1.6...256..7.....8.....64.2.......9.65.....8.....2..139...8.6...649..8.",
+      "se": 64,
+      "score": 64,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 63.50133900000037,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "hiddenSingleLine": 5,
+        "directHiddenPair": 1,
+        "pointing": 1,
+        "claiming": 1,
+        "nakedPair": 1,
+        "twoStringKite": 1,
+        "groupedTurbot": 1,
+        "strongLinks3": 1,
+        "vwxyzWing": 1,
+        "nakedSingle": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": ".3.2.6.7...1...9..6..389..2.9.5.8.6...3...4..7.......5..2.6.7..9...2...3.6.7.3.5.",
+      "se": 64,
+      "score": 64,
+      "status": "solved",
+      "level": 4,
+      "oldLevel": 5,
+      "ms": 46.36689999999999,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "hiddenSingleLine": 3,
+        "fullHouse": 18,
+        "directHiddenPair": 3,
+        "claiming": 1,
+        "uniqueRectangle4": 1,
+        "xyzWing": 1,
+        "hiddenPair": 1,
+        "vwxyzWing": 1
+      }
+    },
+    {
+      "givens": ".7.34..5.3....7...24....7.1.....18.6....9....1.26.....5.9....82...1....4.8..25.6.",
+      "se": 66,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 74.89625799999976,
+      "techniques": {
+        "hiddenSingleBox": 22,
+        "directHiddenPair": 2,
+        "hiddenSingleLine": 7,
+        "directPointing": 1,
+        "fullHouse": 21,
+        "pointing": 3,
+        "claiming": 1,
+        "nakedPair": 2,
+        "uniqueRectangle1": 1,
+        "nakedSingle": 1,
+        "wxyzWing": 1,
+        "aic": 1
+      }
+    },
+    {
+      "givens": ".67.3.12..2.....5....852....5.....6.3.6.2.5.9..........891.734.1.......6...5.9...",
+      "se": 66,
+      "score": 72,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 57.24457799999982,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 6,
+        "fullHouse": 21,
+        "pointing": 4,
+        "hiddenPair": 2,
+        "uniqueRectangle1": 1,
+        "xyWing": 1,
+        "aic": 1
+      }
+    },
+    {
+      "givens": "65..2..1....89..3....5......26...14...5...3...14...57......9....8..52....3..8..97",
+      "se": 66,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 110.03582900000038,
+      "techniques": {
+        "hiddenSingleBox": 21,
+        "directHiddenPair": 9,
+        "fullHouse": 20,
+        "hiddenSingleLine": 5,
+        "uniqueRectangle1": 1,
+        "wxyzWing": 1,
+        "aic": 2,
+        "xyWing": 1
+      }
+    },
+    {
+      "givens": "3..8....9..714......9..754...5....96.3.....2.89....3...439..1......239..9....8..3",
+      "se": 66,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 173.0850989999999,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "hiddenSingleLine": 6,
+        "pointing": 6,
+        "claiming": 2,
+        "nakedSingle": 1,
+        "directHiddenPair": 1,
+        "fullHouse": 20,
+        "twoStringKite": 1,
+        "wxyzWing": 2,
+        "aic": 2,
+        "nakedPair": 1,
+        "swordfish": 1,
+        "uniqueRectangle2": 1,
+        "xyWing": 1
+      }
+    },
+    {
+      "givens": "...518....4.....8.8.......7..21.93....93874....1...7...3..5..2.9.......3..89.65..",
+      "se": 66,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 171.9047900000005,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "hiddenSingleLine": 5,
+        "fullHouse": 19,
+        "pointing": 5,
+        "claiming": 2,
+        "uniqueRectangle3": 1,
+        "vwxyzWing": 2,
+        "directHiddenTriple": 1,
+        "directHiddenPair": 1,
+        "nakedTriple": 1,
+        "aic": 3
+      }
+    },
+    {
+      "givens": ".....9.4.6...12.....87..6..25.3.89...9.....3...69.1.82..2..67.....83...5.8.1.....",
+      "se": 66,
+      "score": 72,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 207.20025299999998,
+      "techniques": {
+        "hiddenSingleBox": 30,
+        "nakedSingle": 1,
+        "directPointing": 1,
+        "pointing": 4,
+        "claiming": 4,
+        "hiddenPair": 4,
+        "skyscraper": 2,
+        "twoStringKite": 2,
+        "aic": 4,
+        "hiddenSingleLine": 1,
+        "xWing": 1,
+        "wxyzWing": 1,
+        "nakedPair": 3,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": ".9..2..4...24.73.....1.6......3.9....4.5.8.2.5...6...49.......5.6.952.7.78.....32",
+      "se": 67,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 75.92437999999947,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "fullHouse": 21,
+        "hiddenSingleLine": 3,
+        "pointing": 4,
+        "twoStringKite": 1,
+        "wxyzWing": 1,
+        "xyzWing": 1,
+        "nakedPair": 2,
+        "xyWing": 1,
+        "aic": 1,
+        "claiming": 1,
+        "vwxyzWing": 1
+      }
+    },
+    {
+      "givens": "8.7...3.2...286...9.......4.6.....4...97.82..3..1.2..5..5...9...8.....3....517...",
+      "se": 67,
+      "score": 72,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 86.95193899999958,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "hiddenSingleLine": 8,
+        "fullHouse": 19,
+        "directHiddenPair": 1,
+        "pointing": 1,
+        "wxyzWing": 1,
+        "vwxyzWing": 1,
+        "aic": 2,
+        "nakedPair": 1,
+        "bug1": 1
+      }
+    },
+    {
+      "givens": "..9.2..4.87....6..42...8......3....9..84.53..6....7......8...36..5....28.8..9.5..",
+      "se": 67,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 142.85796500000015,
+      "techniques": {
+        "hiddenSingleBox": 32,
+        "hiddenSingleLine": 2,
+        "pointing": 7,
+        "nakedPair": 1,
+        "hiddenPair": 1,
+        "skyscraper": 1,
+        "xyWing": 1,
+        "wxyzWing": 2,
+        "aic": 3,
+        "turbotFish": 1,
+        "groupedTurbot": 1,
+        "nakedSingle": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": "7...3....5....1.9...34.2........95.19..3.8..71.26........8.53...3.1....9....7...8",
+      "se": 66,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 95.60750300000018,
+      "techniques": {
+        "hiddenSingleBox": 32,
+        "fullHouse": 20,
+        "hiddenSingleLine": 2,
+        "nakedSingle": 1,
+        "pointing": 2,
+        "wxyzWing": 1,
+        "vwxyzWing": 3,
+        "twoStringKite": 1,
+        "aic": 2
+      }
+    },
+    {
+      "givens": "5...6...28..2..3....68.1.5.....821.5....9....1.465.....1.7.86....7..9..43...4...1",
+      "se": 67,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 70.00202399999944,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "fullHouse": 21,
+        "pointing": 2,
+        "claiming": 1,
+        "hiddenPair": 2,
+        "nakedSingle": 1,
+        "hiddenSingleLine": 1,
+        "xWing": 1,
+        "xyzWing": 1,
+        "wxyzWing": 1,
+        "aic": 1,
+        "directHiddenPair": 1
+      }
+    },
+    {
+      "givens": "..34.........68...47.52..1...9....52.8..3..6.61....4...2..46.39...98.........76..",
+      "se": 66,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 87.4620700000005,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "directHiddenPair": 3,
+        "pointing": 4,
+        "nakedPair": 2,
+        "xWing": 1,
+        "nakedSingle": 3,
+        "hiddenSingleLine": 1,
+        "fullHouse": 21,
+        "twoStringKite": 1,
+        "xyWing": 2,
+        "strongLinks3": 1,
+        "aic": 1,
+        "xyzWing": 1
+      }
+    },
+    {
+      "givens": "1.......84..9.1..6..7...1....4...2...5.....8.29..7..35...4.7....4.529.7...98.63..",
+      "se": 68,
+      "score": 72,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 96.56682,
+      "techniques": {
+        "hiddenSingleBox": 21,
+        "fullHouse": 21,
+        "directHiddenPair": 3,
+        "directPointing": 1,
+        "nakedSingle": 2,
+        "hiddenSingleLine": 5,
+        "pointing": 3,
+        "skyscraper": 2,
+        "wxyzWing": 1,
+        "vwxyzWing": 1,
+        "aic": 2,
+        "xyWing": 1
+      }
+    },
+    {
+      "givens": ".....7.2..29.5.....132..97...8...51.1...3...9.47...6...65..329.....9.13..9.6.....",
+      "se": 68,
+      "score": 72,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 127.47614900000008,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "fullHouse": 20,
+        "hiddenSingleLine": 2,
+        "directHiddenPair": 1,
+        "pointing": 2,
+        "aic": 5,
+        "skyscraper": 2,
+        "nakedPair": 1,
+        "xyzWing": 1
+      }
+    },
+    {
+      "givens": "6..2..7.8..48.....2.9...56....1.5.76.........16.4.3....41...9.2.....13..7.8..2..1",
+      "se": 68,
+      "score": 72,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 189.1347509999996,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "hiddenSingleLine": 3,
+        "directPointing": 1,
+        "fullHouse": 21,
+        "directHiddenPair": 3,
+        "pointing": 4,
+        "nakedPair": 2,
+        "twoStringKite": 1,
+        "uniqueRectangle4": 2,
+        "aic": 4,
+        "claiming": 1,
+        "wxyzWing": 1
+      }
+    },
+    {
+      "givens": "9.4...3.8..2.4.6..1.8.5.2.7.9.....1.8.......4.41...78....6.2...6...9...5..7...8..",
+      "se": 68,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 53.35799399999996,
+      "techniques": {
+        "hiddenSingleBox": 30,
+        "fullHouse": 20,
+        "hiddenSingleLine": 2,
+        "pointing": 3,
+        "nakedPair": 2,
+        "aic": 2,
+        "nakedSingle": 1,
+        "directHiddenPair": 1
+      }
+    },
+    {
+      "givens": ".5.968.3.6...7...4...4.3...71.....839..7.5..6.4.....2..89...46..7..1..5....3.4...",
+      "se": 68,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 202.56037000000015,
+      "techniques": {
+        "hiddenSingleBox": 23,
+        "hiddenSingleLine": 6,
+        "directPointing": 1,
+        "fullHouse": 20,
+        "pointing": 3,
+        "directHiddenPair": 1,
+        "claiming": 1,
+        "nakedPair": 3,
+        "skyscraper": 1,
+        "xyzWing": 1,
+        "uniqueRectangle2": 1,
+        "vwxyzWing": 2,
+        "aic": 2,
+        "bug1": 1
+      }
+    },
+    {
+      "givens": "..8.4.5....7.2.6..4..7.1..2.7.2.9.3...5...1...3..6..2..43...76...2.1.9.....3.8...",
+      "se": 68,
+      "score": 72,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 104.77517200000057,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 6,
+        "pointing": 6,
+        "claiming": 3,
+        "nakedPair": 2,
+        "hiddenPair": 2,
+        "strongLinks3": 1,
+        "fullHouse": 20,
+        "uniqueRectangle4": 1,
+        "xyWing": 1,
+        "wxyzWing": 1,
+        "aic": 1
+      }
+    },
+    {
+      "givens": ".27....5.9.1..4..7...67..19.9....8....2.3.1....6....7.64..52...2..9..4.3.1....52.",
+      "se": 69,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 84.49636200000077,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "fullHouse": 20,
+        "hiddenSingleLine": 5,
+        "claiming": 1,
+        "nakedSingle": 1,
+        "skyscraper": 3,
+        "pointing": 3,
+        "nakedTriple": 1,
+        "aic": 2,
+        "bug1": 1
+      }
+    },
+    {
+      "givens": "..........73.6.45....153....19.4.67.4.......9..5.8.3..18.4.5.37...2.6.......1....",
+      "se": 66,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 74.59109100000023,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "hiddenSingleLine": 5,
+        "fullHouse": 20,
+        "nakedSingle": 1,
+        "pointing": 2,
+        "twoStringKite": 3,
+        "wxyzWing": 2,
+        "aic": 1
+      }
+    },
+    {
+      "givens": "..1..3.6...61257..7...6.1..1.2..7......236......9..4.2..7.9...5..53748...4.5..9..",
+      "se": 66,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 101.08855399999993,
+      "techniques": {
+        "hiddenSingleBox": 24,
+        "hiddenSingleLine": 6,
+        "fullHouse": 19,
+        "pointing": 1,
+        "nakedPair": 1,
+        "twoStringKite": 1,
+        "groupedTurbot": 1,
+        "directHiddenPair": 1,
+        "uniqueRectangle1": 1,
+        "aic": 1,
+        "vwxyzWing": 1,
+        "wxyzWing": 1
+      }
+    },
+    {
+      "givens": ".7..49.5.1....3..4..567.9..25....1..7.6...5.2..1....97..3.158..5..9....1.1.23..4.",
+      "se": 69,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 85.61336300000039,
+      "techniques": {
+        "hiddenSingleBox": 24,
+        "hiddenSingleLine": 4,
+        "directHiddenPair": 1,
+        "fullHouse": 20,
+        "pointing": 4,
+        "claiming": 2,
+        "xWing": 1,
+        "xyWing": 1,
+        "wxyzWing": 1,
+        "aic": 2
+      }
+    },
+    {
+      "givens": "7..4..5.3...5.2...9...13....23....19..9...8..46....35....74...5...3.6...1.4..5..6",
+      "se": 69,
+      "score": 72,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 98.30213600000025,
+      "techniques": {
+        "hiddenSingleBox": 21,
+        "hiddenSingleLine": 9,
+        "fullHouse": 20,
+        "directHiddenPair": 3,
+        "pointing": 4,
+        "nakedPair": 1,
+        "hiddenPair": 1,
+        "skyscraper": 1,
+        "claiming": 1,
+        "aic": 2,
+        "wxyzWing": 1,
+        "uniqueRectangle4": 1,
+        "xyWing": 1
+      }
+    },
+    {
+      "givens": ".8..2......568...2..64..89.......38.93.....25.54.......78..12..1...685......9..3.",
+      "se": 69,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 47.34691600000042,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "hiddenSingleLine": 8,
+        "nakedSingle": 1,
+        "pointing": 2,
+        "claiming": 3,
+        "skyscraper": 1,
+        "strongLinks3": 1,
+        "fullHouse": 19,
+        "nakedPair": 1,
+        "aic": 1
+      }
+    },
+    {
+      "givens": "28......4..14..9.6.4.72..1.....7.86...38.42...28.3.....5..98.3.8.2..37..9......85",
+      "se": 70,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 33.07083600000078,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "fullHouse": 19,
+        "hiddenSingleLine": 1,
+        "pointing": 3,
+        "wxyzWing": 1,
+        "aic": 1,
+        "directHiddenPair": 1
+      }
+    },
+    {
+      "givens": "..78..943....9.2.....7....1....3246.5.......9.4396....7....4.....5.1....294..83..",
+      "se": 70,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 88.01648299999943,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "fullHouse": 19,
+        "hiddenSingleLine": 5,
+        "directHiddenPair": 3,
+        "claiming": 1,
+        "uniqueRectangle4": 1,
+        "uniqueRectangle1": 1,
+        "pointing": 1,
+        "twoStringKite": 1,
+        "aic": 3,
+        "nakedSingle": 1
+      }
+    },
+    {
+      "givens": "6..2.14...54..6...7......5..1..9...4....8....9...6..1..3......8...8..53...94.7..1",
+      "se": 70,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 53.477711000001364,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "hiddenSingleLine": 6,
+        "fullHouse": 19,
+        "directHiddenPair": 2,
+        "pointing": 1,
+        "hiddenPair": 2,
+        "uniqueRectangle1": 1,
+        "aic": 1
+      }
+    },
+    {
+      "givens": ".6..3...7..9...2..3...92.8.8.79.1.6...........3.4.67.9.9.15...2..5...1..7...4..9.",
+      "se": 66,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 44.45503099999951,
+      "techniques": {
+        "hiddenSingleBox": 31,
+        "hiddenSingleLine": 3,
+        "fullHouse": 18,
+        "pointing": 3,
+        "hiddenPair": 1,
+        "uniqueRectangle3": 1,
+        "aic": 1,
+        "xyWing": 1,
+        "directHiddenPair": 1
+      }
+    },
+    {
+      "givens": ".6....7.....7.812...8..1.34......38.85.....12.47......38.4..2...742.6.....6....4.",
+      "se": 70,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 160.1493449999998,
+      "techniques": {
+        "hiddenSingleBox": 31,
+        "hiddenSingleLine": 1,
+        "pointing": 3,
+        "claiming": 1,
+        "nakedPair": 1,
+        "twoStringKite": 2,
+        "uniqueRectangle4": 1,
+        "strongLinks3": 3,
+        "aic": 2,
+        "directHiddenPair": 3,
+        "uniqueRectangle1": 1,
+        "wxyzWing": 2,
+        "xyWing": 1,
+        "fullHouse": 18
+      }
+    },
+    {
+      "givens": "3.6...4.8...3.2.....7.6.1.....4.5...4...3...98..6.9..7.2.....7.5.......4.6.2.1.5.",
+      "se": 70,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 51.360898999999336,
+      "techniques": {
+        "hiddenSingleBox": 23,
+        "hiddenSingleLine": 8,
+        "fullHouse": 21,
+        "directHiddenPair": 3,
+        "claiming": 1,
+        "xWing": 1,
+        "hiddenPair": 1,
+        "nakedTriple": 1,
+        "aic": 1
+      }
+    },
+    {
+      "givens": "..46.....2......9.86.5..7..38..1.9....9.3.8....6.8..43..1..9.86.9......7.....75..",
+      "se": 71,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 83.4049329999998,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "directHiddenPair": 4,
+        "nakedSingle": 2,
+        "pointing": 6,
+        "claiming": 1,
+        "hiddenSingleLine": 2,
+        "fullHouse": 20,
+        "skyscraper": 1,
+        "aic": 1,
+        "twoStringKite": 1,
+        "vwxyzWing": 1,
+        "nakedTriple": 1,
+        "turbotFish": 1
+      }
+    },
+    {
+      "givens": ".2.8......5..7.283.346.21....6...5.2.1.....9.9.2...6....87.135.597.2..4......8.2.",
+      "se": 71,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 51.899860000001354,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "hiddenSingleLine": 5,
+        "fullHouse": 17,
+        "directHiddenPair": 1,
+        "pointing": 2,
+        "xWing": 1,
+        "nakedTriple": 1,
+        "claiming": 1,
+        "aic": 2
+      }
+    },
+    {
+      "givens": "..7.6.....5.3...2...2..49.3..5.4..3.1..2.3..4.4..5.7..2.14..5...8...5.6.....3.2..",
+      "se": 71,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 143.42399699999987,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "hiddenSingleLine": 3,
+        "pointing": 5,
+        "claiming": 1,
+        "wxyzWing": 5,
+        "xyWing": 2,
+        "strongLinks3": 2,
+        "aic": 1,
+        "skyscraper": 1,
+        "directPointing": 1,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": "2....1..8..18.2......46..5.41....38...7...2...25....91.6..39......2.45..3..5....9",
+      "se": 71,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 115.8572750000003,
+      "techniques": {
+        "hiddenSingleBox": 32,
+        "pointing": 5,
+        "claiming": 4,
+        "nakedPair": 4,
+        "hiddenPair": 3,
+        "hiddenSingleLine": 1,
+        "twoStringKite": 1,
+        "uniqueRectangle4": 1,
+        "aic": 2,
+        "swordfish": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": "..7.3.....9.4......46.52...6.42....5.8.....4.9....68.2...71.93......4.1.....8.2..",
+      "se": 71,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 180.13557000000037,
+      "techniques": {
+        "hiddenSingleBox": 22,
+        "hiddenSingleLine": 5,
+        "nakedSingle": 5,
+        "directHiddenPair": 2,
+        "fullHouse": 21,
+        "twoStringKite": 1,
+        "groupedTurbot": 1,
+        "aic": 6,
+        "nakedPair": 1,
+        "turbotFish": 1,
+        "pointing": 3
+      }
+    },
+    {
+      "givens": ".54...82.....6....37.....14...947...53.....48...8.5...9.......57...9...2.8.574.3.",
+      "se": 71,
+      "score": 71,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 59.89013899999918,
+      "techniques": {
+        "hiddenSingleBox": 26,
+        "hiddenSingleLine": 4,
+        "fullHouse": 20,
+        "directHiddenPair": 3,
+        "pointing": 3,
+        "xWing": 1,
+        "hiddenPair": 2,
+        "wxyzWing": 1,
+        "twoStringKite": 1,
+        "aic": 1
+      }
+    },
+    {
+      "givens": ".2.9.3.5...5.4.3..3.......25.6...4.1..1...7..4.96.75.3...154...1.......5..3.9.8..",
+      "se": 72,
+      "score": 72,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 85.58396800000082,
+      "techniques": {
+        "hiddenSingleBox": 23,
+        "fullHouse": 20,
+        "hiddenSingleLine": 7,
+        "directHiddenPair": 2,
+        "pointing": 4,
+        "claiming": 2,
+        "xyzWing": 1,
+        "aic": 3
+      }
+    },
+    {
+      "givens": "..61..83...1..7....9.5.62..9......8.7.3...6.9.4......1..89.1.2....8..5...39..21..",
+      "se": 72,
+      "score": 72,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 114.7087019999999,
+      "techniques": {
+        "hiddenSingleBox": 24,
+        "hiddenSingleLine": 5,
+        "directHiddenPair": 2,
+        "pointing": 7,
+        "nakedPair": 2,
+        "skyscraper": 1,
+        "wxyzWing": 3,
+        "nakedSingle": 2,
+        "groupedTurbot": 1,
+        "aic": 1,
+        "xyWing": 2,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": "..9..48...856...2.2..9...658.....15.....5.....23.....437...9..1.5...798...48..2..",
+      "se": 72,
+      "score": 72,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 113.37760700000035,
+      "techniques": {
+        "hiddenSingleBox": 31,
+        "fullHouse": 19,
+        "pointing": 4,
+        "claiming": 2,
+        "xyWing": 2,
+        "hiddenSingleLine": 1,
+        "directHiddenPair": 1,
+        "xyzWing": 1,
+        "aic": 3,
+        "nakedPair": 1
+      }
+    },
+    {
+      "givens": "94..5.....8...2..47...386....4.....553.7.1.868.....2....768...14..2...6.....1..92",
+      "se": 72,
+      "score": 72,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 314.52526899999975,
+      "techniques": {
+        "hiddenSingleBox": 23,
+        "hiddenSingleLine": 5,
+        "directHiddenPair": 2,
+        "pointing": 4,
+        "xWing": 1,
+        "nakedPair": 1,
+        "hiddenPair": 1,
+        "twoStringKite": 1,
+        "aic": 7,
+        "strongLinks3": 1,
+        "nakedTriple": 1,
+        "wxyzWing": 1,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": "..4...6...........62.....834..7.8..9..36.15....9.5.7..9.......55.7.8.3.63..549..7",
+      "se": 71,
+      "score": 72,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 258.33964000000014,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "hiddenSingleLine": 4,
+        "fullHouse": 19,
+        "directHiddenPair": 3,
+        "pointing": 5,
+        "claiming": 2,
+        "hiddenPair": 3,
+        "aic": 4,
+        "vwxyzWing": 1,
+        "xyzWing": 1,
+        "directPointing": 1,
+        "wxyzWing": 1
+      }
+    },
+    {
+      "givens": "...54..2.......3.7..2..146....7..59.6...3...8.53..9....156..7..9.6.......4..58...",
+      "se": 72,
+      "score": 72,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 361.77443999999923,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "nakedSingle": 2,
+        "pointing": 1,
+        "nakedTriple": 1,
+        "hiddenTriple": 1,
+        "hiddenSingleLine": 5,
+        "twoStringKite": 1,
+        "xyWing": 1,
+        "groupedTurbot": 2,
+        "nakedPair": 1,
+        "aic": 8,
+        "turbotFish": 1,
+        "xWing": 1,
+        "fullHouse": 21,
+        "swordfish": 1,
+        "directHiddenPair": 1,
+        "wxyzWing": 1
+      }
+    },
+    {
+      "givens": ".25...91...6...8..8..2.5..4..74183............6.....7...3.5.1......7.....9.8.6.2.",
+      "se": 73,
+      "score": 73,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 559.5741340000004,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "hiddenSingleLine": 4,
+        "directHiddenPair": 1,
+        "nakedSingle": 2,
+        "pointing": 4,
+        "claiming": 2,
+        "twoStringKite": 3,
+        "uniqueRectangle4": 1,
+        "strongLinks3": 1,
+        "vwxyzWing": 2,
+        "aic": 5,
+        "nakedPair": 1,
+        "fullHouse": 21
+      }
+    },
+    {
+      "givens": "8...3...9....2.....6.5.9.3...4...6..5.......268.....17.124.359.3.8.9.7.1.........",
+      "se": 73,
+      "score": 73,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 287.290696,
+      "techniques": {
+        "hiddenSingleBox": 24,
+        "directHiddenPair": 5,
+        "pointing": 5,
+        "hiddenTriple": 1,
+        "strongLinks3": 2,
+        "vwxyzWing": 1,
+        "aic": 4,
+        "hiddenSingleLine": 4,
+        "nakedSingle": 1,
+        "fullHouse": 20,
+        "nakedPair": 1,
+        "hiddenPair": 1,
+        "uniqueRectangle1": 1
+      }
+    },
+    {
+      "givens": ".1..9..5.93.....866.4...9.7...561....5..2..7....7.3...1...7...4.9.....1...8.1.3..",
+      "se": 73,
+      "score": 73,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 469.1766349999998,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "hiddenSingleLine": 6,
+        "fullHouse": 20,
+        "directHiddenPair": 1,
+        "pointing": 7,
+        "nakedTriple": 2,
+        "twoStringKite": 1,
+        "xyzWing": 1,
+        "wxyzWing": 2,
+        "nakedSingle": 1,
+        "aic": 9,
+        "xWing": 1,
+        "vwxyzWing": 1,
+        "nakedPair": 2,
+        "uniqueRectangle4": 1,
+        "directHiddenTriple": 1
+      }
+    },
+    {
+      "givens": "...9......715..98..2...3.6...67.1.59.........15.4.87...3.2...7..65..724......5...",
+      "se": 73,
+      "score": 73,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": null,
+      "ms": 275.52957400000014,
+      "techniques": {
+        "hiddenSingleBox": 27,
+        "hiddenSingleLine": 5,
+        "directHiddenPair": 1,
+        "nakedPair": 3,
+        "nakedTriple": 1,
+        "uniqueRectangle4": 2,
+        "aic": 6,
+        "pointing": 3,
+        "skyscraper": 1,
+        "fullHouse": 20,
+        "uniqueRectangle2": 1,
+        "xyWing": 3,
+        "wxyzWing": 2,
+        "claiming": 1,
+        "hiddenPair": 1
+      }
+    },
+    {
+      "givens": "8....136...9.4...7...3..5...36.....59.......25.....91...2..4...1...5.2...548....9",
+      "se": 73,
+      "score": 73,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 270.4802380000001,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "directPointing": 1,
+        "directHiddenPair": 1,
+        "pointing": 3,
+        "claiming": 2,
+        "nakedPair": 1,
+        "twoStringKite": 1,
+        "aic": 5,
+        "vwxyzWing": 1,
+        "hiddenSingleLine": 3,
+        "fullHouse": 21,
+        "xyWing": 1
+      }
+    },
+    {
+      "givens": ".1...5..3..8.....7..738..4..8..34..21.......42..79..6..9..284..8.....6..4..9...3.",
+      "se": 73,
+      "score": 73,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 248.41825900000003,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "hiddenSingleLine": 5,
+        "fullHouse": 19,
+        "pointing": 2,
+        "xWing": 1,
+        "wxyzWing": 1,
+        "aic": 7,
+        "vwxyzWing": 1,
+        "hiddenPair": 1,
+        "nakedPair": 1,
+        "claiming": 1,
+        "xyWing": 1
+      }
+    },
+    {
+      "givens": "...6.4.1.8....327.......4....5.7..694.......292..5.7....8.......519....7.7.1.5...",
+      "se": 74,
+      "score": 74,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 212.59710099999938,
+      "techniques": {
+        "hiddenSingleBox": 28,
+        "hiddenSingleLine": 5,
+        "nakedSingle": 1,
+        "pointing": 1,
+        "claiming": 2,
+        "nakedPair": 2,
+        "aic": 5,
+        "nakedQuad": 1,
+        "wxyzWing": 1,
+        "hiddenPair": 1,
+        "skyscraper": 1,
+        "directHiddenPair": 2,
+        "fullHouse": 19
+      }
+    },
+    {
+      "givens": "5......7.....6...87.2..93.....64.9...1.5.7.8...9.31.....19..8.49...7.....6......5",
+      "se": 74,
+      "score": 74,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 232.7149700000009,
+      "techniques": {
+        "hiddenSingleBox": 30,
+        "hiddenSingleLine": 4,
+        "pointing": 2,
+        "claiming": 2,
+        "strongLinks3": 1,
+        "strongLinks4": 1,
+        "vwxyzWing": 1,
+        "aic": 6,
+        "directHiddenPair": 1,
+        "fullHouse": 20
+      }
+    },
+    {
+      "givens": ".7.4.8.2.2..5.3..79...7...3..3...5....92.13..4...6...8...7.6....1.....4.5.......6",
+      "se": 74,
+      "score": 74,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 222.76892600000065,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "hiddenSingleLine": 4,
+        "directHiddenPair": 3,
+        "pointing": 8,
+        "nakedPair": 1,
+        "hiddenPair": 2,
+        "uniqueRectangle4": 1,
+        "aic": 4,
+        "xyWing": 2,
+        "wxyzWing": 1,
+        "fullHouse": 19
+      }
+    },
+    {
+      "givens": "......7.6...32..19..1....4..1645.......8.7.......1695..3....8..85..93...1.2......",
+      "se": 74,
+      "score": 74,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 254.86465999999928,
+      "techniques": {
+        "hiddenSingleBox": 29,
+        "fullHouse": 20,
+        "hiddenSingleLine": 3,
+        "directHiddenPair": 2,
+        "nakedSingle": 1,
+        "pointing": 7,
+        "nakedPair": 2,
+        "hiddenPair": 3,
+        "aic": 7,
+        "xyWing": 1
+      }
+    },
+    {
+      "givens": ".6...52.9....14...3.56.......4.....5.73...86.2.....3.......65.7...49....6.27...8.",
+      "se": 74,
+      "score": 74,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": 5,
+      "ms": 424.69887599999856,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "vwxyzWing": 1,
+        "aic": 9,
+        "xyWing": 1,
+        "hiddenSingleLine": 8,
+        "groupedTurbot": 1,
+        "claiming": 2,
+        "wxyzWing": 1,
+        "hiddenPair": 2,
+        "pointing": 4,
+        "fullHouse": 21,
+        "turbotFish": 1,
+        "directHiddenPair": 1
+      }
+    },
+    {
+      "givens": "4..7....8.5..6..7...71.49....8...1.5.1.....2.2.3...8....59.26...2..7..3.7....6..9",
+      "se": 74,
+      "score": 74,
+      "status": "solved",
+      "level": 5,
+      "oldLevel": null,
+      "ms": 328.721606000001,
+      "techniques": {
+        "hiddenSingleBox": 25,
+        "hiddenPair": 1,
+        "claiming": 1,
+        "nakedPair": 2,
+        "skyscraper": 1,
+        "groupedTurbot": 1,
+        "wxyzWing": 2,
+        "aic": 8,
+        "hiddenSingleLine": 5,
+        "directHiddenTriple": 1,
+        "pointing": 3,
+        "twoStringKite": 1,
+        "fullHouse": 21,
+        "nakedSingle": 1
+      }
+    }
+  ],
+  "summary": [
+    {
+      "level": 1,
+      "n": 6,
+      "current": 6,
+      "old": 6
+    },
+    {
+      "level": 2,
+      "n": 24,
+      "current": 24,
+      "old": 24
+    },
+    {
+      "level": 3,
+      "n": 96,
+      "current": 93,
+      "old": 78
+    },
+    {
+      "level": 4,
+      "n": 60,
+      "current": 60,
+      "old": 11
+    },
+    {
+      "level": 5,
+      "n": 54,
+      "current": 54,
+      "old": 52
+    }
+  ]
+}

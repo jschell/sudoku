@@ -9,6 +9,7 @@ import { join, relative } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
 const engineDir = join(root, 'js', 'engine');
+const engineDirs = [engineDir, join(root, 'js', 'engine-v4')];
 
 const RULES = [
   { re: /Math\.random\s*\(/, msg: 'Math.random is not allowed in the engine; use prng.js' },
@@ -38,10 +39,10 @@ const uiDir = join(root, 'js');
 const UI_FILES = ['game.js', 'board.js', 'store.js', 'puzzles.js', 'main.js'].map((f) => join(uiDir, f));
 const NUMBER_RULES = new Set(RULES.filter((r) => r.msg.startsWith('hard-coded')));
 
-for (const file of [...files(engineDir), ...UI_FILES]) {
+for (const file of [...engineDirs.flatMap(files), ...UI_FILES]) {
   const rel = relative(root, file);
   const base = file.split('/').pop();
-  const isUi = !file.startsWith(engineDir);
+  const isUi = !engineDirs.some(dir => file.startsWith(dir));
   let inBlock = false;
   readFileSync(file, 'utf8').split('\n').forEach((raw, i) => {
     let line = raw;
