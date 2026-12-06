@@ -1,3 +1,4 @@
+import { selectable } from './library-format.js';
 import { difficultyOf } from './difficulty.js';
 // Choosing a puzzle for a new game (README "Puzzle source"):
 //   1. a generated puzzle from the buffer; 2. the next unplayed pack puzzle (not 5★);
@@ -37,11 +38,11 @@ export const solutionOf = (givens) => valuesToString(solve(fromString(givens).va
 // Puzzle content/ids, daily choices, and deterministic generated codes stay unchanged.
 export function nextScoreBucket(level, played) {
   const fresh = level.filter((p) => !Object.hasOwn(played, p.id));
-  const scores = [...new Set(level.map((p) => p.maxScore))].sort((a, b) => a - b);
+  const scores = [...new Set(level.map((p) => p.seScore ?? p.maxScore))].sort((a, b) => a - b);
   const seen = level.filter((p) => Object.hasOwn(played, p.id)).length;
   for (let offset = 0; offset < scores.length; offset++) {
     const score = scores[(seen + offset) % scores.length];
-    const next = fresh.find((p) => p.maxScore === score);
+    const next = fresh.find((p) => (p.seScore ?? p.maxScore) === score);
     if (next) return next;
   }
   return null;
@@ -49,11 +50,12 @@ export function nextScoreBucket(level, played) {
 
 export class PuzzleSource {
   /** pack: parsed pack or null; store: Store; salt: device salt string. */
-  constructor({ pack, store, salt, now = () => Date.now() }) {
+  constructor({ pack, store, salt, useGenerated = () => false, now = () => Date.now() }) {
     this.pack = pack;
     this.store = store;
     this.salt = salt;
     this.now = now;
+    this.useGenerated = useGenerated;
   }
 
   /** True if a new game at this level can start now. */
@@ -64,21 +66,21 @@ export class PuzzleSource {
   async next(stars) { return this.choose(stars, false); }
 
   availableDifficulty(level, buffered = []) {
-    return Boolean(this.pack?.puzzles.some((p) => difficultyOf(p) === level)) || buffered.some((p) => difficultyOf(p) === level);
+    return Boolean(this.pack?.puzzles.some((p) => selectable(p, level))) || (this.useGenerated() && buffered.some((p) => selectable(p, level)));
   }
 
   async nextDifficulty(level) { return this.choose(level, true); }
 
   async choose(stars, aligned) {
-    if (aligned || GEN_LEVELS.includes(stars)) {
-      const buffered = (await this.store.bufferList()).filter((p) => (aligned ? difficultyOf(p) === stars : p.stars === stars) && p.engineVersion === ENGINE_VERSION).sort((a, b) => a.id.localeCompare(b.id));
+    if ((!aligned || this.useGenerated()) && (aligned || GEN_LEVELS.includes(stars))) {
+      const buffered = (await this.store.bufferList()).filter((p) => (aligned ? selectable(p, stars) : p.stars === stars) && p.engineVersion === ENGINE_VERSION).sort((a, b) => a.id.localeCompare(b.id));
       if (buffered.length) {
         await this.store.bufferDelete(buffered[0].id);
         const g = buffered[0];
         return { id: g.id, shape: SHAPE_ID, givens: g.givens, solution: g.solution, stars: g.stars, maxScore: g.maxScore, effort: g.effort, source: 'generated', seed: g.seed, dailyDate: null };
       }
     }
-    const level = this.pack?.puzzles.filter((p) => aligned ? difficultyOf(p) === stars : p.stars === stars) ?? [];
+    const level = this.pack?.puzzles.filter((p) => aligned ? selectable(p, stars) : p.stars === stars) ?? [];
     if (level.length === 0) return null;
     const played = (await this.store.getMeta('playedPack')) ?? {};
     if (stars !== 5) {
@@ -133,6 +135,7 @@ export class BufferFiller {
   /** Fill every level up to bufferSize. Safe to call repeatedly. Resolves when this loop ends. */
   async start() {
     if (this.run !== 0 || this.bufferSize <= 0) return;
+    const searches = new Map();
     const me = ++this.runs;
     this.run = me;
     try {
@@ -141,10 +144,16 @@ export class BufferFiller {
         const level = this.levels.find((s) => !this.disabled.has(s) && list.filter((p) => p.stars === s && p.engineVersion === ENGINE_VERSION).length < (s >= 4 ? Math.min(1, this.bufferSize) : this.bufferSize));
         if (level == null) break;
         // A short random seed, so a puzzle code can name the puzzle (js/code.js).
+        const search=searches.get(level)??{start:performance.now(),tries:0};searches.set(level,search);
+        const remaining=this.budgetMs-(performance.now()-search.start);
+        if(remaining<=0||search.tries++>=50){this.disabled.add(level);continue;}
         const seed = genSeed(ENGINE_VERSION, level, this.randomHex());
-        const r = await this.client.request({ type: 'generate', stars: level, seed, budgetMs: this.budgetMs, symmetry: 'rot180' });
+        const r = await this.client.request({ type: 'generate', stars: level, seed, budgetMs: remaining, symmetry: 'rot180' });
         if (r.type === 'generated') {
-          if (r.puzzle.engineVersion === ENGINE_VERSION && difficultyOf(r.puzzle) === level) await this.store.bufferPut(r.puzzle);
+          if (r.puzzle.engineVersion === ENGINE_VERSION && difficultyOf(r.puzzle) === level) {
+            if(!selectable(r.puzzle,level)) continue;
+            await this.store.bufferPut(r.puzzle);searches.delete(level);
+          }
           else this.disabled.add(level);
         }
         else if (r.type === 'generateFailed' && r.reason === 'stopped') break;

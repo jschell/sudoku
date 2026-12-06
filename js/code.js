@@ -154,6 +154,8 @@ export function codeFor(puzzle, pack) {
       const original = packRef(puzzle.id);
       if (pack.header && original?.packVersion !== pack.header.packVersion) return null;
       if (puzzle.transform && original) return encodePackCode({ ...original, transform: puzzle.transform });
+      const count = pack.header?.counts?.[puzzle.stars - 1];
+      if (original && count > 0) return encodePackCode({ ...original, transform: dailyChoice(puzzle.dailyDate, puzzle.stars, count).transform });
       const level = pack.puzzles.filter((p) => p.stars === puzzle.stars);
       const { index, transform } = dailyChoice(puzzle.dailyDate, puzzle.stars, level.length);
       const base = level[index];
