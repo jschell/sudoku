@@ -55,14 +55,14 @@ test('buffer filler tops up each level, then games come from the buffer', async 
   const store = await openStore({ indexedDB: null });
   const worker = { onmessage: null, postMessage(m) { handle(m); } };
   const handle = createGenWorkerHandler((m) => queueMicrotask(() => worker.onmessage({ data: m })), { yieldFn: async () => {} });
-  const filler = new BufferFiller({ client: new WorkerClient(worker), store, salt: 'z', bufferSize: 1, levels: [1, 2], budgetMs: 30000 });
+  const filler = new BufferFiller({ client: new WorkerClient(worker), store, bufferSize: 1, levels: [1, 2], budgetMs: 30000 });
   await filler.start();
   const list = await store.bufferList();
   assert.deepEqual(list.map((p) => p.stars).sort(), [1, 2]);
   const src = new PuzzleSource({ pack, store, salt: 'z' });
   const g = await src.next(2);
   assert.equal(g.source, 'generated');
-  assert.match(g.seed, /^gen:z:2:\d+$/);
+  assert.match(g.seed, /^g2-2-[0-9a-f]{10}$/); // codeable seed (js/code.js)
   checkPuzzle(g, 2);
   assert.equal((await store.bufferList()).length, 1);
 });
@@ -70,7 +70,7 @@ test('buffer filler tops up each level, then games come from the buffer', async 
 test('a timed-out level stops filling until the next launch', async () => {
   const store = await openStore({ indexedDB: null });
   const worker = { onmessage: null, postMessage(m) { if (m.type === 'generate') queueMicrotask(() => worker.onmessage({ data: { type: 'generateFailed', requestId: m.requestId, reason: 'timeout' } })); } };
-  const filler = new BufferFiller({ client: new WorkerClient(worker), store, salt: 'z', bufferSize: 2, levels: [1, 2] });
+  const filler = new BufferFiller({ client: new WorkerClient(worker), store, bufferSize: 2, levels: [1, 2] });
   await filler.start();
   assert.deepEqual([...filler.disabled], [1, 2]);
 });
@@ -79,7 +79,7 @@ test('stop then start again: one fill loop, and the stopped request never hangs'
   const store = await openStore({ indexedDB: null });
   const worker = { onmessage: null, postMessage(m) { handle(m); } };
   const handle = createGenWorkerHandler((m) => queueMicrotask(() => worker.onmessage({ data: m })), { yieldFn: () => new Promise((r) => setTimeout(r, 0)) });
-  const filler = new BufferFiller({ client: new WorkerClient(worker), store, salt: 'q', bufferSize: 1, levels: [4], budgetMs: 30000 });
+  const filler = new BufferFiller({ client: new WorkerClient(worker), store, bufferSize: 1, levels: [4], budgetMs: 30000 });
   const first = filler.start();
   await new Promise((r) => setTimeout(r, 5));
   filler.stop();

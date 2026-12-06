@@ -87,8 +87,10 @@ js/
   store.js        # IndexedDB persistence with memory fallback
   puzzles.js      # puzzle choice (buffer, pack, shuffled) and buffer refill
   daily.js        # daily puzzle: dailyChoice from the pack, pinned per date and level
-  link.js         # puzzle strings: checks and messages, #p= links
-  print.js        # print sheet (blank or progress, optional solution page)
+  link.js         # puzzle strings: checks and messages, #p= and #c= links
+  code.js         # puzzle codes: encode/decode (Crockford base 32 + check symbol), codeFor
+  qr.js           # QR code encoder (byte mode, level M, versions 1–10) for the print sheet
+  print.js        # print sheet (blank or progress, code, QR code, optional solution page)
   lock.js         # single window: Web Locks + BroadcastChannel takeover
   worker-client.js# request/reply over the generator worker (requestId)
   gen-protocol.js # worker message handler (spec §7.6), testable in Node

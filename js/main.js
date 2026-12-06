@@ -4,14 +4,16 @@ import { bus, emit } from './events.js';
 import { openStore } from './store.js';
 import { Game, createGameState, shapeById } from './game.js';
 import { Board } from './board.js';
-import { PuzzleSource, BufferFiller, loadPack, GEN_LEVELS, SHAPE_ID } from './puzzles.js';
+import { PuzzleSource, BufferFiller, loadPack, GEN_LEVELS, SHAPE_ID, solutionOf } from './puzzles.js';
 import { WorkerClient } from './worker-client.js';
 import { gradeImport } from './gen-protocol.js';
-import { checkPuzzleString, invalidMessage, buildLink, linkFromHash } from './link.js';
+import { checkPuzzleString, invalidMessage, buildLink, linkFromHash, codeFromHash, unwrapLink } from './link.js';
+import { decodeCode, formatCode, looksLikeCode, codeFor } from './code.js';
+import { applyTransform, transformId, identityTransform } from './engine/transforms.js';
 import { dailyPuzzle, localDate } from './daily.js';
 import { buildPrintSheet } from './print.js';
 import { TabLock } from './lock.js';
-import { puzzleId } from './engine/generator.js';
+import { puzzleId, generate } from './engine/generator.js';
 import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine/version.js';
 
@@ -117,24 +119,90 @@ async function openDaily(stars) {
 
 // ---- Puzzle strings: links and Enter a puzzle (README "Puzzle-string validation") ----
 /** Returns { error } or { started: boolean } (false when the player cancelled). */
-async function validateAndStart(text, sourceKind, prompt) {
+// Runs work on the main thread when there is no worker, after letting a status line paint.
+async function onMainThread(label, fn) {
+  toast(label, 60000);
+  await new Promise((res) => setTimeout(res, 50));
+  try { return fn(); } finally {
+    $('toast').hidden = true;
+    if ($('banner').textContent === label) $('banner').hidden = true;
+  }
+}
+
+/** Typed or linked digits (README "Puzzle-string validation"): { puzzle } or { error }. */
+async function puzzleFromDigits(text, sourceKind) {
   const local = checkPuzzleString(text);
   if (!local.ok) return { error: local.message };
   filler?.stop(); // the worker handles one request at a time; grading should not wait
   let r;
   if (client) r = await client.request({ type: 'grade', givens: local.givens });
-  else {
-    // No worker: check on the main thread, after letting "Checking…" paint.
-    toast('Checking…', 60000);
-    await new Promise((res) => setTimeout(res, 50));
-    try { r = { type: 'graded', result: gradeImport(local.givens) }; } catch { r = { type: 'error' }; }
-    $('toast').hidden = true;
-    if ($('banner').textContent === 'Checking…') $('banner').hidden = true;
-  }
+  else r = await onMainThread('Checking…', () => { try { return { type: 'graded', result: gradeImport(local.givens) }; } catch { return { type: 'error' }; } });
   filler?.start();
   if (r.type !== 'graded') return { error: 'This puzzle could not be checked right now. Try again.' };
   const g = r.result;
   if (g.status === 'invalid') return { error: invalidMessage(g.reason) };
+  const solved = g.status === 'solved';
+  return {
+    puzzle: {
+      id: puzzleId(local.givens, sourceKind === 'link' ? 'l-' : 'i-'), shape: SHAPE_ID, givens: local.givens, solution: g.solution,
+      stars: solved ? g.stars : null, maxScore: g.maxScore, effort: g.effort, source: sourceKind, seed: null, dailyDate: null,
+    },
+  };
+}
+
+const USE_LINK = 'Use the link or QR code on the sheet instead.';
+
+/** A puzzle code (README "Puzzle codes"): { puzzle } or { error }. */
+async function puzzleFromCode(text) {
+  const d = decodeCode(text);
+  if (!d.ok) return { error: d.message };
+  const code = formatCode(text);
+  if (d.kind === 'pack') {
+    if (!pack || pack.header.version !== d.packVersion) return { error: `This code is from a different puzzle pack. ${USE_LINK}` };
+    const base = pack.puzzles[d.index];
+    if (!base) return { error: 'This puzzle code isn’t right. Check it for typos.' };
+    const plain = JSON.stringify(d.transform) === JSON.stringify(identityTransform());
+    const solution = solutionOf(base.givens);
+    return {
+      puzzle: {
+        id: plain ? base.id : transformId(base.id, d.transform), shape: SHAPE_ID,
+        givens: applyTransform(d.transform, base.givens), solution: applyTransform(d.transform, solution),
+        stars: base.stars, maxScore: base.maxScore, effort: base.effort, source: plain ? 'pack' : 'shuffled',
+        seed: null, dailyDate: null, code,
+      },
+    };
+  }
+  if (d.engine !== ENGINE_VERSION) return { error: `This code was made by a different version of the app. ${USE_LINK}` };
+  // Generated: make the same puzzle again from its seed (deterministic for an engine version).
+  const req = { type: 'generate', stars: d.stars, seed: d.seed, budgetMs: 60000, symmetry: 'rot180' };
+  filler?.stop();
+  let r;
+  if (client) {
+    toast('Making the puzzle…', 60000);
+    r = await client.request(req);
+    $('toast').hidden = true;
+  } else {
+    r = await onMainThread('Making the puzzle…', () => {
+      const puzzle = generate(d.stars, d.seed, { budgetMs: req.budgetMs, symmetry: req.symmetry });
+      return puzzle ? { type: 'generated', puzzle } : { type: 'generateFailed' };
+    });
+  }
+  filler?.start();
+  if (r.type !== 'generated') return { error: `This puzzle couldn’t be made right now. Try again, or ${USE_LINK.charAt(0).toLowerCase()}${USE_LINK.slice(1)}` };
+  const g = r.puzzle;
+  return {
+    puzzle: {
+      id: g.id, shape: SHAPE_ID, givens: g.givens, solution: g.solution, stars: g.stars, maxScore: g.maxScore, effort: g.effort,
+      source: 'generated', seed: d.seed, dailyDate: null, code,
+    },
+  };
+}
+
+/** Start a puzzle from typed or linked text: digits, a puzzle code, or a whole link. */
+async function validateAndStart(text, sourceKind, prompt) {
+  const value = unwrapLink(text);
+  const r = looksLikeCode(value) ? await puzzleFromCode(value) : await puzzleFromDigits(value, sourceKind);
+  if (r.error) return r;
   if (game && game.state.status === 'playing') {
     const d = $('confirm-dialog');
     $('confirm-title').textContent = prompt;
@@ -143,17 +211,13 @@ async function validateAndStart(text, sourceKind, prompt) {
     const choice = await new Promise((res) => d.addEventListener('close', () => res(d.returnValue), { once: true }));
     if (choice !== 'ok') return { started: false };
   }
-  const solved = g.status === 'solved';
   await abandonCurrent();
-  startPuzzle({
-    id: puzzleId(local.givens, sourceKind === 'link' ? 'l-' : 'i-'), shape: SHAPE_ID, givens: local.givens, solution: g.solution,
-    stars: solved ? g.stars : null, maxScore: g.maxScore, effort: g.effort, source: sourceKind, seed: null, dailyDate: null,
-  });
+  startPuzzle(r.puzzle);
   return { started: true };
 }
 
 async function openLinkFromHash() {
-  const value = linkFromHash(location.hash);
+  const value = linkFromHash(location.hash) ?? codeFromHash(location.hash);
   if (value == null) return;
   history.replaceState(null, '', location.pathname + location.search); // a reload must not reopen it
   const r = await validateAndStart(value, 'link', 'Start the linked puzzle?');
@@ -227,7 +291,7 @@ function doPrint() {
   const link = buildLink(game.state.puzzle.givens, appBase());
   buildPrintSheet($('print-sheet'), {
     geo: board.geo, state: game.state, content: form.content.value, includeSolution: form.solution.checked,
-    link, versions: versionsText(),
+    link, code: codeFor(game.state.puzzle, pack), versions: versionsText(),
   });
   d.close('print');
   // print() returns at once on some browsers and does nothing at all in some Home Screen apps;
@@ -448,7 +512,7 @@ async function continueStartup(fallback = false) {
   try {                                                                   // worker for 7 and 8
     const worker = new Worker(new URL('./gen-worker.js', import.meta.url), { type: 'module' });
     client = new WorkerClient(worker);
-    filler = new BufferFiller({ client, store, salt, bufferSize: settings.bufferSize, levels: GEN_LEVELS });
+    filler = new BufferFiller({ client, store, bufferSize: settings.bufferSize, levels: GEN_LEVELS });
     worker.addEventListener('error', () => filler.stop());
   } catch { /* play continues from the pack */ }
   const current = await store.loadCurrent();                              // 7

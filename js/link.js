@@ -62,3 +62,17 @@ export function linkFromHash(hash) {
   const m = /^#(?:.*&)?p=([^&]*)/.exec(hash ?? '');
   return m ? decodeURIComponent(m[1]) : null;
 }
+
+/** The value of a #c= (puzzle code) fragment, or null. */
+export function codeFromHash(hash) {
+  const m = /^#(?:.*&)?c=([^&]*)/.exec(hash ?? '');
+  return m ? decodeURIComponent(m[1]) : null;
+}
+
+/** Text pasted into Enter a puzzle may be a whole link: return its #p= or #c= value, else the text. */
+export function unwrapLink(text) {
+  const i = String(text).indexOf('#');
+  if (i < 0) return String(text);
+  const hash = String(text).slice(i).trim();
+  return linkFromHash(hash) ?? codeFromHash(hash) ?? String(text);
+}
