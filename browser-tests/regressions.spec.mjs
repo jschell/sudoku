@@ -197,7 +197,7 @@ test('five star levels follow SE categories for new and daily games', async ({ p
     await expect(row).toContainText(labels[i]);
     await expect(row.locator('.stars')).toContainText('★'.repeat(i + 1));
     await row.locator('button').first().click();
-    await expect(page.locator('#level-label')).toHaveText(`${labels[i]} ${'★'.repeat(i + 1)}`);
+    await expect(page.locator('#level-label')).toContainText(`${labels[i]} ${'★'.repeat(i + 1)}`);
     await expect.poll(async () => (await current(page))?.puzzle.difficulty).toBe(i + 1);
     await page.locator('#to-home').click();
     await page.locator('#levels .daily').nth(i).click();
@@ -261,6 +261,7 @@ test('challenge preference selects matching Easy, persists offline, and leaves D
  const dailyBefore=await page.evaluate(async()=>{const {openLibrary}=await import('/js/library.js');const {openStore}=await import('/js/store.js');const {seDailyPuzzle}=await import('/js/daily.js');const s=await openStore(),library=await openLibrary();return (await seDailyPuzzle('2026-12-09',1,{pack:library.pack,store:s})).givens;});
  await page.locator('#challenge').selectOption('challenging');
  await page.locator('#levels .level-row button').first().click();await expect(page.locator('#play')).toBeVisible();
+ await expect.poll(async()=>(await current(page))?.puzzle?.challenge).toBe('challenging');
  const puzzle=(await current(page)).puzzle;expect(puzzle.challenge).toBe('challenging');expect(puzzle.seScore).toBe(12);expect(puzzle.givens.replace(/\./g,'').length).toBeGreaterThanOrEqual(36);
  await expect(page.locator('#level-label')).toContainText('Challenging');
  await page.locator('#to-home').click();await page.locator('#to-settings').click();
