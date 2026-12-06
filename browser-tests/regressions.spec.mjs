@@ -245,7 +245,8 @@ test('starter is offline-ready without archive precaching or default generation;
  await expect.poll(async()=>(await current(page))?.puzzle.givens.replace(/\./g,'').length??0).toBeGreaterThanOrEqual(36);
 });
 
-test('manual pack download targets a level, survives offline reload and preserves an unfinished game',async({page,context})=>{
+test('manual pack download works with data saver, targets a level and preserves the game offline',async({page,context})=>{
+ await page.addInitScript(()=>Object.defineProperty(navigator,'connection',{configurable:true,value:{saveData:true}}));
  await page.route('**/packs/**',r=>r.abort());await seed(page);await move(page,4);await page.locator('#to-home').click();await page.locator('#to-settings').click();await expect(page.locator('#pack-status')).toContainText('250 puzzles');
  await page.unroute('**/packs/**');await page.locator('#download-level').selectOption('2');await page.locator('#download-packs').click();await expect(page.locator('#pack-status')).toContainText('500 puzzles');
  expect((await current(page)).cells[2].value).toBe(4);await context.setOffline(true);await page.reload();await expect(page.locator('#play')).toBeVisible();expect((await current(page)).puzzle.id).toBe('browser-test');expect((await current(page)).cells[2].value).toBe(4);
