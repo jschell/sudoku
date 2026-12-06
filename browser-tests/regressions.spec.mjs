@@ -88,9 +88,15 @@ test('restored page reloads the newer persisted state', async ({ page, context }
   const other = await context.newPage(); await other.goto('/');
   await expect(other.locator('#play')).toBeVisible(); await move(other, 4);
   await other.close();
+  // Closing a tab and releasing its Web Lock are asynchronous in WebKit.
+  await expect.poll(() => page.evaluate(async () => (await navigator.locks.query()).held.length)).toBe(0);
   await Promise.all([
     page.waitForEvent('load'),
-    page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))),
+    page.evaluate(() => {
+      const event = new Event('pageshow');
+      Object.defineProperty(event, 'persisted', { value: true });
+      window.dispatchEvent(event);
+    }),
   ]);
   await expect(page.locator('#board .cell').nth(2).locator('.v')).toHaveText('4');
 });

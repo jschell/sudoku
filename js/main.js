@@ -124,7 +124,7 @@ function startPuzzle(puzzle, entries = null) {
 async function openDaily(stars) {
   if (!canWrite()) return;
   const puzzle = await dailyPuzzle(localDate(), stars, { pack, store });
-  if (!puzzle) return;
+  if (!puzzle || !canWrite()) return;
   if (game && game.state.puzzle.id === puzzle.id && game.state.status === 'playing') { openGame(game.state); return; }
   const solved = (await store.historyList()).find((h) => h.puzzleId === puzzle.id && h.status === 'solved');
   if (solved) {
@@ -597,7 +597,6 @@ async function continueStartup(fallback = false) {
       client = null;
     } });
     filler = new BufferFiller({ client, store, bufferSize: settings.bufferSize, levels: GEN_LEVELS });
-
   } catch { /* play continues from the pack */ }
   const current = await store.loadCurrent();                              // 7
   if (current && current.status === 'playing') openGame(current);

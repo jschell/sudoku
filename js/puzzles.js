@@ -80,8 +80,9 @@ export class PuzzleSource {
       }
     }
     // Least recently played (never played counts as oldest); ties keep pack order.
-    let base = nextScoreBucket(level, played) ?? level[0];
-    if (!nextScoreBucket(level, played)) {
+    const unplayed = nextScoreBucket(level, played);
+    let base = unplayed ?? level[0];
+    if (!unplayed) {
       for (const p of level) if ((played[p.id] ?? 0) < (played[base.id] ?? 0)) base = p;
     }
     await this.#markPlayed(played, base.id);
