@@ -22,19 +22,19 @@ test('SE category boundaries and displayed star counts are exact', () => {
 });
 
 test('every bundled category uses independently audited SE ratings for exactly this pack', () => {
-  const evidence = JSON.parse(read('puzzles/se-ratings-v2.json'));
-  const audit = JSON.parse(read('calibration/pack-se-v2.json'));
-  assert.equal(evidence.packSha256, createHash('sha256').update(read('puzzles/pack-v2.txt')).digest('hex'));
+  const evidence = JSON.parse(read('puzzles/se-ratings-v3.json'));
+  const audit = JSON.parse(read('calibration/pack-se-v3.json'));
+  assert.equal(evidence.packSha256, createHash('sha256').update(read('puzzles/pack-v3.txt')).digest('hex'));
   assert.equal(evidence.packSha256, audit.packSha256);
   assert.equal(evidence.release, audit.release);
-  assert.equal(pack.puzzles.length, 3500);
-  assert.equal(Object.keys(evidence.ratings).length, 3500);
+  assert.ok(pack.puzzles.length >= 3750);
+  assert.equal(Object.keys(evidence.ratings).length, pack.puzzles.length);
   const counts = [0,0,0,0,0,0];
   for (const p of pack.puzzles) {
     assert.equal(p.seScore, audit.ratings[p.givens]);
     counts[difficultyOf(p)]++;
   }
-  assert.ok(counts.slice(1).every(n => n > 0));
+  assert.ok(counts.slice(1).every(n => n >= 750));
   console.log('SE category counts:', counts.slice(1));
 });
 
@@ -75,7 +75,7 @@ test('SE daily pins use separate keys and their printed codes reproduce all five
     assert.deepEqual(await store.getMeta(seDailyKey('2026-12-05', level)), p);
     assert.deepEqual(await seDailyPuzzle('2026-12-05', level, { pack: null, store }), p);
     const d = decodeCode(codeFor(p, pack));
-    const base = pack.puzzles.find(p => p.id === `p2-${d.index + 1}`);
+    const base = pack.puzzles.find(p => p.id === `p3-${d.index + 1}`);
     assert.equal(applyTransform(d.transform, base.givens), p.givens);
   }
   assert.equal((await store.getMeta(dailyKey('2026-12-05', 1))).id, 'legacy-pin');

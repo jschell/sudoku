@@ -19,7 +19,7 @@ import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine/version.js';
 import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.4.0';
+export const APP_VERSION = '0.4.1';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
 const levelText = (p) => difficultyLabel(p);
@@ -602,7 +602,8 @@ async function continueStartup(fallback = false) {
   applyTheme();
   pack = await loadDifficultyPack();
   const legacyPack = await loadPack(globalThis.fetch, 'puzzles/pack-v1.txt');
-  for (const p of [legacyPack, pack]) if (p) packs.set(p.header.packVersion, p);
+  const priorPack = await loadDifficultyPack(globalThis.fetch, 2);
+  for (const p of [legacyPack, priorPack, pack]) if (p) packs.set(p.header.packVersion, p);
   // Generated buffers are replaceable; saved games and pinned dailies retain their original rating.
   for (const p of await store.bufferList()) if (p.engineVersion !== ENGINE_VERSION) await store.bufferDelete(p.id);
   salt = await store.getMeta('deviceSalt');

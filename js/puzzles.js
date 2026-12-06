@@ -21,7 +21,7 @@ export function randomHex40() {
 export const GEN_LEVELS = Object.freeze([1, 2, 3]);
 export const SHAPE_ID = '9x9';
 
-export async function loadPack(fetchFn = globalThis.fetch, url = 'puzzles/pack-v2.txt') {
+export async function loadPack(fetchFn = globalThis.fetch, url = 'puzzles/pack-v3.txt') {
   try {
     const res = await fetchFn(url);
     if (!res.ok) return null;
@@ -161,11 +161,11 @@ export class BufferFiller {
 }
 
 // Independent published/default-SE ratings are bundled for current pack selection.
-export async function loadDifficultyPack(fetchFn = globalThis.fetch) {
-  const pack = await loadPack(fetchFn);
+export async function loadDifficultyPack(fetchFn = globalThis.fetch, version = 3) {
+  const pack = await loadPack(fetchFn, `puzzles/pack-v${version}.txt`);
   if (!pack) return null;
   try {
-    const response = await fetchFn('puzzles/se-ratings-v2.json');
+    const response = await fetchFn(`puzzles/se-ratings-v${version}.json`);
     if (!response.ok) return null;
     const evidence = await response.json();
     if (pack.puzzles.some((p) => !difficultyOf({ ...p, seScore: evidence.ratings?.[p.id] ?? 0 }))) return null;

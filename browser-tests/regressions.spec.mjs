@@ -160,9 +160,11 @@ test('old printed pack and engine 2 generated codes reopen their original puzzle
     const { parsePack } = await import('/js/engine/packfile.js');
     const { generate } = await import('/js/legacy/engine-v2/generator.js');
     const pack = parsePack(await (await fetch('/puzzles/pack-v1.txt')).text());
+    const pack2 = parsePack(await (await fetch('/puzzles/pack-v2.txt')).text());
     const generated = generate(2, 'g2-2-0123456789', { maxAttempts: 100000 });
     return { packCode: encodePackCode({ packVersion: 1, index: 0, transform: identityTransform() }),
       packGivens: pack.puzzles[0].givens,
+      pack2Code: encodePackCode({ packVersion: 2, index: 0, transform: identityTransform() }), pack2Givens: pack2.puzzles[0].givens,
       genCode: encodeGenCode({ engine: 2, stars: 2, hex: '0123456789' }), genGivens: generated.givens };
   });
   await context.setOffline(true); await page.reload(); await ready(page);
@@ -170,6 +172,12 @@ test('old printed pack and engine 2 generated codes reopen their original puzzle
   await page.locator('#enter-go').click(); await expect(page.locator('#play')).toBeVisible();
   await expect.poll(async () => (await current(page))?.puzzle.givens).toBe(old.packGivens);
   expect((await current(page)).puzzle.id).toBe('p1-1');
+  await page.locator('#to-home').click(); await page.locator('#enter').click();
+  await page.locator('#enter-dialog textarea').fill(old.pack2Code); await page.locator('#enter-go').click();
+  await expect(page.locator('#confirm-dialog')).toBeVisible(); await page.locator('#confirm-ok').click();
+  await expect(page.locator('#play')).toBeVisible();
+  await expect.poll(async () => (await current(page))?.puzzle.givens).toBe(old.pack2Givens);
+  expect((await current(page)).puzzle.id).toBe('p2-1');
   await page.locator('#to-home').click(); await page.locator('#enter').click();
   await page.locator('#enter-dialog textarea').fill(old.genCode); await page.locator('#enter-go').click();
   await expect(page.locator('#confirm-dialog')).toBeVisible(); await page.locator('#confirm-ok').click();
@@ -194,4 +202,17 @@ test('five star levels follow SE categories for new and daily games', async ({ p
     await expect(page.locator('#level-label')).toHaveText(`Daily · ${labels[i]} ${'★'.repeat(i + 1)}`);
     await page.locator('#to-home').click();
   }
+});
+
+test('on-device generation study starts and cancels without changing the game', async ({ page }) => {
+  await seed(page); await move(page, 4);
+  await page.goto('/generation-study.html');
+  await page.locator('#run').click();
+  await expect(page.locator('#status')).toContainText('Trial');
+  await page.locator('#stop').click();
+  await expect(page.locator('#status')).toContainText('Stopped');
+  await expect(page.locator('#run')).toBeEnabled();
+  await expect(page.locator('#stop')).toBeDisabled();
+  expect((await current(page)).puzzle.id).toBe('browser-test');
+  expect((await current(page)).cells[2].value).toBe(4);
 });

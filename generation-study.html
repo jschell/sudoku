@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sudoku generation study</title>
+<style>body{font:16px system-ui;max-width:55rem;margin:auto;padding:1rem}button{padding:1rem;margin:.5rem}pre{white-space:pre-wrap}</style>
+<h1>Expert / Master generation study</h1>
+<p>Runs 20 seeded trials in a worker, one at a time, with an eight-second target per trial. Allow about three minutes. Keep this page visible. Stop or leaving the page terminates the worker. These are local SE-style estimates, not independent SE ratings.</p>
+<button id="run">Run on this device</button><button id="stop" disabled>Stop</button><button id="save" disabled>Download results</button><p id="status" role="status">Not started.</p><pre id="results"></pre>
+<script type="module">
+import { studyCases,summarizeStudy } from './js/generation-study.js';
+const $=id=>document.getElementById(id);let worker=null,timer=null,cancelled=false,finish=null,report=null;
+function stop(){cancelled=true;worker?.terminate();clearTimeout(timer);finish?.(null);}
+$('stop').onclick=stop;document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});window.addEventListener('pagehide',stop);
+$('run').onclick=async()=>{
+ cancelled=false;report={environment:{userAgent:navigator.userAgent,hardwareConcurrency:navigator.hardwareConcurrency},policy:{budgetMs:8000,runsPerStratum:5,concurrency:1,watchdogGraceMs:2500},rows:[]};
+ $('run').disabled=true;$('stop').disabled=false;$('save').disabled=true;
+ try{for(const trial of studyCases()){
+  if(cancelled)break;
+  $('status').textContent=`Trial ${report.rows.length+1}/20: ${trial.level} stars, ${trial.symmetry}`;
+  const row=await new Promise((resolve,reject)=>{
+   worker=new Worker('./js/generation-study-worker.js',{type:'module'});finish=resolve;
+   timer=setTimeout(()=>resolve({...trial,succeeded:false,withinBudget:false,watchdog:true,elapsedMs:trial.budgetMs+2500}),trial.budgetMs+2500);
+   worker.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data.result);worker.onerror=()=>reject(Error('Worker failed'));worker.postMessage(trial);
+  });
+  clearTimeout(timer);worker?.terminate();worker=null;finish=null;if(!row)break;
+  report.rows.push(row);report.summary=summarizeStudy(report.rows);$('results').textContent=JSON.stringify(report.summary,null,2);
+ }
+ $('status').textContent=cancelled?'Stopped; partial results available.':'Completed; download results for comparison.';
+ }catch(e){$('status').textContent=String(e);}finally{clearTimeout(timer);worker?.terminate();worker=null;finish=null;$('run').disabled=false;$('stop').disabled=true;$('save').disabled=!report.rows.length;}
+};
+$('save').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='sudoku-generation-study.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+</script></html>
