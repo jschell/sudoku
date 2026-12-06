@@ -560,7 +560,7 @@ function wire() {
     if(filler){filler.bufferSize=settings.generateOffline?settings.bufferSize:0;if(settings.generateOffline)filler.start();else filler.stop();}
   });
   $('download-packs').addEventListener('click', () => library?.start({force:true,level:Number($('download-level').value)||null}));
-  window.addEventListener('online', () => { if(started&&canWrite()&&document.visibilityState==='visible') library?.start({force:true}); });
+  window.addEventListener('online', () => { if(started&&canWrite()&&document.visibilityState==='visible'&&!navigator.connection?.saveData) library?.start({force:true}); });
   window.addEventListener('hashchange', () => { if (started && $('locked').hidden) openLinkFromHash(location.hash); });
   document.addEventListener('visibilitychange', async () => {
     if (!started || !canWrite()) return;
