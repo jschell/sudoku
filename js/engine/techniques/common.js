@@ -17,6 +17,7 @@ export function makeStep(technique, score, { placements = [], eliminations = [],
       digits: pattern.digits ?? [],
       units: pattern.units ?? [],
       ...(pattern.chain ? { chain: pattern.chain } : {}),
+      ...(pattern.groups ? { groups: pattern.groups.map((g) => [...g]) } : {}),
     },
   };
 }

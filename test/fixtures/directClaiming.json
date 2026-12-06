@@ -1,0 +1,38 @@
+[
+  {
+    "name": "row claiming creates a single in another row",
+    "technique": "directClaiming",
+    "remove": [
+      "5:r2!r2c1-2",
+      "5:r1!r1c1-2,r1c4"
+    ],
+    "expect": {
+      "placements": [
+        "r1c4=5"
+      ],
+      "eliminations": []
+    }
+  },
+  {
+    "name": "column claiming creates a single in another column",
+    "technique": "directClaiming",
+    "remove": [
+      "6:c8!r1-2c8",
+      "6:c7!r1c7,r3c7,r5c7"
+    ],
+    "expect": {
+      "placements": [
+        "r5c7=6"
+      ],
+      "eliminations": []
+    }
+  },
+  {
+    "name": "ordinary claiming without a resulting single",
+    "technique": "directClaiming",
+    "remove": [
+      "5:r2!r2c1-2"
+    ],
+    "expect": null
+  }
+]

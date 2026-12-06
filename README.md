@@ -16,7 +16,7 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 | 3 | Techniques 13–21, chain search | Done |
 | 4 | Generator, transforms, worker, benchmarks | Done (iPhone measurements pending: run `bench.html`) |
 | 5 | Calibration against published SE ratings | Done: JS check in CI (`calibration/README.md`) |
-| 6 | Pack builder, `pack-v1.txt` | Done: 3,500 puzzles (750/750/700/550/750) |
+| 6 | Pack builder, `pack-v1.txt` | Done: current pack v2 has 3,500 puzzles (750/750/700/550/750); pack v1 retained for old codes |
 | 7 | UI | Parts 1–3 done: playable game, offline/install, daily puzzles, links, Enter a puzzle, print, single window, Chromium/WebKit regression tests in CI |
 | 8 | Hints (later stage) | Not started |
 
@@ -30,8 +30,8 @@ npm run check   # engine guardrails: no Math.random, no hard-coded 9×9 geometry
 npm run ci      # check, tests and the SE reference check, as CI runs them
 npm run bench   # M1–M4, M7 timings (quick); add -- --full for the full run
 npm run calibrate   # M6: grades vs published SE ratings (calibration/README.md)
-npm run build-pack  # rebuild puzzles/pack-v1.txt (about 40 s on 4 cores; deterministic)
-npm run verify-pack # header, counts, engine version, order, uniqueness, re-grade
+npm run build-pack -- /path/to/pinned-bank --limit=1500 --workers=4 # rebuild the diverse pack v2
+npm run verify-pack # current pack plus frozen legacy pack: uniqueness and grades
 npm ci && npx playwright install --with-deps chromium webkit
 npm run test:browser # browser regressions, including mobile WebKit
 node tools/build-site.mjs <dir>  # assemble the Pages site (precache.json, stamped sw.js)
@@ -71,6 +71,8 @@ js/engine/
     index.js        # ordered TECHNIQUES list {id, score, stars, find}
     common.js       # makeStep, combinations, shared helpers
     singles.js      # 1–4: full house, hidden single (box, line), naked single
+    direct.js       # direct pointing/claiming and hidden sets that immediately prove a single
+    grouped.js      # grouped two-strong-link patterns, including empty rectangles
     intersections.js# 5–6: pointing, claiming
     sets.js         # naked/hidden pairs, triples and quads
     fish.js         # X-Wing, Swordfish, Jellyfish
@@ -79,7 +81,7 @@ js/engine/
     chains.js       # X-Cycle, X-Chain, AIC/XY-Chain; BFS up to 16 nodes
   generator.js    # generate, generateWithStats, generateAsync, acceptable, puzzleId
   transforms.js   # randomTransform, applyTransform, transformHash/transformId, dailyChoice
-  version.js      # ENGINE_VERSION
+  version.js      # ENGINE_VERSION (3)
   packfile.js     # pack format: parsePack, parseHeader, serializePack, packId
 js/
   main.js         # boot, screens, wiring (startup steps 4–8)
@@ -96,6 +98,7 @@ js/
   lock.js         # single window: Web Locks + BroadcastChannel takeover
   worker-client.js# request/reply over the generator worker (requestId)
   gen-protocol.js # worker message handler (spec §7.6), testable in Node
+  generate-version.js # current and frozen-engine code reproduction
   gen-worker.js   # module worker wrapper
   bench-core.js   # M1–M4, M7 benchmark shared by Node and the browser
   bench-worker.js # runs bench-core off the main thread for bench.html
@@ -120,7 +123,8 @@ tools/
   verify-pack.mjs         # pack verification (CI)
   build-site.mjs          # Pages site: copy files, precache.json, stamp sw.js
 puzzles/
-  pack-v1.txt             # bundled pack: 3,500 pre-graded 9×9 puzzles
+  pack-v2.txt             # current, diverse, independently audited 3,500-puzzle pack
+  pack-v1.txt             # unchanged legacy content for printed codes and pinned dailies
 calibration/
   reference-se-v1.txt     # 5,000 public-domain puzzles with published SE ratings
 ```
@@ -144,3 +148,11 @@ Stars represent this app's hardest required technique on its chosen solving path
 Saved-game writes require active window ownership. Window takeover revokes all writes from the old window, including lifecycle saves; a restored page reloads persisted state before play. A completed daily is a preview that retains the unfinished game for Continue. Memory-only storage keeps its warning visible, and failed workers settle outstanding requests and enable the existing main-thread fallback.
 
 The browser restoration test dispatches lifecycle events to exercise the application handlers deterministically. Actual iOS back/forward-cache eligibility, process eviction, Home Screen behavior and physical AirPrint still require device checks.
+
+## Engine 3 and compatibility
+
+Version 0.3.0 uses engine 3 and the more varied pack 2. The [release report](calibration/engine-v3-validation.md) compares the new grader with engine 2 on fresh evaluation sets and records independent SE ratings for every new puzzle. The older engine design in Ideas-for-projects describes engine 2; this release adds direct deductions and grouped links as documented here.
+
+Pack format and content identity are separate: `#sudoku-pack v1 ... pack=2 ...` still uses format 1, but its IDs and codes begin with pack identity 2. The original pack file, IDs and codes are unchanged. Old generated codes explicitly run the frozen engine under `js/legacy/engine-v2/`; new codes use engine 3. Both paths work offline. Existing saved games and pinned daily puzzles keep their original board, rating and history; only replaceable generated buffers from the old engine are discarded. Printing an old pinned daily selects its original pack when rebuilding its code.
+
+Star thresholds, clue limits, effort weights and hard-step minimums are unchanged. The new pack's agreement with independent SE is 100% by stars through Expert and 749/750 for Master; its source was deliberately curated, so this is not a claim of universal agreement or human difficulty validation. See the release report for the fresh holdout results, numeric-score differences, rare hidden-quad quota and remaining chain-family coverage limits.

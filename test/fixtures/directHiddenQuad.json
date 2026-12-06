@@ -1,0 +1,38 @@
+[
+  {
+    "name": "quad leaves only r1c5 for 5",
+    "technique": "directHiddenQuad",
+    "remove": [
+      "1234:r1!r1c1-4",
+      "5:r1!r1c1-5"
+    ],
+    "expect": {
+      "placements": [
+        "r1c5=5"
+      ],
+      "eliminations": []
+    }
+  },
+  {
+    "name": "box quad leaves only r6c6 for 8",
+    "technique": "directHiddenQuad",
+    "remove": [
+      "4567:b5!r4-5c4-5",
+      "8:b5!r4-5c4-5,r6c6"
+    ],
+    "expect": {
+      "placements": [
+        "r6c6=8"
+      ],
+      "eliminations": []
+    }
+  },
+  {
+    "name": "four digits in five cells are not a quad",
+    "technique": "directHiddenQuad",
+    "remove": [
+      "1234:r1!r1c1-5"
+    ],
+    "expect": null
+  }
+]

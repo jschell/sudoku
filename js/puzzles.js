@@ -20,7 +20,7 @@ export function randomHex40() {
 export const GEN_LEVELS = Object.freeze([1, 2, 3]);
 export const SHAPE_ID = '9x9';
 
-export async function loadPack(fetchFn = globalThis.fetch, url = 'puzzles/pack-v1.txt') {
+export async function loadPack(fetchFn = globalThis.fetch, url = 'puzzles/pack-v2.txt') {
   try {
     const res = await fetchFn(url);
     if (!res.ok) return null;
@@ -62,7 +62,7 @@ export class PuzzleSource {
 
   async next(stars) {
     if (GEN_LEVELS.includes(stars)) {
-      const buffered = (await this.store.bufferList()).filter((p) => p.stars === stars).sort((a, b) => a.id.localeCompare(b.id));
+      const buffered = (await this.store.bufferList()).filter((p) => p.stars === stars && p.engineVersion === ENGINE_VERSION).sort((a, b) => a.id.localeCompare(b.id));
       if (buffered.length) {
         await this.store.bufferDelete(buffered[0].id);
         const g = buffered[0];

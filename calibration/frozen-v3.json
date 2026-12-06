@@ -1,0 +1,41 @@
+{
+  "purpose": "Fresh v3 evaluation splits frozen before their engine results were evaluated. All thresholds and pack-coverage targets are fixed independently of holdout results.",
+  "bankCommit": "d8c8ebaee0c08c412cfba96af1923dfa61c83317",
+  "sha256": {
+    "stratified-v3.txt": "79175ec05b0519f2cb6a3ef777f07def503b9bbc38adf8520a5c1da07c3731df",
+    "holdout-v3.txt": "9ec92e0e6b2f523b73bfe3c651a332bbd343e2cdabeee9864671864f8bf38301"
+  },
+  "releaseCriteria": {
+    "referenceSameStarAgreement": "at least engine 2 overall and per level on fresh holdout",
+    "withinOneStar": "at least 99% of solved fresh reference puzzles",
+    "supportedTraceFamilyAgreement": "at least 90% at each level with observed supported families; denominators reported",
+    "packIndependentSameStars": "at least 99% at every level, unfiltered",
+    "packScoreCoverage": "at least 20 per targeted score, except hidden quads at least 10 due 14 eligible in full source stratum",
+    "packMaximumScoreShare": 0.5,
+    "legacyCompatibility": "engine 2 source and pack v1 byte hashes unchanged; old code/saves/dailies tested",
+    "humanHeuristics": "clue ranges, minimum hard steps and star boundaries unchanged"
+  },
+  "engineFilesSha256": {
+    "js/engine/fill.js": "5ba0829a23c4b6970e3ff1967d65f4884dae775d0b0e9394185f965e4526f50a",
+    "js/engine/generator.js": "dc5395144fcc66d6a64608ec61ac0c58507a3df7df79cf33c556213748e3594d",
+    "js/engine/grader.js": "a29d7c604f1cc26e9231e8a44650a8cb8b6b4efce3083092e1486e59de55b0bd",
+    "js/engine/grid.js": "c9f7d77de58ff6d0d406c35a9ae27cc12fbe34c333b12d356d9382f1ace72abe",
+    "js/engine/packfile.js": "1f239d8df54e421cc529c56ac5bad48654627f9b7e9113a60db1937f7d67a8b7",
+    "js/engine/prng.js": "42b0d81b9d0b6fc84d422dc1786f6bb84e61b427c1e87374194045a7da1cbf50",
+    "js/engine/shapes.js": "ef1d14c7cad622b77e2255d198ce203dfaf730b301bfa6610ae1bbb5b2562bde",
+    "js/engine/techniques/chains.js": "fd358acdd28d4bed2a073afb79335a744b5caf117f9e30839c8243ef1f0a330a",
+    "js/engine/techniques/common.js": "c558d2ecbf90c80e9535d20a9f978da2c9ba8e0028a0b2e7c68610d64f58e321",
+    "js/engine/techniques/direct.js": "c4e397e41d5a6bd2830c0a6eef27a576470548682d08b8130c4b3852dff02c0f",
+    "js/engine/techniques/fish.js": "206151877a73c8ae0e060bdd5f348b2258c85521529ae4b00174d2c4cf30bc74",
+    "js/engine/techniques/grouped.js": "580f8fba0ad279867f9acf5e1ff87703fe2e880fbcc6dd09a0502c229ca7c18a",
+    "js/engine/techniques/index.js": "8ea23fdfbd921ae7c115d05c6e9765747968a7da8c8c1cfebae93e1bf39e68ec",
+    "js/engine/techniques/intersections.js": "20449ed40859b1a947ea8a29506e68471b0293744324ff95db1d449d58e78cf2",
+    "js/engine/techniques/sets.js": "23923489d5d2a7b0244db5612a8997c5082c925c5fb2623e4fe2c448bf2924c7",
+    "js/engine/techniques/singles.js": "07bd0b212eafd939c8a3bcb3d2b32dd774fd3f2c43c1b4a7bd536a8cfbfab7d5",
+    "js/engine/techniques/turbot.js": "3b7a7bcb269190aad86724670979b9daff2d4ce1d845eef763243c1336827f6c",
+    "js/engine/techniques/wings.js": "989ca3c834bd3aa6b20ccee47824e0a94f8fb31ba3fa81db97c5b0e39b85c15d",
+    "js/engine/transforms.js": "5a48e21479c27f5a8640ee6c37e7869f96825c6e613b8e59da202439aa791c27",
+    "js/engine/uniqueness.js": "6257f793883eeb2ae9f2c7b112930841b3d510d3648d3bcee91af5440800211a",
+    "js/engine/version.js": "91e4d576ddb4a394f9aa88e975d2ddb05cc2cc0591134ba93e2c34510ea2f761"
+  }
+}

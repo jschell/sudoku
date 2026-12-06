@@ -6,7 +6,8 @@ import assert from 'node:assert/strict';
 import { parseReference, compareReference, referenceMarkdown } from './calibrate-lib.mjs';
 import { parsePack } from '../js/engine/packfile.js';
 import { starsFor } from '../js/engine/grader.js';
-import { SE_RELEASE, SE_JAR_SHA256, SE_PROFILE_MASK } from './se-audit-lib.mjs';
+import { grade as legacyGrade } from '../js/legacy/engine-v2/grader.js';
+import { SE_RELEASE, SE_JAR_SHA256, SE_PROFILE_MASK_V2 as SE_PROFILE_MASK } from './se-audit-lib.mjs';
 const dir = new URL('../calibration/', import.meta.url);
 const load = (name) => JSON.parse(readFileSync(new URL(name, dir), 'utf8'));
 const evidence = load('reference-traces-v2.json'), audit = load('pack-se-v1.json'), profile = load('pack-profile-se-v1.json');
@@ -28,7 +29,7 @@ const requiredScores = [12, 15, 17, 20, 23, 25, 26, 28, 30, 32, 34, 36, 38, 40, 
 for (const list of datasets.slice(1)) for (const score of requiredScores) assert.ok(list.some((p) => p.se === score), `missing SE ${score / 10}`);
 let pass = true; const sections = [];
 for (const [i, entries] of datasets.entries()) {
-  const report = compareReference(entries, { traces: evidence.records });
+  const report = compareReference(entries, { traces: evidence.records, gradeFn: legacyGrade });
   pass &&= report.pass;
   sections.push(referenceMarkdown(report, names[i]));
 }

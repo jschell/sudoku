@@ -45,7 +45,7 @@ test('verifyPack flags wrong grades, duplicates, order and stale engine', () => 
 });
 
 test('bundled pack parses (full verification runs as its own CI step)', () => {
-  const { header, puzzles: p } = parsePack(readFileSync(new URL('../puzzles/pack-v1.txt', import.meta.url), 'utf8'));
+  const { header, puzzles: p } = parsePack(readFileSync(new URL('../puzzles/pack-v2.txt', import.meta.url), 'utf8'));
   assert.equal(header.engine, ENGINE_VERSION);
   assert.equal(p.length, header.counts.reduce((a, b) => a + b, 0));
 });

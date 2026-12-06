@@ -1,0 +1,38 @@
+[
+  {
+    "name": "pair removes the other places for 3",
+    "technique": "directHiddenPair",
+    "remove": [
+      "12:r1!r1c1-2",
+      "3:r1!r1c1-3"
+    ],
+    "expect": {
+      "placements": [
+        "r1c3=3"
+      ],
+      "eliminations": []
+    }
+  },
+  {
+    "name": "column pair leaves one place for 8",
+    "technique": "directHiddenPair",
+    "remove": [
+      "67:c5!r2-3c5",
+      "8:c5!r2-3c5,r7c5"
+    ],
+    "expect": {
+      "placements": [
+        "r7c5=8"
+      ],
+      "eliminations": []
+    }
+  },
+  {
+    "name": "hidden pair without a following single",
+    "technique": "directHiddenPair",
+    "remove": [
+      "12:r1!r1c1-2"
+    ],
+    "expect": null
+  }
+]

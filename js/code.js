@@ -151,6 +151,8 @@ export function codeFor(puzzle, pack) {
       return m ? encodeGenCode({ engine: Number(m[1]), stars: Number(m[2]), hex: m[3] }) : null;
     }
     if (puzzle.source === 'daily' && puzzle.dailyDate && pack) {
+      const original = packRef(puzzle.id);
+      if (pack.header && original?.packVersion !== pack.header.packVersion) return null;
       const level = pack.puzzles.filter((p) => p.stars === puzzle.stars);
       const { index, transform } = dailyChoice(puzzle.dailyDate, puzzle.stars, level.length);
       const base = level[index];

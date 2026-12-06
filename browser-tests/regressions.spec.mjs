@@ -149,3 +149,31 @@ test('built site supports an offline reload and prepares the print sheet', async
     await expect(page.locator('#play')).toBeHidden();
   }
 });
+
+test('old printed pack and engine 2 generated codes reopen their original puzzles offline', async ({ page, context }) => {
+  await page.goto('/'); await ready(page);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  const old = await page.evaluate(async () => {
+    const { encodePackCode, encodeGenCode } = await import('/js/code.js');
+    const { identityTransform } = await import('/js/engine/transforms.js');
+    const { parsePack } = await import('/js/engine/packfile.js');
+    const { generate } = await import('/js/legacy/engine-v2/generator.js');
+    const pack = parsePack(await (await fetch('/puzzles/pack-v1.txt')).text());
+    const generated = generate(2, 'g2-2-0123456789', { maxAttempts: 100000 });
+    return { packCode: encodePackCode({ packVersion: 1, index: 0, transform: identityTransform() }),
+      packGivens: pack.puzzles[0].givens,
+      genCode: encodeGenCode({ engine: 2, stars: 2, hex: '0123456789' }), genGivens: generated.givens };
+  });
+  await context.setOffline(true); await page.reload(); await ready(page);
+  await page.locator('#enter').click(); await page.locator('#enter-dialog textarea').fill(old.packCode);
+  await page.locator('#enter-go').click(); await expect(page.locator('#play')).toBeVisible();
+  await expect.poll(async () => (await current(page))?.puzzle.givens).toBe(old.packGivens);
+  expect((await current(page)).puzzle.id).toBe('p1-1');
+  await page.locator('#to-home').click(); await page.locator('#enter').click();
+  await page.locator('#enter-dialog textarea').fill(old.genCode); await page.locator('#enter-go').click();
+  await expect(page.locator('#confirm-dialog')).toBeVisible(); await page.locator('#confirm-ok').click();
+  await expect(page.locator('#play')).toBeVisible();
+  await expect.poll(async () => (await current(page))?.puzzle.givens).toBe(old.genGivens);
+  expect((await current(page)).puzzle.seed).toBe('g2-2-0123456789');
+});
