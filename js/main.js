@@ -6,6 +6,8 @@ import { openStore } from './store.js';
 import { Game, createGameState, shapeById } from './game.js';
 import { Board } from './board.js';
 import { PuzzleSource, BufferFiller, loadPack, loadDifficultyPack, GEN_LEVELS, SHAPE_ID, solutionOf } from './puzzles.js';
+import { openLibrary } from './library.js';
+import { selectable } from './library-format.js';
 import { WorkerClient } from './worker-client.js';
 import { gradeImport } from './gen-protocol.js';
 import { checkPuzzleString, invalidMessage, buildLink, linkFromHash, codeFromHash, unwrapLink, gameHash, entriesFromHash } from './link.js';
@@ -19,7 +21,7 @@ import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine-v4/version.js';
 import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.5.0';
+export const APP_VERSION = '0.6.0';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
 const levelText = (p) => difficultyLabel(p);
@@ -43,9 +45,9 @@ function syncUrl() {
   if (location.hash !== want) history.replaceState(null, '', location.pathname + location.search + want);
 }
 
-let store, settings, source, filler, client, game = null, board = null, pack = null, salt = null;
+let store, settings, source, filler, client, library, game = null, board = null, pack = null, salt = null;
 const packs = new Map();
-const packForPuzzle = (p) => packs.get(Number(/^p(\d+)-/.exec(p.id ?? '')?.[1])) ?? pack;
+const packForPuzzle = (p) => library?.packForVersion(Number(/^p(\d+)-/.exec(p.id ?? '')?.[1])) ?? packs.get(Number(/^p(\d+)-/.exec(p.id ?? '')?.[1])) ?? pack;
 let lock, swReg = null, updateWaiting = false, started = false;
 let ownershipReady = false, previewResume = null, storageUnavailable = false;
 const canWrite = () => ownershipReady && (!lock?.supported || lock.held);
@@ -107,6 +109,7 @@ async function abandonCurrent() {
 async function startNew(stars) {
   if (!canWrite()) return;
   const puzzle = await source.nextDifficulty(stars);
+  library?.start();
   if (!puzzle || !canWrite()) return;
   await abandonCurrent();
   await store.setMeta('lastSE5Difficulty', stars);
@@ -123,7 +126,7 @@ function startPuzzle(puzzle, entries = null) {
   }
   openGame(state);
   store.scheduleSave(game.state);
-  filler?.start();
+  if(settings?.generateOffline) filler?.start();
 }
 
 async function openDaily(stars) {
@@ -167,7 +170,7 @@ async function puzzleFromDigits(text, sourceKind) {
   let r;
   if (client) r = await client.request({ type: 'grade', givens: local.givens });
   if (!r || (r.type === 'error' && !client)) r = await onMainThread('Checking…', () => { try { return { type: 'graded', result: gradeImport(local.givens) }; } catch { return { type: 'error' }; } });
-  filler?.start();
+  if(settings?.generateOffline) filler?.start();
   if (r.type !== 'graded') return { error: 'This puzzle could not be checked right now. Try again.' };
   const g = r.result;
   if (g.status === 'invalid') return { error: invalidMessage(g.reason) };
@@ -188,10 +191,10 @@ async function puzzleFromCode(text) {
   if (!d.ok) return { error: d.message };
   const code = formatCode(text);
   if (d.kind === 'pack') {
-    const codePack = packs.get(d.packVersion);
-    if (!codePack) return { error: `This code is from a different puzzle pack. ${USE_LINK}` };
-    const base = codePack.puzzles[d.index];
-    if (!base) return { error: 'This puzzle code isn’t right. Check it for typos.' };
+    if(library&&!library.catalog.banks[d.packVersion])await library.refreshCatalog();
+    if (!library?.catalog.banks[d.packVersion]) return { error: `This code is from a different puzzle pack. ${USE_LINK}` };
+    const base = await library.resolve(d.packVersion, d.index);
+    if (!base) return { error: 'This puzzle is not downloaded. Connect once to open its pack, then it will be available offline.' };
     const plain = JSON.stringify(d.transform) === JSON.stringify(identityTransform());
     const solution = solutionOf(base.givens);
     return {
@@ -219,7 +222,7 @@ async function puzzleFromCode(text) {
       return puzzle ? { type: 'generated', puzzle } : { type: 'generateFailed' };
     });
   }
-  filler?.start();
+  if(settings?.generateOffline) filler?.start();
   if (r.type !== 'generated') return { error: `This puzzle couldn’t be made right now. Try again, or ${USE_LINK.charAt(0).toLowerCase()}${USE_LINK.slice(1)}` };
   const g = r.puzzle;
   return {
@@ -417,6 +420,7 @@ bus.addEventListener('lock:lost', () => {
   store?.cancelPending();
   for (const d of document.querySelectorAll('dialog[open]')) d.close('cancel');
   filler?.stop();
+  library?.stop();
   $('locked-text').textContent = 'Sudoku is open in another window.';
   $('use-here').hidden = false;
   show('locked');
@@ -427,6 +431,12 @@ document.addEventListener('keydown', (e) => {
   if (e.target.closest?.('input, select, textarea')) return;
   if (board.key(e)) e.preventDefault();
 });
+
+function renderPackStatus(){
+  const element=$('pack-status');if(!element)return;if(!library){element.textContent='Starter puzzles could not load. Connect and reload; saved games remain available.';$('download-packs').disabled=true;return;}const status=library.status();
+  element.textContent=`${status.total} puzzles available offline (${[1,2,3,4,5].map(n=>status.counts[n]).join(' / ')} from Easy to Master).`+(status.busy?' Downloading more…':'')+(!status.persistent?' Extra downloads last for this visit only.':'')+(status.error?' '+status.error:'');
+  $('download-packs').disabled=status.busy||!canWrite();
+}
 
 // ---- Stats and settings ----
 async function renderStats() {
@@ -448,8 +458,10 @@ async function renderStats() {
 
 function renderSettings() {
   const f = $('settings-form');
+  f.generateOffline.checked = settings.generateOffline;
   f.theme.value = settings.theme;
   for (const k of ['autoRemoveNotes', 'highlightSameDigit', 'highlightUnits', 'showClashes']) f[k].checked = settings[k];
+  renderPackStatus();
   $('version').textContent = versionsText();
   show('settings');
   checkOffline();
@@ -542,10 +554,13 @@ function wire() {
   for (const b of document.querySelectorAll('.back')) b.addEventListener('click', () => renderHome());
   $('settings-form').addEventListener('change', async (e) => {
     const f = e.currentTarget;
-    settings = { ...settings, theme: f.theme.value, autoRemoveNotes: f.autoRemoveNotes.checked, highlightSameDigit: f.highlightSameDigit.checked, highlightUnits: f.highlightUnits.checked, showClashes: f.showClashes.checked };
+    settings = { ...settings, theme: f.theme.value, autoRemoveNotes: f.autoRemoveNotes.checked, highlightSameDigit: f.highlightSameDigit.checked, highlightUnits: f.highlightUnits.checked, showClashes: f.showClashes.checked, generateOffline: f.generateOffline.checked };
     applyTheme();
     await store.saveSettings(settings);
+    if(filler){filler.bufferSize=settings.generateOffline?settings.bufferSize:0;if(settings.generateOffline)filler.start();else filler.stop();}
   });
+  $('download-packs').addEventListener('click', () => library?.start({force:true,level:Number($('download-level').value)||null}));
+  window.addEventListener('online', () => { if(started&&canWrite()&&document.visibilityState==='visible'&&!navigator.connection?.saveData) library?.start({force:true}); });
   window.addEventListener('hashchange', () => { if (started && $('locked').hidden) openLinkFromHash(location.hash); });
   document.addEventListener('visibilitychange', async () => {
     if (!started || !canWrite()) return;
@@ -553,8 +568,10 @@ function wire() {
       if (game?.state.status === 'playing') store.scheduleSave(game.state);
       store.flush();
       filler?.stop();
+      library?.stop();
     } else if ($('locked').hidden) {                                      // resume 3–4
-      filler?.start();
+      if(settings.generateOffline) filler?.start();
+      library?.start();
       swReg?.update().catch(() => {});
     }
   });
@@ -564,6 +581,7 @@ function wire() {
     ownershipReady = false;
     store?.cancelPending();
     filler?.stop();
+    library?.stop();
     lock?.drop();
   });  // shutdown 3
   window.addEventListener('pageshow', async (e) => {                      // resume 1
@@ -600,15 +618,13 @@ async function continueStartup(fallback = false) {
   store = await openStore({ bus, guardSavedAt: fallback, canWrite });               // 4
   settings = await store.loadSettings();                                  // 5
   applyTheme();
-  pack = await loadDifficultyPack();
-  const legacyPack = await loadPack(globalThis.fetch, 'puzzles/pack-v1.txt');
-  const priorPack = await loadDifficultyPack(globalThis.fetch, 2);
-  for (const p of [legacyPack, priorPack, pack]) if (p) packs.set(p.header.packVersion, p);
+  try { library = await openLibrary({store,canWrite,onChange:()=>renderPackStatus()});pack = library.pack; }
+  catch { library=null;pack={header:{packVersion:4},puzzles:[],dailyPuzzles:[]}; }
   // Generated buffers are replaceable; saved games and pinned dailies retain their original rating.
-  for (const p of await store.bufferList()) if (p.engineVersion !== ENGINE_VERSION) await store.bufferDelete(p.id);
+  for (const p of await store.bufferList()) if (p.engineVersion !== ENGINE_VERSION || !selectable(p)) await store.bufferDelete(p.id);
   salt = await store.getMeta('deviceSalt');
   if (!salt) { salt = randomSalt(); await store.setMeta('deviceSalt', salt); }
-  source = new PuzzleSource({ pack, store, salt });
+  source = new PuzzleSource({ pack, store, salt, useGenerated:()=>settings.generateOffline });
   try {                                                                   // worker for 7 and 8
     const workerFactory = () => new Worker(new URL('./gen-worker.js', import.meta.url), { type: 'module' });
     const worker = workerFactory();
@@ -617,15 +633,16 @@ async function continueStartup(fallback = false) {
       filler = null;
       client = null;
     } });
-    filler = new BufferFiller({ client, store, bufferSize: settings.bufferSize, levels: GEN_LEVELS });
+    filler = new BufferFiller({ client, store, bufferSize: settings.generateOffline ? settings.bufferSize : 0, levels: GEN_LEVELS });
   } catch { /* play continues from the pack */ }
   const current = await store.loadCurrent();                              // 7
   if (!canWrite()) return;
   if (current && current.status === 'playing') openGame(current);
   else await renderHome();
   started = true;
+  if(!library)toast('Starter puzzles could not load. Connect and reload.',8000);
   openLinkFromHash(location.hash);
-  setTimeout(() => { if (document.visibilityState === 'visible') filler?.start(); }, 1000); // 8
+  setTimeout(() => { if (canWrite() && document.visibilityState === 'visible') { library?.start();if(settings.generateOffline)filler?.start(); } }, 1000); // 8
 }
 
 start();

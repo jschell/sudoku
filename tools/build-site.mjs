@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 
 const root = new URL('..', import.meta.url).pathname;
 const out = process.argv[2] ?? join(root, '_site');
-export const SITE_FILES = ['index.html', 'app.css', 'manifest.webmanifest', 'check.html', 'bench.html', 'generation-study.html', 'icons', 'js', 'puzzles'];
+export const SITE_FILES = ['index.html', 'app.css', 'manifest.webmanifest', 'check.html', 'bench.html', 'generation-study.html', 'icons', 'js', 'puzzles', 'packs'];
 
 const walk = (d) => readdirSync(d).flatMap((n) => {
   const p = join(d, n);
@@ -20,7 +20,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 for (const f of SITE_FILES) cpSync(join(root, f), join(out, f), { recursive: true });
 
-const files = walk(out).map((p) => relative(out, p)).sort();
+const files = walk(out).map((p) => relative(out, p)).filter(f=>!f.startsWith('packs/')&&(!f.startsWith('puzzles/')||['puzzles/starter-v1.json','puzzles/library-bootstrap-v1.json'].includes(f))).sort();
 const hash = createHash('sha256');
 for (const f of files) hash.update(f).update(readFileSync(join(out, f)));
 const version = hash.digest('hex').slice(0, 12);

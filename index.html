@@ -122,7 +122,7 @@
 
   <main id="settings" class="screen" hidden>
     <header class="bar"><button class="tool back">‹ Back</button><h1>Settings</h1>
-    <p class="fine">Levels follow Sudoku Exchange’s SE ranges: Easy ★ &lt;1.5, Medium ★★ 1.5–2.4, Hard ★★★ 2.5–4.9, Expert ★★★★ 5.0–6.4, Master ★★★★★ ≥6.5. Bundled puzzles use independent SE ratings; generated and entered puzzles use this app’s SE-style estimate.</p></header>
+    <p class="fine">Levels follow Sudoku Exchange’s SE ranges: Easy ★ &lt;1.5, Medium ★★ 1.5–2.4, Hard ★★★ 2.5–4.9, Expert ★★★★ 5.0–6.4, Master ★★★★★ ≥6.5. Prebuilt puzzles use independent SE ratings; generated and entered puzzles use this app’s SE-style estimate. New Easy games have at least 36 givens.</p></header>
     <form id="settings-form" class="settings">
       <label>Theme
         <select name="theme"><option value="system">Match system</option><option value="light">Light</option><option value="dark">Dark</option></select>
@@ -131,7 +131,11 @@
       <label><input type="checkbox" name="highlightSameDigit"> Highlight the same digit</label>
       <label><input type="checkbox" name="highlightUnits"> Shade the row, column and box</label>
       <label><input type="checkbox" name="showClashes"> Show clashes (the same digit twice in a row, column or box)</label>
+      <label><input type="checkbox" name="generateOffline"> Generate extra puzzles on this device</label>
     </form>
+    <p id="pack-status" class="fine" role="status"></p>
+    <label>Download for <select id="download-level"><option value="0">All levels</option><option value="1">Easy</option><option value="2">Medium</option><option value="3">Hard</option><option value="4">Expert</option><option value="5">Master</option></select></label>
+    <button id="download-packs" class="wide">Download more puzzles</button>
     <p id="offline" class="fine">Offline: checking…</p>
     <p class="fine">Version: <span id="version"></span></p>
   </main>

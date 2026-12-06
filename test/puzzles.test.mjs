@@ -106,3 +106,8 @@ test('hard levels keep at most one buffered puzzle and reject stale or off-targe
  const filler=new BufferFiller({client,store,bufferSize:5,levels:[4,5]});await filler.start();assert.deepEqual((await store.bufferList()).map(p=>p.stars).sort(),[4,5]);await filler.start();assert.equal((await store.bufferList()).length,2);
  const empty=await openStore({indexedDB:null});const bad=new BufferFiller({client:{...client,request:async()=>({type:'generated',puzzle:{id:'wrong',stars:4,maxScore:23,engineVersion:ENGINE_VERSION}})},store:empty,bufferSize:1,levels:[4]});await bad.start();assert.equal((await empty.bufferList()).length,0);assert.ok(bad.disabled.has(4));
 });
+
+test('new Easy selection rejects sparse generated buffers and uses the dense prebuilt bank',async()=>{
+ const {ENGINE_VERSION}=await import('../js/engine-v4/version.js');const store=await openStore({indexedDB:null});const sparse=pack.puzzles.find(p=>p.maxScore===12&&p.givens.replace(/\./g,'').length===30),dense=pack.puzzles.find(p=>p.maxScore===12&&p.givens.replace(/\./g,'').length>=36);assert.ok(sparse&&dense);
+ await store.bufferPut({...sparse,id:'sparse-generated',engineVersion:ENGINE_VERSION});const source=new PuzzleSource({pack:{header:pack.header,puzzles:[sparse,dense]},store,salt:'min-givens',useGenerated:()=>true});const p=await source.nextDifficulty(1);assert.equal(p.id,dense.id);assert.ok(p.givens.replace(/\./g,'').length>=36);
+});

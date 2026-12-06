@@ -36,7 +36,7 @@ export const seDailyKey = (date, level) => `daily-se5:${date}:${level}`;
 export async function seDailyPuzzle(date, level, { pack, store }) {
   const key = seDailyKey(date, level), pinned = await store.getMeta(key);
   if (pinned) return pinned;
-  const eligible = pack?.puzzles.filter((p) => difficultyOf(p) === level) ?? [];
+  const eligible = (pack?.dailyPuzzles ?? pack?.puzzles)?.filter((p) => difficultyOf(p) === level) ?? [];
   if (!eligible.length) return null;
   const { index, transform } = dailyChoice(date, level, eligible.length);
   const base = eligible[index];

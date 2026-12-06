@@ -48,7 +48,7 @@ test('completed daily preview retains the unfinished game', async ({ page }) => 
   await page.evaluate(async () => {
     const store = await (await import('/js/store.js')).openStore();
     const { seDailyPuzzle: dailyPuzzle, localDate } = await import('/js/daily.js');
-    const pack = await (await import('/js/puzzles.js')).loadDifficultyPack();
+    const pack = (await (await import('/js/library.js')).openLibrary()).pack;
     const p = await dailyPuzzle(localDate(), 1, { pack, store });
     // Seed a previously completed daily without deleting the unfinished current game.
     await store.backend.run(['history'], 'readwrite', (s) => s.history.put('daily-fixture', {
@@ -161,6 +161,8 @@ test('old printed pack and engine 2 generated codes reopen their original puzzle
     const { generate } = await import('/js/legacy/engine-v2/generator.js');
     const pack = parsePack(await (await fetch('/puzzles/pack-v1.txt')).text());
     const pack2 = parsePack(await (await fetch('/puzzles/pack-v2.txt')).text());
+    const library = await (await import('/js/library.js')).openLibrary();
+    await library.resolve(1,0); await library.resolve(2,0);
     const generated = generate(2, 'g2-2-0123456789', { maxAttempts: 100000 });
     return { packCode: encodePackCode({ packVersion: 1, index: 0, transform: identityTransform() }),
       packGivens: pack.puzzles[0].givens,
@@ -231,4 +233,24 @@ test('G3 and aligned G4 codes reproduce their puzzles offline', async({page,cont
   await expect(page.locator('#play')).toBeVisible();await expect.poll(async()=>(await current(page))?.puzzle.givens).toBe(p.givens);
   if(p.engine===4)await expect(page.locator('#level-label')).toContainText('Expert');
  }
+});
+
+test('starter is offline-ready without archive precaching or default generation; new Easy has 36+ givens',async({page,context})=>{
+ await page.addInitScript(()=>{window.__generateRequests=0;const Native=Worker;window.Worker=class extends Native{postMessage(m){if(m.type==='generate')window.__generateRequests++;super.postMessage(m);}};});
+ const archiveRequests=[];page.on('request',r=>{if(/\/puzzles\/(pack-v|se-ratings)/.test(r.url()))archiveRequests.push(r.url());});
+ await page.goto('/');await ready(page);await page.evaluate(()=>navigator.serviceWorker.ready);await expect.poll(()=>page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
+ const precache=await page.evaluate(async()=>await(await fetch('/precache.json')).json());expect(precache.some(p=>p.startsWith('packs/'))).toBe(false);expect(precache.some(p=>/^puzzles\/(pack-v|se-ratings)/.test(p))).toBe(false);
+ await page.waitForTimeout(1200);expect(await page.evaluate(()=>window.__generateRequests)).toBe(0);expect(archiveRequests).toEqual([]);
+ await context.setOffline(true);await page.reload();await ready(page);await page.locator('#levels .level-row button').first().click();await expect(page.locator('#play')).toBeVisible();
+ await expect.poll(async()=>(await current(page))?.puzzle.givens.replace(/\./g,'').length??0).toBeGreaterThanOrEqual(36);
+});
+
+test('manual pack download works with data saver, targets a level and preserves the game offline',async({page,context})=>{
+ await page.addInitScript(()=>Object.defineProperty(navigator,'connection',{configurable:true,value:{saveData:true}}));
+ await page.route('**/packs/**',r=>r.abort());await seed(page);await move(page,4);await page.locator('#to-home').click();await page.locator('#to-settings').click();await expect(page.locator('#pack-status')).toContainText('250 puzzles');
+ await page.unroute('**/packs/**');const automaticRequests=[];page.on('request',r=>{if(r.url().includes('/packs/'))automaticRequests.push(r.url());});
+ await page.evaluate(()=>window.dispatchEvent(new Event('online')));await page.waitForTimeout(1100);expect(automaticRequests).toEqual([]);
+ await page.locator('#download-level').selectOption('2');await page.locator('#download-packs').click();await expect(page.locator('#pack-status')).toContainText('500 puzzles');
+ expect((await current(page)).cells[2].value).toBe(4);await context.setOffline(true);await page.reload();await expect(page.locator('#play')).toBeVisible();expect((await current(page)).puzzle.id).toBe('browser-test');expect((await current(page)).cells[2].value).toBe(4);
+ await page.locator('#to-home').click();await page.locator('#to-settings').click();await expect(page.locator('#pack-status')).toContainText('500 puzzles');
 });

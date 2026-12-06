@@ -59,7 +59,7 @@ test('new and recycled puzzles stay in their SE category and preserve original c
     }
   }
   await store.bufferPut({ id: 'g-boundary', stars: 1, maxScore: 15, engineVersion: ENGINE_VERSION });
-  const source = new PuzzleSource({ pack: null, store, salt: 'se' });
+  const source = new PuzzleSource({ pack: null, store, salt: 'se', useGenerated:()=>true });
   assert.equal(source.availableDifficulty(1, await store.bufferList()), false);
   assert.equal(source.availableDifficulty(2, await store.bufferList()), true);
   assert.equal(await source.nextDifficulty(1), null);
