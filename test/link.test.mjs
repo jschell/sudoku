@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalisePuzzleString, checkPuzzleString, buildLink, linkFromHash, invalidMessage, shapeFromLength } from '../js/link.js';
+import { normalisePuzzleString, checkPuzzleString, buildLink, linkFromHash, invalidMessage, shapeFromLength, gameHash, entriesFromHash, unwrapLink, codeFromHash } from '../js/link.js';
 
 const WIKI = '53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79';
 
@@ -35,4 +35,23 @@ test('links: build and read', () => {
   assert.equal(linkFromHash('#q=1'), null);
   assert.equal(linkFromHash(''), null);
   assert.equal(invalidMessage('no-solution'), 'This puzzle has no solution.');
+});
+
+test('gameHash names the puzzle and the player’s digits; entriesFromHash reads them back', () => {
+  const givens = '53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79';
+  const cells = [...givens].map((ch) => ({ value: ch === '.' ? 0 : Number(ch), given: ch !== '.', notes: 0 }));
+  const state = { puzzle: { givens }, cells };
+  const p = '#p=' + givens.replace(/\./g, '0');
+  assert.equal(gameHash(state), p); // no player digits: no e= part
+  cells[2].value = 4;
+  cells[3].value = 6; cells[3].notes = 5;
+  const h = gameHash(state);
+  assert.equal(h.startsWith(p + '&e='), true);
+  const e = entriesFromHash(h);
+  assert.equal(e.length, 81);
+  assert.equal(e.slice(0, 5), '00460'); // givens are 0; notes are not carried
+  assert.equal(linkFromHash(h), givens.replace(/\./g, '0'));
+  assert.equal(entriesFromHash(p), null);
+  assert.equal(unwrapLink('https://x/sudoku/' + h), givens.replace(/\./g, '0'));
+  assert.equal(codeFromHash('#c=P02Z9PNGTHK6YX'), 'P02Z9PNGTHK6YX');
 });

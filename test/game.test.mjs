@@ -133,3 +133,13 @@ test('clashes: a repeated digit marks both cells, givens included; wrong-but-leg
   g.undo();
   assert.deepEqual([...g.clashes()], []);
 });
+
+test('solution: wrongCells lists only player digits that differ; solutionSeen starts false', () => {
+  const { g } = setup();
+  assert.equal(g.state.solutionSeen, false);
+  g.input(r1c3, 4); // correct (solution r1c3 = 4)
+  g.input(r1c4, 5); // wrong (solution 6)
+  assert.deepEqual([...g.wrongCells()], [r1c4]);
+  g.markSolutionSeen();
+  assert.equal(g.state.solutionSeen, true);
+});

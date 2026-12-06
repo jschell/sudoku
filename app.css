@@ -45,7 +45,12 @@ h2 { font-size: 1.1rem; margin: 1.25rem 0 0.5rem; }
 .link { background: none; border: none; text-decoration: underline; min-height: 44px; padding: 0 0.25rem; cursor: pointer; }
 .tool { min-height: 44px; min-width: 44px; padding: 0 0.75rem; border-radius: 10px; border: 1px solid var(--line); background: var(--btn); cursor: pointer; }
 .tool:disabled { opacity: 0.45; }
-.level-label { color: var(--muted); margin-left: auto; }
+.level-label { color: var(--muted); margin-left: auto; text-align: right; line-height: 1.2; }
+/* Play header: three buttons and the level on one row at phone width */
+#play .bar { gap: 0.4rem; }
+#play .bar .tool { white-space: nowrap; padding: 0 0.6rem; }
+@media (max-width: 400px) { #play .level-label { font-size: 0.85rem; } }
+@media (max-width: 350px) { #play .bar { gap: 0.3rem; } #play .bar .tool { padding: 0 0.45rem; font-size: 0.9rem; } }
 .banner { background: #FEF3C7; color: #1A1A1A; padding: 0.5rem 0.75rem; text-align: center; }
 .fine { color: var(--muted); font-size: 0.875rem; }
 
@@ -138,6 +143,15 @@ h2 { font-size: 1.1rem; margin: 1.25rem 0 0.5rem; }
 .error { color: #B91C1C; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .error { color: #FCA5A5; } }
 :root[data-theme="dark"] .error { color: #FCA5A5; }
+
+/* Solution dialog */
+.print-grid.solution { border-collapse: collapse; border: 2px solid var(--line-box); margin: 0 auto; table-layout: fixed; width: min(100%, 22rem); aspect-ratio: 1; }
+.print-grid.solution td { border: 1px solid var(--line); text-align: center; padding: 0; font-size: 1.05rem; color: var(--note); width: calc(100% / 9); }
+.print-grid.solution td.br { border-right: 2px solid var(--line-box); }
+.print-grid.solution td.bb { border-bottom: 2px solid var(--line-box); }
+.print-grid.solution td.g { color: var(--given); font-weight: 700; }
+.print-grid.solution td.e { color: var(--entry); }
+.print-grid.solution td.wrong { background: var(--tint-clash); color: var(--clash); font-weight: 700; text-decoration: underline; }
 
 /* Print: only the print sheet, black on white */
 .print-sheet { display: none; }

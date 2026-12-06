@@ -75,3 +75,13 @@ test('history list, and the no-Web-Locks guard refuses to overwrite a newer save
   assert.equal(stale, 1);
   assert.equal((await s.loadCurrent()).puzzle.id, 'theirs');
 });
+
+test('a game solved after seeing the solution is in history but not counted as completed', async () => {
+  const s = await openStore({ indexedDB: null });
+  await s.recordPlayed(2);
+  await s.finishGame({ ...state('seen'), solutionSeen: true }, 'solved');
+  assert.deepEqual((await s.loadStats())[2], { stars: 2, played: 1, completed: 0 });
+  const h = await s.historyList();
+  assert.equal(h[0].status, 'solved');
+  assert.equal(h[0].solutionSeen, true);
+});

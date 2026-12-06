@@ -168,8 +168,10 @@ export class Store {
     return this.#write(['history', 'stats', 'current'], async (s) => {
       await s.history.put(`${state.startedAt}-${puzzle.id}`, {
         puzzleId: puzzle.id, stars: puzzle.stars, source: puzzle.source, status, startedAt: state.startedAt, endedAt,
+        solutionSeen: Boolean(state.solutionSeen),
       });
-      if (status === 'solved' && puzzle.stars) {
+      // A game finished after looking at the solution is in history but is not "completed".
+      if (status === 'solved' && puzzle.stars && !state.solutionSeen) {
         const st = (await s.stats.get(puzzle.stars)) ?? { stars: puzzle.stars, played: 0, completed: 0 };
         st.completed++;
         await s.stats.put(puzzle.stars, st);
