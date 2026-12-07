@@ -14,14 +14,15 @@ import { checkPuzzleString, invalidMessage, buildLink, linkFromHash, codeFromHas
 import { decodeCode, formatCode, looksLikeCode, codeFor } from './code.js';
 import { applyTransform, transformId, identityTransform } from './engine/transforms.js';
 import { seDailyPuzzle as dailyPuzzle, seDailyKey, localDate } from './daily.js';
-import { buildPrintSheet, grid as gridTable } from './print.js';
+import {selectPrintBatch,foldedOrder} from './print-batch.js';
+import { buildFoldedSheet, buildPrintSheet, grid as gridTable } from './print.js';
 import { TabLock } from './lock.js';
 import { puzzleId } from './engine/generator.js';
 import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine-v4/version.js';
 import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.7.0';
+export const APP_VERSION = '0.8.0';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
 const levelText = (p) => difficultyLabel(p);
@@ -369,6 +370,39 @@ async function openSolution() {
 }
 
 // ---- Printing ----
+let batchJob = null, batchEpoch = 0, printSerial = 0;
+function invalidateBatch() { batchEpoch++;batchJob=null;$('batch-go').disabled=true;$('print-sheet').replaceChildren();$('print-sheet').classList.remove('folded-print'); }
+function openBatchDialog() {
+  invalidateBatch();$('batch-level').value='1';$('batch-challenge').value=settings.challenge;
+  $('batch-status').textContent='Prepare a sheet, then print. Your current game stays unchanged.';
+  $('batch-dialog').returnValue='';$('batch-dialog').showModal();
+}
+async function prepareBatch() {
+  if(!canWrite())return;
+  invalidateBatch();const epoch=batchEpoch;
+  const level=Number($('batch-level').value),preference=$('batch-challenge').value,count=Number($('batch-count').value);
+  const controls=['batch-prepare','batch-level','batch-challenge','batch-count'];controls.forEach(id=>$(id).disabled=true);
+  $('batch-status').textContent='Preparing distinct puzzles…';
+  try {
+    const options={level,preference,count,seed:`print:${salt}:${++printSerial}`,excludeId:game?.state.puzzle.id};
+    let puzzles;
+    try {puzzles=selectPrintBatch(pack.puzzles,options);}catch(error){
+      if(!library||!navigator.onLine)throw error;
+      library.stop();await library.start({force:true,level,preference});puzzles=selectPrintBatch(pack.puzzles,options);
+    }
+    if(epoch!==batchEpoch||!$('batch-dialog').open||!canWrite())return;
+    const records=puzzles.map(p=>({...p,shape:'9x9',source:'pack',seed:null}));
+    const links=records.map(p=>buildLink(p.givens,appBase())),codes=records.map(p=>codeFor(p,packForPuzzle(p)));
+    buildFoldedSheet($('print-sheet'),{puzzles:records,geo:makeGeometry(shapeById('9x9')),links,codes,versions:versionsText(),order:foldedOrder(count)});
+    batchJob={links};$('batch-go').disabled=false;
+    $('batch-status').textContent=`Ready: ${count} distinct puzzles. ${count===4?'Two faces of one sheet: duplex, short-edge flip.':'One landscape face; fold in half.'}`;
+  }catch(error){if(epoch===batchEpoch)$('batch-status').textContent=error.message;}
+  finally{controls.forEach(id=>$(id).disabled=false);}
+}
+function printBatch() {
+ if(!batchJob)return;const link=batchJob.links[0];$('batch-dialog').close('printed');invokePrint(link,true);
+}
+
 function openPrintDialog() {
   $('print-dialog').returnValue = '';
   $('print-dialog').showModal();
@@ -384,6 +418,9 @@ function doPrint() {
     link, code: codeFor(game.state.puzzle, packForPuzzle(game.state.puzzle)), versions: versionsText(),
   });
   d.close('print');
+  invokePrint(link);
+}
+function invokePrint(link, folded=false) {
   // print() returns at once on some browsers and does nothing at all in some Home Screen apps;
   // beforeprint tells us whether the print window really opened.
   let opened = false;
@@ -392,15 +429,17 @@ function doPrint() {
   try { window.print(); } catch { /* fallback below */ }
   setTimeout(() => {
     window.removeEventListener('beforeprint', mark);
-    if (!opened) showPrintFallback(link);
+    if (!opened) showPrintFallback(link,folded);
   }, 1500);
 }
 
-function showPrintFallback(link) {
+function showPrintFallback(link,folded=false) {
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   $('pf-text').textContent = standalone
     ? 'Printing isn’t available in the Home Screen app. Open the puzzle in your browser (Safari on iPhone), then tap Print there.'
     : 'Use your browser’s own Print command (Share › Print on iPhone and iPad, or File › Print), or open the puzzle in a new tab and print from there.';
+  if(folded)$('pf-text').textContent='The sheet is prepared here. Use your browser’s Print command (Share › Print on iPhone/iPad), select landscape, and for four puzzles enable double-sided printing with short-edge flip. If your Home Screen app cannot print, reopen Sudoku in Safari and prepare the sheet there.';
+  $('pf-open').hidden=folded;$('pf-copy').hidden=folded;
   $('pf-open').href = link;
   $('pf-copy').textContent = 'Copy link';
   $('print-fallback').showModal();
@@ -541,6 +580,11 @@ function wire() {
   $('redo').addEventListener('click', () => game?.redo());
   $('erase').addEventListener('click', () => game?.erase(board.selected));
   $('fill').addEventListener('click', () => game?.fillCandidates());
+  $('print-batch').addEventListener('click',openBatchDialog);
+  $('batch-prepare').addEventListener('click',prepareBatch);
+  $('batch-go').addEventListener('click',printBatch);
+  for(const id of ['batch-level','batch-challenge','batch-count'])$(id).addEventListener('change',()=>{invalidateBatch();$('batch-status').textContent='Options changed. Prepare a new sheet.';});
+  $('batch-dialog').addEventListener('close',()=>{if($('batch-dialog').returnValue!=='printed')invalidateBatch();});
   $('print').addEventListener('click', openPrintDialog);
   $('solution').addEventListener('click', openSolution);
   $('print-go').addEventListener('click', (e) => { e.preventDefault(); doPrint(); });

@@ -188,3 +188,19 @@ h2 { font-size: 1.1rem; margin: 1.25rem 0 0.5rem; }
   .print-details dd { margin: 0; overflow-wrap: anywhere; }
   .print-details .mono { font-family: Menlo, Consolas, monospace; font-size: 9pt; }
 }
+
+@media print {
+  @page folded { size: landscape; margin: 10mm; }
+  .fold-sheet { page: folded; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10mm; height: 185mm; position: relative; break-inside: avoid; break-after: page; }
+  .fold-sheet:last-child { break-after: auto; }
+  .fold-panel { padding: 5mm 4mm; min-width: 0; text-align: center; }
+  .fold-panel h1 { font-size: 16pt; }
+  .fold-panel > p { margin: 2mm 0; font-size: 9pt; }
+  .fold-panel .print-grid.main { width: 96mm; height: 96mm; margin: 5mm auto 3mm; }
+  .fold-panel .print-grid.main td { font-size: 16pt; height: calc(96mm / 9); }
+  .fold-panel .fold-code { font: 700 10pt/1.3 Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+  .fold-qr { margin: 2mm auto; width: 20mm; height: 20mm; }
+  .fold-qr svg { width: 20mm; height: 20mm; display: block; }
+  .fold-panel .fold-note { font-size: 7pt; white-space: pre-line; overflow-wrap: anywhere; }
+  .fold-guide { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 0.5pt dashed #999; color: #777; font-size: 6pt; padding-left: 1mm; }
+}

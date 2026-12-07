@@ -78,13 +78,13 @@ export class PuzzleLibrary{
   })();
   this.inflight.set(entry.id,run);try{return await run;}finally{if(this.inflight.get(entry.id)===run)this.inflight.delete(entry.id);}
  }
- async start({force=false,level:requestedLevel=null}={}){
+ async start({force=false,level:requestedLevel=null,preference:requestedPreference=this.preference()}={}){
   if(this.running||!this.canWrite()||(this.halted&&!force))return;
   if(!force&&(globalThis.navigator?.onLine===false||globalThis.navigator?.connection?.saveData))return;
   const run=++this.runId;this.running=true;this.halted=false;this.lastError=null;const epoch=this.epoch;this.onChange(this.status());
   try{
    if(force||Date.now()-this.lastCatalogCheck>15*60*1000){if(!await this.refreshCatalog(epoch)){if(epoch===this.epoch)this.halted=true;return;}this.lastCatalogCheck=Date.now();}
-   const preference=this.preference();
+   const preference=requestedPreference;
    const played=await this.store?.getMeta('playedPack')??{};
    for(let level=1;level<=5&&epoch===this.epoch;level++){
     if(requestedLevel&&requestedLevel!==level)continue;

@@ -39,6 +39,7 @@ export function grid(geo, values, cls) {
  * link, code, versions, now }. code is the puzzle code or null; the QR code holds the link.
  */
 export function buildPrintSheet(el, { geo, state, content, includeSolution, link, code = null, versions, now = new Date() }) {
+  el.classList.remove('folded-print');
   const p = state.puzzle;
   const values = state.cells.map((c, i) => {
     if (c.given) return { text: p.givens[i], cls: 'g' };
@@ -93,4 +94,24 @@ export function buildPrintSheet(el, { geo, state, content, includeSolution, link
     sol.append(sh, grid(geo, [...p.solution].map((ch) => ({ text: ch })), 'small'));
     el.append(sol);
   }
+}
+
+/** Two portrait panels per landscape face; a four-puzzle booklet is imposed 4|1, 2|3. */
+export function buildFoldedSheet(el,{puzzles,geo,links,codes,versions,order}){
+ el.classList.add('folded-print');el.replaceChildren();
+ for(const [face,indices]of order.entries()){
+  const sheet=document.createElement('section');sheet.className='fold-sheet';sheet.setAttribute('aria-label',`Sheet face ${face+1}`);
+  const fold=document.createElement('span');fold.className='fold-guide';fold.textContent='Fold';sheet.append(fold);
+  for(const i of indices){
+   const p=puzzles[i],panel=document.createElement('article');panel.className='fold-panel';panel.dataset.puzzleId=p.id;
+   const h=document.createElement('h1');h.textContent=`Sudoku ${i+1}`;
+   const label=document.createElement('p');label.textContent=difficultyLabel(p)+(p.challenge?` · ${p.challenge}`:'');
+   const table=grid(geo,[...p.givens].map(ch=>/[1-9]/.test(ch)?{text:ch,cls:'g'}:null),'main');
+   const code=document.createElement('p');code.className='fold-code';code.textContent=codes[i]??p.id;
+   const qr=document.createElement('figure');qr.className='fold-qr';qr.innerHTML=qrSvg(links[i],'Open this puzzle');
+   const note=document.createElement('p');note.className='fold-note';note.textContent=`${p.id} · ${versions}\nScan to open · ${i+1} / ${puzzles.length}`;
+   panel.append(h,label,table,code,qr,note);sheet.append(panel);
+  }
+  el.append(sheet);
+ }
 }
