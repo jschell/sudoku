@@ -158,7 +158,7 @@ h2 { font-size: 1.1rem; margin: 1.25rem 0 0.5rem; }
 .print-sheet { display: none; }
 @media print {
   @page { margin: 12mm; }
-  html, body { background: #fff !important; color: #000; padding: 0; }
+  html, body { background: #fff !important; color: #000; padding: 0; min-height: 0 !important; height: auto !important; }
   body > *:not(.print-sheet) { display: none !important; }
   .print-sheet { display: block; color: #000; font: 11pt/1.4 Helvetica, Arial, sans-serif; }
   .print-page { break-after: page; }
@@ -189,18 +189,22 @@ h2 { font-size: 1.1rem; margin: 1.25rem 0 0.5rem; }
   .print-details .mono { font-family: Menlo, Consolas, monospace; font-size: 9pt; }
 }
 
+/* Leave headroom for iOS print enlargement and browser header/footer reservations.
+   Inline-block panels avoid WebKit's fragmented print-grid descendants. */
 @media print {
   @page folded { size: landscape; margin: 10mm; }
-  .fold-sheet { page: folded; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10mm; height: 185mm; position: relative; break-inside: avoid; break-after: page; }
-  .fold-sheet:last-child { break-after: auto; }
-  .fold-panel { padding: 5mm 4mm; min-width: 0; text-align: center; }
-  .fold-panel h1 { font-size: 16pt; }
-  .fold-panel > p { margin: 2mm 0; font-size: 9pt; }
-  .fold-panel .print-grid.main { width: 96mm; height: 96mm; margin: 5mm auto 3mm; }
-  .fold-panel .print-grid.main td { font-size: 16pt; height: calc(96mm / 9); }
-  .fold-panel .fold-code { font: 700 10pt/1.3 Menlo, Consolas, monospace; overflow-wrap: anywhere; }
-  .fold-qr { margin: 2mm auto; width: 20mm; height: 20mm; }
-  .fold-qr svg { width: 20mm; height: 20mm; display: block; }
-  .fold-panel .fold-note { font-size: 7pt; white-space: pre-line; overflow-wrap: anywhere; }
+  .fold-sheet { page: folded; display: block; height: 150mm; position: relative; font-size: 0; break-inside: avoid; page-break-inside: avoid; break-after: page; page-break-after: always; }
+  .fold-sheet:last-child { break-after: auto; page-break-after: auto; }
+  .fold-panel { display: inline-block; vertical-align: top; width: calc((100% - 10mm) / 2); padding: 2mm 3mm; text-align: center; font: 9pt/1.2 Helvetica, Arial, sans-serif; break-inside: avoid; page-break-inside: avoid; }
+  .fold-panel + .fold-panel { margin-left: 10mm; }
+  .fold-panel h1 { font-size: 16pt; line-height: 1.2; margin: 0; }
+  .fold-panel > p { margin: 1.5mm 0; font-size: 9pt; }
+  .fold-panel .print-grid.main { width: 88mm; height: 88mm; margin: 3mm auto 2mm; }
+  .fold-panel .print-grid.main td { font-size: 15pt; height: calc(88mm / 9); }
+  .fold-panel .fold-code { font: 700 10pt/1.2 Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+  .fold-footer { display: flex; align-items: center; justify-content: center; gap: 3mm; margin: 2mm 0 0; break-inside: avoid; page-break-inside: avoid; }
+  .fold-qr { margin: 0; width: 18mm; height: 18mm; flex: none; }
+  .fold-qr svg { width: 18mm; height: 18mm; display: block; }
+  .fold-panel .fold-note { margin: 0; max-width: 65mm; font-size: 7pt; line-height: 1.2; white-space: pre-line; overflow-wrap: anywhere; text-align: left; }
   .fold-guide { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 0.5pt dashed #999; color: #777; font-size: 6pt; padding-left: 1mm; }
 }

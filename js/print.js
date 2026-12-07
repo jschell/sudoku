@@ -110,7 +110,8 @@ export function buildFoldedSheet(el,{puzzles,geo,links,codes,versions,order}){
    const code=document.createElement('p');code.className='fold-code';code.textContent=codes[i]??p.id;
    const qr=document.createElement('figure');qr.className='fold-qr';qr.innerHTML=qrSvg(links[i],'Open this puzzle');
    const note=document.createElement('p');note.className='fold-note';note.textContent=`${p.id} · ${versions}\nScan to open · ${i+1} / ${puzzles.length}`;
-   panel.append(h,label,table,code,qr,note);sheet.append(panel);
+   const foot=document.createElement('footer');foot.className='fold-footer';foot.append(qr,note);
+   panel.append(h,label,table,code,foot);sheet.append(panel);
   }
   el.append(sheet);
  }

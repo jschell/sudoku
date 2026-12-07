@@ -290,4 +290,20 @@ test('folded batch prints distinct same-level panels without changing the curren
   console.log('FOLDED_PDF_BASE64:'+pdf.toString('base64'));
  }
  await page.locator('#print-batch').click();await page.locator('#batch-count').selectOption('2');await page.locator('#batch-prepare').click();await expect(page.locator('#batch-go')).toBeEnabled();await expect(page.locator('.fold-sheet')).toHaveCount(1);
+ // WebKit cannot export PDFs through Playwright. Check its print layout at the
+ // enlargement observed in iOS output, including the complete footer bounds.
+ await page.setViewportSize({width:1056,height:816});await page.emulateMedia({media:'print'});
+ await page.evaluate(()=>{document.body.style.width='calc((11in - 20mm) / 1.2)';document.body.style.zoom='1.2';});
+ const bounds=await page.locator('.fold-sheet').evaluate(sheet=>{const r=sheet.getBoundingClientRect();return{height:r.height,panels:[...sheet.querySelectorAll('.fold-panel')].map(p=>{const b=p.getBoundingClientRect(),f=p.querySelector('.fold-footer').getBoundingClientRect();return{bottom:b.bottom-r.top,footerBottom:f.bottom-r.top,left:b.left-r.left,right:b.right-r.left};}),width:r.width};});
+ expect(bounds.height).toBeLessThan(700);for(const p of bounds.panels){expect(p.footerBottom).toBeLessThanOrEqual(bounds.height);expect(p.bottom).toBeLessThanOrEqual(bounds.height);expect(p.left).toBeGreaterThanOrEqual(0);expect(p.right).toBeLessThanOrEqual(bounds.width+1);}
+ await page.evaluate(()=>{document.body.style.width='';document.body.style.zoom='';});
+ if(testInfo.project.name==='chromium'){
+  for(const count of [2,4]){
+   await page.evaluate(count=>{const sheet=document.querySelector('.fold-sheet');document.querySelectorAll('.fold-sheet').forEach((s,i)=>{if(i)s.remove();});if(count===4)sheet.parentNode.append(sheet.cloneNode(true));},count);
+   const pdf=await page.pdf({preferCSSPageSize:true,scale:1.2,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:'<div style="font-size:8px;width:100%;text-align:center">Sudoku · <span class="pageNumber"></span></div>'});
+   expect((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length).toBe(count/2);
+   await testInfo.attach(`folded-${count}-enlarged.pdf`,{body:pdf,contentType:'application/pdf'});
+   if(count===2)console.log('FOLDED_ENLARGED_PDF_BASE64:'+pdf.toString('base64'));
+  }
+ }
 });
