@@ -276,3 +276,18 @@ test('challenge preference selects matching Easy, persists offline, and leaves D
  await page.locator('#levels .level-row button').first().click();await expect(page.locator('#play')).toBeVisible();await expect.poll(async()=>(await current(page))?.puzzle?.id ?? puzzle.id).not.toBe(puzzle.id);
  const sparse=(await current(page)).puzzle;expect(sparse.challenge).toBe('challenging');expect(sparse.seScore).toBe(12);expect(sparse.givens.replace(/\./g,'').length).toBeGreaterThanOrEqual(32);expect(sparse.givens.replace(/\./g,'').length).toBeLessThan(36);
 });
+
+test('folded batch prints distinct same-level panels without changing the current game',async({page},testInfo)=>{
+ await seed(page);await move(page,4);const before=await current(page);await page.locator('#to-home').click();
+ await page.locator('#print-batch').click();await page.locator('#batch-level').selectOption('2');await page.locator('#batch-count').selectOption('4');await page.locator('#batch-prepare').click();await expect(page.locator('#batch-go')).toBeEnabled();
+ await expect(page.locator('#print-sheet .fold-sheet')).toHaveCount(2);await expect(page.locator('#print-sheet .fold-panel')).toHaveCount(4);
+ const panels=await page.locator('.fold-panel').evaluateAll(rows=>rows.map(p=>({id:p.dataset.puzzleId,title:p.querySelector('h1').textContent,label:p.querySelector('p').textContent})));
+ expect(new Set(panels.map(p=>p.id)).size).toBe(4);expect(panels.map(p=>p.title)).toEqual(['Sudoku 4','Sudoku 1','Sudoku 2','Sudoku 3']);expect(panels.every(p=>p.label.startsWith('Medium ★★'))).toBe(true);expect((await current(page)).cells).toEqual(before.cells);expect((await current(page)).puzzle.id).toBe(before.puzzle.id);
+ await page.evaluate(()=>{window.print=()=>window.dispatchEvent(new Event('beforeprint'));});await page.locator('#batch-go').click();
+ if(testInfo.project.name==='chromium'){
+  const pdf=await page.pdf({preferCSSPageSize:true,displayHeaderFooter:false});await testInfo.attach('folded-sheet.pdf',{body:pdf,contentType:'application/pdf'});
+  const text=pdf.toString('latin1'),box=/\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)/.exec(text);expect(box).not.toBeNull();expect(Number(box[1])).toBeGreaterThan(Number(box[2]));expect((text.match(/\/Type\s*\/Page\b/g)||[]).length).toBe(2);
+  console.log('FOLDED_PDF_BASE64:'+pdf.toString('base64'));
+ }
+ await page.locator('#print-batch').click();await page.locator('#batch-count').selectOption('2');await page.locator('#batch-prepare').click();await expect(page.locator('#batch-go')).toBeEnabled();await expect(page.locator('.fold-sheet')).toHaveCount(1);
+});
