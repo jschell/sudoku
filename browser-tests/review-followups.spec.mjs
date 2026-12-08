@@ -157,5 +157,9 @@ test('takeover timeout restores the retry control', async ({ page, context }) =>
   await other.locator('#use-here').click();
   await expect(other.locator('#use-here')).toBeVisible({ timeout: 8000 });
   await expect(other.locator('#use-here')).toHaveText('Try again');
+  await other.locator('#use-here').click();
+  await other.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+  await expect(other.locator('#use-here')).toBeVisible();
+  expect(await page.evaluate(async () => (await navigator.locks.query()).pending.length)).toBe(0);
   await other.close();
 });

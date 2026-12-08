@@ -662,7 +662,7 @@ function wire() {
     const result = await lock.takeOver();
     if (result === 'granted' || result === 'unsupported') {
       if (!started) await continueStartup(result === 'unsupported'); else location.reload();
-    } else if (result === 'busy') {
+    } else if (result === 'busy' || result === 'cancelled') {
       $('locked-text').textContent = 'Another window is still using Sudoku. Try again or close that window.';
       $('use-here').textContent = 'Try again';
       $('use-here').hidden = false;
