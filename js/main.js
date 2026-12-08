@@ -257,14 +257,18 @@ async function puzzleFromCode(text) {
 /** Start a puzzle from typed or linked text: digits, a puzzle code, or a whole link. */
 let validation = null;
 function cancelValidation() {
-  if (validation) { validation.cancelled = true; client?.stop(); }
+  if (validation) {
+    validation.cancelled = true;
+    client?.stop();
+    if ($('confirm-dialog').open) $('confirm-dialog').close('cancel');
+  }
   clearStatus('Making the puzzle…');
   clearStatus('Checking…');
 }
 
 async function validateAndStart(text, sourceKind, prompt, entries = null) {
   if (validation || !canWrite()) return { started: false };
-  const operation = { cancelled: false };
+  const operation = { cancelled: false, fromEnter: sourceKind === 'imported' && $('enter-dialog').open };
   operation.finished = new Promise((resolve) => { operation.finish = resolve; });
   validation = operation;
   $('enter-go').disabled = true;
@@ -298,13 +302,16 @@ async function validateAndStart(text, sourceKind, prompt, entries = null) {
   }
 }
 
+let linkEpoch = 0;
 async function openLinkFromHash(hash) {
+  const epoch = ++linkEpoch;
   urlSync.cancel();
   if (validation) {
     const previous = validation;
     cancelValidation();
+    if ($('enter-dialog').open) $('enter-dialog').close('cancel');
     await previous.finished;
-    if (location.hash !== hash) return;
+    if (epoch !== linkEpoch || location.hash !== hash) return;
   }
   const value = linkFromHash(hash) ?? codeFromHash(hash);
   if (value == null) { syncUrl(); return; }
@@ -317,6 +324,7 @@ async function openLinkFromHash(hash) {
     return;
   }
   const r = await validateAndStart(value, 'link', 'Start the linked puzzle?', entriesFromHash(hash));
+  if (epoch !== linkEpoch) return;
   if (r.error) toast(r.error, 6000);
   syncUrl(); // cancelled or failed: the address shows the game on screen again
 }
@@ -632,7 +640,7 @@ function wire() {
     try { await navigator.clipboard.writeText($('pf-open').href); $('pf-copy').textContent = 'Copied'; } catch { $('pf-copy').textContent = 'Copy failed'; }
   });
   $('enter').addEventListener('click', openEnterDialog);
-  $('enter-dialog').addEventListener('close', cancelValidation);
+  $('enter-dialog').addEventListener('close', () => { if (validation?.fromEnter) cancelValidation(); });
   $('enter-go').addEventListener('click', async (e) => {
     e.preventDefault();
     const d = $('enter-dialog');

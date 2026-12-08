@@ -84,6 +84,21 @@ test('history failures preserve a rendered board and eventually update the lates
   await expect(page.locator('#board .cell').nth(cell).locator('.v')).toHaveText('1');
 });
 
+test('a newer code link cancels the previous request without opening its result', async ({ page }) => {
+  await controlledWorker(page); await page.goto('/'); await ready(page);
+  const codes = await page.evaluate(async () => {
+    const { encodeGenCode } = await import('/js/code.js');
+    return ['0123456789', '012345678a'].map(hex => encodeGenCode({ engine: 4, stars: 1, hex }));
+  });
+  await page.evaluate(code => { location.hash = '#c=' + code; }, codes[0]);
+  await expect.poll(() => page.evaluate(() => window.puzzleRequests.length)).toBe(1);
+  await page.evaluate(code => { location.hash = '#c=' + code; }, codes[1]);
+  await expect.poll(() => page.evaluate(() => window.puzzleRequests.length)).toBe(2);
+  await page.evaluate(() => window.replyToPuzzle()); await expect(page.locator('#play')).toBeVisible();
+  await expect(page.locator('#confirm-dialog')).not.toBeVisible();
+  await expect.poll(() => page.evaluate(async () => (await (await (await import('/js/store.js')).openStore()).loadCurrent())?.puzzle.seed)).toBe('g4-1-012345678a');
+});
+
 test('Daily checkmark excludes solution-seen finishes but retains completed previews', async ({ page }) => {
   await page.goto('/'); await ready(page);
   await page.evaluate(async () => {
