@@ -2,7 +2,7 @@
 export class UrlSync {
   constructor({ location = globalThis.location, history = globalThis.history,
     intervalMs = 1000, retryMs = 2000, now = Date.now,
-    schedule = setTimeout, unschedule = clearTimeout } = {}) {
+    schedule = (fn, delay) => setTimeout(fn, delay), unschedule = (timer) => clearTimeout(timer) } = {}) {
     Object.assign(this, { location, history, intervalMs, retryMs, now, schedule, unschedule });
     this.nextAt = 0;
     this.timer = null;

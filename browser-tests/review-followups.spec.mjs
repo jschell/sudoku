@@ -44,6 +44,7 @@ for (const outcome of ['generated', 'generateFailed']) test(`generated-code ${ou
   await expect(page.locator('#enter-go')).toBeEnabled();
   if (outcome === 'generated') {
     await expect(page.locator('#play')).toBeVisible(); await expect(page.locator('#board .cell')).toHaveCount(81);
+    await expect(page.locator('#board .cell').first().locator('.v')).toHaveText('5');
     await expect(page.locator('#confirm-dialog')).not.toBeVisible();
   } else await expect(page.locator('#enter-error')).toContainText('couldn’t be made');
 });

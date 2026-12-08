@@ -272,7 +272,7 @@ async function validateAndStart(text, sourceKind, prompt, entries = null) {
   operation.finished = new Promise((resolve) => { operation.finish = resolve; });
   validation = operation;
   $('enter-go').disabled = true;
-  const valid = () => !operation.cancelled && canWrite();
+  const valid = () => !operation.cancelled && canWrite() && (!operation.fromEnter || $('enter-dialog').open);
   try {
     const value = unwrapLink(text);
     const r = looksLikeCode(value) ? await puzzleFromCode(value) : await puzzleFromDigits(value, sourceKind);
