@@ -49,3 +49,10 @@ test('ownership loss and returning to the current address discard queued updates
   h.fail(true); h.sync.sync('#failed'); h.sync.cancel(); h.fail(false); h.advance(5000);
   assert.equal(h.location.hash, '#second');
 });
+
+test('leaving the active page writes its final address without leaving retry timers', () => {
+  const h = harness(); h.sync.sync('#first'); h.sync.sync('#latest'); h.sync.flush();
+  assert.equal(h.location.hash, '#latest');
+  h.fail(true); h.sync.sync('#blocked'); assert.doesNotThrow(() => h.sync.flush());
+  h.fail(false); h.advance(10000); assert.equal(h.location.hash, '#latest');
+});

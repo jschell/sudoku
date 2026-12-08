@@ -695,7 +695,7 @@ function wire() {
   });
   window.addEventListener('pagehide', () => {
     cancelValidation();
-    urlSync.cancel();
+    if (canWrite()) urlSync.flush(); else urlSync.cancel();
     if (!started) { lock?.drop(); return; }
     if (canWrite()) store?.flush();
     ownershipReady = false;

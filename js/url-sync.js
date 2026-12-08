@@ -37,4 +37,12 @@ export class UrlSync {
     this.timer = null;
     this.pending = null;
   }
+
+  // A final best-effort write keeps a rapid reload from reopening an older puzzle.
+  flush() {
+    this.unschedule(this.timer);
+    this.timer = null;
+    this.write();
+    this.cancel();
+  }
 }
