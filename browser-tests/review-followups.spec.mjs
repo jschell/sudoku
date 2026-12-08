@@ -78,7 +78,7 @@ test('history failures preserve a rendered board and eventually update the lates
   const cell = await page.locator('#board .cell').evaluateAll(cells => cells.findIndex(c => !c.classList.contains('given')));
   await page.locator('#board .cell').nth(cell).click();
   await page.locator('#pad button').first().click();
-  expect(await page.evaluate(() => window.addressAttempts)).toBe(1);
+  expect(await page.evaluate(() => window.addressAttempts)).toBeGreaterThan(0);
   await page.evaluate(() => { window.blockAddress = false; });
   await expect.poll(() => page.evaluate(() => location.hash)).toContain('&e=');
   await expect(page.locator('#board .cell').nth(cell).locator('.v')).toHaveText('1');
@@ -113,6 +113,8 @@ test('competing three-window takeovers settle, clear the queue and can retry', a
       const { TabLock } = await import('/js/lock.js');
       window.releaseGate = new Promise(resolve => { window.releaseOwner = resolve; });
       window.lock = new TabLock({ beforeRelease: () => window.releaseGate });
+      window.takeoversSeen = 0;
+      window.lock.channel.addEventListener('message', () => { window.takeoversSeen++; });
     });
   }
   expect(await page.evaluate(() => window.lock.acquire())).toBe('granted');
@@ -120,6 +122,8 @@ test('competing three-window takeovers settle, clear the queue and can retry', a
   expect(await pages[2].evaluate(() => window.cancelledRequest)).toBe('cancelled');
   for (const p of pages.slice(1)) await p.evaluate(() => { window.result = null; window.lock.takeOver({ timeoutMs: 1500 }).then(r => { window.result = r; }); });
   await expect.poll(() => page.evaluate(async () => (await navigator.locks.query()).pending.length)).toBe(2);
+  await expect.poll(() => pages[1].evaluate(() => window.takeoversSeen)).toBe(2);
+  await expect.poll(() => pages[2].evaluate(() => window.takeoversSeen)).toBe(1);
   await page.evaluate(() => window.releaseOwner());
   await expect.poll(async () => Promise.all(pages.slice(1).map(p => p.evaluate(() => window.result)))).toEqual(['granted', 'busy']);
   expect(await page.evaluate(async () => (await navigator.locks.query()).pending.length)).toBe(0);

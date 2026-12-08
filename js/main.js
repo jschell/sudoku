@@ -147,7 +147,7 @@ function startPuzzle(puzzle, entries = null) {
   }
   openGame(state);
   store.scheduleSave(game.state);
-  if(settings?.generateOffline) filler?.start();
+  if(settings?.generateOffline && canWrite()) filler?.start();
 }
 
 async function openDaily(stars) {
@@ -191,7 +191,7 @@ async function puzzleFromDigits(text, sourceKind) {
   let r;
   if (client) r = await client.request({ type: 'grade', givens: local.givens });
   if (!r || (r.type === 'error' && !client)) r = await onMainThread('Checking…', () => { try { return { type: 'graded', result: gradeImport(local.givens) }; } catch { return { type: 'error' }; } });
-  if(settings?.generateOffline) filler?.start();
+  if(settings?.generateOffline && canWrite()) filler?.start();
   if (r.type !== 'graded') return { error: 'This puzzle could not be checked right now. Try again.' };
   const g = r.result;
   if (g.status === 'invalid') return { error: invalidMessage(g.reason) };
@@ -243,7 +243,7 @@ async function puzzleFromCode(text) {
       return puzzle ? { type: 'generated', puzzle } : { type: 'generateFailed' };
     });
   }
-  if(settings?.generateOffline) filler?.start();
+  if(settings?.generateOffline && canWrite()) filler?.start();
   if (r.type !== 'generated') return { error: `This puzzle couldn’t be made right now. Try again, or ${USE_LINK.charAt(0).toLowerCase()}${USE_LINK.slice(1)}` };
   const g = r.puzzle;
   return {
