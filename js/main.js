@@ -17,12 +17,13 @@ import { seDailyPuzzle as dailyPuzzle, seDailyKey, localDate } from './daily.js'
 import {selectPrintBatch,foldedOrder} from './print-batch.js';
 import { buildFoldedSheet, buildPrintSheet, grid as gridTable } from './print.js';
 import { TabLock } from './lock.js';
+import { UrlSync } from './url-sync.js';
 import { puzzleId } from './engine/generator.js';
 import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine-v4/version.js';
 import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.8.1';
+export const APP_VERSION = '0.8.2';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
 const levelText = (p) => difficultyLabel(p);
@@ -39,11 +40,12 @@ function show(name) {
  * The address names the game on screen (#p=…&e=…), so "Open in browser", sharing or a reload
  * gives the same puzzle and digits; other screens have no fragment. replaceState: no history entries.
  */
+const urlSync = new UrlSync();
 function syncUrl() {
   if (!started || $('locked').hidden === false) return;
   // A finished game has no fragment: reopening it would only restart the puzzle.
   const want = $('play').hidden || !game || game.state.status !== 'playing' ? '' : gameHash(game.state);
-  if (location.hash !== want) history.replaceState(null, '', location.pathname + location.search + want);
+  urlSync.sync(want);
 }
 
 let startingNew = false;
@@ -95,7 +97,7 @@ async function renderHome() {
     d.textContent = 'Daily';
     d.setAttribute('aria-label', `Daily ${name} puzzle for ${today}`);
     const pinned = await store.getMeta(seDailyKey(today, s));
-    if (pinned && history.some((h) => h.puzzleId === pinned.id && h.status === 'solved')) d.classList.add('done');
+    if (pinned && history.some((h) => h.puzzleId === pinned.id && h.status === 'solved' && !h.solutionSeen)) d.classList.add('done');
     d.disabled = !pack?.puzzles.some((p) => difficultyOf(p) === s);
     d.addEventListener('click', () => openDaily(s));
     row.append(b, d);
@@ -159,6 +161,7 @@ async function openDaily(stars) {
     // A completed daily is a preview; keep the unfinished game resumable.
     if (game?.playing) { await store.flush(); previewResume = game; }
     const state = createGameState(puzzle, solved.startedAt);
+    state.solutionSeen = Boolean(solved.solutionSeen);
     state.cells.forEach((c, i) => { c.value = Number(puzzle.solution[i]); });
     state.status = 'solved';
     game = new Game(state, { bus, settings: () => settings });
@@ -175,9 +178,8 @@ async function openDaily(stars) {
 async function onMainThread(label, fn) {
   toast(label, 60000);
   await new Promise((res) => setTimeout(res, 50));
-  try { return fn(); } finally {
-    $('toast').hidden = true;
-    if ($('banner').textContent === label) $('banner').hidden = true;
+  try { return validation?.cancelled ? { type: 'error' } : fn(); } finally {
+    clearStatus(label);
   }
 }
 
@@ -232,8 +234,8 @@ async function puzzleFromCode(text) {
   let r;
   if (client) {
     toast('Making the puzzle…', 60000);
-    r = await client.request(req);
-    $('toast').hidden = true;
+    try { r = await client.request(req); }
+    finally { clearStatus('Making the puzzle…'); }
   }
   if (!r || (r.type === 'error' && !client)) {
     r = await onMainThread('Making the puzzle…', () => {
@@ -253,33 +255,65 @@ async function puzzleFromCode(text) {
 }
 
 /** Start a puzzle from typed or linked text: digits, a puzzle code, or a whole link. */
+let validation = null;
+function cancelValidation() {
+  if (validation) { validation.cancelled = true; client?.stop(); }
+  clearStatus('Making the puzzle…');
+  clearStatus('Checking…');
+}
+
 async function validateAndStart(text, sourceKind, prompt, entries = null) {
-  const value = unwrapLink(text);
-  const r = looksLikeCode(value) ? await puzzleFromCode(value) : await puzzleFromDigits(value, sourceKind);
-  if (r.error) return r;
-  if (game && game.state.status === 'playing') {
-    const d = $('confirm-dialog');
-    $('confirm-title').textContent = prompt;
-    $('confirm-text').textContent = 'Your current game will be abandoned.';
-    $('confirm-ok').textContent = 'Start';
-    d.returnValue = '';
-    d.showModal();
-    const choice = await new Promise((res) => d.addEventListener('close', () => res(d.returnValue), { once: true }));
-    if (choice !== 'ok') return { started: false };
+  if (validation || !canWrite()) return { started: false };
+  const operation = { cancelled: false };
+  operation.finished = new Promise((resolve) => { operation.finish = resolve; });
+  validation = operation;
+  $('enter-go').disabled = true;
+  const valid = () => !operation.cancelled && canWrite();
+  try {
+    const value = unwrapLink(text);
+    const r = looksLikeCode(value) ? await puzzleFromCode(value) : await puzzleFromDigits(value, sourceKind);
+    if (!valid()) return { started: false };
+    if (r.error) return r;
+    if (game && game.state.status === 'playing') {
+      const d = $('confirm-dialog');
+      $('confirm-title').textContent = prompt;
+      $('confirm-text').textContent = 'Your current game will be abandoned.';
+      $('confirm-ok').textContent = 'Start';
+      d.returnValue = '';
+      d.showModal();
+      const choice = await new Promise((res) => d.addEventListener('close', () => res(d.returnValue), { once: true }));
+      if (choice !== 'ok') return { started: false };
+    }
+    if (!valid()) return { started: false };
+    await abandonCurrent();
+    if (!valid()) return { started: false };
+    startPuzzle(r.puzzle, entries);
+    return { started: true };
+  } catch {
+    return valid() ? { error: 'This puzzle could not be opened right now. Try again.' } : { started: false };
+  } finally {
+    validation = null;
+    $('enter-go').disabled = false;
+    operation.finish();
   }
-  if (!canWrite()) return { started: false };
-  await abandonCurrent();
-  startPuzzle(r.puzzle, entries);
-  return { started: true };
 }
 
 async function openLinkFromHash(hash) {
+  urlSync.cancel();
+  if (validation) {
+    const previous = validation;
+    cancelValidation();
+    await previous.finished;
+    if (location.hash !== hash) return;
+  }
   const value = linkFromHash(hash) ?? codeFromHash(hash);
   if (value == null) { syncUrl(); return; }
   // The game already on this device (a reload, or the address the game itself wrote): continue it.
   const local = checkPuzzleString(value);
   if (local.ok && game?.state.status === 'playing' && game.state.puzzle.givens.replace(/0/g, '.') === local.givens) {
     openGame(game.state);
+    const entries = entriesFromHash(hash);
+    if (entries?.length === game.state.cells.length && entries !== game.state.cells.map((c) => c.given || !c.value ? '0' : String(c.value)).join('')) toast('Resumed your saved progress for this puzzle.');
     return;
   }
   const r = await validateAndStart(value, 'link', 'Start the linked puzzle?', entriesFromHash(hash));
@@ -327,6 +361,10 @@ function render(focus = false) {
 }
 
 let toastTimer;
+function clearStatus(label) {
+  if ($('toast').textContent === label) $('toast').hidden = true;
+  if (!storageUnavailable && $('banner').textContent === label) $('banner').hidden = true;
+}
 function toast(text, ms = 3000) {
   const t = $('toast');
   t.textContent = text;
@@ -348,7 +386,7 @@ async function openSolution() {
   if (s.status === 'playing' && !s.solutionSeen) {
     const d = $('confirm-dialog');
     $('confirm-title').textContent = 'Show the solution?';
-    $('confirm-text').textContent = 'You can keep playing afterwards, but this game won’t count as completed in Statistics.';
+    $('confirm-text').textContent = 'You can keep playing afterwards, but this game won’t count as completed in Statistics or earn a Daily checkmark.';
     $('confirm-ok').textContent = 'Show';
     d.returnValue = '';
     d.showModal();
@@ -473,6 +511,8 @@ bus.addEventListener('store:recovered', () => { storageUnavailable = false; $('b
 bus.addEventListener('store:stale', () => location.reload());
 bus.addEventListener('app:updateReady', () => { updateWaiting = true; if (!$('home').hidden) $('update').hidden = false; });
 bus.addEventListener('lock:lost', () => {
+  cancelValidation();
+  urlSync.cancel();
   ownershipReady = false;
   store?.cancelPending();
   for (const d of document.querySelectorAll('dialog[open]')) d.close('cancel');
@@ -592,6 +632,7 @@ function wire() {
     try { await navigator.clipboard.writeText($('pf-open').href); $('pf-copy').textContent = 'Copied'; } catch { $('pf-copy').textContent = 'Copy failed'; }
   });
   $('enter').addEventListener('click', openEnterDialog);
+  $('enter-dialog').addEventListener('close', cancelValidation);
   $('enter-go').addEventListener('click', async (e) => {
     e.preventDefault();
     const d = $('enter-dialog');
@@ -610,8 +651,14 @@ function wire() {
   $('use-here').addEventListener('click', async () => {
     $('locked-text').textContent = 'Waiting for the other window…';
     $('use-here').hidden = true;
-    await lock.takeOver();
-    if (!started) await continueStartup(); else location.reload();
+    const result = await lock.takeOver();
+    if (result === 'granted' || result === 'unsupported') {
+      if (!started) await continueStartup(result === 'unsupported'); else location.reload();
+    } else if (result === 'busy') {
+      $('locked-text').textContent = 'Another window is still using Sudoku. Try again or close that window.';
+      $('use-here').textContent = 'Try again';
+      $('use-here').hidden = false;
+    }
   });
   for (const b of document.querySelectorAll('.back')) b.addEventListener('click', () => renderHome());
   $('settings-form').addEventListener('change', async (e) => {
@@ -639,7 +686,9 @@ function wire() {
     }
   });
   window.addEventListener('pagehide', () => {
-    if (!started) return;
+    cancelValidation();
+    urlSync.cancel();
+    if (!started) { lock?.drop(); return; }
     if (canWrite()) store?.flush();
     ownershipReady = false;
     store?.cancelPending();
@@ -653,7 +702,7 @@ function wire() {
     if (r === 'busy') emit(bus, 'lock:lost', {});
     else {
       // A cached page may predate another window's moves. Load from storage, not its old URL.
-      history.replaceState(null, '', location.pathname + location.search);
+      try { history.replaceState(null, '', location.pathname + location.search); } catch { /* Reload must still run. */ }
       location.reload();
     }
   });

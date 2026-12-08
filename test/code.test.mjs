@@ -38,7 +38,7 @@ test('typing slips: case, spacing and O/I/L are forgiven; any single wrong symbo
       assert.equal(decodeCode(typo).ok, false, typo);
     }
   }
-  // swapping two different neighbours is caught as well
+  // This fixture's adjacent swaps are caught; 0/Z is a known Luhn exception.
   for (let i = 1; i + 1 < plain.length; i++) {
     if (plain[i] === plain[i + 1]) continue;
     const swapped = plain.slice(0, i) + plain[i + 1] + plain[i] + plain.slice(i + 2);
@@ -46,6 +46,15 @@ test('typing slips: case, spacing and O/I/L are forgiven; any single wrong symbo
   }
   assert.equal(decodeCode('P12').ok, false);
   assert.equal(decodeCode('X' + plain.slice(1)).ok, false);
+});
+
+test('legacy Luhn codes retain the documented 0/Z adjacent-swap limitation', () => {
+  const original = decodeCode('G0S0-0000-00ZD');
+  const swapped = decodeCode('G0S0-0000-0Z0D');
+  assert.equal(original.ok, true);
+  assert.equal(swapped.ok, true);
+  assert.notEqual(original.seed, swapped.seed);
+  assert.equal(encodeGenCode({ engine: original.engine, stars: original.stars, hex: original.seed.split('-').at(-1) }), 'G0S0-0000-00ZD');
 });
 
 test('looksLikeCode tells codes from digit strings and links', () => {

@@ -1,5 +1,7 @@
 // Puzzle codes (README "Puzzle codes"): a short, typeable name for a puzzle, printed on the sheet
 // and accepted by Enter a puzzle and #c= links. Crockford base 32 with a Luhn mod 32 check symbol.
+// Single-symbol substitutions are detected after normalization. Adjacent 0/Z swaps
+// can pass the checksum; retain this format for compatibility with printed codes.
 //   P + 12 + check: a pack puzzle and a transform (pack, shuffled and daily puzzles)
 //   G + 10 + check: an engine version, a star level and a 40-bit generator seed (generated puzzles)
 // Linked and imported puzzles have no code; their link (and QR code) carries the givens.
