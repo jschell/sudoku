@@ -9,6 +9,7 @@ export class TabLock {
     this.onLost = onLost;
     this.beforeRelease = beforeRelease;
     this.release = null;
+    this.takeover = null;
     this.supported = Boolean(globalThis.navigator?.locks?.request);
     this.channel = globalThis.BroadcastChannel ? new BroadcastChannel(CHANNEL) : null;
     this.channel?.addEventListener('message', async (e) => {
@@ -39,20 +40,36 @@ export class TabLock {
     return granted ? 'granted' : 'busy';
   }
 
-  /** "Use here instead": ask the active window to hand over, then wait in the queue. */
-  takeOver() {
-    this.channel?.postMessage({ type: 'takeover' });
-    return new Promise((resolve) => {
-      navigator.locks.request(LOCK_NAME, () => {
+  /** Ask once, then bound the queued wait so competing requests can be retried. */
+  takeOver({ timeoutMs = 5000 } = {}) {
+    if (!this.supported) return Promise.resolve('unsupported');
+    if (this.held) return Promise.resolve('granted');
+    if (this.takeover) return this.takeover.promise;
+    const attempt = { controller: new AbortController(), cancelled: false };
+    this.takeover = attempt;
+    attempt.promise = new Promise((resolve) => {
+      const timer = setTimeout(() => attempt.controller.abort(), timeoutMs);
+      const finish = (result) => {
+        clearTimeout(timer);
+        if (this.takeover === attempt) this.takeover = null;
+        resolve(result);
+      };
+      navigator.locks.request(LOCK_NAME, { signal: attempt.controller.signal }, () => {
         const held = new Promise((r) => { this.release = r; });
-        resolve('granted');
+        finish('granted');
         return held;
-      });
+      }).catch(() => finish(attempt.cancelled ? 'cancelled' : 'busy'));
+      this.channel?.postMessage({ type: 'takeover' });
     });
+    return attempt.promise;
   }
 
   /** Release the lock (pagehide, or handing over). */
   drop() {
+    if (this.takeover) {
+      this.takeover.cancelled = true;
+      this.takeover.controller.abort();
+    }
     const r = this.release;
     this.release = null;
     r?.();

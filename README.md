@@ -149,6 +149,16 @@ Saved-game writes require active window ownership. Window takeover revokes all w
 
 The browser restoration test dispatches lifecycle events to exercise the application handlers deterministically. Actual iOS back/forward-cache eligibility, process eviction, Home Screen behavior and physical AirPrint still require device checks.
 
+### Review follow-ups (0.8.2)
+
+Generated-code status clears on success and failure without clearing storage warnings. Puzzle validation accepts one request at a time; closing Enter, leaving the page or losing window ownership prevents a pending result from opening a game. Address updates are coalesced to at most one per second and retry history failures without interrupting rendering. A competing window takeover waits at most five seconds before offering **Try again**; leaving the page cancels a queued takeover.
+
+The Daily checkmark follows Statistics: a solved game earns completion credit only if its solution was not viewed. Previously finished dailies remain available as previews. A link to the same puzzle resumes local saved progress; when its digits differ, a message explains that choice.
+
+Puzzle codes retain their existing Crockford base-32/Luhn format. After case/spacing and O/I/L normalization, the checksum detects single-symbol substitutions and many adjacent swaps, but an adjacent **0/Z** swap can go undetected (for example, `G0S0-0000-00ZD` and `G0S0-0000-0Z0D` both pass). Use the sheet's QR link when uncertain. Changing the checksum would require a new versioned format; existing printed codes remain valid.
+
+Chromium and mobile WebKit regressions already run in CI. The review follow-ups add coverage for status cleanup, cancelled/repeated validation, history failures, Daily completion credit and competing takeovers. Physical iPhone printing, offline cold launches and generation measurements remain manual checks.
+
 ## Engine 3 and compatibility
 
 Version 0.3.0 uses engine 3 and the more varied pack 2. The [release report](calibration/engine-v3-validation.md) compares the new grader with engine 2 on fresh evaluation sets and records independent SE ratings for every new puzzle. The older engine design in Ideas-for-projects describes engine 2; this release adds direct deductions and grouped links as documented here.
