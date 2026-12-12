@@ -9,7 +9,7 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 
 ## Gameplay roadmap
 
-See the [gameplay and mobile UX implementation plan](docs/gameplay-implementation-plan.md) for staged layout/navigation, printing, input, hints and session work, including acceptance criteria and migration gates. M1 is implemented in 0.9.0: reliability, compact mobile navigation and automatic print preparation with remembered choices. Physical iPhone acceptance remains pending; later milestones remain planned.
+See the [gameplay and mobile UX implementation plan](docs/gameplay-implementation-plan.md) for staged layout/navigation, printing, input, hints and session work, including acceptance criteria and migration gates. M1 is implemented in 0.9.0: reliability, compact mobile navigation and automatic print preparation with remembered choices. M2 adds digit-first input and multi-cell notes in 0.10.0. Physical iPhone/player acceptance remains pending; M3–M5 remain planned.
 
 ## Status
 
@@ -232,3 +232,11 @@ Home → **Print puzzle sheet** prepares distinct prebuilt puzzles from one leve
 Use A4 or Letter landscape, actual size/100%, and disable browser headers/footers. For four puzzles, enable double-sided printing and **flip on the short edge** in the printer dialog. The app requests landscape but cannot set printer duplex options. Prepare completes downloads before the separate Print click, so browser print permissions still apply. If a Home Screen app cannot print, open Sudoku in Safari and prepare the sheet there. Offline batches use cached puzzles; insufficient matching reserves show an explanation. Individual game printing and optional solutions remain available through the game's Print button.
 
 Version 0.8.1 compacts folded sheets for iOS print enlargement: 88 mm grids, a side-by-side QR/identifier footer, indivisible panels and explicit print-height resets. Automated checks cover enlarged WebKit print-layout bounds and Chromium PDFs at 120% with footer space, for both two- and four-puzzle sheets. Actual iOS PDF output still requires a device check; desktop WebKit is not the iOS print pipeline.
+
+### Input and notes (0.10.0)
+
+**Cell first** is the existing default: select a cell, then a digit. **Digit first** keeps the chosen keypad digit active so you can tap several cells. Repeating a placed digit leaves it in place; use Erase to clear it. The input-order preference is remembered; armed digits and selections reset on reload.
+
+**Select notes** selects empty cells without placing final digits. Choose **Add** or **Remove**, then a keypad digit to edit all selected notes in one undoable action. Tap cells to toggle selection, use **Clear selection**, or press Escape to reset the tools. Desktop shortcuts: Ctrl/⌘ click, Shift+arrow to extend a selection, and Space to toggle the focused cell. Matching placed digits and pencil marks receive emphasis when Highlight the same digit is enabled.
+
+**Auto notes** offers **Add missing notes** (fill only unnoted empty cells, preserving existing eliminations) and **Replace all notes** (recalculate all empty cells from placed digits, restoring removed candidates). Undo reverses the entire operation. Notes remain player annotations, not proof that a candidate is logically possible after advanced eliminations.

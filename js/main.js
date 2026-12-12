@@ -5,6 +5,7 @@ import { bus, emit } from './events.js';
 import { openStore } from './store.js';
 import { Game, createGameState, shapeById } from './game.js';
 import { Board } from './board.js';
+import { InputController } from './input.js';
 import { PuzzleSource, BufferFiller, loadPack, loadDifficultyPack, GEN_LEVELS, SHAPE_ID, solutionOf } from './puzzles.js';
 import { openLibrary } from './library.js';
 import { selectable } from './library-format.js';
@@ -23,7 +24,7 @@ import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine-v4/version.js';
 import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.9.0';
+export const APP_VERSION = '0.10.0';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
 const levelText = (p) => difficultyLabel(p);
@@ -49,7 +50,7 @@ function syncUrl() {
 }
 
 let startingNew = false, lastDifficulty = 1, lockFailure = false;
-let store, settings, source, filler, client, library, game = null, board = null, pack = null, salt = null;
+let store, settings, source, filler, client, library, game = null, board = null, input = null, pack = null, salt = null;
 const packs = new Map();
 const packForPuzzle = (p) => library?.packForVersion(Number(/^p(\d+)-/.exec(p.id ?? '')?.[1])) ?? packs.get(Number(/^p(\d+)-/.exec(p.id ?? '')?.[1])) ?? pack;
 let lock, swReg = null, updateWaiting = false, started = false;
@@ -342,15 +343,16 @@ function openGame(state) {
   state.puzzle = withPackRating(state.puzzle, packForPuzzle(state.puzzle));
   if (!game || game.state !== state) game = new Game(state, { bus, settings: () => settings });
   const geo = makeGeometry(shapeById(state.puzzle.shape));
+  if (!input || input.game !== game) input = new InputController(game, { mode: () => settings.inputMode, canEdit: canWrite });
   board = new Board($('board'), $('pad'), geo, {
-    select: (cell, focus) => { board.selected = cell; render(focus); },
-    digit: (d) => game.input(board.selected, d),
-    erase: () => game.erase(board.selected),
-    toggleNotes: () => { game.setNotesMode(!game.notesMode); render(); },
-    undo: () => game.undo(),
-    redo: () => game.redo(),
+    select: (cell, options = {}) => { input.select(cell, options); render(options.focus); },
+    digit: d => { input.digit(d); render(); },
+    erase: () => { input.erase(); render(); },
+    toggleNotes: () => { input.toggleNotes(); render(); },
+    undo: () => input.undo(),
+    redo: () => input.redo(),
+    cancel: () => { input.reset(); render(); },
   });
-  board.selected = Math.max(0, state.cells.findIndex((c) => !c.value));
   const p = state.puzzle;
   $('level-label').textContent = `${p.source === 'daily' ? 'Daily · ' : ''}${levelText(p)}${p.challenge && p.source !== 'daily' ? ' · ' + p.challenge[0].toUpperCase() + p.challenge.slice(1) : ''}`;
   $('done').hidden = true;
@@ -362,11 +364,24 @@ function openGame(state) {
 
 function render(focus = false) {
   if (!game) return;
-  board.render(game, settings, { focus });
+  board.selected = input.selected;
+  board.render(game, settings, { focus, input, editable: canWrite() });
+  $('input-mode').value = settings.inputMode;
+  $('input-mode').disabled = !canWrite();
+  $('multi-select').setAttribute('aria-pressed', String(input.multi));
+  $('multi-select').disabled = !canWrite() || !game.playing;
+  $('selection-tools').hidden = !input.multi;
+  document.querySelector('.play-area').classList.toggle('selecting', input.multi);
+  $('notes-add').setAttribute('aria-pressed', String(input.noteAction === 'add'));
+  $('notes-remove').setAttribute('aria-pressed', String(input.noteAction === 'remove'));
+  $('selection-count').textContent = `${input.selection.size} cells selected`;
+  $('input-status').textContent = input.multi
+    ? `Select notes · ${input.noteAction === 'add' ? 'Add' : 'Remove'} candidates`
+    : `${settings.inputMode === 'digit' ? `Digit first · ${input.armedDigit || 'Choose a digit'}` : 'Cell first'} · ${game.notesMode ? 'Notes' : 'Values'}`;
   const playing = game.state.status === 'playing';
-  $('undo').disabled = !playing || game.state.history.length === 0;
-  $('redo').disabled = !playing || game.state.redo.length === 0;
-  for (const id of ['erase', 'fill']) $(id).disabled = !playing;
+  $('undo').disabled = !canWrite() || !playing || game.state.history.length === 0;
+  $('redo').disabled = !canWrite() || !playing || game.state.redo.length === 0;
+  for (const id of ['erase', 'fill']) $(id).disabled = !playing || !canWrite() || (id === 'erase' && input.multi);
 }
 
 let toastTimer;
@@ -516,7 +531,7 @@ function showPrintFallback(link,folded=false) {
 bus.addEventListener('game:changed', (e) => {
   const { move, kind, first } = e.detail;
   if (kind !== 'apply') {
-    board.selected = move.changes[0].cell;
+    input.selected = move.changes[0].cell;
     board.flashCells(move.changes.map((c) => c.cell));
   }
   if (first) store.recordPlayed(game.state.puzzle.stars, game.state.puzzle.difficulty);
@@ -543,6 +558,7 @@ bus.addEventListener('lock:lost', () => {
   cancelValidation();
   urlSync.cancel();
   ownershipReady = false;
+  input?.reset();
   store?.cancelPending();
   for (const d of document.querySelectorAll('dialog[open]')) d.close('cancel');
   filler?.stop();
@@ -591,6 +607,7 @@ function renderSettings() {
   const f = $('settings-form');
   f.generateOffline.checked = settings.generateOffline;
   f.theme.value = settings.theme;
+  f.elements.namedItem('inputMode').value = settings.inputMode;
   for (const k of ['autoRemoveNotes', 'highlightSameDigit', 'highlightUnits', 'showClashes']) f[k].checked = settings[k];
   renderPackStatus();
   $('version').textContent = versionsText();
@@ -650,10 +667,21 @@ async function checkOffline() {
 function wire() {
   $('to-home').addEventListener('click', () => renderHome());
   $('continue').addEventListener('click', () => openGame(game.state));
-  $('undo').addEventListener('click', () => game?.undo());
-  $('redo').addEventListener('click', () => game?.redo());
-  $('erase').addEventListener('click', () => game?.erase(board.selected));
-  $('fill').addEventListener('click', () => game?.fillCandidates());
+  $('undo').addEventListener('click', () => input?.undo());
+  $('redo').addEventListener('click', () => input?.redo());
+  $('erase').addEventListener('click', () => { input?.erase(); render(); });
+  $('fill').addEventListener('click', () => { if(canWrite()) $('notes-dialog').showModal(); });
+  for (const [id, replace] of [['notes-fill', false], ['notes-replace', true]]) $(id).addEventListener('click', () => {
+    input?.fill(replace); $('notes-dialog').close('done'); render();
+  });
+  $('input-mode').addEventListener('change', async () => {
+    if (!canWrite()) return;
+    settings = { ...settings, inputMode: $('input-mode').value };
+    input?.reset(); render(); await store.saveSettings(settings);
+  });
+  $('multi-select').addEventListener('click', () => { input?.toggleMulti(); render(); });
+  $('selection-clear').addEventListener('click', () => { input?.clearSelection(); render(); });
+  for (const action of ['add', 'remove']) $('notes-' + action).addEventListener('click', () => { input?.setNoteAction(action); render(); });
   $('print-batch').addEventListener('click',openBatchDialog);
   $('batch-prepare').addEventListener('click',queueBatchPreparation);
   $('batch-go').addEventListener('click',printBatch);
@@ -700,8 +728,10 @@ function wire() {
   for (const b of document.querySelectorAll('.back')) b.addEventListener('click',returnFromMenu);
   for(const b of document.querySelectorAll('[data-nav]'))b.addEventListener('click',()=>{const target=b.dataset.nav;if(target==='print')openBatchDialog();else if(target==='settings')renderSettings();else if(target==='stats')renderStats();else if(game?.playing)openGame(game.state);else renderHome();});
   $('settings-form').addEventListener('change', async (e) => {
+    if (!canWrite()) return;
     const f = e.currentTarget;
-    settings = { ...settings, theme: f.theme.value, autoRemoveNotes: f.autoRemoveNotes.checked, highlightSameDigit: f.highlightSameDigit.checked, highlightUnits: f.highlightUnits.checked, showClashes: f.showClashes.checked, generateOffline: f.generateOffline.checked };
+    if (f.elements.namedItem('inputMode').value !== settings.inputMode) input?.reset();
+    settings = { ...settings, inputMode: f.elements.namedItem('inputMode').value, theme: f.theme.value, autoRemoveNotes: f.autoRemoveNotes.checked, highlightSameDigit: f.highlightSameDigit.checked, highlightUnits: f.highlightUnits.checked, showClashes: f.showClashes.checked, generateOffline: f.generateOffline.checked };
     applyTheme();
     await store.saveSettings(settings);
     if(filler){filler.bufferSize=settings.generateOffline?settings.bufferSize:0;if(settings.generateOffline)filler.start();else filler.stop();}

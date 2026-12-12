@@ -9,6 +9,7 @@ export const STORES = ['current', 'history', 'stats', 'buffer', 'settings', 'met
 export const SAVE_DEBOUNCE_MS = 250;
 
 export const DEFAULT_SETTINGS = Object.freeze({
+  inputMode: 'cell',
   printPreferences: null, challenge: 'any', theme: 'system', autoRemoveNotes: true, highlightSameDigit: true, highlightUnits: true, showClashes: true, generateOffline: false, bufferSize: 5,
 });
 
@@ -16,6 +17,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
 export function normaliseSettings(raw) {
   const s = { ...DEFAULT_SETTINGS };
   if (raw && typeof raw === 'object') {
+    if (['cell', 'digit'].includes(raw.inputMode)) s.inputMode = raw.inputMode;
     const p=raw.printPreferences;
     if(p&&Number.isInteger(p.level)&&p.level>=1&&p.level<=5&&['any','gentle','standard','challenging'].includes(p.preference)&&[2,4].includes(p.count))s.printPreferences={level:p.level,preference:p.preference,count:p.count};
     if (['any','gentle','standard','challenging'].includes(raw.challenge)) s.challenge = raw.challenge;

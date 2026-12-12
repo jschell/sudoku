@@ -143,3 +143,15 @@ test('solution: wrongCells lists only player digits that differ; solutionSeen st
   g.markSolutionSeen();
   assert.equal(g.state.solutionSeen, true);
 });
+
+test('bulk notes skip givens/filled/invalid cells, deduplicate and preserve whole-move undo', () => {
+ const {g}=setup();g.input(3,6);const before=structuredClone(g.state.cells);
+ const m=g.editNotes([0,2,2,3,5,-1,81,1.5],4,'add');assert.deepEqual(m.changes.map(c=>c.cell),[2,5]);
+ assert.equal(g.editNotes([2,5],4,'add'),null);g.undo();assert.deepEqual(g.state.cells,before);g.redo();assert.equal(g.state.cells[5].notes,8);
+ assert.equal(g.editNotes([2],0,'add'),null);assert.equal(g.editNotes([2],4,'toggle'),null);
+});
+test('replace notes restores legal candidates and is one reversible transaction', () => {
+ const {g}=setup();g.editNotes([2],1,'add');g.fillCandidates();const before=structuredClone(g.state.cells),length=g.state.history.length;
+ const legal=((1<<9)-1)&~g.peerMask(2);assert.notEqual(legal,1);g.fillCandidates({replace:true});
+ assert.equal(g.state.history.length,length+1);assert.equal(g.state.cells[2].notes,legal);g.undo();assert.deepEqual(g.state.cells,before);g.redo();assert.equal(g.state.cells[2].notes,legal);
+});

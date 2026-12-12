@@ -51,6 +51,11 @@
     <div class="play-area">
       <div id="board" class="board" role="grid" aria-label="Sudoku board"></div>
       <div class="controls">
+        <div class="input-tools">
+          <label>Input <select id="input-mode"><option value="cell">Cell first</option><option value="digit">Digit first</option></select></label>
+          <button id="multi-select" class="tool" aria-pressed="false">Select notes</button>
+        </div>
+        <p id="input-status" class="fine input-status" role="status"></p>
         <div class="toolbar">
           <button id="undo" class="tool">Undo</button>
           <button id="redo" class="tool">Redo</button>
@@ -58,6 +63,11 @@
           <button id="fill" class="tool">Auto notes</button>
         </div>
         <div id="pad" class="pad"></div>
+        <div id="selection-tools" hidden>
+          <p class="fine">Select empty cells by tapping. Desktop: Ctrl/⌘ click or Shift + arrow keys.</p>
+          <div class="selection-actions"><button id="notes-add" class="tool" aria-pressed="true">Add</button><button id="notes-remove" class="tool" aria-pressed="false">Remove</button><button id="selection-clear" class="tool">Clear selection</button></div>
+          <p id="selection-count" class="fine" role="status">0 cells selected</p>
+        </div>
       </div>
     </div>
     <div id="toast" class="toast" role="status" hidden></div>
@@ -74,6 +84,15 @@
     <button id="print" type="button" class="wide">Print this puzzle</button>
     <button id="solution" type="button" class="wide">Show solution</button>
     <button value="cancel" class="tool">Close</button>
+  </form></dialog>
+
+  <dialog id="notes-dialog" class="dialog" aria-labelledby="notes-title"><form method="dialog">
+    <h2 id="notes-title">Automatic notes</h2>
+    <p class="fine">Add missing notes fills only empty, unnoted cells. Existing notes and your eliminations stay as they are.</p>
+    <button id="notes-fill" type="button" class="wide">Add missing notes</button>
+    <p class="fine">Replace all notes recalculates every empty cell from the current placed digits. This restores candidates you removed. Undo reverses the whole change.</p>
+    <button id="notes-replace" type="button" class="wide">Replace all notes</button>
+    <div class="row"><button value="cancel" class="tool">Cancel</button></div>
   </form></dialog>
 
   <dialog id="print-dialog" class="dialog" aria-labelledby="print-title">
@@ -152,6 +171,8 @@
     <header class="bar page-header"><button class="tool back">‹ Back</button><h1>Settings</h1></header>
     <nav class="menu-nav" aria-label="Main navigation"><button type="button" class="link" data-nav="home">Play</button><button type="button" class="link" data-nav="print">Print</button><button type="button" class="link" data-nav="stats">Statistics</button><button type="button" class="link" data-nav="settings">Settings</button></nav>
     <form id="settings-form" class="settings">
+      <label>Input order <select name="inputMode"><option value="cell">Cell first</option><option value="digit">Digit first</option></select></label>
+      <details class="help"><summary>Input and notes help</summary><p>Cell first: tap a cell, then a digit. Digit first: choose a digit once, then tap cells; use Erase to remove a placed digit. Select notes edits candidates across selected empty cells: choose Add or Remove, then a digit. Escape clears the active selection and armed digit. Selection and armed digits reset on reload.</p></details>
       <label>Theme
         <select name="theme"><option value="system">Match system</option><option value="light">Light</option><option value="dark">Dark</option></select>
       </label>
