@@ -1,0 +1,145 @@
+# Gameplay and mobile UX implementation plan
+
+Status: planned; implementation begins with release M1 below.
+Baseline: app 0.8.2, main `106d8771546a41c3cf9521a3e219f30f1741e5c9`.
+Last reviewed: 2026-12-11 (America/Los_Angeles).
+
+## Objective and scope
+
+Make frequent play and print actions quick, clear and comfortable on small phones. Retain the offline, account-free vanilla-JavaScript architecture. Deliver layout/navigation first, input efficiency second, and teaching assistance through separately validated work. This plan is an implementation handoff: unchecked items are future work, not existing capabilities.
+
+The screenshot review exposed a Settings explanation in the title's horizontal flex row, long native selects expanding the print form beyond the viewport, and repeated configuration/preparation steps. Current gameplay already includes cell-first entry, manual notes, peer-note removal, candidate fill, undo/redo, conflict highlighting and remaining-digit counts. It lacks sticky digits, multi-cell editing, candidate-digit highlighting, next-step hints and multiple unfinished games.
+
+Reference patterns: [Logic Wiz](https://apps.apple.com/us/app/sudoku-classic-number-puzzles/id6443815428) for sticky digits, multiple selection, error modes and concurrent games; [SudokuPad](https://beta.sudokupad.app/) for advanced notation and keyboard tools; [Good Sudoku](https://www.playgoodsudoku.com/) for staged help and technique practice; [Sudoku.com](https://easybrain.com/sudoku) for accessible notes/checking controls. These references establish feature patterns, not benchmarked usability or permission to copy their assets.
+
+## Constraints
+
+- Preserve P/G code reproduction, old banks/chunks, original SE evidence and frozen engines. Add runtime adapters outside frozen engine directories; do not edit historical generator/grader bytes.
+- Keep Easy's existing selection policy: Any/Gentle/Standard at least 36 givens; Challenging at least 32. Keep all five SE boundaries and shared Daily identities.
+- Preserve current saves, pending writes, history, statistics, imports and offline startup. Preference changes and print preparation must not abandon a game.
+- Keep download integrity, optional-cache limits, cancellation and single-window ownership guards. A failed async action must not replace the displayed game.
+- Retain an explicit user Print click after async preparation for Safari browser activation. CSS cannot configure physical printer duplex options.
+- Treat relative challenge ranks as estimates. Human difficulty validation and actual iPhone PDF confirmation remain outstanding.
+- Avoid adding permanent controls that shrink the small-phone board unnecessarily. Keep advanced tools optional and discoverable.
+
+## Delivery sequence and ledger
+
+| Release | Work | Depends on | Size | Status |
+|---|---|---|---|---|
+| M1 | P0 reliability, P1 mobile layout/navigation, P2 print workflow | Existing baseline | Medium | Not started |
+| M2 | P3 sticky input, note highlighting, multi-cell notes | M1 | Medium/large | Not started |
+| M3 | P4 checking modes and first logical hints | M2 input/state contract | Large | Not started |
+| M4 | P5 concurrent sessions, active time and progress | M1; assistance fields from M3 | Large | Not started |
+| M5 | P6 dual notation, annotations and technique practice | M2–M4 | Large | Not started |
+
+Sizes are relative scope estimates, not elapsed-time commitments. Ship and evaluate each release before broadening it. Split releases into independently reviewable PRs when a coherent change becomes too large. Each implementation PR must update this ledger and its acceptance evidence.
+
+## P0 — Reliability prerequisites
+
+Files: `js/lock.js`, `js/library.js`, focused tests.
+
+- [ ] Handle rejection of the initial Web Locks request. The outer `acquire()` must always settle. Show a controlled retry/error state or use an explicitly guarded fallback; do not silently permit two writers because acquisition errored.
+- [ ] After legacy-archive resolution prunes optional content, rebuild the exposed puzzle list and offline status.
+- [ ] Add fault-injection tests: rejected lock request produces no unhandled rejection or indefinitely pending startup; reduced cache budget evicts a chunk and immediately removes it from the selectable view/count.
+
+Evidence: both cases were reproduced in the read-only review. Lock rejection was injected, not observed in normal browsing. Stale-cache behavior was reproduced with a 500,000-byte budget; the current 2 MiB default-budget scenario did not trigger it. Preserve the existing competing-takeover and saved-progress tests.
+
+## P1 — Mobile layout and navigation
+
+Files: `index.html`, `app.css`, `js/main.js`; extract a small navigation/UI helper if useful rather than introducing a framework.
+
+- [ ] Restrict Settings header to Back and title. Move rating ranges, grading provenance and clue policies into a collapsed About difficulty section.
+- [ ] Group settings with short labels and optional helper text. Move generation, archive/cache details and versions into an Advanced/About disclosure.
+- [ ] Make dialogs fit the viewport: bounded height, vertical scrolling, single-column labels on narrow screens, `min-width: 0` controls, `minmax(0, 1fr)` grid tracks, and wrapping action rows. Keep primary actions reachable above browser chrome/safe areas.
+- [ ] Give Play, Print, Statistics and Settings direct access on menu screens. Provide direct Settings access while playing without the Home detour. Keep the play header compact.
+- [ ] Show a concise remembered level/challenge summary. Put technical explanations behind help. Keep existing one-tap level selection until a replacement has equal or better measured interaction cost; do not replace it with a mandatory picker-plus-Start flow.
+- [ ] Add Next puzzle after completion using the solved puzzle's level and remembered challenge. Mid-game replacement still clearly communicates what happens to unfinished progress.
+- [ ] Move full-solution reveal into a secondary game-actions surface. Preserve the explicit confirmation and existing solution-seen/statistics semantics.
+- [ ] Rename Fill to Auto notes/Add missing notes, matching current behavior. Keep undo/redo and keyboard access.
+
+Acceptance: no horizontal overflow or clipped selects/actions at 320×568, 375×667 and 390×844 CSS pixels, in portrait/landscape, light/dark, with larger text. Scrolling vertically is allowed. Maintain at least 44 CSS-pixel action targets where feasible; do not force a nine-key row into an undersized phone width. Preserve visible focus, accessible names, Escape/back behavior and return focus after dialogs.
+
+Navigation acceptance (app actions, excluding browser/printer UI): Settings from play is one tap; Next puzzle from completion is one tap; returning to an unfinished game requires at most one tap; normal Home level selection remains one tap. Confirmations apply to meaningful state replacement, not routine preference changes.
+
+## P2 — Streamlined folded printing
+
+Files: print dialog in `index.html`, `js/main.js` or a new print-controller module, `js/store.js` settings normalization, existing print modules/tests.
+
+- [ ] Persist print level, challenge and 2/4-puzzle layout separately from game preferences. First use inherits a sensible current/last-played level and challenge. Reopening restores print choices instead of resetting Easy.
+- [ ] Automatically prepare on opening and after option changes. Debounce repeated changes and cancel/ignore stale work using an operation epoch. Keep the last completed preview separate from pending state; never print a stale configuration.
+- [ ] Show Preparing, Ready or an actionable offline/error message. Disable Print until a matching complete sheet exists. Remove mandatory Prepare from the normal flow; offer Refresh puzzles as a secondary action.
+- [ ] Keep final Print synchronous with the user's click. Do not call it automatically after a network response.
+- [ ] Replace long select labels with concise choices and a small two-panel/four-page preview. Show selected-layout essentials; collapse detailed A4/Letter, scaling, headers and 4|1/2|3 instructions into Print help.
+- [ ] Retain distinct IDs/givens, current-base exclusion, independent QR/codes and unchanged play history/current cells. Preparation may fetch matching packs without changing the game challenge setting.
+- [ ] Preserve the 0.8.1 Safari compact print geometry and one-/two-page output. Separate screen UI styles from print styles.
+
+Acceptance: repeat printing uses Open sheet → Print, with remembered options and no separate preparation tap. Offline ready batches work; insufficient cached matches show a clear recovery path. Changing/closing the dialog during downloads cannot render or print a stale batch. Test both layouts and short-edge duplex guidance. Actual iOS Safari/Home Screen print activation and PDF pagination require device confirmation; desktop WebKit layout checks are supplemental.
+
+## P3 — Efficient input and notes
+
+Files: `js/board.js`, `js/game.js`, settings, input/controller helper and tests. Avoid saved-game schema changes until additional persisted data is actually needed.
+
+- [ ] Add explicit Cell first and Digit first input modes, with current behavior as the migration default. In Digit first mode, select a keypad digit once and tap several cells; make the armed digit and Notes state obvious. A repeated tap on an identical placed digit is a no-op in sticky mode; erasing stays explicit.
+- [ ] Highlight matching pencil marks as well as placed digits when a digit is selected. Preserve highlighting when switching tools. Use more than color alone.
+- [ ] Add an explicit accessible multi-select mode, plus desktop modifier shortcuts. Touch selection must not depend solely on undiscoverable long presses. Provide Clear selection and a selection count.
+- [ ] Apply note edits to a selection as one atomic undo transaction. Provide explicit add/remove behavior so mixed selections are deterministic. Initially restrict multi-cell editing to notes/annotations, avoiding accidental bulk placement of final digits.
+- [ ] Separate Add missing notes from Replace all notes. Preserve deliberate eliminations in the former; make the latter's destructive effect clear and undoable.
+- [ ] Keep tools in stable positions and preserve focus/keyboard controls. Evaluate two-row and 3×3 keypad layouts on actual small phones before changing the default.
+
+Acceptance: placement in five different cells with one repeated digit needs one digit selection plus five taps; candidate entry across a selection needs one bulk action and one undo. Given cells remain immutable. Notes entry never silently changes placed values. Test note cleanup, replacement, erase, undo/redo, mode switches, reloads, keyboard selection and loss of window ownership. Compare error rates as well as tap counts in a short play test.
+
+## P4 — Checking and logical hints
+
+Proposed new modules: `js/hints.js` (state normalization/request contract), a bounded worker handler, and hint rendering/templates. Reuse frozen exported deductions through adapters; do not modify the historical engines.
+
+- [ ] Persist explicit checking preferences: Conflicts only (existing default), Check on request and optional Immediate correctness checking. Clearly distinguish rule conflicts from disagreement with a unique solution. Keep checking separate from full-solution reveal.
+- [ ] Define a versioned hint result with puzzle/state revision, technique ID, supporting cells/units/digits, placements/eliminations and explanation parameters. Discard results for stale revisions.
+- [ ] Rebuild legal candidates from current entries. Treat user pencil marks as annotations, not proven eliminations. Detect contradictions or wrong entries and offer a correction path before giving a misleading deduction. Handle unverified/non-unique imports conservatively.
+- [ ] First release only full houses, naked/hidden singles and locked candidates, with proof-checked fixtures and explanatory text. Unsupported/stuck positions get an honest message; never silently substitute a random solution digit.
+- [ ] Reveal help progressively: technique name → area → explanation → optional Apply. Applying a hint is one undoable transaction; describing one does not mutate the board.
+- [ ] Bound worker time, cancel on state change/hidden page/ownership loss, and retain responsive input. No network/LLM dependency is required for the deterministic hint path.
+- [ ] Add assistance metadata, distinguishing hint requests, applied hints, correctness checks and full-solution reveal. Present guided completions separately from unassisted completions. Preserve old aggregate statistics and the existing full-solution behavior; never relabel old records as proven unassisted where metadata is unknown.
+
+Acceptance: every offered placement/elimination is valid for all solutions consistent with the verified puzzle assumptions; tests cover wrong entries, incomplete/incorrect notes, unsupported positions and stale replies. Explanation text must match the actual proof. Manually review examples with a beginner before broadening supported techniques. Never claim a teaching feature is validated from solver correctness alone.
+
+## P5 — Sessions, timing and completion
+
+Files: `js/store.js`, `js/game.js`, navigation, Daily integration and history views.
+
+- [ ] Replace single-current-game storage with a small in-progress collection, stable session IDs and an active-session pointer. Define explicit capacity (initial proposal: five), with user-controlled removal when full.
+- [ ] Write an idempotent IndexedDB migration that retains the old current game, undo/redo, cells, puzzle provenance, Daily pins and statistics. Preserve a recoverable legacy copy until migration commits. Test rollback/failed transactions, memory fallback, ownership loss and upgrade/reload.
+- [ ] Starting Daily or another level can retain the current game. Switching sessions flushes first and respects the same one-writer lock. Identical puzzle identity does not imply identical session state.
+- [ ] Add optional active-play time, paused on hidden/locked/inactive sessions. Persist accumulated time and a running interval; do not derive active time from `endedAt - startedAt` alone.
+- [ ] Completion offers Next puzzle, Review board and Home. Report assistance status and optional time without requiring celebration dismissal. Respect reduced motion and allow silent play.
+
+Acceptance: regular game → Daily → regular game restores exact cells/notes/history; repeated migration does not duplicate sessions or count statistics twice; refresh/takeover/pause does not inflate active time. Historical records lacking active time remain marked unknown rather than receiving invented values.
+
+## P6 — Advanced solving workspace and practice
+
+- [ ] Design corner/centre notation and personal colors/symbols before changing the schema. Define independent meanings, toggles, clearing, bulk editing, undo and rendering. Keep the current simple notes mode as the default.
+- [ ] Version game state when needed. Migrate legacy `notes` into the existing-note representation without inventing corner/centre semantics. Keep givens, codes and immutable banks unchanged.
+- [ ] Define progress sharing and printing behavior for new annotations. Old `e=` URLs only carry existing digit entries; do not silently claim they share notes/colors. Add a separately versioned format only if full-state sharing is required.
+- [ ] Build an offline technique glossary and targeted exercises from audited examples or separately held practice data. Explain technique prerequisites in approachable language, with SE details behind help.
+- [ ] Use consented play tests to evaluate relative challenge ranks; record perceived effort, completion time and hint use with balanced puzzle order. Any revised ranking model must be versioned and preserve historical assignments.
+
+Acceptance: notation types cannot overwrite one another accidentally; screenshots/print/keyboard/undo and migration tests cover combinations. Color has a redundant symbol/label. Practice examples have independently checked deductions and reviewed explanations.
+
+## Validation and release gates
+
+For each PR: run focused meaningful tests, `npm run check`, relevant production-build/browser checks and `git diff --check`. Existing required CI must pass before merge; do not rerun unchanged expensive suites locally merely to duplicate green CI. Migrations/solver changes require broader tests appropriate to their risk.
+
+Browser matrix: Chromium and WebKit automated runs; narrow phones, tablet/desktop, keyboard-only, light/dark, larger text and reduced motion. Add assertions for scroll width, control bounds, visible/reachable actions and flow state, not only DOM existence. Add representative screenshots and visually inspect them. Screenshots alone do not prove focus or state correctness.
+
+Printing: one landscape face for two puzzles, two for four; correct 4|1/2|3 imposition, distinct bases, complete codes/QR/footer bounds, A4/Letter, enlarged 120% output with footer space. Recheck actual iOS Safari after print changes; document device-only results as pending until observed.
+
+For asynchronous flows, test close/reopen, rapid option changes, network failure, offline recovery, lock loss, worker failure and stale replies. For every data change test old-save fixtures and historical code reproduction. Merge with expected-head checks, validate Pages deployment and compare hosted files/version with the tested commit. Record remaining device/play-test limitations honestly.
+
+## Starting the implementation
+
+1. Confirm current main and any repository instructions; rebase this plan if the baseline has moved.
+2. Implement P0 with the two fault-injection reproductions and focused tests.
+3. Implement P1 layout fixes and direct navigation, then P2 automatic preparation and print preferences. Keep this release free of notation schemas and hint algorithms.
+4. Update the ledger with tests/screenshots, open reviewable PR(s), pass CI, merge and validate deployment.
+5. Begin M2 only after M1's controls and navigation are stable. Keep M3–M5 explicitly outstanding until their own acceptance gates pass.
+
+Cloud sync/accounts, additional Sudoku variants, leaderboards and monetization are outside this implementation sequence. They need separate product and data decisions; they are not prerequisites for a polished offline classic Sudoku game.

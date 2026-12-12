@@ -7,6 +7,10 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 - `sudoku-pwa/README.md`: the game and app.
 - `sudoku-pwa/generation-and-grading.md`: the puzzle engine. Its §11 sets the build phases.
 
+## Gameplay roadmap
+
+See the [gameplay and mobile UX implementation plan](docs/gameplay-implementation-plan.md) for staged layout/navigation, printing, input, hints and session work, including acceptance criteria and migration gates. M1 starts with reliability and mobile interaction fixes; later milestones remain planned.
+
 ## Status
 
 | Phase | Deliverable | Status |
