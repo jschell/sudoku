@@ -47,3 +47,6 @@ test('an older client mirror is reconciled even after a backwards wall-clock cha
  await s.backend.run(['current'],'readwrite',t=>t.current.put('current',older));await s.migrateSessions();assert.equal((await s.loadSession(a.sessionId)).cells[2].notes,8);assert.equal(await s.getMeta('activeSession'),a.sessionId);assert.equal((await s.loadSession(b.sessionId)).cells[2].notes,0);assert.equal((await s.sessionList()).length,2);
  const restored=await s.loadCurrent();restored.cells[3].notes=2;s.scheduleSave(restored);await s.flush();assert.equal((await s.loadCurrent()).cells[3].notes,2);assert.equal((await s.loadSession(a.sessionId)).cells[3].notes,2);
 });
+test('an ended session cannot be resurrected by a delayed owned snapshot',async()=>{
+ const s=await openStore({indexedDB:null}),a=fresh();await s.createSession(a);await s.finishGame(a,'abandoned');s.scheduleSave(a);await s.flush();assert.equal((await s.sessionList()).length,0);assert.equal(await s.loadCurrent(),undefined);assert.equal((await s.historyList()).length,1);
+});

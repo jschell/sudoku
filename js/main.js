@@ -54,14 +54,16 @@ function syncUrl() {
   urlSync.sync(want);
 }
 
-let startingNew = false, lastDifficulty = 1, lockFailure = false, sessionTransition=false, checkpointAt=0;
+let startingNew = false, lastDifficulty = 1, lockFailure = false, sessionTransition=false, checkpointAt=0, handoffInProgress=false;
+let transitionSettled=Promise.resolve(),settleTransition=()=>{};
+function setTransition(active){sessionTransition=active;if(active)transitionSettled=new Promise(resolve=>{settleTransition=resolve;});else settleTransition();}
 let store, settings, source, filler, client, library, game = null, board = null, input = null, assist = null, clock = null, pack = null, salt = null;
 const packs = new Map();
 const packForPuzzle = (p) => library?.packForVersion(Number(/^p(\d+)-/.exec(p.id ?? '')?.[1])) ?? packs.get(Number(/^p(\d+)-/.exec(p.id ?? '')?.[1])) ?? pack;
 let lock, swReg = null, updateWaiting = false, started = false;
 let ownershipReady = false, previewResume = null, storageUnavailable = false;
 const canWrite = () => ownershipReady && (!lock?.supported || lock.held);
-const canPlayEdit = () => canWrite()&&!sessionTransition&&!game?.state.paused;
+const canPlayEdit = () => canWrite()&&!sessionTransition&&!handoffInProgress&&!game?.state.paused;
 
 function applyTheme() {
   if (settings.theme === 'system') delete document.documentElement.dataset.theme;
@@ -79,7 +81,7 @@ const appBase = () => location.origin + location.pathname;
 
 // ---- Sessions and active play ----
 function pauseClock(){if(clock){clock.pause();if(canWrite()&&clock.state.status==='playing')store?.scheduleSave(clock.state);}updateTime();}
-function resumeClock(){if(clock?.state===game?.state&&canWrite()&&!sessionTransition&&game?.playing&&!game.state.paused&&document.visibilityState==='visible'&&!$('play').hidden&&!$('session-limit').open){if(!clock.running)checkpointAt=performance.now();clock.resume();}updateTime();}
+function resumeClock(){if(clock?.state===game?.state&&canWrite()&&!sessionTransition&&!handoffInProgress&&game?.playing&&!game.state.paused&&document.visibilityState==='visible'&&!$('play').hidden&&!$('session-limit').open){if(!clock.running)checkpointAt=performance.now();clock.resume();}updateTime();}
 function updateTime(){
   if(!$('play-time'))return;$('play-time').hidden=!settings?.showTimer;
   if(game){const t={...game.state.activeTime,elapsedMs:clock?.state===game.state?clock.elapsed():game.state.activeTime?.elapsedMs??0};$('play-time').textContent=activeTimeLabel(t);}
@@ -88,26 +90,26 @@ async function pauseAndSave(){pauseClock();if(canWrite())await store?.flush();}
 function showSessionLimit(){if(!$('session-limit').open)$('session-limit').showModal();}
 async function capacityAvailable(){if((await store.sessionList()).length<SESSION_LIMIT)return true;showSessionLimit();return false;}
 async function beginSession(state,isCurrent=canWrite){
-  if(!canWrite()||sessionTransition)return false;sessionTransition=true;render();
+  if(!canWrite()||sessionTransition||handoffInProgress)return false;setTransition(true);render();
   try{
     await pauseAndSave();if(!isCurrent())return false;
-    const result=await store.createSession(state,{isCurrent});
+    const result=await store.createSession(state,{isCurrent:()=>!handoffInProgress&&isCurrent()});
     if(!result.ok){if(result.reason==='capacity')showSessionLimit();else if(result.reason!=='cancelled')toast('This puzzle could not be saved. Your existing games are still available.');return false;}
-    if(!canWrite()||!isCurrent())return false;openGame(state);return true;
-  }finally{sessionTransition=false;resumeClock();assist?.scheduleImmediate();render();}
+    if(!canWrite()||handoffInProgress||!isCurrent())return false;openGame(state);return true;
+  }finally{setTransition(false);resumeClock();assist?.scheduleImmediate();render();}
 }
 async function resumeSession(id){
-  if(!canWrite()||sessionTransition)return;sessionTransition=true;render();
-  try{await pauseAndSave();if(!canWrite())return;const state=await store.activateSession(id);if(state&&canWrite()){game=new Game(state,{bus,settings:()=>settings});openGame(state);}else toast('This saved puzzle could not be opened.');}
-  finally{sessionTransition=false;resumeClock();assist?.scheduleImmediate();render();}
+  if(!canWrite()||sessionTransition||handoffInProgress)return;setTransition(true);render();
+  try{await pauseAndSave();if(!canWrite()||handoffInProgress)return;const state=await store.activateSession(id);if(state&&canWrite()&&!handoffInProgress){game=new Game(state,{bus,settings:()=>settings});openGame(state);}else toast('This saved puzzle could not be opened.');}
+  finally{setTransition(false);resumeClock();assist?.scheduleImmediate();render();}
 }
 async function removeSession(id){
-  if(!canWrite()||sessionTransition)return;const state=await store.loadSession(id);if(!state||!canWrite())return;
+  if(!canWrite()||sessionTransition||handoffInProgress)return;const state=await store.loadSession(id);if(!state||!canWrite())return;
   const d=$('confirm-dialog');if(d.open)return;$('confirm-title').textContent='Remove saved puzzle?';$('confirm-text').textContent=`${levelText(state.puzzle)} progress will be recorded as abandoned. Other saved games stay available.`;$('confirm-ok').textContent='Remove';d.returnValue='';d.showModal();
   const choice=await new Promise(resolve=>d.addEventListener('close',()=>resolve(d.returnValue),{once:true}));if(choice!=='ok'||!canWrite())return;
-  sessionTransition=true;
+  setTransition(true);
   try{if(game?.state.sessionId===id)await pauseAndSave();const removed=await store.finishGame(state,'abandoned');if(removed&&game?.state.sessionId===id){game=null;input=null;clock=null;}await renderHome();}
-  finally{sessionTransition=false;render();}
+  finally{setTransition(false);render();}
 }
 function drawSessions(sessions){
   $('sessions-title').textContent=`Saved games (${sessions.length}/${SESSION_LIMIT})`;$('sessions').hidden=!sessions.length;
@@ -121,11 +123,12 @@ function drawSessions(sessions){
   }));
 }
 function showPaused(){if(!$('pause-dialog').open)$('pause-dialog').showModal();}
-async function pauseGame(){if(!canWrite()||!game?.playing)return;if($('game-menu').open)$('game-menu').close();assist.cancel({refresh:false});pauseClock();game.state.paused=true;store.scheduleSave(game.state);await store.flush();if(canWrite()){render();showPaused();}}
-function resumePaused(){if(!canWrite()||!game?.playing)return;game.state.paused=false;$('pause-dialog').close('resume');store.scheduleSave(game.state);resumeClock();render(true);}
+async function pauseGame(){if(!canWrite()||handoffInProgress||!game?.playing)return;if($('game-menu').open)$('game-menu').close();assist.cancel({refresh:false});pauseClock();game.state.paused=true;store.scheduleSave(game.state);await store.flush();if(canWrite()){render();showPaused();}}
+function resumePaused(){if(!canWrite()||handoffInProgress||!game?.playing)return;game.state.paused=false;$('pause-dialog').close('resume');store.scheduleSave(game.state);resumeClock();render(true);}
 
 // ---- Home ----
 async function renderHome() {
+  if(handoffInProgress)return;
   await pauseAndSave();
   if (previewResume) { game = previewResume; previewResume = null; }
   $('challenge').value = settings.challenge;
@@ -167,7 +170,7 @@ async function renderHome() {
 
 
 async function startNew(stars) {
-  if (!canWrite() || startingNew) return;
+  if (!canWrite() || startingNew || handoffInProgress) return;
   startingNew = true;
   const preference = settings.challenge;
   try {
@@ -206,9 +209,9 @@ async function startPuzzle(puzzle, entries = null, isCurrent=canWrite) {
 }
 
 async function openDaily(stars) {
-  if (!canWrite()) return;
+  if (!canWrite()||handoffInProgress) return;
   const puzzle = await dailyPuzzle(localDate(), stars, { pack, store });
-  if (!puzzle || !canWrite()) return;
+  if (!puzzle || !canWrite()||handoffInProgress) return;
   if (game && game.state.puzzle.id === puzzle.id && game.state.status === 'playing') { openGame(game.state); return; }
   const saved=(await store.sessionList()).find(s=>s.puzzle.source==='daily'&&s.puzzle.id===puzzle.id);
   if(saved){await resumeSession(saved.sessionId);return;}
@@ -326,12 +329,12 @@ function cancelValidation() {
 }
 
 async function validateAndStart(text, sourceKind, prompt, entries = null) {
-  if (validation || !canWrite()) return { started: false };
+  if (validation || !canWrite()||handoffInProgress) return { started: false };
   const operation = { cancelled: false, fromEnter: sourceKind === 'imported' && $('enter-dialog').open };
   operation.finished = new Promise((resolve) => { operation.finish = resolve; });
   validation = operation;
   $('enter-go').disabled = true;
-  const valid = () => !operation.cancelled && canWrite() && (!operation.fromEnter || $('enter-dialog').open);
+  const valid = () => !operation.cancelled && !handoffInProgress && canWrite() && (!operation.fromEnter || $('enter-dialog').open);
   try {
     const value = unwrapLink(text);
     const r = looksLikeCode(value) ? await puzzleFromCode(value) : await puzzleFromDigits(value, sourceKind);
@@ -608,6 +611,7 @@ bus.addEventListener('store:recovered', () => { storageUnavailable = false; $('b
 bus.addEventListener('store:stale', () => location.reload());
 bus.addEventListener('app:updateReady', () => { updateWaiting = true; if (!$('home').hidden) $('update').hidden = false; });
 bus.addEventListener('lock:lost', () => {
+  document.body.inert=false;
   clock?.pause();
   cancelValidation();
   urlSync.cancel();
@@ -784,7 +788,7 @@ function wire() {
     const result = await (lockFailure ? lock.acquire() : lock.takeOver()).catch(()=> 'error');
     if(result==='error'){showLockFailure();return;}lockFailure=false;
     if (result === 'granted' || result === 'unsupported') {
-      if (!started) await continueStartup(result === 'unsupported'); else location.reload();
+      if (!started) await continueStartup(result === 'unsupported'); else {try{history.replaceState(null,'',location.pathname+location.search);}catch{}location.reload();}
     } else if (result === 'busy' || result === 'cancelled') {
       $('locked-text').textContent = 'Another window is still using Sudoku. Try again or close that window.';
       $('use-here').textContent = 'Try again';
@@ -857,7 +861,7 @@ async function start() {
   wire();
   setupServiceWorker();                                                   // 2 (never blocks)
   lock = new TabLock({                                                    // 3
-    beforeRelease: async () => { await pauseAndSave(); },
+    beforeRelease: async () => { handoffInProgress=true;document.body.inert=true;cancelValidation();assist?.cancel({refresh:false});render();try{await transitionSettled;await pauseAndSave();}finally{document.body.inert=false;} },
     onLost: () => emit(bus, 'lock:lost', {}),
   });
   const r = await lock.acquire();

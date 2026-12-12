@@ -202,7 +202,8 @@ export class Store {
     // still fail the ownership check above; only this already-started flush may finish.
     const ownedHandoff=handoff&&this.canWrite(),valid=()=>ownedHandoff||this.canWrite();
     const snapshot=structuredClone(state);snapshot.savedAt=savedAt;
-    const result=await this.#sessionWrite(['current','meta'],async s=>{
+    const result=await this.#sessionWrite(['current','meta','history'],async s=>{
+      if(await s.history.get('session:'+snapshot.sessionId)||(snapshot.sessionId===legacySessionId(snapshot)&&await s.history.get(`${snapshot.startedAt}-${snapshot.puzzle.id}`)))return false;
       const mirror=await s.current.get('current');
       if(this.guard&&mirror?.savedAt>this.lastSeen){emit(this.bus,'store:stale',{});return false;}
       await migrateSessionsIn(s,valid);const active=await s.meta.get('activeSession');if(!valid())cancelled();
