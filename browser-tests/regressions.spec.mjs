@@ -140,7 +140,7 @@ test('built site supports an offline reload and prepares the print sheet', async
   await expect(page.locator('#board .cell').nth(2).locator('.v')).toHaveText('4');
   await context.setOffline(false);
   await page.evaluate(() => { window.print = () => window.dispatchEvent(new Event('beforeprint')); });
-  await page.locator('#print').click(); await page.locator('#print-go').click();
+  await page.locator('#game-more').click();await page.locator('#print').click(); await page.locator('#print-go').click();
   await expect(page.locator('#print-sheet .print-grid.main td')).toHaveCount(81);
   // emulation is supported by Chromium; WebKit still checks the generated print content.
   if (test.info().project.name === 'chromium') {

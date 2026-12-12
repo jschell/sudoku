@@ -115,3 +115,8 @@ test('a window that loses ownership cannot save, finish, or alter metadata', asy
   assert.equal((await s.loadStats())[2].played, 0);
   assert.deepEqual(await s.historyList(), []);
 });
+
+test('print preferences normalize independently from the play challenge',async()=>{
+ const store=await openStore({indexedDB:null});await store.saveSettings({challenge:'gentle',printPreferences:{level:4,preference:'challenging',count:4}});const saved=await store.loadSettings();assert.equal(saved.challenge,'gentle');assert.deepEqual(saved.printPreferences,{level:4,preference:'challenging',count:4});
+ await store.saveSettings({printPreferences:{level:99,preference:'bad',count:3}});assert.equal((await store.loadSettings()).printPreferences,null);
+});
