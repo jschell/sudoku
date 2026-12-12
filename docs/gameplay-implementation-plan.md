@@ -1,6 +1,6 @@
 # Gameplay and mobile UX implementation plan
 
-Status: plan committed; M1 implementation in progress. M2–M5 remain planned.
+Status: M1 implemented for 0.9.0; automated acceptance is tracked in PR #29 and physical iPhone acceptance remains pending. M2–M5 remain planned.
 Baseline: app 0.8.2, main `106d8771546a41c3cf9521a3e219f30f1741e5c9`.
 Last reviewed: 2026-12-11 (America/Los_Angeles).
 
@@ -26,7 +26,7 @@ Reference patterns: [Logic Wiz](https://apps.apple.com/us/app/sudoku-classic-num
 
 | Release | Work | Depends on | Size | Status |
 |---|---|---|---|---|
-| M1 | P0 reliability, P1 mobile layout/navigation, P2 print workflow | Existing baseline | Medium | In progress |
+| M1 | P0 reliability, P1 mobile layout/navigation, P2 print workflow | Existing baseline | Medium | Implemented; device acceptance pending |
 | M2 | P3 sticky input, note highlighting, multi-cell notes | M1 | Medium/large | Not started |
 | M3 | P4 checking modes and first logical hints | M2 input/state contract | Large | Not started |
 | M4 | P5 concurrent sessions, active time and progress | M1; assistance fields from M3 | Large | Not started |
@@ -38,9 +38,9 @@ Sizes are relative scope estimates, not elapsed-time commitments. Ship and evalu
 
 Files: `js/lock.js`, `js/library.js`, focused tests.
 
-- [ ] Handle rejection of the initial Web Locks request. The outer `acquire()` must always settle. Show a controlled retry/error state or use an explicitly guarded fallback; do not silently permit two writers because acquisition errored.
-- [ ] After legacy-archive resolution prunes optional content, rebuild the exposed puzzle list and offline status.
-- [ ] Add fault-injection tests: rejected lock request produces no unhandled rejection or indefinitely pending startup; reduced cache budget evicts a chunk and immediately removes it from the selectable view/count.
+- [x] Handle rejection of the initial Web Locks request. The outer `acquire()` must always settle. Show a controlled retry/error state or use an explicitly guarded fallback; do not silently permit two writers because acquisition errored.
+- [x] After legacy-archive resolution prunes optional content, rebuild the exposed puzzle list and offline status.
+- [x] Add fault-injection tests: rejected lock request produces no unhandled rejection or indefinitely pending startup; reduced cache budget evicts a chunk and immediately removes it from the selectable view/count.
 
 Evidence: both cases were reproduced in the read-only review. Lock rejection was injected, not observed in normal browsing. Stale-cache behavior was reproduced with a 500,000-byte budget; the current 2 MiB default-budget scenario did not trigger it. Preserve the existing competing-takeover and saved-progress tests.
 
@@ -48,14 +48,14 @@ Evidence: both cases were reproduced in the read-only review. Lock rejection was
 
 Files: `index.html`, `app.css`, `js/main.js`; extract a small navigation/UI helper if useful rather than introducing a framework.
 
-- [ ] Restrict Settings header to Back and title. Move rating ranges, grading provenance and clue policies into a collapsed About difficulty section.
-- [ ] Group settings with short labels and optional helper text. Move generation, archive/cache details and versions into an Advanced/About disclosure.
-- [ ] Make dialogs fit the viewport: bounded height, vertical scrolling, single-column labels on narrow screens, `min-width: 0` controls, `minmax(0, 1fr)` grid tracks, and wrapping action rows. Keep primary actions reachable above browser chrome/safe areas.
-- [ ] Give Play, Print, Statistics and Settings direct access on menu screens. Provide direct Settings access while playing without the Home detour. Keep the play header compact.
-- [ ] Show a concise remembered level/challenge summary. Put technical explanations behind help. Keep existing one-tap level selection until a replacement has equal or better measured interaction cost; do not replace it with a mandatory picker-plus-Start flow.
-- [ ] Add Next puzzle after completion using the solved puzzle's level and remembered challenge. Mid-game replacement still clearly communicates what happens to unfinished progress.
-- [ ] Move full-solution reveal into a secondary game-actions surface. Preserve the explicit confirmation and existing solution-seen/statistics semantics.
-- [ ] Rename Fill to Auto notes/Add missing notes, matching current behavior. Keep undo/redo and keyboard access.
+- [x] Restrict Settings header to Back and title. Move rating ranges, grading provenance and clue policies into a collapsed About difficulty section.
+- [x] Group settings with short labels and optional helper text. Move generation and versions into an Advanced/About disclosure. Keep offline availability and manual downloads visible for recovery.
+- [x] Make dialogs fit the viewport: bounded height, vertical scrolling, single-column labels on narrow screens, `min-width: 0` controls, `minmax(0, 1fr)` grid tracks, and wrapping action rows. Keep primary actions reachable above browser chrome/safe areas.
+- [x] Give Play, Print, Statistics and Settings direct access on menu screens. Provide direct Settings access while playing without the Home detour. Keep the play header compact.
+- [x] Show a concise remembered level/challenge summary. Put technical explanations behind help. Keep existing one-tap level selection until a replacement has equal or better measured interaction cost; do not replace it with a mandatory picker-plus-Start flow.
+- [x] Add Next puzzle after completion using the solved puzzle's level and remembered challenge. Mid-game replacement still clearly communicates what happens to unfinished progress.
+- [x] Move full-solution reveal into a secondary game-actions surface. Preserve the explicit confirmation and existing solution-seen/statistics semantics.
+- [x] Rename Fill to Auto notes/Add missing notes, matching current behavior. Keep undo/redo and keyboard access.
 
 Acceptance: no horizontal overflow or clipped selects/actions at 320×568, 375×667 and 390×844 CSS pixels, in portrait/landscape, light/dark, with larger text. Scrolling vertically is allowed. Maintain at least 44 CSS-pixel action targets where feasible; do not force a nine-key row into an undersized phone width. Preserve visible focus, accessible names, Escape/back behavior and return focus after dialogs.
 
@@ -65,13 +65,13 @@ Navigation acceptance (app actions, excluding browser/printer UI): Settings from
 
 Files: print dialog in `index.html`, `js/main.js` or a new print-controller module, `js/store.js` settings normalization, existing print modules/tests.
 
-- [ ] Persist print level, challenge and 2/4-puzzle layout separately from game preferences. First use inherits a sensible current/last-played level and challenge. Reopening restores print choices instead of resetting Easy.
-- [ ] Automatically prepare on opening and after option changes. Debounce repeated changes and cancel/ignore stale work using an operation epoch. Keep the last completed preview separate from pending state; never print a stale configuration.
-- [ ] Show Preparing, Ready or an actionable offline/error message. Disable Print until a matching complete sheet exists. Remove mandatory Prepare from the normal flow; offer Refresh puzzles as a secondary action.
-- [ ] Keep final Print synchronous with the user's click. Do not call it automatically after a network response.
-- [ ] Replace long select labels with concise choices and a small two-panel/four-page preview. Show selected-layout essentials; collapse detailed A4/Letter, scaling, headers and 4|1/2|3 instructions into Print help.
-- [ ] Retain distinct IDs/givens, current-base exclusion, independent QR/codes and unchanged play history/current cells. Preparation may fetch matching packs without changing the game challenge setting.
-- [ ] Preserve the 0.8.1 Safari compact print geometry and one-/two-page output. Separate screen UI styles from print styles.
+- [x] Persist print level, challenge and 2/4-puzzle layout separately from game preferences. First use inherits a sensible current/last-played level and challenge. Reopening restores print choices instead of resetting Easy.
+- [x] Automatically prepare on opening and after option changes. Debounce repeated changes and cancel/ignore stale work using an operation epoch. Invalidate the prepared sheet immediately when options change; never print a stale configuration.
+- [x] Show Preparing, Ready or an actionable offline/error message. Disable Print until a matching complete sheet exists. Remove mandatory Prepare from the normal flow; offer Refresh puzzles as a secondary action.
+- [x] Keep final Print synchronous with the user's click. Do not call it automatically after a network response.
+- [x] Replace long select labels with concise choices and a small two-panel/four-page preview. Show selected-layout essentials; collapse detailed A4/Letter, scaling, headers and 4|1/2|3 instructions into Print help.
+- [x] Retain distinct IDs/givens, current-base exclusion, independent QR/codes and unchanged play history/current cells. Preparation may fetch matching packs without changing the game challenge setting.
+- [x] Preserve the 0.8.1 Safari compact print geometry and one-/two-page output. Separate screen UI styles from print styles.
 
 Acceptance: repeat printing uses Open sheet → Print, with remembered options and no separate preparation tap. Offline ready batches work; insufficient cached matches show a clear recovery path. Changing/closing the dialog during downloads cannot render or print a stale batch. Test both layouts and short-edge duplex guidance. Actual iOS Safari/Home Screen print activation and PDF pagination require device confirmation; desktop WebKit layout checks are supplemental.
 
@@ -143,3 +143,9 @@ For asynchronous flows, test close/reopen, rapid option changes, network failure
 5. Begin M2 only after M1's controls and navigation are stable. Keep M3–M5 explicitly outstanding until their own acceptance gates pass.
 
 Cloud sync/accounts, additional Sudoku variants, leaderboards and monetization are outside this implementation sequence. They need separate product and data decisions; they are not prerequisites for a polished offline classic Sudoku game.
+
+## M1 implementation evidence
+
+The plan-only commit preceded implementation. [PR #29](https://github.com/jschell/sudoku/pull/29) contains the 0.9.0 changes and required CI results. Local checks passed: 282 unit tests, engine rules, production build and whitespace checks. Added tests cover lock rejection/throw, cache eviction view refresh, independent print preferences, narrow/enlarged layouts, automatic preparation and cancellation, preserving saved progress through Settings, and same-level Next puzzle. Existing Chromium/WebKit regressions cover offline startup, historical codes, printing and competing windows.
+
+Physical iPhone Safari and Home Screen checks remain pending: native print activation/pagination, browser chrome and safe-area reachability, and device text scaling. Automated viewport and WebKit tests supplement those checks. M2–M5 have not been implemented.
