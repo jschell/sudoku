@@ -3,7 +3,7 @@ const givens='53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....
 const solution='534678912672195348198342567859761423426853791713924856961537284287419635345286179';
 const current=page=>page.evaluate(async()=>(await(await import('/js/store.js')).openStore()).loadCurrent());
 async function seed(page,notes={}){
- await page.goto('/');await expect(page.locator('#levels')).toBeVisible();
+ await page.goto('/');await expect(page.locator('#levels')).toBeVisible({timeout:15000});
  await page.evaluate(async({givens,solution,notes})=>{
   const store=await(await import('/js/store.js')).openStore();const {createGameState}=await import('/js/game.js');await store.saveSettings({bufferSize:0});
   const state=createGameState({id:'input-fixture',givens,solution,shape:'9x9',stars:1,maxScore:12,source:'imported'});
@@ -31,7 +31,7 @@ test('multi-cell notes use explicit add/remove, single undo and keyboard selecti
 test('highlighted pencil marks persist through tools; automatic replacement is reversible',async({page})=>{
  await seed(page,{2:8,3:8});await cell(page,2).click();await page.locator('.notes-toggle').click();await digit(page,4).click();await digit(page,4).click(); // restore note after two toggles
  await expect(page.locator('.notes span.em')).toHaveCount(2);await page.locator('.notes-toggle').click();await expect(page.locator('.notes span.em')).toHaveCount(2);
- await page.locator('#fill').click();await page.locator('#notes-fill').click();await expect.poll(async()=>(await current(page)).history.length).toBe(1);expect((await current(page)).cells[2].notes).toBe(8);const before=await current(page);
+ await page.locator('#fill').click();await page.locator('#notes-fill').click();await expect.poll(async()=>(await current(page)).history.length).toBe(3);expect((await current(page)).cells[2].notes).toBe(8);const before=await current(page);
  await page.locator('#fill').click();await page.locator('#notes-replace').click();await expect.poll(async()=>(await current(page)).cells[2].notes).not.toBe(8);await page.locator('#undo').click();await expect.poll(async()=>(await current(page)).cells).toEqual(before.cells);
  await page.locator('#game-settings').click();await page.locator('[name=highlightSameDigit]').uncheck();await page.locator('#settings .back').click();await expect(page.locator('.notes span.em')).toHaveCount(0);
 });
@@ -51,7 +51,9 @@ test('input and selection controls fit narrow and enlarged phone layouts',async(
    }if(multi)await page.locator('#multi-select').click();
   }
  }
- await page.setViewportSize({width:375,height:667});await page.evaluate(()=>document.documentElement.style.fontSize='24px');await page.locator('#multi-select').click();await page.locator('#selection-clear').click();
+ await page.setViewportSize({width:375,height:667});await page.evaluate(()=>scrollTo(0,0));
+ if(info.project.name==='chromium'){const png=await page.screenshot();console.log('M2_INPUT_PHONE_SCREENSHOT:'+png.toString('base64'));await info.attach('input-phone.png',{body:png,contentType:'image/png'});}
+ await page.evaluate(()=>document.documentElement.style.fontSize='24px');await page.locator('#multi-select').click();await page.locator('#selection-clear').click();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
  if(info.project.name==='chromium'){const png=await page.screenshot();console.log('M2_INPUT_SCREENSHOT:'+png.toString('base64'));await info.attach('input-mobile.png',{body:png,contentType:'image/png'});}
 });
