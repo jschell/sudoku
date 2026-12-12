@@ -67,3 +67,8 @@ test('global optional-data byte cap never evicts the separately cached starter b
 test('storage write failures retain a bounded temporary reserve without breaking play',async()=>{
  const f=fixture();f.cache.put=async()=>{throw Error('quota');};const library=await new PuzzleLibrary(f.options).init();for(let i=0;i<3;i++)await library.start({force:true,level:2});assert.equal(library.resident.size,2);assert.ok(library.pack.puzzles.length>=250);assert.ok(library.lastError?.includes('storage'));
 });
+
+test('legacy archive pruning immediately refreshes resident view and counts',async()=>{
+ const f=fixture(),library=await new PuzzleLibrary({...f.options,maxBytes:500000}).init();await library.start({force:true,level:2});assert.equal(library.pack.puzzles.length,500);
+ await library.verifiedLegacy(3);assert.equal(library.resident.size,0);assert.equal(library.pack.puzzles.length,250);assert.equal(library.status().total,250);
+});

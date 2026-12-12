@@ -19,6 +19,7 @@
 
   <main id="locked" class="screen" hidden>
     <h1>Sudoku</h1>
+    <nav class="menu-nav" aria-label="Main navigation"><button id="to-stats" class="link">Statistics</button><button id="to-settings" class="link">Settings</button></nav>
     <p id="locked-text">Sudoku is open in another window.</p>
     <button id="use-here" class="wide primary">Use here instead</button>
   </main>
@@ -27,26 +28,24 @@
     <h1>Sudoku</h1>
     <div id="update" class="update" hidden><span>Update ready.</span> <button id="update-now" class="tool">Update now</button></div>
     <button id="continue" class="wide primary" hidden>Continue</button>
+    <button id="print-batch" class="wide">Print puzzle sheet</button>
     <h2>New game</h2>
+    <p id="last-choice" class="fine"></p>
     <label>Challenge within level
       <select id="challenge"><option value="any">Any</option><option value="gentle">Gentle</option><option value="standard">Standard</option><option value="challenging">Challenging</option></select>
     </label>
-    <p class="fine">Relative ranking estimate within each star level, based on solving traces; not yet validated through player testing. Applies to new games, not Daily. Specific preferences use prebuilt puzzles.</p>
+    <details class="help"><summary>About challenge choices</summary><p>Estimated relative challenge within the same star level. Applies to new games; Daily is shared. Specific choices use prebuilt puzzles. Player testing is still pending.</p></details>
     <p id="challenge-status" class="fine" role="status"></p>
     <div id="levels" class="levels"></div>
-    <button id="print-batch" class="wide">Print puzzle sheet</button>
     <button id="enter" class="wide">Enter puzzle</button>
-    <nav class="links">
-      <button id="to-stats" class="link">Statistics</button>
-      <button id="to-settings" class="link">Settings</button>
-    </nav>
+
   </main>
 
   <main id="play" class="screen" hidden>
     <header class="bar">
       <button id="to-home" class="tool" aria-label="New game">☰ New</button>
-      <button id="print" class="tool">Print</button>
-      <button id="solution" class="tool">Solution</button>
+      <button id="game-settings" class="tool">Settings</button>
+      <button id="game-more" class="tool" aria-haspopup="dialog">More</button>
       <span id="level-label" class="level-label"></span>
     </header>
     <div class="play-area">
@@ -56,7 +55,7 @@
           <button id="undo" class="tool">Undo</button>
           <button id="redo" class="tool">Redo</button>
           <button id="erase" class="tool">Erase</button>
-          <button id="fill" class="tool">Fill</button>
+          <button id="fill" class="tool">Auto notes</button>
         </div>
         <div id="pad" class="pad"></div>
       </div>
@@ -65,10 +64,17 @@
     <div id="done" class="card" role="dialog" aria-labelledby="done-title" hidden>
       <h2 id="done-title">Solved!</h2>
       <p id="done-level"></p>
-      <button id="done-new" class="wide primary">New game</button>
-      <button id="done-back" class="wide">Back</button>
+      <button id="done-new" class="wide primary">Next puzzle</button>
+      <button id="done-back" class="wide">Review board</button>
     </div>
   </main>
+
+  <dialog id="game-menu" class="dialog" aria-labelledby="game-menu-title"><form method="dialog">
+    <h2 id="game-menu-title">Game actions</h2>
+    <button id="print" type="button" class="wide">Print this puzzle</button>
+    <button id="solution" type="button" class="wide">Show solution</button>
+    <button value="cancel" class="tool">Close</button>
+  </form></dialog>
 
   <dialog id="print-dialog" class="dialog" aria-labelledby="print-title">
     <form method="dialog">
@@ -87,10 +93,12 @@
       <h2 id="batch-title">Folded puzzle sheet</h2>
       <label>Level <select id="batch-level"><option value="1">Easy ★</option><option value="2">Medium ★★</option><option value="3">Hard ★★★</option><option value="4">Expert ★★★★</option><option value="5">Master ★★★★★</option></select></label>
       <label>Challenge <select id="batch-challenge"><option value="any">Any</option><option value="gentle">Gentle</option><option value="standard">Standard</option><option value="challenging">Challenging</option></select></label>
-      <label>Layout <select id="batch-count"><option value="2">2 puzzles · single-sided fold</option><option value="4">4 puzzles · double-sided booklet</option></select></label>
-      <p class="fine">Landscape paper, two portrait panels per side. Fold down the centre. For four puzzles, print double-sided and flip on the short edge; pages are arranged 4 | 1, then 2 | 3. Use A4 or Letter, actual size/100%, and turn off browser headers and footers. Confirm landscape in your printer preview.</p>
-      <p id="batch-status" class="fine" role="status">Prepare a sheet, then print. Your current game stays unchanged.</p>
-      <div class="row"><button id="batch-cancel" value="cancel" class="tool">Cancel</button><button id="batch-prepare" type="button" class="tool">Prepare sheet</button><button id="batch-go" type="button" class="tool primary" disabled>Print</button></div>
+      <label>Layout <select id="batch-count"><option value="2">2 puzzles · one side</option><option value="4">4 puzzles · booklet</option></select></label>
+      <div id="batch-preview" class="batch-preview" aria-label="Two portrait panels per landscape face"><span>1</span><span>2</span></div>
+      <p id="batch-layout-help" class="fine"></p>
+      <details><summary>Print help</summary><p class="fine">Use A4 or Letter landscape at 100% and fold down the centre. Disable browser headers/footers for a clean sheet. For four puzzles, print double-sided with short-edge flip; front 4 | 1, back 2 | 3. Confirm landscape in the printer preview.</p></details>
+      <p id="batch-status" class="fine" role="status"></p>
+      <div class="row dialog-actions"><button id="batch-cancel" value="cancel" class="tool">Cancel</button><button id="batch-prepare" type="button" class="tool">Refresh puzzles</button><button id="batch-go" type="button" class="tool primary" disabled>Print</button></div>
     </form>
   </dialog>
 
@@ -133,14 +141,16 @@
   <div id="print-sheet" class="print-sheet" aria-hidden="true"></div>
 
   <main id="stats" class="screen" hidden>
-    <header class="bar"><button class="tool back">‹ Back</button><h1>Statistics</h1></header>
+    <header class="bar page-header"><button class="tool back">‹ Back</button><h1>Statistics</h1></header>
+    <nav class="menu-nav" aria-label="Main navigation"><button type="button" class="link" data-nav="home">Play</button><button type="button" class="link" data-nav="print">Print</button><button type="button" class="link" data-nav="stats">Statistics</button><button type="button" class="link" data-nav="settings">Settings</button></nav>
+
     <table class="stats"><thead><tr><th>Level</th><th>Played</th><th>Completed</th></tr></thead><tbody id="stats-body"></tbody></table>
     <details id="legacy-stats" hidden><summary>Statistics before SE alignment</summary><table class="stats"><thead><tr><th>Earlier level</th><th>Played</th><th>Completed</th></tr></thead><tbody id="legacy-stats-body"></tbody></table></details>
   </main>
 
   <main id="settings" class="screen" hidden>
-    <header class="bar"><button class="tool back">‹ Back</button><h1>Settings</h1>
-    <p class="fine">Levels follow Sudoku Exchange’s SE ranges: Easy ★ &lt;1.5, Medium ★★ 1.5–2.4, Hard ★★★ 2.5–4.9, Expert ★★★★ 5.0–6.4, Master ★★★★★ ≥6.5. Prebuilt puzzles use independent SE ratings; generated and entered puzzles use this app’s SE-style estimate. New Easy games have at least 36 givens, or 32 when Challenging is selected.</p></header>
+    <header class="bar page-header"><button class="tool back">‹ Back</button><h1>Settings</h1></header>
+    <nav class="menu-nav" aria-label="Main navigation"><button type="button" class="link" data-nav="home">Play</button><button type="button" class="link" data-nav="print">Print</button><button type="button" class="link" data-nav="stats">Statistics</button><button type="button" class="link" data-nav="settings">Settings</button></nav>
     <form id="settings-form" class="settings">
       <label>Theme
         <select name="theme"><option value="system">Match system</option><option value="light">Light</option><option value="dark">Dark</option></select>
@@ -149,8 +159,9 @@
       <label><input type="checkbox" name="highlightSameDigit"> Highlight the same digit</label>
       <label><input type="checkbox" name="highlightUnits"> Shade the row, column and box</label>
       <label><input type="checkbox" name="showClashes"> Show clashes (the same digit twice in a row, column or box)</label>
-      <label><input type="checkbox" name="generateOffline"> Generate extra puzzles on this device</label>
+      <details><summary>Advanced</summary><label><input type="checkbox" name="generateOffline"> Generate extra puzzles on this device</label><p class="fine">Optional. Prebuilt offline puzzles are used by default.</p></details>
     </form>
+    <details class="help"><summary>About difficulty</summary><p>Levels follow Sudoku Exchange’s SE ranges: Easy ★ &lt;1.5, Medium ★★ 1.5–2.4, Hard ★★★ 2.5–4.9, Expert ★★★★ 5.0–6.4, Master ★★★★★ ≥6.5. Prebuilt puzzles use independent SE ratings; generated and entered puzzles use this app’s SE-style estimate. New Easy games have at least 36 givens, or 32 when Challenging is selected.</p></details>
     <p id="pack-status" class="fine" role="status"></p>
     <label>Download for <select id="download-level"><option value="0">All levels</option><option value="1">Easy</option><option value="2">Medium</option><option value="3">Hard</option><option value="4">Expert</option><option value="5">Master</option></select></label>
     <button id="download-packs" class="wide">Download more puzzles</button>

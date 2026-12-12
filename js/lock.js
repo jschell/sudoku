@@ -23,21 +23,22 @@ export class TabLock {
 
   get held() { return this.release !== null; }
 
-  /** 'granted', 'busy' or 'unsupported'. Never waits for another window. */
+  /** 'granted', 'busy', 'unsupported' or 'error'. Never waits for another window. */
   async acquire() {
     if (!this.supported) return 'unsupported';
     if (this.release) return 'granted';
-    let granted = false;
+    let granted = false, failed = false;
     await new Promise((resolve) => {
-      navigator.locks.request(LOCK_NAME, { ifAvailable: true }, (lock) => {
+      const failure = () => { failed = true; resolve(); };
+      try { Promise.resolve(navigator.locks.request(LOCK_NAME, { ifAvailable: true }, (lock) => {
         if (!lock) { resolve(); return null; }
         granted = true;
         const held = new Promise((r) => { this.release = r; });
         resolve();
         return held;
-      });
+      })).catch(failure); } catch { failure(); }
     });
-    return granted ? 'granted' : 'busy';
+    return failed ? 'error' : granted ? 'granted' : 'busy';
   }
 
   /** Ask once, then bound the queued wait so competing requests can be retried. */

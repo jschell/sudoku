@@ -208,3 +208,27 @@ h2 { font-size: 1.1rem; margin: 1.25rem 0 0.5rem; }
   .fold-panel .fold-note { margin: 0; max-width: 65mm; font-size: 7pt; line-height: 1.2; white-space: pre-line; overflow-wrap: anywhere; text-align: left; }
   .fold-guide { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 0.5pt dashed #999; color: #777; font-size: 6pt; padding-left: 1mm; }
 }
+
+/* M1: constrain intrinsic form widths and keep phone navigation compact. */
+.menu-nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0 0 0.75rem; }
+.page-header { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 0.4rem 0; }
+.page-header .back { flex: none; white-space: nowrap; }
+.help { color: var(--muted); font-size: 0.875rem; margin: 0.5rem 0; }
+summary { cursor: pointer; min-height: 44px; display: list-item; padding: 0.6rem 0; }
+.settings { grid-template-columns: minmax(0,1fr); }
+.settings > *, .settings label, .dialog form, .dialog label { min-width: 0; }
+.settings select, .dialog select, #challenge, #download-level { min-width: 0; max-width: 100%; min-height: 44px; }
+#challenge, #download-level { font: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 0.4rem; background: var(--btn); }
+.dialog { max-width: calc(100vw - 1rem); max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain; }
+.dialog select { width: 100%; margin: 0; }
+.dialog label { display: grid; grid-template-columns: minmax(0,1fr); gap: 0.25rem; }
+#print-dialog label { display: flex; }
+.dialog .row > * { max-width: 100%; white-space: normal; }
+.dialog-actions { position: sticky; bottom: -1rem; background: var(--cell); padding: 0.6rem 0 calc(0.6rem + env(safe-area-inset-bottom)); z-index: 1; }
+.batch-preview { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 12rem; border: 1px solid var(--line); border-radius: 6px; margin: 0 auto; width: 100%; }
+.batch-preview span { text-align: center; padding: 0.5rem; }
+.batch-preview span + span { border-left: 1px dashed var(--line); }
+#play .level-label { min-width: 0; overflow-wrap: anywhere; }
+#play .bar .tool { font-size: 0.875rem; }
+@media (max-width: 350px) { .dialog { padding: 0.75rem; } .dialog .row { justify-content: stretch; } .dialog .row > * { flex: 1 1 auto; } #play .bar .tool { padding: 0 0.35rem; } }
+@media print { .page-header { position: static; } }

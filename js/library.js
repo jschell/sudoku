@@ -110,7 +110,7 @@ export class PuzzleLibrary{
    if(ratingsText){const evidence=JSON.parse(ratingsText);if(evidence.packSha256!==d.sha256||pack.puzzles.some(p=>!Number.isInteger(evidence.ratings[p.id])))return null;for(const p of pack.puzzles)p.seScore=evidence.ratings[p.id];}
    else return null;
   }
-  await this.prune();return pack;
+  await this.prune();this.updateView();return pack;
  }
  async resolve(version,index){
   if(!Number.isInteger(index)||index<0||index>=(this.catalog.banks[version]?.count??0))return null;

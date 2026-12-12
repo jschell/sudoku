@@ -1,6 +1,6 @@
 # Gameplay and mobile UX implementation plan
 
-Status: planned; implementation begins with release M1 below.
+Status: plan committed; M1 implementation in progress. M2–M5 remain planned.
 Baseline: app 0.8.2, main `106d8771546a41c3cf9521a3e219f30f1741e5c9`.
 Last reviewed: 2026-12-11 (America/Los_Angeles).
 
@@ -26,7 +26,7 @@ Reference patterns: [Logic Wiz](https://apps.apple.com/us/app/sudoku-classic-num
 
 | Release | Work | Depends on | Size | Status |
 |---|---|---|---|---|
-| M1 | P0 reliability, P1 mobile layout/navigation, P2 print workflow | Existing baseline | Medium | Not started |
+| M1 | P0 reliability, P1 mobile layout/navigation, P2 print workflow | Existing baseline | Medium | In progress |
 | M2 | P3 sticky input, note highlighting, multi-cell notes | M1 | Medium/large | Not started |
 | M3 | P4 checking modes and first logical hints | M2 input/state contract | Large | Not started |
 | M4 | P5 concurrent sessions, active time and progress | M1; assistance fields from M3 | Large | Not started |

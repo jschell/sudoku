@@ -23,7 +23,7 @@ import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine-v4/version.js';
 import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.8.2';
+export const APP_VERSION = '0.9.0';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
 const levelText = (p) => difficultyLabel(p);
@@ -48,7 +48,7 @@ function syncUrl() {
   urlSync.sync(want);
 }
 
-let startingNew = false;
+let startingNew = false, lastDifficulty = 1, lockFailure = false;
 let store, settings, source, filler, client, library, game = null, board = null, pack = null, salt = null;
 const packs = new Map();
 const packForPuzzle = (p) => library?.packForVersion(Number(/^p(\d+)-/.exec(p.id ?? '')?.[1])) ?? packs.get(Number(/^p(\d+)-/.exec(p.id ?? '')?.[1])) ?? pack;
@@ -74,8 +74,9 @@ const appBase = () => location.origin + location.pathname;
 async function renderHome() {
   if (previewResume) { game = previewResume; previewResume = null; }
   $('challenge').value = settings.challenge;
-  $('challenge-status').textContent = settings.challenge === 'any' ? '' : 'Download more puzzles in Settings if your preferred challenge is unavailable offline.';
-  const last = (await store.getMeta('lastSE5Difficulty')) ?? 1;
+  $('challenge-status').textContent = game?.playing ? 'Starting a new puzzle replaces your unfinished game.' : '';
+  const last = (await store.getMeta('lastSE5Difficulty')) ?? 1;lastDifficulty=last;
+  $('last-choice').textContent=`Last played: ${STAR_NAMES[last]} · ${settings.challenge[0].toUpperCase()+settings.challenge.slice(1)}`;
   const buffered = await store.bufferList();
   const history = await store.historyList();
   const today = localDate();
@@ -383,6 +384,7 @@ function toast(text, ms = 3000) {
 }
 
 function showDone() {
+  $('done-new').textContent=previewResume?'Back to saved game':difficultyOf(game.state.puzzle)?'Next puzzle':'Choose puzzle';
   $('done-level').textContent = levelText(game.state.puzzle) + (game.state.solutionSeen ? ' · solution seen' : '');
   $('done').hidden = false;
   $('done-new').focus();
@@ -390,6 +392,7 @@ function showDone() {
 
 // ---- Solution ----
 async function openSolution() {
+  if($('game-menu').open)$('game-menu').close();
   const s = game.state;
   if (s.status === 'playing' && !s.solutionSeen) {
     const d = $('confirm-dialog');
@@ -416,40 +419,58 @@ async function openSolution() {
 }
 
 // ---- Printing ----
-let batchJob = null, batchEpoch = 0, printSerial = 0;
-function invalidateBatch() { batchEpoch++;batchJob=null;$('batch-go').disabled=true;$('print-sheet').replaceChildren();$('print-sheet').classList.remove('folded-print'); }
-function openBatchDialog() {
-  invalidateBatch();$('batch-level').value='1';$('batch-challenge').value=settings.challenge;
-  $('batch-status').textContent='Prepare a sheet, then print. Your current game stays unchanged.';
-  $('batch-dialog').returnValue='';$('batch-dialog').showModal();
+let batchJob = null, batchEpoch = 0, printSerial = 0, batchTimer = null;
+function invalidateBatch() {
+  batchEpoch++;clearTimeout(batchTimer);batchTimer=null;batchJob=null;
+  $('batch-go').disabled=true;$('print-sheet').replaceChildren();$('print-sheet').classList.remove('folded-print');
 }
-async function prepareBatch() {
-  if(!canWrite())return;
-  invalidateBatch();const epoch=batchEpoch;
-  const level=Number($('batch-level').value),preference=$('batch-challenge').value,count=Number($('batch-count').value);
-  const controls=['batch-prepare','batch-level','batch-challenge','batch-count'];controls.forEach(id=>$(id).disabled=true);
-  $('batch-status').textContent='Preparing distinct puzzles…';
+function openBatchDialog() {
+  if($('game-menu').open)$('game-menu').close();
+  const saved=settings.printPreferences;
+  $('batch-level').value=String(saved?.level??difficultyOf(game?.state.puzzle??{})??lastDifficulty);
+  $('batch-challenge').value=saved?.preference??settings.challenge;
+  $('batch-count').value=String(saved?.count??2);
+  $('batch-dialog').returnValue='';$('batch-dialog').showModal();queueBatchPreparation();
+}
+function queueBatchPreparation() {
+  invalidateBatch();
+  const count=Number($('batch-count').value);
+  $('batch-preview').innerHTML=count===4?'<span>4 | 1</span><span>2 | 3</span>':'<span>1</span><span>2</span>';
+  $('batch-preview').setAttribute('aria-label',count===4?'Front: 4 and 1; back: 2 and 3':'Two portrait panels on one face');
+  $('batch-layout-help').textContent=count===4?'Double-sided · flip on short edge · fold in half.':'One landscape side · fold in half.';
+  $('batch-status').textContent='Preparing puzzles…';
+  const options={level:Number($('batch-level').value),preference:$('batch-challenge').value,count};
+  settings={...settings,printPreferences:options};store.saveSettings(settings);
+  const epoch=batchEpoch;batchTimer=setTimeout(()=>prepareBatch(epoch,options),150);
+}
+async function prepareBatch(epoch,config) {
+  batchTimer=null;
+  if(!canWrite()||epoch!==batchEpoch||!$('batch-dialog').open)return;
   try {
-    const options={level,preference,count,seed:`print:${salt}:${++printSerial}`,excludeId:game?.state.puzzle.id};
+    const options={...config,seed:`print:${salt}:${++printSerial}`,excludeId:game?.state.puzzle.id};
     let puzzles;
     try {puzzles=selectPrintBatch(pack.puzzles,options);}catch(error){
       if(!library||!navigator.onLine)throw error;
-      library.stop();await library.start({force:true,level,preference});puzzles=selectPrintBatch(pack.puzzles,options);
+      library.stop();await library.start({force:true,level:config.level,preference:config.preference});
+      if(epoch!==batchEpoch||!$('batch-dialog').open||!canWrite())return;
+      puzzles=selectPrintBatch(pack.puzzles,options);
     }
     if(epoch!==batchEpoch||!$('batch-dialog').open||!canWrite())return;
     const records=puzzles.map(p=>({...p,shape:'9x9',source:'pack',seed:null}));
     const links=records.map(p=>buildLink(p.givens,appBase())),codes=records.map(p=>codeFor(p,packForPuzzle(p)));
-    buildFoldedSheet($('print-sheet'),{puzzles:records,geo:makeGeometry(shapeById('9x9')),links,codes,versions:versionsText(),order:foldedOrder(count)});
-    batchJob={links};$('batch-go').disabled=false;
-    $('batch-status').textContent=`Ready: ${count} distinct puzzles. ${count===4?'Two faces of one sheet: duplex, short-edge flip.':'One landscape face; fold in half.'}`;
+    buildFoldedSheet($('print-sheet'),{puzzles:records,geo:makeGeometry(shapeById('9x9')),links,codes,versions:versionsText(),order:foldedOrder(config.count)});
+    batchJob={links,config};$('batch-go').disabled=false;
+    $('batch-status').textContent=`Ready: ${config.count} distinct puzzles.`;
   }catch(error){if(epoch===batchEpoch)$('batch-status').textContent=error.message;}
-  finally{controls.forEach(id=>$(id).disabled=false);}
 }
 function printBatch() {
- if(!batchJob)return;const link=batchJob.links[0];$('batch-dialog').close('printed');invokePrint(link,true);
+ if(!batchJob||!canWrite())return;
+ const c=batchJob.config;if(c.level!==Number($('batch-level').value)||c.preference!==$('batch-challenge').value||c.count!==Number($('batch-count').value)){queueBatchPreparation();return;}
+ const link=batchJob.links[0];$('batch-dialog').close('printed');invokePrint(link,true);
 }
 
 function openPrintDialog() {
+  if($('game-menu').open)$('game-menu').close();
   $('print-dialog').returnValue = '';
   $('print-dialog').showModal();
 }
@@ -545,6 +566,7 @@ function renderPackStatus(){
 
 // ---- Stats and settings ----
 async function renderStats() {
+  rememberMenuOrigin();
   const stats = await store.loadSEStats();
   $('stats-body').replaceChildren(...SE_LEVELS.map(({ id: s, name }) => {
     const tr = document.createElement('tr');
@@ -561,7 +583,11 @@ async function renderStats() {
   show('stats');
 }
 
+let menuReturn='home';
+function rememberMenuOrigin(){const screen=document.documentElement.dataset.screen;if(screen==='home'||screen==='play')menuReturn=screen;}
+function returnFromMenu(){if(menuReturn==='play'&&game)openGame(game.state);else renderHome();}
 function renderSettings() {
+  rememberMenuOrigin();
   const f = $('settings-form');
   f.generateOffline.checked = settings.generateOffline;
   f.theme.value = settings.theme;
@@ -629,10 +655,12 @@ function wire() {
   $('erase').addEventListener('click', () => game?.erase(board.selected));
   $('fill').addEventListener('click', () => game?.fillCandidates());
   $('print-batch').addEventListener('click',openBatchDialog);
-  $('batch-prepare').addEventListener('click',prepareBatch);
+  $('batch-prepare').addEventListener('click',queueBatchPreparation);
   $('batch-go').addEventListener('click',printBatch);
-  for(const id of ['batch-level','batch-challenge','batch-count'])$(id).addEventListener('change',()=>{invalidateBatch();$('batch-status').textContent='Options changed. Prepare a new sheet.';});
-  $('batch-dialog').addEventListener('close',()=>{if($('batch-dialog').returnValue!=='printed')invalidateBatch();});
+  for(const id of ['batch-level','batch-challenge','batch-count'])$(id).addEventListener('change',queueBatchPreparation);
+  $('batch-dialog').addEventListener('close',()=>{if(!$('batch-dialog').open&&$('batch-dialog').returnValue!=='printed')invalidateBatch();});
+  $('game-more').addEventListener('click',()=>$('game-menu').showModal());
+  $('game-settings').addEventListener('click',renderSettings);
   $('print').addEventListener('click', openPrintDialog);
   $('solution').addEventListener('click', openSolution);
   $('print-go').addEventListener('click', (e) => { e.preventDefault(); doPrint(); });
@@ -651,7 +679,7 @@ function wire() {
     d.querySelector('textarea').value = '';
     d.close('done');
   });
-  $('done-new').addEventListener('click', () => { if (!previewResume) game = null; renderHome(); });
+  $('done-new').addEventListener('click', () => {if(previewResume){renderHome();return;}const level=difficultyOf(game?.state.puzzle??{});if(level)startNew(level);else renderHome();});
   $('done-back').addEventListener('click', () => { $('done').hidden = true; });
   $('to-stats').addEventListener('click', renderStats);
   $('to-settings').addEventListener('click', renderSettings);
@@ -659,7 +687,8 @@ function wire() {
   $('use-here').addEventListener('click', async () => {
     $('locked-text').textContent = 'Waiting for the other window…';
     $('use-here').hidden = true;
-    const result = await lock.takeOver();
+    const result = await (lockFailure ? lock.acquire() : lock.takeOver()).catch(()=> 'error');
+    if(result==='error'){showLockFailure();return;}lockFailure=false;
     if (result === 'granted' || result === 'unsupported') {
       if (!started) await continueStartup(result === 'unsupported'); else location.reload();
     } else if (result === 'busy' || result === 'cancelled') {
@@ -668,7 +697,8 @@ function wire() {
       $('use-here').hidden = false;
     }
   });
-  for (const b of document.querySelectorAll('.back')) b.addEventListener('click', () => renderHome());
+  for (const b of document.querySelectorAll('.back')) b.addEventListener('click',returnFromMenu);
+  for(const b of document.querySelectorAll('[data-nav]'))b.addEventListener('click',()=>{const target=b.dataset.nav;if(target==='print')openBatchDialog();else if(target==='settings')renderSettings();else if(target==='stats')renderStats();else if(game?.playing)openGame(game.state);else renderHome();});
   $('settings-form').addEventListener('change', async (e) => {
     const f = e.currentTarget;
     settings = { ...settings, theme: f.theme.value, autoRemoveNotes: f.autoRemoveNotes.checked, highlightSameDigit: f.highlightSameDigit.checked, highlightUnits: f.highlightUnits.checked, showClashes: f.showClashes.checked, generateOffline: f.generateOffline.checked };
@@ -707,7 +737,8 @@ function wire() {
   window.addEventListener('pageshow', async (e) => {                      // resume 1
     if (!e.persisted || !started) return;
     const r = await lock.acquire();
-    if (r === 'busy') emit(bus, 'lock:lost', {});
+    if (r === 'error') showLockFailure();
+    else if (r === 'busy') emit(bus, 'lock:lost', {});
     else {
       // A cached page may predate another window's moves. Load from storage, not its old URL.
       try { history.replaceState(null, '', location.pathname + location.search); } catch { /* Reload must still run. */ }
@@ -717,6 +748,11 @@ function wire() {
 }
 
 // ---- Startup ----
+function showLockFailure() {
+  ownershipReady=false;lockFailure=true;
+  $('locked-text').textContent='Window ownership could not be checked. Try again before playing.';
+  $('use-here').textContent='Try again';$('use-here').hidden=false;show('locked');
+}
 async function start() {
   wire();
   setupServiceWorker();                                                   // 2 (never blocks)
@@ -725,6 +761,7 @@ async function start() {
     onLost: () => emit(bus, 'lock:lost', {}),
   });
   const r = await lock.acquire();
+  if (r === 'error') { showLockFailure(); return; }
   if (r === 'busy') {
     $('locked-text').textContent = 'Sudoku is open in another window.';
     show('locked');
