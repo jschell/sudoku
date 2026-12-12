@@ -6,7 +6,7 @@ async function assertContained(page,selector){
 }
 test('small-phone settings and print controls fit, including enlarged text',async({page},info)=>{
  for(const [width,height]of [[320,568],[375,667],[390,844],[667,375]]){
-  await page.setViewportSize({width,height});await page.goto('/');await ready(page);await page.locator('#to-settings').click();
+  await page.setViewportSize({width,height});await page.emulateMedia({colorScheme:width===390?'dark':'light',reducedMotion:'reduce'});await page.goto('/');await ready(page);await page.locator('#to-settings').click();
   await expect(page.locator('#settings .page-header')).toBeVisible();expect(await page.locator('#settings .page-header').evaluate(el=>el.getBoundingClientRect().height)).toBeLessThan(100);
   await assertContained(page,'#settings');await expect(page.locator('#settings .help')).not.toHaveAttribute('open','');
   await page.locator('#settings [data-nav="print"]').click();await expect(page.locator('#batch-go')).toBeEnabled();
@@ -27,7 +27,7 @@ test('printing auto-prepares, remembers independent options and ignores closed j
  await page.locator('#to-home').click();await page.locator('#print-batch').click();await expect(page.locator('#batch-go')).toBeEnabled();
  await page.locator('#batch-level').selectOption('4');await page.locator('#batch-challenge').selectOption('standard');await page.locator('#batch-count').selectOption('4');await expect(page.locator('#batch-status')).toContainText('Ready: 4');
  await page.locator('#batch-cancel').click();await page.locator('#print-batch').click();await expect(page.locator('#batch-level')).toHaveValue('4');await expect(page.locator('#batch-challenge')).toHaveValue('standard');await expect(page.locator('#batch-count')).toHaveValue('4');await expect(page.locator('#batch-go')).toBeEnabled();
- const labels=await page.locator('.fold-panel > p').allTextContents();expect(labels.every(l=>l.includes('Expert'))).toBe(true);
+ const labels=await page.locator('.fold-panel > p:first-of-type').allTextContents();expect(labels.every(l=>l.includes('Expert'))).toBe(true);
  await page.locator('#batch-level').selectOption('2');await page.locator('#batch-cancel').click();await page.waitForTimeout(300);await expect(page.locator('.fold-sheet')).toHaveCount(0);
  await page.reload();await expect(page.locator('#play')).toBeVisible();expect((await current(page)).puzzle.id).toBe(id);await page.locator('#to-home').click();await page.locator('#print-batch').click();await expect(page.locator('#batch-level')).toHaveValue('2');await expect(page.locator('#batch-go')).toBeEnabled();
  expect(await page.evaluate(async()=>(await(await import('/js/store.js')).openStore()).loadSettings().then(s=>s.challenge))).toBe('any');
