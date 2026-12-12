@@ -607,7 +607,7 @@ function renderSettings() {
   const f = $('settings-form');
   f.generateOffline.checked = settings.generateOffline;
   f.theme.value = settings.theme;
-  f.inputMode.value = settings.inputMode;
+  f.elements.namedItem('inputMode').value = settings.inputMode;
   for (const k of ['autoRemoveNotes', 'highlightSameDigit', 'highlightUnits', 'showClashes']) f[k].checked = settings[k];
   renderPackStatus();
   $('version').textContent = versionsText();
@@ -730,8 +730,8 @@ function wire() {
   $('settings-form').addEventListener('change', async (e) => {
     if (!canWrite()) return;
     const f = e.currentTarget;
-    if (f.inputMode.value !== settings.inputMode) input?.reset();
-    settings = { ...settings, inputMode: f.inputMode.value, theme: f.theme.value, autoRemoveNotes: f.autoRemoveNotes.checked, highlightSameDigit: f.highlightSameDigit.checked, highlightUnits: f.highlightUnits.checked, showClashes: f.showClashes.checked, generateOffline: f.generateOffline.checked };
+    if (f.elements.namedItem('inputMode').value !== settings.inputMode) input?.reset();
+    settings = { ...settings, inputMode: f.elements.namedItem('inputMode').value, theme: f.theme.value, autoRemoveNotes: f.autoRemoveNotes.checked, highlightSameDigit: f.highlightSameDigit.checked, highlightUnits: f.highlightUnits.checked, showClashes: f.showClashes.checked, generateOffline: f.generateOffline.checked };
     applyTheme();
     await store.saveSettings(settings);
     if(filler){filler.bufferSize=settings.generateOffline?settings.bufferSize:0;if(settings.generateOffline)filler.start();else filler.stop();}
