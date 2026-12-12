@@ -57,7 +57,7 @@ export class Game {
   }
 
   applyHint(result) {
-    if (!this.playing || !currentHint(this.state,result) || result.status !== 'hint') return null;
+    if (!this.playing || typeof this.state.puzzle.solution!=='string' || !currentHint(this.state,result) || result.status !== 'hint') return null;
     const placements=result.placements, eliminations=result.eliminations;
     if (!Array.isArray(placements)||!Array.isArray(eliminations)||placements.length>1||(!placements.length&&!eliminations.length)) return null;
     const valid=({cell,digit})=>Number.isInteger(cell)&&cell>=0&&cell<this.geo.cellCount&&Number.isInteger(digit)&&digit>=1&&digit<=this.geo.size&&!this.state.cells[cell].given&&!this.state.cells[cell].value;

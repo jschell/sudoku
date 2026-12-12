@@ -1,3 +1,4 @@
+// Bump this version when deduction order changes: saved replay counters use it.
 export const HINT_VERSION=1;
 export const valuesOf=state=>state.cells.map(c=>c.value||'.').join('');
 export function hintRevision(state){

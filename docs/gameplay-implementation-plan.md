@@ -1,6 +1,6 @@
 # Gameplay and mobile UX implementation plan
 
-Status: M1 shipped in 0.9.0. M2 input and notes is implemented for 0.10.0; automated acceptance is tracked in [PR #30](https://github.com/jschell/sudoku/pull/30). M3 checking and progressive logical hints is implemented for 0.11.0; automated acceptance is tracked in its implementation PR. Physical iPhone, player and teaching acceptance remain pending. M4–M5 remain planned.
+Status: M1 shipped in 0.9.0. M2 input and notes is implemented for 0.10.0; automated acceptance is tracked in [PR #30](https://github.com/jschell/sudoku/pull/30). M3 checking and progressive logical hints is implemented for 0.11.0; automated acceptance is tracked in [PR #31](https://github.com/jschell/sudoku/pull/31). Physical iPhone, player and teaching acceptance remain pending. M4–M5 remain planned.
 Baseline: app 0.8.2, main `106d8771546a41c3cf9521a3e219f30f1741e5c9`.
 Last reviewed: 2026-12-11 (America/Los_Angeles).
 
@@ -168,3 +168,5 @@ Each check/hint runs in its own disposable worker with a two-second parent deadl
 Fresh games carry assistance metadata. Hint requests, applied hints, requested checks, immediate checks and full-solution reveals are counted separately; usage is not undone with a move. Classification is deliberately request-based: any hint/check request marks the finish Guided, including requests that return no supported hint. Older saves/history retain unknown prior assistance. Existing Completed totals remain intact, with separate tracked Unassisted/Guided counts and an Earlier/unknown remainder; full-solution reveals remain excluded.
 
 Validation includes verified puzzle fixtures for each supported technique and independent forced-candidate contradiction checks; incorrect notes/entries, malformed/non-unique puzzles, unsupported positions, stale replies, worker failures/timeouts, proof replay, atomic undo/redo, saved progress and historical statistics. Browser tests cover offline hints, staged reveal, Apply, checking modes, cancellation, ownership loss, completion classification and narrow/enlarged layouts. CI results are recorded in the implementation PR. Beginner review of explanations, physical iPhone checks and player error-rate/tap-count observations remain pending. Advanced hint techniques stay outside this release.
+
+M3 local validation: 316 unit tests passed after separating hint-position fixtures from the pre-existing technique fixture loader. Engine rules, production build and whitespace checks passed. The first browser run passed 77/80 tests; the completion fixture and existing solution-seen label were corrected, with final CI recorded in PR #31. The enlarged hint screenshot was visually reviewed. Teaching/device acceptance remains pending.

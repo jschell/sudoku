@@ -7,7 +7,7 @@ import {runHintRequest,cellName,unitName} from '../js/hints.js';
 import {fromString,bit,popcount} from '../js/engine/grid.js';
 import {countSolutions} from '../js/engine/uniqueness.js';
 import {completionKind,normaliseAssistance} from '../js/assistance.js';
-const fixtures=JSON.parse(readFileSync(new URL('./fixtures/hint-positions.json',import.meta.url)));
+const fixtures=JSON.parse(readFileSync(new URL('./hint-fixtures/positions.json',import.meta.url)));
 function gameFor(name='fullHouse'){
  const f=fixtures[name],s=createGameState({id:f.source,givens:f.givens,solution:f.solution,shape:'9x9',stars:1,difficulty:1});
  s.cells.forEach((c,i)=>{c.value=f.values[i]==='.'?0:Number(f.values[i]);});s.hintProgress=f.progress;return new Game(s);
@@ -36,7 +36,7 @@ test('wrong entries including legal-looking ones block hints and checks reveal n
 });
 test('malformed, unsatisfiable, multi-solution and mismatched saved puzzles get no deduction',()=>{
  const request=makeHintRequest(gameFor().state);
- for(const change of [{givens:'invalid'},{givens:'11'+'.'.repeat(79)},{givens:'.'.repeat(81)},{solution:'1'.repeat(81)},{shape:'4x4'},{version:99}])assert.equal(runHintRequest({...request,...change}).status,'unavailable');
+ for(const change of [{givens:'invalid'},{givens:'11'+'.'.repeat(79)},{givens:'.'.repeat(81)},{solution:'1'.repeat(81)},{solution:null},{shape:'4x4'},{version:99}])assert.equal(runHintRequest({...request,...change}).status,'unavailable');
  const values=request.values.split('');const given=request.givens.search(/[1-9]/);values[given]='.';assert.equal(runHintRequest({...request,values:values.join('')}).status,'unavailable');
 });
 test('unsupported and completed positions return honest statuses without a fallback digit',()=>{

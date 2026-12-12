@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
-const fixtures=JSON.parse(readFileSync(new URL('../test/fixtures/hint-positions.json',import.meta.url)));
+const fixtures=JSON.parse(readFileSync(new URL('../test/hint-fixtures/positions.json',import.meta.url)));
 const current=page=>page.evaluate(async()=>(await(await import('/js/store.js')).openStore()).loadCurrent());
 async function seed(page,name='fullHouse',checking='conflicts',legacy=false){
  await page.goto('/');await expect(page.locator('#levels')).toBeVisible({timeout:15000});
@@ -49,8 +49,11 @@ test('worker timeout is recoverable and window takeover prevents a late Apply',a
  await page.evaluate(async()=>{const {runHintRequest}=await import('/js/hints.js');const {msg,worker}=window.__hintRequests.at(-1);worker.onmessage({data:{...runHintRequest(msg),requestId:msg.requestId}});document.querySelector('#hint-apply').click();});await page.waitForTimeout(300);expect((await current(other)).cells).toEqual(before.cells);
 });
 test('new guided completion is classified while an older save retains unknown assistance',async({page})=>{
- await seed(page,'nakedSingle');await reveal(page);await page.locator('#hint-apply').click();await page.evaluate(async()=>{const store=await(await import('/js/store.js')).openStore(),s=await store.loadCurrent();s.cells.forEach((c,i)=>{if(!c.given)c.value=Number(s.puzzle.solution[i]);});const i=s.cells.findIndex(c=>!c.given);s.cells[i].value=0;store.scheduleSave(s);await store.flush();});await page.reload();const s=await current(page),i=s.cells.findIndex(c=>!c.value);await page.locator('#board .cell').nth(i).click();await page.locator('#pad button').nth(Number(s.puzzle.solution[i])-1).click();await expect(page.locator('#done-level')).toContainText('Guided');await page.locator('#to-home').click();await page.locator('#to-stats').click();await expect(page.locator('#stats-body')).toContainText('Guided 1');
- await seed(page,'nakedSingle','conflicts',true);await page.locator('#game-settings').click();await expect(page.locator('[name=checking]')).toHaveValue('conflicts');await page.locator('#settings .back').click();await expect(page.locator('#check-entries')).toBeDisabled();expect((await current(page)).assistance?.prior??'unknown').toBe('unknown');
+ const f=fixtures.fullHouse,values=f.solution.split('');const holes=[...f.givens].map((v,i)=>v==='.'?i:-1).filter(i=>i>=0).slice(-2);for(const i of holes)values[i]='.';fixtures.completion={...f,values:values.join('')};
+ await seed(page,'completion');await reveal(page);await page.locator('#hint-apply').click();await expect.poll(async()=>(await current(page)).assistance.hintsApplied).toBe(1);
+ const s=await current(page),i=s.cells.findIndex(c=>!c.value);await page.locator('#board .cell').nth(i).click();await page.locator('#pad button').nth(Number(s.puzzle.solution[i])-1).click();await expect(page.locator('#done-level')).toContainText('Guided');await page.locator('#to-home').click();await page.locator('#to-stats').click();await expect(page.locator('#stats-body')).toContainText('Guided 1');
+ await seed(page,'completion','conflicts',true);await expect(page.locator('#check-entries')).toBeDisabled();for(const i of holes){await page.locator('#board .cell').nth(i).click();await page.locator('#pad button').nth(Number(f.solution[i])-1).click();}await expect(page.locator('#done-level')).toContainText('Earlier assistance unknown');
+
 });
 test('hint and checking dialogs fit a narrow phone and enlarged text',async({page},info)=>{
  await seed(page);for(const [width,height,font]of [[320,568,'16px'],[375,667,'24px'],[667,375,'16px']]){

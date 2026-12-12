@@ -22,7 +22,7 @@ See the [gameplay and mobile UX implementation plan](docs/gameplay-implementatio
 | 5 | Calibration against published SE ratings | Done: JS check in CI (`calibration/README.md`) |
 | 6 | Pack builder, `pack-v1.txt` | Done: pack 3 has 4,834 bases (750/750/1834/750/750 aligned levels); packs 1/2 retained for old codes |
 | 7 | UI | Parts 1–3 done: playable game, offline/install, daily puzzles, links, Enter a puzzle, print, single window, Chromium/WebKit regression tests in CI |
-| 8 | Hints (later stage) | Not started |
+| 8 | Hints and checking | Implemented: progressive basic logical hints, bounded verification worker, checking modes and assistance tracking (0.11.0); beginner teaching review pending |
 
 ## Development
 

@@ -12,5 +12,5 @@ export function completionKind(state){
  return a.prior==='known'?'unassisted':'unknown';
 }
 export function assistanceLabel(state){
- return {solution:'Solution seen',guided:'Guided',unassisted:'Unassisted',unknown:'Earlier assistance unknown'}[completionKind(state)];
+ return {solution:'solution seen',guided:'Guided',unassisted:'Unassisted',unknown:'Earlier assistance unknown'}[completionKind(state)];
 }

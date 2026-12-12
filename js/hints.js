@@ -16,7 +16,7 @@ export function explainStep(step){
  else if(technique==='nakedSingle')explanation=`The digits already placed in this cell's row, column and box rule out every candidate except ${d}. Place ${d} at ${cellName(cell)}.`;
  else if(technique.startsWith('hiddenSingle'))explanation=`In ${unitName(pattern.units[0])}, ${d} can go in only one empty cell: ${cellName(cell)}. Place ${d} there.`;
  else explanation=`In ${unitName(pattern.units[0])}, every remaining place for ${d} lies in ${unitName(pattern.units[1])}. Remove ${d} from ${eliminations.map(e=>cellName(e.cell)).join('; ')} outside the overlap.`;
- return {name:names[technique],area,explanation};
+ return {name:names[technique],area,explanation:explanation[0].toUpperCase()+explanation.slice(1)};
 }
 function findStep(grid){for(const find of finders){const step=find(grid);if(step)return step;}return null;}
 function safeStep(grid,step,solution){
@@ -33,7 +33,7 @@ export function runHintRequest(request){
  const proof=searchSolutions(original.values,2,original.geo);
  if(proof.count!==1)return unavailable(proof.count?'This puzzle has multiple solutions. Hints and correctness checks need a unique puzzle.':'This puzzle has no valid solution.');
  const solution=valuesToString(proof.first);
- if(request.solution!=null&&request.solution!==solution)return unavailable('The saved solution could not be verified for this puzzle.');
+ if(request.solution!==solution)return unavailable('The saved solution could not be verified for this puzzle.');
  if(original.values.some((v,i)=>v&&grid.values[i]!==v))return unavailable('A given cell has changed. This saved position cannot be checked.');
  const wrong=[];grid.values.forEach((v,i)=>{if(v&&!original.values[i]&&v!==proof.first[i])wrong.push(i);});
  if(request.mode==='check')return {...base,status:'checked',wrong};
