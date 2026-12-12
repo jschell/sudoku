@@ -85,16 +85,17 @@ export class Game {
     return counts;
   }
 
-  input(cell, digit) {
-    if (!this.playing || digit < 1 || digit > this.geo.size) return null;
+  input(cell, digit, { toggle = true } = {}) {
+    if (!this.playing || !Number.isInteger(digit) || digit < 1 || digit > this.geo.size) return null;
     const c = this.state.cells[cell];
-    if (c.given) return null;
+    if (!c || c.given) return null;
     const bit = 1 << (digit - 1);
     const next = new Map();
     if (this.notesMode) {
       if (c.value) return null;
       next.set(cell, { ...c, notes: c.notes ^ bit });
     } else if (c.value === digit) {
+      if (!toggle) return null;
       next.set(cell, { ...c, value: 0, notes: 0 });
     } else {
       next.set(cell, { ...c, value: digit, notes: 0 });
@@ -111,20 +112,32 @@ export class Game {
   erase(cell) {
     if (!this.playing) return null;
     const c = this.state.cells[cell];
-    if (c.given) return null;
+    if (!c || c.given) return null;
     if (c.value) return this.#commit(new Map([[cell, { ...c, value: 0, notes: 0 }]]));
     if (c.notes) return this.#commit(new Map([[cell, { ...c, notes: 0 }]]));
     return null;
   }
 
-  fillCandidates() {
+  /** Explicit add/remove across empty cells, recorded as one undo transaction. */
+  editNotes(cells, digit, action = 'add') {
+    if (!this.playing || !Number.isInteger(digit) || digit < 1 || digit > this.geo.size || !['add', 'remove'].includes(action)) return null;
+    const bit = 1 << (digit - 1), next = new Map();
+    for (const cell of new Set(cells)) {
+      const c = this.state.cells[cell];
+      if (!Number.isInteger(cell) || !c || c.given || c.value) continue;
+      next.set(cell, { ...c, notes: action === 'add' ? c.notes | bit : c.notes & ~bit });
+    }
+    return this.#commit(next);
+  }
+
+  fillCandidates({ replace = false } = {}) {
     if (!this.playing) return null;
     const all = (1 << this.geo.size) - 1;
     const next = new Map();
     this.state.cells.forEach((c, i) => {
-      if (c.value || c.notes) return;
+      if (c.given || c.value || (!replace && c.notes)) return;
       const notes = all & ~this.peerMask(i);
-      if (notes) next.set(i, { ...c, notes });
+      next.set(i, { ...c, notes });
     });
     return this.#commit(next);
   }

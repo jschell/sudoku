@@ -120,3 +120,8 @@ test('print preferences normalize independently from the play challenge',async()
  const store=await openStore({indexedDB:null});await store.saveSettings({challenge:'gentle',printPreferences:{level:4,preference:'challenging',count:4}});const saved=await store.loadSettings();assert.equal(saved.challenge,'gentle');assert.deepEqual(saved.printPreferences,{level:4,preference:'challenging',count:4});
  await store.saveSettings({printPreferences:{level:99,preference:'bad',count:3}});assert.equal((await store.loadSettings()).printPreferences,null);
 });
+
+test('input mode defaults safely for old saves and validates the digit-first preference',async()=>{
+ assert.equal(normaliseSettings({}).inputMode,'cell');assert.equal(normaliseSettings({inputMode:'unknown'}).inputMode,'cell');
+ const store=await openStore({indexedDB:null});await store.saveSettings({inputMode:'digit'});assert.equal((await store.loadSettings()).inputMode,'digit');
+});

@@ -8,7 +8,7 @@ test('small-phone settings and print controls fit, including enlarged text',asyn
  for(const [width,height]of [[320,568],[375,667],[390,844],[667,375]]){
   await page.setViewportSize({width,height});await page.emulateMedia({colorScheme:width===390?'dark':'light',reducedMotion:'reduce'});await page.goto('/');await ready(page);await page.locator('#to-settings').click();
   await expect(page.locator('#settings .page-header')).toBeVisible();expect(await page.locator('#settings .page-header').evaluate(el=>el.getBoundingClientRect().height)).toBeLessThan(100);
-  await assertContained(page,'#settings');await expect(page.locator('#settings .help')).not.toHaveAttribute('open','');
+  await assertContained(page,'#settings');await expect(page.locator('#settings .help').filter({hasText:'About difficulty'})).not.toHaveAttribute('open','');
   await page.locator('#settings [data-nav="print"]').click();await expect(page.locator('#batch-go')).toBeEnabled();
   await page.locator('#batch-count').selectOption('4');await expect(page.locator('#batch-go')).toBeEnabled();
   for(const s of ['#batch-dialog','#batch-level','#batch-challenge','#batch-count','#batch-go'])await assertContained(page,s);

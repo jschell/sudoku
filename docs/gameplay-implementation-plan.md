@@ -1,6 +1,6 @@
 # Gameplay and mobile UX implementation plan
 
-Status: M1 implemented for 0.9.0; automated acceptance is tracked in PR #29 and physical iPhone acceptance remains pending. M2–M5 remain planned.
+Status: M1 shipped in 0.9.0. M2 input and notes implementation targets 0.10.0; automated acceptance is tracked in its implementation PR. Physical iPhone and player acceptance remain pending. M3–M5 remain planned.
 Baseline: app 0.8.2, main `106d8771546a41c3cf9521a3e219f30f1741e5c9`.
 Last reviewed: 2026-12-11 (America/Los_Angeles).
 
@@ -27,7 +27,7 @@ Reference patterns: [Logic Wiz](https://apps.apple.com/us/app/sudoku-classic-num
 | Release | Work | Depends on | Size | Status |
 |---|---|---|---|---|
 | M1 | P0 reliability, P1 mobile layout/navigation, P2 print workflow | Existing baseline | Medium | Implemented; device acceptance pending |
-| M2 | P3 sticky input, note highlighting, multi-cell notes | M1 | Medium/large | Not started |
+| M2 | P3 sticky input, note highlighting, multi-cell notes | M1 | Medium/large | Implemented; device/player acceptance pending |
 | M3 | P4 checking modes and first logical hints | M2 input/state contract | Large | Not started |
 | M4 | P5 concurrent sessions, active time and progress | M1; assistance fields from M3 | Large | Not started |
 | M5 | P6 dual notation, annotations and technique practice | M2–M4 | Large | Not started |
@@ -79,12 +79,13 @@ Acceptance: repeat printing uses Open sheet → Print, with remembered options a
 
 Files: `js/board.js`, `js/game.js`, settings, input/controller helper and tests. Avoid saved-game schema changes until additional persisted data is actually needed.
 
-- [ ] Add explicit Cell first and Digit first input modes, with current behavior as the migration default. In Digit first mode, select a keypad digit once and tap several cells; make the armed digit and Notes state obvious. A repeated tap on an identical placed digit is a no-op in sticky mode; erasing stays explicit.
-- [ ] Highlight matching pencil marks as well as placed digits when a digit is selected. Preserve highlighting when switching tools. Use more than color alone.
-- [ ] Add an explicit accessible multi-select mode, plus desktop modifier shortcuts. Touch selection must not depend solely on undiscoverable long presses. Provide Clear selection and a selection count.
-- [ ] Apply note edits to a selection as one atomic undo transaction. Provide explicit add/remove behavior so mixed selections are deterministic. Initially restrict multi-cell editing to notes/annotations, avoiding accidental bulk placement of final digits.
-- [ ] Separate Add missing notes from Replace all notes. Preserve deliberate eliminations in the former; make the latter's destructive effect clear and undoable.
-- [ ] Keep tools in stable positions and preserve focus/keyboard controls. Evaluate two-row and 3×3 keypad layouts on actual small phones before changing the default.
+- [x] Add explicit Cell first and Digit first input modes, with current behavior as the migration default. In Digit first mode, select a keypad digit once and tap several cells; make the armed digit and Notes state obvious. A repeated tap on an identical placed digit is a no-op in sticky mode; erasing stays explicit.
+- [x] Highlight matching pencil marks as well as placed digits when a digit is selected. Preserve highlighting when switching tools. Use more than color alone.
+- [x] Add an explicit accessible multi-select mode, plus desktop modifier shortcuts. Touch selection must not depend solely on undiscoverable long presses. Provide Clear selection and a selection count.
+- [x] Apply note edits to a selection as one atomic undo transaction. Provide explicit add/remove behavior so mixed selections are deterministic. Initially restrict multi-cell editing to notes/annotations, avoiding accidental bulk placement of final digits.
+- [x] Separate Add missing notes from Replace all notes. Preserve deliberate eliminations in the former; make the latter's destructive effect clear and undoable.
+- [x] Keep tools in stable positions and preserve focus/keyboard controls.
+- [ ] Compare two-row and 3×3 keypads on actual small phones before changing the default. The current arrangement is retained.
 
 Acceptance: placement in five different cells with one repeated digit needs one digit selection plus five taps; candidate entry across a selection needs one bulk action and one undo. Given cells remain immutable. Notes entry never silently changes placed values. Test note cleanup, replacement, erase, undo/redo, mode switches, reloads, keyboard selection and loss of window ownership. Compare error rates as well as tap counts in a short play test.
 
@@ -148,4 +149,10 @@ Cloud sync/accounts, additional Sudoku variants, leaderboards and monetization a
 
 The plan-only commit preceded implementation. [PR #29](https://github.com/jschell/sudoku/pull/29) contains the 0.9.0 changes and required CI results. Local checks passed: 282 unit tests, engine rules, production build and whitespace checks. Added tests cover lock rejection/throw, cache eviction view refresh, independent print preferences, narrow/enlarged layouts, automatic preparation and cancellation, preserving saved progress through Settings, and same-level Next puzzle. Existing Chromium/WebKit regressions cover offline startup, historical codes, printing and competing windows.
 
-Physical iPhone Safari and Home Screen checks remain pending: native print activation/pagination, browser chrome and safe-area reachability, and device text scaling. Automated viewport and WebKit tests supplement those checks. M2–M5 have not been implemented.
+Physical iPhone Safari and Home Screen checks remain pending: native print activation/pagination, browser chrome and safe-area reachability, and device text scaling. Automated viewport and WebKit tests supplement those checks. M3–M5 have not been implemented.
+
+## M2 implementation evidence
+
+Version 0.10.0 adds a DOM-independent guarded input controller, saved Cell first/Digit first preference, an explicit Select notes mode with Add/Remove and Clear selection, Ctrl/⌘ click and Shift+arrow selection, matching pencil-mark emphasis, and separate Add missing notes/Replace all notes actions. Replacement and multi-cell note edits each use one existing undo transaction. The saved-game schema and frozen engines are unchanged; armed digits and selections are transient and reset on reload or ownership loss. Given and filled cells are excluded from bulk note editing.
+
+Focused unit fixtures cover sticky placement, safe repeats, mode changes, atomic note editing, candidate replacement, ownership loss and restored history. Browser fixtures exercise the same actions through touch/click/keyboard controls, Settings, reload, window takeover and narrow/enlarged layouts. CI results are recorded in the implementation PR. Physical small-phone keypad comparisons and player error-rate/tap-count observations remain pending; the existing keypad arrangement remains the default.

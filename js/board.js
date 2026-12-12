@@ -32,7 +32,7 @@ export class Board {
       notes.className = 'notes';
       for (let d = 1; d <= size; d++) notes.append(document.createElement('span'));
       b.append(v, notes);
-      b.addEventListener('click', () => this.h.select(i));
+      b.addEventListener('click', e => this.h.select(i, { toggle: e.ctrlKey || e.metaKey || e.shiftKey }));
       el.append(b);
       this.cells.push({ b, v, notes });
     }
@@ -64,12 +64,13 @@ export class Board {
     if (/^[1-9]$/.test(k) && Number(k) <= size) { this.h.digit(Number(k)); return true; }
     if (k === '0' || k === 'Backspace' || k === 'Delete') { this.h.erase(); return true; }
     if (k === 'n' || k === 'N') { this.h.toggleNotes(); return true; }
+    if (k === 'Escape') { this.h.cancel(); return true; }
     const r = Math.floor(this.selected / size), c = this.selected % size;
     const moves = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
     if (moves[k]) {
       const [dr, dc] = moves[k];
       const nr = (r + dr + size) % size, nc = (c + dc + size) % size;
-      this.h.select(nr * size + nc, true);
+      this.h.select(nr * size + nc, { focus: true, navigate: true, extend: e.shiftKey });
       return true;
     }
     return false;
@@ -80,19 +81,22 @@ export class Board {
     this.flash = new Set(cells);
   }
 
-  render(game, settings, { focus = false } = {}) {
+  render(game, settings, { focus = false, input, editable = true } = {}) {
     const { cells: state } = game.state;
     const { geo } = this;
     const sel = this.selected;
     const selValue = state[sel].value;
     const unitCells = new Set();
     if (settings.highlightUnits) for (const u of geo.CELL_UNITS[sel]) for (const c of geo.UNITS[u]) unitCells.add(c);
-    const sameDigit = settings.highlightSameDigit ? selValue : 0;
+    const sameDigit = settings.highlightSameDigit ? (input?.highlightDigit || selValue) : 0;
+    this.el.setAttribute('aria-multiselectable', String(Boolean(input?.multi)));
     const clashes = settings.showClashes ? game.clashes() : new Set();
     state.forEach((cs, i) => {
       const { b, v, notes } = this.cells[i];
       b.classList.toggle('given', cs.given);
-      b.classList.toggle('sel', i === sel);
+      const selected = input?.multi ? input.selection.has(i) : i === sel;
+      b.classList.toggle('sel', selected);
+      b.classList.toggle('selection-cursor', Boolean(input?.multi) && i === sel && !selected);
       b.classList.toggle('same', sameDigit !== 0 && cs.value === sameDigit && i !== sel);
       b.classList.toggle('unit', unitCells.has(i) && i !== sel);
       b.classList.toggle('clash', clashes.has(i));
@@ -109,7 +113,7 @@ export class Board {
       }
       const r = Math.floor(i / geo.size) + 1, c = (i % geo.size) + 1;
       b.setAttribute('aria-label', `Row ${r}, column ${c}${cs.value ? `, ${cs.value}${cs.given ? ' (given)' : ''}${clashes.has(i) ? ', clashes' : ''}` : `, empty${cs.notes ? ', notes ' + [...notes.children].map((s) => s.textContent).filter(Boolean).join(', ') : ''}`}`);
-      b.setAttribute('aria-selected', String(i === sel));
+      b.setAttribute('aria-selected', String(selected));
     });
     if (this.flash.size) {
       for (const i of this.flash) {
@@ -124,10 +128,13 @@ export class Board {
       const left = geo.size - counts[k + 1];
       b.querySelector('.left').textContent = left > 0 ? String(left) : '✓';
       b.classList.toggle('done', left <= 0);
+      b.disabled = !editable || !game.playing;
+      b.setAttribute('aria-pressed', String(settings.inputMode === 'digit' && !input?.multi && input?.armedDigit === k + 1));
       b.setAttribute('aria-label', `${k + 1}, ${Math.max(left, 0)} left`);
     });
     this.notesBtn.textContent = game.notesMode ? 'Notes: on' : 'Notes: off';
     this.notesBtn.setAttribute('aria-pressed', String(game.notesMode));
+    this.notesBtn.disabled = !editable || !game.playing || Boolean(input?.multi);
     if (focus) this.cells[sel].b.focus();
   }
 }
