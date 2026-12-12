@@ -902,7 +902,10 @@ async function continueStartup(fallback = false) {
   else await renderHome();
   started = true;
   if(!library)toast('Starter puzzles could not load. Connect and reload.',8000);
-  openLinkFromHash(location.hash);
+  // A reload restores the stored active session even if the browser retained an
+  // older fragment. A deliberate navigation to a puzzle link still opens it.
+  if(current?.status==='playing'&&performance.getEntriesByType('navigation')[0]?.type==='reload')syncUrl();
+  else openLinkFromHash(location.hash);
   setTimeout(() => { if (canWrite() && document.visibilityState === 'visible') { library?.start();if(settings.generateOffline)filler?.start(); } }, 1000); // 8
 }
 

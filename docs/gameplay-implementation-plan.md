@@ -184,3 +184,5 @@ Focused tests cover atomic migration rollback/retry, exact recovery copy, capaci
 M4 validation: the first full local suite passed 326 tests. An additional backward-clock/legacy-writer reconciliation fixture passes in the focused session suite. The first browser run passed 93/96 tests; Home enlarged-text overflow and a row-count timing assumption were corrected. Final CI, screenshots and deployment evidence are tracked in the implementation PR.
 
 M4 takeover validation additionally freezes interaction while waiting for session transitions and the final owned save, rejects delayed snapshots of ended sessions, and clears an old tab’s puzzle URL before restoring the current active session. Browser coverage exercises a delayed handoff and a second takeover after changing the active puzzle.
+
+Reload restores the stored active-session pointer even if the browser retains an older puzzle fragment. Deliberately navigating to a puzzle link still opens that link. The bidirectional takeover browser fixture also injects an old fragment before reload and verifies the active session and slot count stay unchanged.
