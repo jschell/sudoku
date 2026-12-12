@@ -132,7 +132,7 @@ export class Board {
       b.setAttribute('aria-pressed', String(settings.inputMode === 'digit' && !input?.multi && input?.armedDigit === k + 1));
       b.setAttribute('aria-label', `${k + 1}, ${Math.max(left, 0)} left`);
     });
-    this.notesBtn.textContent = game.notesMode ? 'Notes: on' : 'Notes: off';
+    this.notesBtn.textContent = game.notesMode ? 'Notes on' : 'Notes off';
     this.notesBtn.setAttribute('aria-pressed', String(game.notesMode));
     this.notesBtn.disabled = !editable || !game.playing || Boolean(input?.multi);
     if (focus) this.cells[sel].b.focus();

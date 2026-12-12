@@ -1,6 +1,6 @@
 # Gameplay and mobile UX implementation plan
 
-Status: M1 shipped in 0.9.0. M2 input and notes implementation targets 0.10.0; automated acceptance is tracked in its implementation PR. Physical iPhone and player acceptance remain pending. M3–M5 remain planned.
+Status: M1 shipped in 0.9.0. M2 input and notes is implemented for 0.10.0; automated acceptance is tracked in [PR #30](https://github.com/jschell/sudoku/pull/30). Physical iPhone and player acceptance remain pending. M3–M5 remain planned.
 Baseline: app 0.8.2, main `106d8771546a41c3cf9521a3e219f30f1741e5c9`.
 Last reviewed: 2026-12-11 (America/Los_Angeles).
 
@@ -156,3 +156,5 @@ Physical iPhone Safari and Home Screen checks remain pending: native print activ
 Version 0.10.0 adds a DOM-independent guarded input controller, saved Cell first/Digit first preference, an explicit Select notes mode with Add/Remove and Clear selection, Ctrl/⌘ click and Shift+arrow selection, matching pencil-mark emphasis, and separate Add missing notes/Replace all notes actions. Replacement and multi-cell note edits each use one existing undo transaction. The saved-game schema and frozen engines are unchanged; armed digits and selections are transient and reset on reload or ownership loss. Given and filled cells are excluded from bulk note editing.
 
 Focused unit fixtures cover sticky placement, safe repeats, mode changes, atomic note editing, candidate replacement, ownership loss and restored history. Browser fixtures exercise the same actions through touch/click/keyboard controls, Settings, reload, window takeover and narrow/enlarged layouts. CI results are recorded in the implementation PR. Physical small-phone keypad comparisons and player error-rate/tap-count observations remain pending; the existing keypad arrangement remains the default.
+
+M2 validation: 291 local unit tests, production build, engine rules and whitespace checks passed. The implementation CI passed all 66 Chromium/WebKit browser tests plus Node 22/24/26 calibration and library checks. Normal and enlarged mobile screenshots were visually reviewed; final PR checks cover the subsequent Notes label refinement. Physical phone/player checks remain pending.
