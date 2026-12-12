@@ -9,7 +9,7 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 
 ## Gameplay roadmap
 
-See the [gameplay and mobile UX implementation plan](docs/gameplay-implementation-plan.md) for staged layout/navigation, printing, input, hints and session work, including acceptance criteria and migration gates. M1 is implemented in 0.9.0: reliability, compact mobile navigation and automatic print preparation with remembered choices. M2 adds digit-first input and multi-cell notes in 0.10.0. M3 adds progressive logical hints and checking choices in 0.11.0. Physical iPhone/player and teaching acceptance remains pending; M4–M5 remain planned.
+See the [gameplay and mobile UX implementation plan](docs/gameplay-implementation-plan.md) for staged layout/navigation, printing, input, hints and session work, including acceptance criteria and migration gates. M1 is implemented in 0.9.0: reliability, compact mobile navigation and automatic print preparation with remembered choices. M2 adds digit-first input and multi-cell notes in 0.10.0. M3 adds progressive logical hints and checking choices in 0.11.0. M4 adds five saved-game slots and optional active time in 0.12.0. Physical iPhone/player and teaching acceptance remains pending; M5 remains planned.
 
 ## Status
 
@@ -248,3 +248,11 @@ Version 0.8.1 compacts folded sheets for iOS print enlargement: 88 mm grids, a s
 Settings offers **Conflicts only** (default), **Check on request**, or **Immediate checking**. Clash triangles identify repeated digits in a unit. A correctness check uses × to mark entries that disagree with the verified unique solution; it does not reveal solution digits. Checks/hints run in a separate cancellable worker, with a two-second deadline and no main-thread solver fallback.
 
 New completions distinguish **Unassisted**, **Guided** and **Earlier assistance unknown**. Hint/check requests mark a finish Guided, even if no supported hint is found. Applied hints, requests, checks and full-solution reveals are recorded separately; undo does not erase assistance usage. Earlier totals stay intact and are not retroactively labelled unassisted. Full-solution reveals retain their prior exclusion from Completed. Beginner teaching review and physical-device acceptance remain pending.
+
+### Saved games and active time (0.12.0)
+
+Keep up to **five saved games**. Home lists each puzzle's progress with **Resume** and **Remove**. New games, Daily and imports keep the other sessions. When all slots are full, choose a saved game to remove before starting another; removal records abandonment. Session identity is independent of puzzle identity, so two copies can keep different progress.
+
+Settings → **Show active play time** enables the optional display. Time counts only while a visible game is active and owned. **More → Pause game** pauses time and hides the board; Resume or Escape returns to play. Home/Settings, switching games, backgrounding and window takeover also stop the clock. Checkpoints persist every 15 seconds and on normal shutdown; a crash can lose the last uncheckpointed interval. Reload never adds wall-clock time spent away. Earlier games/history retain unknown prior time.
+
+Migration keeps an exact legacy current-game recovery copy and atomically creates the session collection and active pointer without changing IndexedDB's database version. Existing cells, notes, undo/redo, assistance and logical hint progress remain intact. Daily pins, statistics, puzzle codes and immutable engine banks are preserved.

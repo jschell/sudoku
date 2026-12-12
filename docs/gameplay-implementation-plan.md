@@ -1,6 +1,6 @@
 # Gameplay and mobile UX implementation plan
 
-Status: M1 shipped in 0.9.0. M2 input and notes is implemented for 0.10.0; automated acceptance is tracked in [PR #30](https://github.com/jschell/sudoku/pull/30). M3 checking and progressive logical hints is implemented for 0.11.0; automated acceptance is tracked in [PR #31](https://github.com/jschell/sudoku/pull/31). Physical iPhone, player and teaching acceptance remain pending. M4–M5 remain planned.
+Status: M1 shipped in 0.9.0. M2 input and notes is implemented for 0.10.0; automated acceptance is tracked in [PR #30](https://github.com/jschell/sudoku/pull/30). M3 checking and progressive logical hints is implemented for 0.11.0; automated acceptance is tracked in [PR #31](https://github.com/jschell/sudoku/pull/31). M4 concurrent sessions and active time is implemented for 0.12.0; acceptance is tracked in [PR #32](https://github.com/jschell/sudoku/pull/32). Physical iPhone, player and teaching acceptance remain pending. M5 remains planned.
 Baseline: app 0.8.2, main `106d8771546a41c3cf9521a3e219f30f1741e5c9`.
 Last reviewed: 2026-12-11 (America/Los_Angeles).
 
@@ -29,7 +29,7 @@ Reference patterns: [Logic Wiz](https://apps.apple.com/us/app/sudoku-classic-num
 | M1 | P0 reliability, P1 mobile layout/navigation, P2 print workflow | Existing baseline | Medium | Implemented; device acceptance pending |
 | M2 | P3 sticky input, note highlighting, multi-cell notes | M1 | Medium/large | Implemented; device/player acceptance pending |
 | M3 | P4 checking modes and first logical hints | M2 input/state contract | Large | Implemented; teaching/device acceptance pending |
-| M4 | P5 concurrent sessions, active time and progress | M1; assistance fields from M3 | Large | Not started |
+| M4 | P5 concurrent sessions, active time and progress | M1; assistance fields from M3 | Large | Implemented; device acceptance pending |
 | M5 | P6 dual notation, annotations and technique practice | M2–M4 | Large | Not started |
 
 Sizes are relative scope estimates, not elapsed-time commitments. Ship and evaluate each release before broadening it. Split releases into independently reviewable PRs when a coherent change becomes too large. Each implementation PR must update this ledger and its acceptance evidence.
@@ -107,11 +107,11 @@ Acceptance: every offered placement/elimination is valid for all solutions consi
 
 Files: `js/store.js`, `js/game.js`, navigation, Daily integration and history views.
 
-- [ ] Replace single-current-game storage with a small in-progress collection, stable session IDs and an active-session pointer. Define explicit capacity (initial proposal: five), with user-controlled removal when full.
-- [ ] Write an idempotent IndexedDB migration that retains the old current game, undo/redo, cells, puzzle provenance, Daily pins and statistics. Preserve a recoverable legacy copy until migration commits. Test rollback/failed transactions, memory fallback, ownership loss and upgrade/reload.
-- [ ] Starting Daily or another level can retain the current game. Switching sessions flushes first and respects the same one-writer lock. Identical puzzle identity does not imply identical session state.
-- [ ] Add optional active-play time, paused on hidden/locked/inactive sessions. Persist accumulated time and a running interval; do not derive active time from `endedAt - startedAt` alone.
-- [ ] Completion offers Next puzzle, Review board and Home. Report assistance status and optional time without requiring celebration dismissal. Respect reduced motion and allow silent play.
+- [x] Replace single-current-game storage with a small in-progress collection, stable session IDs and an active-session pointer. Define explicit capacity (initial proposal: five), with user-controlled removal when full.
+- [x] Write an idempotent IndexedDB migration that retains the old current game, undo/redo, cells, puzzle provenance, Daily pins and statistics. Preserve a recoverable legacy copy until migration commits. Test rollback/failed transactions, memory fallback, ownership loss and upgrade/reload.
+- [x] Starting Daily or another level can retain the current game. Switching sessions flushes first and respects the same one-writer lock. Identical puzzle identity does not imply identical session state.
+- [x] Add optional active-play time, paused on hidden/locked/inactive sessions. Persist accumulated time and a running interval; do not derive active time from `endedAt - startedAt` alone.
+- [x] Completion offers Next puzzle, Review board and Home. Report assistance status and optional time without requiring celebration dismissal. Respect reduced motion and allow silent play.
 
 Acceptance: regular game → Daily → regular game restores exact cells/notes/history; repeated migration does not duplicate sessions or count statistics twice; refresh/takeover/pause does not inflate active time. Historical records lacking active time remain marked unknown rather than receiving invented values.
 
@@ -149,7 +149,7 @@ Cloud sync/accounts, additional Sudoku variants, leaderboards and monetization a
 
 The plan-only commit preceded implementation. [PR #29](https://github.com/jschell/sudoku/pull/29) contains the 0.9.0 changes and required CI results. Local checks passed: 282 unit tests, engine rules, production build and whitespace checks. Added tests cover lock rejection/throw, cache eviction view refresh, independent print preferences, narrow/enlarged layouts, automatic preparation and cancellation, preserving saved progress through Settings, and same-level Next puzzle. Existing Chromium/WebKit regressions cover offline startup, historical codes, printing and competing windows.
 
-Physical iPhone Safari and Home Screen checks remain pending: native print activation/pagination, browser chrome and safe-area reachability, and device text scaling. Automated viewport and WebKit tests supplement those checks. M4–M5 have not been implemented.
+Physical iPhone Safari and Home Screen checks remain pending: native print activation/pagination, browser chrome and safe-area reachability, and device text scaling. Automated viewport and WebKit tests supplement those checks. M5 has not been implemented.
 
 ## M2 implementation evidence
 
@@ -170,3 +170,19 @@ Fresh games carry assistance metadata. Hint requests, applied hints, requested c
 Validation includes verified puzzle fixtures for each supported technique and independent forced-candidate contradiction checks; incorrect notes/entries, malformed/non-unique puzzles, unsupported positions, stale replies, worker failures/timeouts, proof replay, atomic undo/redo, saved progress and historical statistics. Browser tests cover offline hints, staged reveal, Apply, checking modes, cancellation, ownership loss, completion classification and narrow/enlarged layouts. CI results are recorded in the implementation PR. Beginner review of explanations, physical iPhone checks and player error-rate/tap-count observations remain pending. Advanced hint techniques stay outside this release.
 
 M3 local validation: 316 unit tests passed after separating hint-position fixtures from the pre-existing technique fixture loader. Engine rules, production build and whitespace checks passed. The first browser run passed 77/80 tests; the completion fixture and existing solution-seen label were corrected, with final CI recorded in PR #31. The enlarged hint screenshot was visually reviewed. Teaching/device acceptance remains pending.
+
+## M4 implementation evidence
+
+Version 0.12.0 adds up to five in-progress games with stable session IDs, per-game Resume/Remove controls, and independent state even when two sessions use identical puzzles. Starting another level, Daily, or a linked/entered puzzle preserves prior progress. At capacity, creation stops and the player chooses which saved game to remove; explicit removal records abandonment. Completed Daily previews still preserve the unfinished active session. Completion offers Next puzzle, Review board and Home.
+
+The session collection, active pointer and compatibility current-game mirror share atomic IndexedDB transactions in the existing stores. A versioned data migration is used instead of increasing the database version, avoiding an upgrade blocked by an older open app tab. Migration retains an exact legacy recovery copy, puzzle provenance, cells/notes/history/redo, assistance/hint progress, Daily pins and statistics; repeated migration is idempotent. Failed transactions leave the old current game intact. Memory fallback uses serialized, rollback-capable transactions. A shared writer revision supplements the Web Lock fallback guard. An already-owned pagehide snapshot starts its transaction before releasing ownership, and IndexedDB serializes it ahead of the next owner's writes; later inactive-window writes are rejected.
+
+The optional active-time display is off by default. Time accumulates from a monotonic clock only while the game view is active, visible, owned and unpaused. Settings/Home, session switches, hiding, manual Pause and ownership loss checkpoint and stop it. Paused games hide the board. Active checkpoints persist every 15 seconds; shutdown checkpoints capture the remaining interval when possible. Restoring a previously running interval never adds elapsed wall-clock time, so an abrupt termination may lose the last uncheckpointed seconds rather than invent background time. Earlier games/history and shared links carrying entered digits retain unknown prior time; later tracked time is labelled separately.
+
+Focused tests cover atomic migration rollback/retry, exact recovery copy, capacity/concurrency, independent session IDs, inactive saves, idempotent finish history, ownership/fallback guards and deterministic clock behavior. Browser acceptance covers regular → Daily → regular restoration, explicit capacity removal, identical linked puzzles, pause/reload/visibility/takeover, native IndexedDB migration failure/recovery and narrow/enlarged controls. Required CI, screenshot review and deployment validation are recorded in the implementation PR. Physical iPhone and player acceptance remain pending.
+
+M4 validation: the first full local suite passed 326 tests. An additional backward-clock/legacy-writer reconciliation fixture passes in the focused session suite. The first browser run passed 93/96 tests; Home enlarged-text overflow and a row-count timing assumption were corrected. Final CI, screenshots and deployment evidence are tracked in the implementation PR.
+
+M4 takeover validation additionally freezes interaction while waiting for session transitions and the final owned save, rejects delayed snapshots of ended sessions, and clears an old tab’s puzzle URL before restoring the current active session. Browser coverage exercises a delayed handoff and a second takeover after changing the active puzzle.
+
+Reload restores the stored active-session pointer even if the browser retains an older puzzle fragment. Deliberately navigating to a puzzle link still opens that link. The bidirectional takeover browser fixture also injects an old fragment before reload and verifies the active session and slot count stay unchanged.

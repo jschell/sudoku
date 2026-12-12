@@ -176,13 +176,11 @@ test('old printed pack and engine 2 generated codes reopen their original puzzle
   expect((await current(page)).puzzle.id).toBe('p1-1');
   await page.locator('#to-home').click(); await page.locator('#enter').click();
   await page.locator('#enter-dialog textarea').fill(old.pack2Code); await page.locator('#enter-go').click();
-  await expect(page.locator('#confirm-dialog')).toBeVisible(); await page.locator('#confirm-ok').click();
   await expect(page.locator('#play')).toBeVisible();
   await expect.poll(async () => (await current(page))?.puzzle.givens).toBe(old.pack2Givens);
   expect((await current(page)).puzzle.id).toBe('p2-1');
   await page.locator('#to-home').click(); await page.locator('#enter').click();
   await page.locator('#enter-dialog textarea').fill(old.genCode); await page.locator('#enter-go').click();
-  await expect(page.locator('#confirm-dialog')).toBeVisible(); await page.locator('#confirm-ok').click();
   await expect(page.locator('#play')).toBeVisible();
   await expect.poll(async () => (await current(page))?.puzzle.givens).toBe(old.genGivens);
   expect((await current(page)).puzzle.seed).toBe('g2-2-0123456789');
@@ -203,6 +201,11 @@ test('five star levels follow SE categories for new and daily games', async ({ p
     await page.locator('#levels .daily').nth(i).click();
     await expect(page.locator('#level-label')).toHaveText(`Daily · ${labels[i]} ${'★'.repeat(i + 1)}`);
     await page.locator('#to-home').click();
+    await expect(page.locator('#home')).toBeVisible();
+    // Each pair is removed explicitly so this rating test stays within five slots.
+    while(await page.locator('#session-list .saved-game').count()){
+      const count=await page.locator('#session-list .saved-game').count();await page.locator('#session-list .saved-game button').filter({hasText:'Remove'}).first().click();await page.locator('#confirm-ok').click();await expect(page.locator('#session-list .saved-game')).toHaveCount(count-1);
+    }
   }
 });
 
@@ -229,7 +232,6 @@ test('G3 and aligned G4 codes reproduce their puzzles offline', async({page,cont
  await context.setOffline(true);await page.reload();await ready(page);
  for(const [i,p]of examples.entries()){
   if(i)await page.locator('#to-home').click();await page.locator('#enter').click();await page.locator('#enter-dialog textarea').fill(p.code);await page.locator('#enter-go').click();
-  if(i){await expect(page.locator('#confirm-dialog')).toBeVisible();await page.locator('#confirm-ok').click();}
   await expect(page.locator('#play')).toBeVisible();await expect.poll(async()=>(await current(page))?.puzzle.givens).toBe(p.givens);
   if(p.engine===4)await expect(page.locator('#level-label')).toContainText('Expert');
  }

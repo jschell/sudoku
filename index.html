@@ -29,6 +29,7 @@
     <div id="update" class="update" hidden><span>Update ready.</span> <button id="update-now" class="tool">Update now</button></div>
     <button id="continue" class="wide primary" hidden>Continue</button>
     <button id="print-batch" class="wide">Print puzzle sheet</button>
+    <section id="sessions" hidden aria-labelledby="sessions-title"><h2 id="sessions-title">Saved games</h2><div id="session-list"></div></section>
     <h2>New game</h2>
     <p id="last-choice" class="fine"></p>
     <label>Challenge within level
@@ -48,6 +49,7 @@
       <button id="game-more" class="tool" aria-haspopup="dialog">More</button>
       <span id="level-label" class="level-label"></span>
     </header>
+    <p id="play-time" class="fine play-time" hidden></p>
     <div class="play-area">
       <div id="board" class="board" role="grid" aria-label="Sudoku board"></div>
       <div class="controls">
@@ -78,15 +80,21 @@
       <p id="done-level"></p>
       <button id="done-new" class="wide primary">Next puzzle</button>
       <button id="done-back" class="wide">Review board</button>
+      <button id="done-home" class="wide">Home</button>
     </div>
   </main>
 
   <dialog id="game-menu" class="dialog" aria-labelledby="game-menu-title"><form method="dialog">
     <h2 id="game-menu-title">Game actions</h2>
     <button id="print" type="button" class="wide">Print this puzzle</button>
+    <button id="manage-sessions" type="button" class="wide">Saved games</button>
+    <button id="pause-game" type="button" class="wide">Pause game</button>
     <button id="solution" type="button" class="wide">Show solution</button>
     <button value="cancel" class="tool">Close</button>
   </form></dialog>
+
+  <dialog id="session-limit" class="dialog" aria-labelledby="session-limit-title"><form method="dialog"><h2 id="session-limit-title">Five saved games</h2><p>Resume or remove a saved puzzle to make room for another. Your progress stays saved until you choose to remove it.</p><div class="row"><button value="cancel" class="tool">Cancel</button><button id="session-manage" type="button" class="tool primary">Manage saved games</button></div></form></dialog>
+  <dialog id="pause-dialog" class="dialog" aria-labelledby="pause-title"><form method="dialog"><h2 id="pause-title">Paused</h2><p>Active play time is paused.</p><div class="row"><button id="pause-home" type="button" class="tool">Saved games</button><button id="pause-resume" type="button" class="tool primary">Resume</button></div></form></dialog>
 
   <dialog id="hint-dialog" class="dialog" aria-labelledby="hint-title"><form method="dialog">
     <h2 id="hint-title">Logical hint</h2><p id="hint-status" role="status"></p><p id="hint-technique"></p>
@@ -186,6 +194,7 @@
     <form id="settings-form" class="settings">
       <label>Input order <select name="inputMode"><option value="cell">Cell first</option><option value="digit">Digit first</option></select></label>
       <details class="help"><summary>Input and notes help</summary><p>Cell first: tap a cell, then a digit. Digit first: choose a digit once, then tap cells; use Erase to remove a placed digit. Select notes edits candidates across selected empty cells: choose Add or Remove, then a digit. Escape clears the active selection and armed digit. Selection and armed digits reset on reload.</p></details>
+      <label><input type="checkbox" name="showTimer"> Show active play time</label>
       <label>Checking <select name="checking"><option value="conflicts">Conflicts only</option><option value="request">Check on request</option><option value="immediate">Immediate checking</option></select></label>
       <p class="fine">Conflicts are rule violations. Correctness checks compare entries with a verified unique solution. Hint/check requests mark new completions as Guided. Earlier saves retain unknown prior assistance.</p>
       <label>Theme
