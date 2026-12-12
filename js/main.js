@@ -149,6 +149,7 @@ function startPuzzle(puzzle, entries = null) {
   const state = createGameState(puzzle);
   if (entries && entries.length === state.cells.length) {
     state.cells.forEach((c, i) => { if (!c.given && entries[i] >= '1' && entries[i] <= '9') c.value = Number(entries[i]); });
+    if(state.cells.some(c=>!c.given&&c.value))state.assistance=normaliseAssistance(null);
   }
   openGame(state);
   store.scheduleSave(game.state);

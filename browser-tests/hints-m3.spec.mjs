@@ -66,3 +66,9 @@ test('hint and checking dialogs fit a narrow phone and enlarged text',async({pag
   await page.locator('#hint-dialog button[value=cancel]').click();
  }
 });
+
+test('transferred progress retains unknown prior assistance across reload',async({page})=>{
+ const f=fixtures.fullHouse,i=f.givens.indexOf('.'),entries=Array(81).fill('0');entries[i]=f.solution[i];
+ await page.goto('/#p='+f.givens.replace(/\./g,'0')+'&e='+entries.join(''));await expect(page.locator('#play')).toBeVisible({timeout:15000});await expect.poll(async()=>(await current(page))?.assistance.prior).toBe('unknown');expect((await current(page)).cells[i].value).toBe(Number(f.solution[i]));
+ await page.reload();await expect(page.locator('#play')).toBeVisible();expect((await current(page)).assistance.prior).toBe('unknown');
+});
