@@ -8,6 +8,7 @@ import { Board } from './board.js';
 import { InputController } from './input.js';
 import { AssistUI } from './assist-ui.js';
 import { normaliseAssistance, assistanceLabel } from './assistance.js';
+import {SESSION_LIMIT,PlayClock,activeTimeLabel,normaliseActiveTime} from './session-state.js';
 import { PuzzleSource, BufferFiller, loadPack, loadDifficultyPack, GEN_LEVELS, SHAPE_ID, solutionOf } from './puzzles.js';
 import { openLibrary } from './library.js';
 import { selectable } from './library-format.js';
@@ -26,7 +27,7 @@ import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine-v4/version.js';
 import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.11.0';
+export const APP_VERSION = '0.12.0';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
 const levelText = (p) => difficultyLabel(p);
@@ -34,10 +35,11 @@ const levelText = (p) => difficultyLabel(p);
 const $ = (id) => document.getElementById(id);
 const screens = ['locked', 'home', 'play', 'stats', 'settings'];
 function show(name) {
-  if(name!=='play') assist?.cancel({refresh:false});
+  if(name!=='play'){assist?.cancel({refresh:false});pauseClock();if($('pause-dialog').open)$('pause-dialog').close('navigation');}
   for (const s of screens) $(s).hidden = s !== name;
   document.documentElement.dataset.screen = name;
   syncUrl();
+  if(name==='play')resumeClock();
 }
 
 /**
@@ -52,13 +54,14 @@ function syncUrl() {
   urlSync.sync(want);
 }
 
-let startingNew = false, lastDifficulty = 1, lockFailure = false;
-let store, settings, source, filler, client, library, game = null, board = null, input = null, assist = null, pack = null, salt = null;
+let startingNew = false, lastDifficulty = 1, lockFailure = false, sessionTransition=false, checkpointAt=0;
+let store, settings, source, filler, client, library, game = null, board = null, input = null, assist = null, clock = null, pack = null, salt = null;
 const packs = new Map();
 const packForPuzzle = (p) => library?.packForVersion(Number(/^p(\d+)-/.exec(p.id ?? '')?.[1])) ?? packs.get(Number(/^p(\d+)-/.exec(p.id ?? '')?.[1])) ?? pack;
 let lock, swReg = null, updateWaiting = false, started = false;
 let ownershipReady = false, previewResume = null, storageUnavailable = false;
 const canWrite = () => ownershipReady && (!lock?.supported || lock.held);
+const canPlayEdit = () => canWrite()&&!sessionTransition&&!game?.state.paused;
 
 function applyTheme() {
   if (settings.theme === 'system') delete document.documentElement.dataset.theme;
@@ -74,11 +77,60 @@ function randomSalt() {
 const versionsText = () => `app ${APP_VERSION} · engine ${ENGINE_VERSION} · pack ${pack ? `v${pack.header.packVersion}` : 'not loaded'}`;
 const appBase = () => location.origin + location.pathname;
 
+// ---- Sessions and active play ----
+function pauseClock(){if(clock){clock.pause();if(canWrite()&&clock.state.status==='playing')store?.scheduleSave(clock.state);}updateTime();}
+function resumeClock(){if(clock?.state===game?.state&&canWrite()&&!sessionTransition&&game?.playing&&!game.state.paused&&document.visibilityState==='visible'&&!$('play').hidden&&!$('session-limit').open){if(!clock.running)checkpointAt=performance.now();clock.resume();}updateTime();}
+function updateTime(){
+  if(!$('play-time'))return;$('play-time').hidden=!settings?.showTimer;
+  if(game){const t={...game.state.activeTime,elapsedMs:clock?.state===game.state?clock.elapsed():game.state.activeTime?.elapsedMs??0};$('play-time').textContent=activeTimeLabel(t);}
+}
+async function pauseAndSave(){pauseClock();if(canWrite())await store?.flush();}
+function showSessionLimit(){if(!$('session-limit').open)$('session-limit').showModal();}
+async function capacityAvailable(){if((await store.sessionList()).length<SESSION_LIMIT)return true;showSessionLimit();return false;}
+async function beginSession(state,isCurrent=canWrite){
+  if(!canWrite()||sessionTransition)return false;sessionTransition=true;render();
+  try{
+    await pauseAndSave();if(!isCurrent())return false;
+    const result=await store.createSession(state,{isCurrent});
+    if(!result.ok){if(result.reason==='capacity')showSessionLimit();else if(result.reason!=='cancelled')toast('This puzzle could not be saved. Your existing games are still available.');return false;}
+    if(!canWrite()||!isCurrent())return false;openGame(state);return true;
+  }finally{sessionTransition=false;resumeClock();render();}
+}
+async function resumeSession(id){
+  if(!canWrite()||sessionTransition)return;sessionTransition=true;render();
+  try{await pauseAndSave();if(!canWrite())return;const state=await store.activateSession(id);if(state&&canWrite()){game=new Game(state,{bus,settings:()=>settings});openGame(state);}else toast('This saved puzzle could not be opened.');}
+  finally{sessionTransition=false;resumeClock();render();}
+}
+async function removeSession(id){
+  if(!canWrite()||sessionTransition)return;const state=await store.loadSession(id);if(!state||!canWrite())return;
+  const d=$('confirm-dialog');if(d.open)return;$('confirm-title').textContent='Remove saved puzzle?';$('confirm-text').textContent=`${levelText(state.puzzle)} progress will be recorded as abandoned. Other saved games stay available.`;$('confirm-ok').textContent='Remove';d.returnValue='';d.showModal();
+  const choice=await new Promise(resolve=>d.addEventListener('close',()=>resolve(d.returnValue),{once:true}));if(choice!=='ok'||!canWrite())return;
+  sessionTransition=true;
+  try{if(game?.state.sessionId===id)await pauseAndSave();const removed=await store.finishGame(state,'abandoned');if(removed&&game?.state.sessionId===id){game=null;input=null;clock=null;}await renderHome();}
+  finally{sessionTransition=false;render();}
+}
+function drawSessions(sessions){
+  $('sessions-title').textContent=`Saved games (${sessions.length}/${SESSION_LIMIT})`;$('sessions').hidden=!sessions.length;
+  $('session-list').replaceChildren(...sessions.map(state=>{
+    const row=document.createElement('div');row.className='saved-game';row.dataset.sessionId=state.sessionId;
+    const text=document.createElement('div'),name=document.createElement('strong'),details=document.createElement('p');name.textContent=levelText(state.puzzle)+(state.puzzle.source==='daily'?' · Daily':'');
+    const total=state.cells.filter(c=>!c.given).length,filled=state.cells.filter(c=>!c.given&&c.value).length;
+    details.className='fine';details.textContent=`${filled}/${total} cells filled · ${assistanceLabel(state)}`+(state.paused?' · Paused':'')+(settings.showTimer?' · '+activeTimeLabel(state.activeTime):'');text.append(name,details);
+    const resume=document.createElement('button');resume.type='button';resume.className='tool';resume.textContent='Resume';resume.setAttribute('aria-label',`Resume ${levelText(state.puzzle)} saved puzzle`);resume.addEventListener('click',()=>resumeSession(state.sessionId));
+    const remove=document.createElement('button');remove.type='button';remove.className='tool';remove.textContent='Remove';remove.setAttribute('aria-label',`Remove ${levelText(state.puzzle)} saved puzzle`);remove.addEventListener('click',()=>removeSession(state.sessionId));row.append(text,resume,remove);return row;
+  }));
+}
+function showPaused(){if(!$('pause-dialog').open)$('pause-dialog').showModal();}
+async function pauseGame(){if(!canWrite()||!game?.playing)return;if($('game-menu').open)$('game-menu').close();assist.cancel({refresh:false});pauseClock();game.state.paused=true;store.scheduleSave(game.state);await store.flush();if(canWrite()){render();showPaused();}}
+function resumePaused(){if(!canWrite()||!game?.playing)return;game.state.paused=false;$('pause-dialog').close('resume');store.scheduleSave(game.state);resumeClock();render(true);}
+
 // ---- Home ----
 async function renderHome() {
+  await pauseAndSave();
   if (previewResume) { game = previewResume; previewResume = null; }
   $('challenge').value = settings.challenge;
-  $('challenge-status').textContent = game?.playing ? 'Starting a new puzzle replaces your unfinished game.' : '';
+  const sessions=await store.sessionList();drawSessions(sessions);
+  $('challenge-status').textContent=sessions.length>=SESSION_LIMIT?'Five saved games. Resume or remove one to make room for another.':`${sessions.length}/${SESSION_LIMIT} saved games. New puzzles keep your other progress.`;
   const last = (await store.getMeta('lastSE5Difficulty')) ?? 1;lastDifficulty=last;
   $('last-choice').textContent=`Last played: ${STAR_NAMES[last]} · ${settings.challenge[0].toUpperCase()+settings.challenge.slice(1)}`;
   const buffered = await store.bufferList();
@@ -113,15 +165,13 @@ async function renderHome() {
   if (canWrite()) show('home');
 }
 
-async function abandonCurrent() {
-  if (game && game.state.status === 'playing') await store.finishGame(game.state, 'abandoned');
-}
 
 async function startNew(stars) {
   if (!canWrite() || startingNew) return;
   startingNew = true;
   const preference = settings.challenge;
   try {
+    if(!await capacityAvailable()||!canWrite())return;
     let puzzle = await source.nextDifficulty(stars, preference);
     if (!puzzle && library && navigator.onLine) {
       $('challenge-status').textContent = 'Downloading puzzles for your preference…';
@@ -136,14 +186,13 @@ async function startNew(stars) {
     }
     library?.start();
     if (!canWrite() || settings.challenge !== preference) return;
-    await abandonCurrent();
     await store.setMeta('lastSE5Difficulty', stars);
-    startPuzzle(puzzle);
+    await startPuzzle(puzzle);
   } finally { startingNew = false; }
 }
 
 /** entries: optional digits from a link's e= part; givens are never overwritten. */
-function startPuzzle(puzzle, entries = null) {
+async function startPuzzle(puzzle, entries = null, isCurrent=canWrite) {
   if (!canWrite()) return;
   puzzle = { ...puzzle, difficulty: difficultyOf(puzzle) };
   const state = createGameState(puzzle);
@@ -151,9 +200,9 @@ function startPuzzle(puzzle, entries = null) {
     state.cells.forEach((c, i) => { if (!c.given && entries[i] >= '1' && entries[i] <= '9') c.value = Number(entries[i]); });
     if(state.cells.some(c=>!c.given&&c.value))state.assistance=normaliseAssistance(null);
   }
-  openGame(state);
-  store.scheduleSave(game.state);
+  if(!await beginSession(state,isCurrent))return false;
   if(settings?.generateOffline && canWrite()) filler?.start();
+  return true;
 }
 
 async function openDaily(stars) {
@@ -161,22 +210,25 @@ async function openDaily(stars) {
   const puzzle = await dailyPuzzle(localDate(), stars, { pack, store });
   if (!puzzle || !canWrite()) return;
   if (game && game.state.puzzle.id === puzzle.id && game.state.status === 'playing') { openGame(game.state); return; }
+  const saved=(await store.sessionList()).find(s=>s.puzzle.source==='daily'&&s.puzzle.id===puzzle.id);
+  if(saved){await resumeSession(saved.sessionId);return;}
   const solved = (await store.historyList()).find((h) => h.puzzleId === puzzle.id && h.status === 'solved');
   if (!canWrite()) return;
   if (solved) {
     // A completed daily is a preview; keep the unfinished game resumable.
-    if (game?.playing) { await store.flush(); previewResume = game; }
+    if (game?.playing) { await pauseAndSave(); previewResume = game; }
     const state = createGameState(puzzle, solved.startedAt);
     state.solutionSeen = Boolean(solved.solutionSeen);
     state.assistance=normaliseAssistance(solved.assistance);
+    state.activeTime=normaliseActiveTime(solved.activeTime);
     state.cells.forEach((c, i) => { c.value = Number(puzzle.solution[i]); });
     state.status = 'solved';
     game = new Game(state, { bus, settings: () => settings });
     openGame(state);
     return;
   }
-  await abandonCurrent();
-  startPuzzle(puzzle);
+  if(!await capacityAvailable()||!canWrite())return;
+  await startPuzzle(puzzle);
 }
 
 // ---- Puzzle strings: links and Enter a puzzle (README "Puzzle-string validation") ----
@@ -285,21 +337,9 @@ async function validateAndStart(text, sourceKind, prompt, entries = null) {
     const r = looksLikeCode(value) ? await puzzleFromCode(value) : await puzzleFromDigits(value, sourceKind);
     if (!valid()) return { started: false };
     if (r.error) return r;
-    if (game && game.state.status === 'playing') {
-      const d = $('confirm-dialog');
-      $('confirm-title').textContent = prompt;
-      $('confirm-text').textContent = 'Your current game will be abandoned.';
-      $('confirm-ok').textContent = 'Start';
-      d.returnValue = '';
-      d.showModal();
-      const choice = await new Promise((res) => d.addEventListener('close', () => res(d.returnValue), { once: true }));
-      if (choice !== 'ok') return { started: false };
-    }
-    if (!valid()) return { started: false };
-    await abandonCurrent();
-    if (!valid()) return { started: false };
-    startPuzzle(r.puzzle, entries);
-    return { started: true };
+    if(!await capacityAvailable()||!valid())return {started:false};
+    const started=await startPuzzle(r.puzzle,entries,valid);
+    return {started:Boolean(started)};
   } catch {
     return valid() ? { error: 'This puzzle could not be opened right now. Try again.' } : { started: false };
   } finally {
@@ -347,8 +387,9 @@ function openEnterDialog() {
 function openGame(state) {
   state.puzzle = withPackRating(state.puzzle, packForPuzzle(state.puzzle));
   if (!game || game.state !== state) game = new Game(state, { bus, settings: () => settings });
+  if(clock?.state!==state){clock?.pause();clock=new PlayClock(state);}
   const geo = makeGeometry(shapeById(state.puzzle.shape));
-  if (!input || input.game !== game) input = new InputController(game, { mode: () => settings.inputMode, canEdit: canWrite });
+  if (!input || input.game !== game) input = new InputController(game, { mode: () => settings.inputMode, canEdit: canPlayEdit });
   board = new Board($('board'), $('pad'), geo, {
     select: (cell, options = {}) => { input.select(cell, options); render(options.focus); },
     digit: d => { input.digit(d); render(); },
@@ -366,19 +407,22 @@ function openGame(state) {
   assist?.opened();
   render(true);
   if (state.status === 'solved') showDone();
+  else if(state.paused)showPaused();
 }
 
 function render(focus = false) {
   if (!game) return;
   board.selected = input.selected;
-  board.render(game, settings, { focus, input, editable: canWrite(), wrong: assist?.wrong, hintCells: assist?.region(), hintTargets: assist?.targets() });
-  assist?.sync();
+  board.render(game, settings, { focus, input, editable: canPlayEdit(), wrong: assist?.wrong, hintCells: assist?.region(), hintTargets: assist?.targets() });
+  assist?.sync();updateTime();
+  $('pause-game').disabled=!canWrite()||!game.playing||sessionTransition;
   $('input-mode').value = settings.inputMode;
-  $('input-mode').disabled = !canWrite();
+  $('input-mode').disabled = !canPlayEdit();
   $('multi-select').setAttribute('aria-pressed', String(input.multi));
-  $('multi-select').disabled = !canWrite() || !game.playing;
+  $('multi-select').disabled = !canPlayEdit() || !game.playing;
   $('selection-tools').hidden = !input.multi;
   document.querySelector('.play-area').classList.toggle('selecting', input.multi);
+  document.querySelector('.play-area').classList.toggle('paused',Boolean(game.state.paused));
   $('notes-add').setAttribute('aria-pressed', String(input.noteAction === 'add'));
   $('notes-remove').setAttribute('aria-pressed', String(input.noteAction === 'remove'));
   $('selection-count').textContent = `${input.selection.size} cells selected`;
@@ -386,9 +430,9 @@ function render(focus = false) {
     ? `Select notes · ${input.noteAction === 'add' ? 'Add' : 'Remove'} candidates`
     : `${settings.inputMode === 'digit' ? `Digit first · ${input.armedDigit || 'Choose a digit'}` : 'Cell first'} · ${game.notesMode ? 'Notes' : 'Values'}`;
   const playing = game.state.status === 'playing';
-  $('undo').disabled = !canWrite() || !playing || game.state.history.length === 0;
-  $('redo').disabled = !canWrite() || !playing || game.state.redo.length === 0;
-  for (const id of ['erase', 'fill']) $(id).disabled = !playing || !canWrite() || (id === 'erase' && input.multi);
+  $('undo').disabled = !canPlayEdit() || !playing || game.state.history.length === 0;
+  $('redo').disabled = !canPlayEdit() || !playing || game.state.redo.length === 0;
+  for (const id of ['erase', 'fill']) $(id).disabled = !playing || !canPlayEdit() || (id === 'erase' && input.multi);
 }
 
 let toastTimer;
@@ -407,7 +451,7 @@ function toast(text, ms = 3000) {
 
 function showDone() {
   $('done-new').textContent=previewResume?'Back to saved game':difficultyOf(game.state.puzzle)?'Next puzzle':'Choose puzzle';
-  $('done-level').textContent = levelText(game.state.puzzle) + ' · ' + assistanceLabel(game.state);
+  $('done-level').textContent = levelText(game.state.puzzle) + ' · ' + assistanceLabel(game.state)+(settings.showTimer?' · '+activeTimeLabel(game.state.activeTime):'');
   $('done').hidden = false;
   $('done-new').focus();
 }
@@ -549,6 +593,7 @@ bus.addEventListener('game:changed', (e) => {
 });
 bus.addEventListener('game:fullButWrong', () => toast('Not quite — something doesn’t fit.'));
 bus.addEventListener('game:solved', async () => {
+  pauseClock();
   await store.finishGame(game.state, 'solved');
   render();
   syncUrl();
@@ -563,6 +608,7 @@ bus.addEventListener('store:recovered', () => { storageUnavailable = false; $('b
 bus.addEventListener('store:stale', () => location.reload());
 bus.addEventListener('app:updateReady', () => { updateWaiting = true; if (!$('home').hidden) $('update').hidden = false; });
 bus.addEventListener('lock:lost', () => {
+  clock?.pause();
   cancelValidation();
   urlSync.cancel();
   ownershipReady = false;
@@ -617,6 +663,7 @@ function renderSettings() {
   f.theme.value = settings.theme;
   f.elements.namedItem('inputMode').value = settings.inputMode;
   f.elements.namedItem('checking').value = settings.checking;
+  f.elements.namedItem('showTimer').checked=settings.showTimer;
   for (const k of ['autoRemoveNotes', 'highlightSameDigit', 'highlightUnits', 'showClashes']) f[k].checked = settings[k];
   renderPackStatus();
   $('version').textContent = versionsText();
@@ -674,7 +721,15 @@ async function checkOffline() {
 
 // ---- Wiring ----
 function wire() {
-  assist=new AssistUI({getGame:()=>game,getSettings:()=>settings,canEdit:canWrite,save:state=>store.scheduleSave(state),render:()=>render(),openSettings:renderSettings});
+  assist=new AssistUI({getGame:()=>game,getSettings:()=>settings,canEdit:canPlayEdit,save:state=>store.scheduleSave(state),render:()=>render(),openSettings:renderSettings});
+  setInterval(()=>{if(!clock?.running)return;if(!canWrite()||document.visibilityState!=='visible'||$('play').hidden||game?.state.paused){pauseClock();return;}updateTime();if(performance.now()-checkpointAt>=15000){clock.checkpoint();checkpointAt=performance.now();store.scheduleSave(clock.state);}},1000);
+  $('pause-game').addEventListener('click',pauseGame);
+  $('pause-resume').addEventListener('click',resumePaused);
+  $('pause-home').addEventListener('click',()=>renderHome());
+  $('pause-dialog').addEventListener('cancel',e=>{e.preventDefault();resumePaused();});
+  $('manage-sessions').addEventListener('click',()=>{if($('game-menu').open)$('game-menu').close();renderHome();});
+  $('session-manage').addEventListener('click',async()=>{for(const id of ['session-limit','enter-dialog','game-menu'])if($(id).open)$(id).close('cancel');await renderHome();$('sessions').scrollIntoView({block:'start'});});
+  $('session-limit').addEventListener('close',resumeClock);
   $('to-home').addEventListener('click', () => renderHome());
   $('continue').addEventListener('click', () => openGame(game.state));
   $('undo').addEventListener('click', () => input?.undo());
@@ -718,6 +773,7 @@ function wire() {
     d.close('done');
   });
   $('done-new').addEventListener('click', () => {if(previewResume){renderHome();return;}const level=difficultyOf(game?.state.puzzle??{});if(level)startNew(level);else renderHome();});
+  $('done-home').addEventListener('click',()=>renderHome());
   $('done-back').addEventListener('click', () => { $('done').hidden = true; });
   $('to-stats').addEventListener('click', renderStats);
   $('to-settings').addEventListener('click', renderSettings);
@@ -742,7 +798,7 @@ function wire() {
     const f = e.currentTarget;
     if (f.elements.namedItem('inputMode').value !== settings.inputMode) input?.reset();
     assist?.cancel({refresh:false});
-    settings = { ...settings, checking: f.elements.namedItem('checking').value, inputMode: f.elements.namedItem('inputMode').value, theme: f.theme.value, autoRemoveNotes: f.autoRemoveNotes.checked, highlightSameDigit: f.highlightSameDigit.checked, highlightUnits: f.highlightUnits.checked, showClashes: f.showClashes.checked, generateOffline: f.generateOffline.checked };
+    settings = { ...settings, showTimer:f.elements.namedItem('showTimer').checked, checking: f.elements.namedItem('checking').value, inputMode: f.elements.namedItem('inputMode').value, theme: f.theme.value, autoRemoveNotes: f.autoRemoveNotes.checked, highlightSameDigit: f.highlightSameDigit.checked, highlightUnits: f.highlightUnits.checked, showClashes: f.showClashes.checked, generateOffline: f.generateOffline.checked };
     applyTheme();
     await store.saveSettings(settings);
     if(filler){filler.bufferSize=settings.generateOffline?settings.bufferSize:0;if(settings.generateOffline)filler.start();else filler.stop();}
@@ -754,24 +810,24 @@ function wire() {
   document.addEventListener('visibilitychange', async () => {
     if (!started || !canWrite()) return;
     if (document.visibilityState === 'hidden') {
-      assist?.cancel();                          // shutdown 1–2
+      pauseClock();assist?.cancel();                          // shutdown 1–2
       if (game?.state.status === 'playing') store.scheduleSave(game.state);
       store.flush();
       filler?.stop();
       library?.stop();
     } else if ($('locked').hidden) {
-      assist?.scheduleImmediate();render();                                      // resume 3–4
+      assist?.scheduleImmediate();resumeClock();render();                                      // resume 3–4
       if(settings.generateOffline) filler?.start();
       library?.start();
       swReg?.update().catch(() => {});
     }
   });
   window.addEventListener('pagehide', () => {
-    assist?.cancel({refresh:false});
+    assist?.cancel({refresh:false});pauseClock();
     cancelValidation();
     if (canWrite()) urlSync.flush(); else urlSync.cancel();
     if (!started) { lock?.drop(); return; }
-    if (canWrite()) store?.flush();
+    if (canWrite()) store?.flush({handoff:true});
     ownershipReady = false;
     store?.cancelPending();
     filler?.stop();
@@ -801,7 +857,7 @@ async function start() {
   wire();
   setupServiceWorker();                                                   // 2 (never blocks)
   lock = new TabLock({                                                    // 3
-    beforeRelease: async () => { if (game?.state.status === 'playing') store.scheduleSave(game.state); await store?.flush(); },
+    beforeRelease: async () => { await pauseAndSave(); },
     onLost: () => emit(bus, 'lock:lost', {}),
   });
   const r = await lock.acquire();

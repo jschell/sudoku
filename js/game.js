@@ -3,6 +3,7 @@ import { makeGeometry, SHAPE_9x9 } from './engine/shapes.js';
 import { emit } from './events.js';
 import { normaliseAssistance } from './assistance.js';
 import { currentHint, valuesOf, HINT_VERSION } from './hint-state.js';
+import {newSessionId,legacySessionId,normaliseActiveTime} from './session-state.js';
 
 export const SCHEMA_VERSION = 1;
 const SHAPES = { [SHAPE_9x9.id]: SHAPE_9x9 };
@@ -26,6 +27,7 @@ export function createGameState(puzzle, now = Date.now()) {
     schemaVersion: SCHEMA_VERSION, puzzle, cells, history: [], redo: [],
     status: 'playing', startedAt: now, firstMoveMade: false, solutionSeen: false,
     assistance: normaliseAssistance(null, true), hintProgress: null,
+    sessionId:newSessionId(),activeTime:normaliseActiveTime(null,true),paused:false,
   };
 }
 
@@ -37,6 +39,7 @@ export class Game {
   constructor(state, { bus, settings = () => ({ autoRemoveNotes: true }), now = () => Date.now() } = {}) {
     this.state = state;
     state.assistance = normaliseAssistance(state.assistance);
+    state.sessionId??=legacySessionId(state);state.activeTime=normaliseActiveTime(state.activeTime);state.paused=Boolean(state.paused);
     this.bus = bus ?? new EventTarget();
     this.settings = settings;
     this.now = now;

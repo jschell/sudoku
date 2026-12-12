@@ -269,3 +269,13 @@ summary { cursor: pointer; min-height: 44px; display: list-item; padding: 0.6rem
 .play-area { --chrome: 23rem; }
 .play-area.selecting { --chrome: 31rem; }
 @media (orientation: landscape) and (min-width: 600px) { .play-area, .play-area.selecting { --chrome: 5rem; } }
+
+/* Saved progress stays visible and independently resumable on Home. */
+.saved-game { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 0.4rem; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+.saved-game .fine { margin: 0.2rem 0; overflow-wrap: anywhere; }
+.saved-game .tool { font-size: 0.875rem; padding: 0 0.5rem; }
+.saved-game strong { overflow-wrap: anywhere; }
+.play-time { margin: 0.25rem 0; text-align: center; }
+@media (max-width: 350px) { .saved-game { grid-template-columns: repeat(2,minmax(0,1fr)); } .saved-game > div { grid-column: 1 / -1; } }
+
+.play-area.paused .board { visibility: hidden; }

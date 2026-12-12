@@ -3,6 +3,7 @@
 // playable in memory and fire store:warning; the next successful write fires store:recovered.
 import { emit } from './events.js';
 import {normaliseAssistance,completionKind} from './assistance.js';
+import {SESSION_LIMIT,SESSION_DATA_VERSION,sessionKey,legacySessionId,normaliseActiveTime} from './session-state.js';
 
 export const DB_NAME = 'sudoku';
 export const DB_VERSION = 1;
@@ -10,7 +11,7 @@ export const STORES = ['current', 'history', 'stats', 'buffer', 'settings', 'met
 export const SAVE_DEBOUNCE_MS = 250;
 
 export const DEFAULT_SETTINGS = Object.freeze({
-  checking: 'conflicts', inputMode: 'cell',
+  showTimer: false, checking: 'conflicts', inputMode: 'cell',
   printPreferences: null, challenge: 'any', theme: 'system', autoRemoveNotes: true, highlightSameDigit: true, highlightUnits: true, showClashes: true, generateOffline: false, bufferSize: 5,
 });
 
@@ -24,21 +25,37 @@ export function normaliseSettings(raw) {
     if(p&&Number.isInteger(p.level)&&p.level>=1&&p.level<=5&&['any','gentle','standard','challenging'].includes(p.preference)&&[2,4].includes(p.count))s.printPreferences={level:p.level,preference:p.preference,count:p.count};
     if (['any','gentle','standard','challenging'].includes(raw.challenge)) s.challenge = raw.challenge;
     if (['system', 'light', 'dark'].includes(raw.theme)) s.theme = raw.theme;
-    for (const k of ['autoRemoveNotes', 'highlightSameDigit', 'highlightUnits', 'showClashes', 'generateOffline']) if (typeof raw[k] === 'boolean') s[k] = raw[k];
+    for (const k of ['showTimer', 'autoRemoveNotes', 'highlightSameDigit', 'highlightUnits', 'showClashes', 'generateOffline']) if (typeof raw[k] === 'boolean') s[k] = raw[k];
     if (Number.isInteger(raw.bufferSize) && raw.bufferSize >= 0 && raw.bufferSize <= 20) s.bufferSize = raw.bufferSize;
   }
   return s;
 }
 
 function memoryBackend() {
-  const data = Object.fromEntries(STORES.map((n) => [n, new Map()]));
-  const api = (name) => ({
-    get: async (k) => structuredClone(data[name].get(k)),
-    getAll: async () => [...data[name].values()].map((v) => structuredClone(v)),
-    put: async (k, v) => { data[name].set(k, structuredClone(v)); },
-    delete: async (k) => { data[name].delete(k); },
-  });
-  return { kind: 'memory', run: async (names, mode, fn) => fn(Object.fromEntries(names.map((n) => [n, api(n)]))) };
+  const data=Object.fromEntries(STORES.map(n=>[n,new Map()]));let writes=Promise.resolve();
+  return {kind:'memory',run(names,mode,fn){
+    const execute=async()=>{
+      const working=Object.fromEntries(names.map(n=>[n,structuredClone(data[n])]));
+      const api=name=>({get:async k=>structuredClone(working[name].get(k)),getAll:async()=>[...working[name].values()].map(v=>structuredClone(v)),put:async(k,v)=>{working[name].set(k,structuredClone(v));},delete:async k=>{working[name].delete(k);}});
+      const result=await fn(Object.fromEntries(names.map(n=>[n,api(n)])));
+      if(mode==='readwrite')for(const n of names)data[n]=working[n];return result;
+    };
+    const operation=writes.then(execute);if(mode==='readwrite')writes=operation.catch(()=>{});return operation;
+  }};
+}
+function cancelled(){const error=new Error('Session operation cancelled');error.name='SessionCancelled';throw error;}
+function sessionState(state){return {...state,sessionId:state.sessionId??legacySessionId(state),activeTime:normaliseActiveTime(state.activeTime)};}
+async function migrateSessionsIn(s,valid){
+  const mirror=await s.current.get('current');if(!valid())cancelled();
+  if(mirror?.status==='playing'){
+    if(!await s.current.get('legacy-current-v1')&&!await s.meta.get('sessionSchema'))await s.current.put('legacy-current-v1',mirror);
+    const state=sessionState(mirror),record=await s.current.get(sessionKey(state.sessionId));
+    if(!record||(mirror.savedAt??0)>(record.state.savedAt??0)){
+      await s.current.put(sessionKey(state.sessionId),{kind:'session',state});await s.current.put('current',state);await s.meta.put('activeSession',state.sessionId);
+    }
+  }
+  if(!valid())cancelled();
+  if(await s.meta.get('sessionSchema')!==SESSION_DATA_VERSION)await s.meta.put('sessionSchema',SESSION_DATA_VERSION);
 }
 
 const req = (r) => new Promise((resolve, reject) => { r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error); });
@@ -71,7 +88,7 @@ function openIdb(idb) {
       const db = r.result;
       for (const n of STORES) if (!db.objectStoreNames.contains(n)) db.createObjectStore(n);
     };
-    r.onsuccess = () => resolve(r.result);
+    r.onsuccess = () => { r.result.onversionchange=()=>r.result.close(); resolve(r.result); };
     r.onerror = () => reject(r.error);
     r.onblocked = () => reject(new Error('database open blocked'));
   });
@@ -92,6 +109,8 @@ export async function openStore({ indexedDB = globalThis.indexedDB, bus = new Ev
   const store = new Store(backend, bus, warned);
   store.guard = guardSavedAt;
   store.canWrite = canWrite;
+  store.lastRevision=await store.getMeta('sessionRevision')??0;
+  await store.migrateSessions();
   return store;
 }
 
@@ -106,6 +125,7 @@ export class Store {
     // writing, check that no other window saved after this page last loaded or saved.
     this.guard = false;
     this.lastSeen = Date.now();
+    this.lastRevision=0;
     this.canWrite = () => true;
   }
 
@@ -118,6 +138,7 @@ export class Store {
       if (this.warned && this.backend.kind !== 'memory') { this.warned = false; emit(this.bus, 'store:recovered', {}); }
       return r;
     } catch (err) {
+      if(err?.name==='SessionCancelled')return undefined;
       if (!this.warned) {
         this.warned = true;
         emit(this.bus, 'store:warning', { reason: err?.name === 'QuotaExceededError' ? 'quota' : 'write-failed' });
@@ -131,35 +152,61 @@ export class Store {
     catch { return undefined; }
   }
 
+  async #sessionWrite(names,fn,{handoff=false}={}){
+    const outcome=await this.#write(names,async s=>{
+      const revision=await s.meta.get('sessionRevision')??0;
+      if(this.guard&&revision!==this.lastRevision){emit(this.bus,'store:stale',{});return null;}
+      const result=await fn(s);if(result===false||result?.ok===false)return {result,revision};
+      if(!handoff&&!this.canWrite())cancelled();const next=revision+1;await s.meta.put('sessionRevision',next);if(!handoff&&!this.canWrite())cancelled();return {result,revision:next};
+    });if(outcome){this.lastRevision=outcome.revision;return outcome.result;}
+    return undefined;
+  }
+
   // Settings and meta
   async loadSettings() { return normaliseSettings(await this.#read('settings', (s) => s.get('settings'))); }
   saveSettings(settings) { return this.#write(['settings'], (s) => s.settings.put('settings', normaliseSettings(settings))); }
   getMeta(key) { return this.#read('meta', (s) => s.get(key)); }
   setMeta(key, value) { return this.#write(['meta'], (s) => s.meta.put(key, value)); }
 
-  // Current game
-  loadCurrent() { return this.#read('current', (s) => s.get('current')); }
-  /** Debounced save of the game in progress (about 250 ms). */
-  scheduleSave(state) {
-    if (!this.canWrite()) return;
-    this.pending = state;
-    clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.flush(), SAVE_DEBOUNCE_MS);
+  // Session collection, legacy mirror and active pointer commit together. DB v1
+  // avoids upgrade blocking by an older app tab; this is a versioned data migration.
+  migrateSessions(){return this.#write(['current','meta'],async s=>{await migrateSessionsIn(s,()=>this.canWrite());return true;});}
+  loadCurrent(){return this.#read('current',s=>s.get('current'));}
+  async sessionList(){const all=await this.#read('current',s=>s.getAll())??[];return all.filter(r=>r?.kind==='session'&&r.state?.status==='playing').map(r=>r.state).sort((a,b)=>(b.savedAt??b.startedAt)-(a.savedAt??a.startedAt));}
+  async loadSession(id){return (await this.#read('current',s=>s.get(sessionKey(id))))?.state;}
+  async createSession(state,{isCurrent=()=>true}={}){
+    state.sessionId??=legacySessionId(state);const valid=()=>this.canWrite()&&isCurrent();
+    const result=await this.#sessionWrite(['current','meta'],async s=>{
+      await migrateSessionsIn(s,valid);const records=(await s.current.getAll()).filter(r=>r?.kind==='session'&&r.state?.status==='playing');if(!valid())cancelled();
+      if(!records.some(r=>r.state.sessionId===state.sessionId)&&records.length>=SESSION_LIMIT)return {ok:false,reason:'capacity'};
+      state.savedAt=Date.now();const saved=structuredClone(state);
+      await s.current.put(sessionKey(state.sessionId),{kind:'session',state:saved});await s.current.put('current',saved);await s.meta.put('activeSession',state.sessionId);if(!valid())cancelled();return {ok:true,state};
+    });if(result?.ok)this.lastSeen=state.savedAt;return result??{ok:false,reason:valid()?'storage':'cancelled'};
   }
-  /** Save any pending game now (visibilitychange to hidden). */
-  async flush() {
-    clearTimeout(this.timer);
-    const state = this.pending;
-    this.pending = null;
-    if (this.canWrite() && state && state.status === 'playing') {
-      if (this.guard) {
-        const stored = await this.#read('current', (s) => s.get('current'));
-        if (stored?.savedAt > this.lastSeen) { emit(this.bus, 'store:stale', {}); return; }
-      }
-      state.savedAt = Date.now();
-      this.lastSeen = state.savedAt;
-      await this.#write(['current'], (s) => s.current.put('current', state));
-    }
+  async activateSession(id){
+    const state=await this.#sessionWrite(['current','meta'],async s=>{
+      await migrateSessionsIn(s,()=>this.canWrite());const record=await s.current.get(sessionKey(id));if(!record||record.state.status!=='playing')return null;
+      if(!this.canWrite())cancelled();const saved=sessionState(record.state);saved.savedAt=Date.now();
+      await s.current.put(sessionKey(id),{kind:'session',state:saved});await s.current.put('current',saved);await s.meta.put('activeSession',id);if(!this.canWrite())cancelled();return saved;
+    });if(state)this.lastSeen=state.savedAt;return state;
+  }
+  scheduleSave(state){if(!this.canWrite())return;this.pending=state;clearTimeout(this.timer);this.timer=setTimeout(()=>this.flush(),SAVE_DEBOUNCE_MS);}
+  async flush({handoff=false}={}){
+    clearTimeout(this.timer);const state=this.pending;this.pending=null;if(!this.canWrite()||!state||state.status!=='playing')return;
+    state.sessionId??=legacySessionId(state);const savedAt=Date.now();
+    // A pagehide snapshot creates its transaction while still owning the lock.
+    // IndexedDB serializes it ahead of the next owner's transactions. Later calls
+    // still fail the ownership check above; only this already-started flush may finish.
+    const ownedHandoff=handoff&&this.canWrite(),valid=()=>ownedHandoff||this.canWrite();
+    const snapshot=structuredClone(state);snapshot.savedAt=savedAt;
+    const result=await this.#sessionWrite(['current','meta'],async s=>{
+      const mirror=await s.current.get('current');
+      if(this.guard&&mirror?.savedAt>this.lastSeen){emit(this.bus,'store:stale',{});return false;}
+      await migrateSessionsIn(s,valid);const active=await s.meta.get('activeSession');if(!valid())cancelled();
+      await s.current.put(sessionKey(snapshot.sessionId),{kind:'session',state:snapshot});
+      if(!active||active===snapshot.sessionId){await s.current.put('current',snapshot);await s.meta.put('activeSession',snapshot.sessionId);}
+      if(!valid())cancelled();return true;
+    },{handoff:ownedHandoff});if(result){this.lastSeen=savedAt;state.savedAt=savedAt;}
   }
 
   /** Discard work owned by a window that has handed control to another window. */
@@ -183,27 +230,21 @@ export class Store {
   }
 
   /** End a game ('solved' or 'abandoned'): history, stats and current in one transaction. */
-  finishGame(state, status) {
-    clearTimeout(this.timer);
-    this.pending = null;
-    const { puzzle } = state;
-    const endedAt = state.endedAt ?? Date.now();
-    return this.#write(['history', 'stats', 'current'], async (s) => {
-      await s.history.put(`${state.startedAt}-${puzzle.id}`, {
-        puzzleId: puzzle.id, stars: puzzle.stars, source: puzzle.source, status, startedAt: state.startedAt, endedAt,
-        solutionSeen: Boolean(state.solutionSeen), difficulty: puzzle.difficulty ?? null,
-        assistance: normaliseAssistance(state.assistance), completionKind: completionKind(state),
-      });
-      // A game finished after looking at the solution is in history but is not "completed".
-      if (status === 'solved' && puzzle.stars && completionKind(state)!=='solution') {
-        const key = puzzle.difficulty ? `se5:${puzzle.difficulty}` : puzzle.stars;
-        const st = (await s.stats.get(key)) ?? { ...(puzzle.difficulty ? { difficulty: puzzle.difficulty } : { stars: puzzle.stars }), played: 0, completed: 0 };
-        st.completed++;
-        const kind=completionKind(state);
-        if (kind==='guided'||kind==='unassisted') st[kind]=(st[kind]??0)+1;
-        await s.stats.put(key, st);
+  finishGame(state,status){
+    const id=state.sessionId??legacySessionId(state);
+    if(this.pending&&(this.pending.sessionId??legacySessionId(this.pending))===id)this.cancelPending();
+    const {puzzle}=state,endedAt=state.endedAt??Date.now(),historyKey=state.sessionId?'session:'+id:`${state.startedAt}-${puzzle.id}`;
+    return this.#sessionWrite(['history','stats','current','meta'],async s=>{
+      await migrateSessionsIn(s,()=>this.canWrite());if(await s.history.get(historyKey))return false;
+      await s.history.put(historyKey,{sessionId:id,puzzleId:puzzle.id,stars:puzzle.stars,source:puzzle.source,status,startedAt:state.startedAt,endedAt,solutionSeen:Boolean(state.solutionSeen),difficulty:puzzle.difficulty??null,assistance:normaliseAssistance(state.assistance),completionKind:completionKind(state),activeTime:normaliseActiveTime(state.activeTime)});
+      if(status==='solved'&&puzzle.stars&&completionKind(state)!=='solution'){
+        const key=puzzle.difficulty?`se5:${puzzle.difficulty}`:puzzle.stars;
+        const st=await s.stats.get(key)??{...(puzzle.difficulty?{difficulty:puzzle.difficulty}:{stars:puzzle.stars}),played:0,completed:0};st.completed++;
+        const kind=completionKind(state);if(kind==='guided'||kind==='unassisted')st[kind]=(st[kind]??0)+1;await s.stats.put(key,st);
       }
-      await s.current.delete('current');
+      await s.current.delete(sessionKey(id));const mirror=await s.current.get('current');
+      if(mirror&&(mirror.sessionId??legacySessionId(mirror))===id){await s.current.delete('current');await s.meta.put('activeSession',null);}
+      if(!this.canWrite())cancelled();return true;
     });
   }
 
