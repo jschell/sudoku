@@ -1,6 +1,6 @@
 # Gameplay and mobile UX implementation plan
 
-Status: M1 shipped in 0.9.0. M2 input and notes is implemented for 0.10.0; automated acceptance is tracked in [PR #30](https://github.com/jschell/sudoku/pull/30). M3 checking and progressive logical hints is implemented for 0.11.0; automated acceptance is tracked in [PR #31](https://github.com/jschell/sudoku/pull/31). M4 concurrent sessions and active time is implemented for 0.12.0; acceptance is tracked in its implementation PR. Physical iPhone, player and teaching acceptance remain pending. M5 remains planned.
+Status: M1 shipped in 0.9.0. M2 input and notes is implemented for 0.10.0; automated acceptance is tracked in [PR #30](https://github.com/jschell/sudoku/pull/30). M3 checking and progressive logical hints is implemented for 0.11.0; automated acceptance is tracked in [PR #31](https://github.com/jschell/sudoku/pull/31). M4 concurrent sessions and active time is implemented for 0.12.0; acceptance is tracked in [PR #32](https://github.com/jschell/sudoku/pull/32). Physical iPhone, player and teaching acceptance remain pending. M5 remains planned.
 Baseline: app 0.8.2, main `106d8771546a41c3cf9521a3e219f30f1741e5c9`.
 Last reviewed: 2026-12-11 (America/Los_Angeles).
 
@@ -29,7 +29,7 @@ Reference patterns: [Logic Wiz](https://apps.apple.com/us/app/sudoku-classic-num
 | M1 | P0 reliability, P1 mobile layout/navigation, P2 print workflow | Existing baseline | Medium | Implemented; device acceptance pending |
 | M2 | P3 sticky input, note highlighting, multi-cell notes | M1 | Medium/large | Implemented; device/player acceptance pending |
 | M3 | P4 checking modes and first logical hints | M2 input/state contract | Large | Implemented; teaching/device acceptance pending |
-| M4 | P5 concurrent sessions, active time and progress | M1; assistance fields from M3 | Large | Implemented; validation/device acceptance pending |
+| M4 | P5 concurrent sessions, active time and progress | M1; assistance fields from M3 | Large | Implemented; device acceptance pending |
 | M5 | P6 dual notation, annotations and technique practice | M2–M4 | Large | Not started |
 
 Sizes are relative scope estimates, not elapsed-time commitments. Ship and evaluate each release before broadening it. Split releases into independently reviewable PRs when a coherent change becomes too large. Each implementation PR must update this ledger and its acceptance evidence.

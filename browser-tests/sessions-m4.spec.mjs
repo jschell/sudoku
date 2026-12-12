@@ -42,6 +42,7 @@ test('saved-game cards and pause controls fit narrow and enlarged phone screens'
  await page.goto('/');await ready(page);await start(page);await page.locator('#to-home').click();await start(page,1);await page.locator('#to-home').click();for(const [width,height,font]of [[320,568,'16px'],[375,667,'24px']]){
   await page.setViewportSize({width,height});await page.evaluate(font=>document.documentElement.style.fontSize=font,font);
   for(const selector of ['#home','#session-list',...await page.locator('#session-list .saved-game').evaluateAll(rows=>rows.map(r=>`[data-session-id="${r.dataset.sessionId}"]`))]){const b=await page.locator(selector).evaluate(el=>{const r=el.getBoundingClientRect();return{left:r.left,right:r.right,width:innerWidth,scroll:el.scrollWidth,client:el.clientWidth};});expect(b.left).toBeGreaterThanOrEqual(-1);expect(b.right).toBeLessThanOrEqual(b.width+1);expect(b.scroll).toBeLessThanOrEqual(b.client+1);}
+  const lines=await page.locator('#session-list strong').evaluateAll(names=>names.map(el=>el.getClientRects().length));expect(lines.every(n=>n===1)).toBe(true);
   if(width===375&&info.project.name==='chromium'){await page.locator('#sessions').scrollIntoViewIfNeeded();const png=await page.screenshot();console.log('M4_SESSIONS_SCREENSHOT:'+png.toString('base64'));await info.attach('saved-games-mobile.png',{body:png,contentType:'image/png'});}
  }
 });
