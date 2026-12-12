@@ -33,7 +33,7 @@ export class AssistUI{
  opened(){this.cancel({refresh:false});this.scheduleImmediate();}
  scheduleImmediate(){
   clearTimeout(this.timer);
-  if(this.getSettings().checking!=='immediate'||!this.getGame()?.playing||!this.canEdit()||!this.getGame().state.cells.some(c=>!c.given&&c.value))return;
+  if($('play').hidden||this.getSettings().checking!=='immediate'||!this.getGame()?.playing||!this.canEdit()||!this.getGame().state.cells.some(c=>!c.given&&c.value))return;
   this.timer=setTimeout(()=>this.request('immediate',false),250);
  }
  paintHint(){
@@ -46,7 +46,7 @@ export class AssistUI{
  }
  async request(kind,modal){
   const game=this.getGame();
-  if(!this.canEdit()||!game?.playing||document.visibilityState==='hidden'||(kind!=='hint'&&this.getSettings().checking==='conflicts'))return;
+  if($('play').hidden||!this.canEdit()||!game?.playing||document.visibilityState==='hidden'||(kind!=='hint'&&this.getSettings().checking==='conflicts'))return;
   this.cancel({refresh:false});const epoch=this.epoch;
   this.busy=true;this.pendingKind=kind;
   game.recordAssistance(kind==='hint'?'hintRequests':kind==='immediate'?'immediateChecks':'checks');this.save(game.state);

@@ -49,8 +49,10 @@ async function migrateSessionsIn(s,valid){
   const mirror=await s.current.get('current');if(!valid())cancelled();
   if(mirror?.status==='playing'){
     if(!await s.current.get('legacy-current-v1')&&!await s.meta.get('sessionSchema'))await s.current.put('legacy-current-v1',mirror);
-    const state=sessionState(mirror),record=await s.current.get(sessionKey(state.sessionId));
-    if(!record||(mirror.savedAt??0)>(record.state.savedAt??0)){
+    const state=sessionState(mirror),record=await s.current.get(sessionKey(state.sessionId)),active=await s.meta.get('activeSession');
+    // A compatible older app can update the mirror without session metadata.
+    // Compare contents, not wall-clock ordering, so clock changes cannot hide it.
+    if(!record||active!==state.sessionId||JSON.stringify(mirror)!==JSON.stringify(record.state)){
       await s.current.put(sessionKey(state.sessionId),{kind:'session',state});await s.current.put('current',state);await s.meta.put('activeSession',state.sessionId);
     }
   }
@@ -111,6 +113,7 @@ export async function openStore({ indexedDB = globalThis.indexedDB, bus = new Ev
   store.canWrite = canWrite;
   store.lastRevision=await store.getMeta('sessionRevision')??0;
   await store.migrateSessions();
+  const mirror=await store.loadCurrent();store.lastSeen=Math.max(store.lastSeen,mirror?.savedAt??0);
   return store;
 }
 
@@ -156,8 +159,8 @@ export class Store {
     const outcome=await this.#write(names,async s=>{
       const revision=await s.meta.get('sessionRevision')??0;
       if(this.guard&&revision!==this.lastRevision){emit(this.bus,'store:stale',{});return null;}
-      const result=await fn(s);if(result===false||result?.ok===false)return {result,revision};
-      if(!handoff&&!this.canWrite())cancelled();const next=revision+1;await s.meta.put('sessionRevision',next);if(!handoff&&!this.canWrite())cancelled();return {result,revision:next};
+      const result=await fn(s);if(!handoff&&!this.canWrite())cancelled();if(result===false||result?.ok===false)return {result,revision};
+      const next=revision+1;await s.meta.put('sessionRevision',next);if(!handoff&&!this.canWrite())cancelled();return {result,revision:next};
     });if(outcome){this.lastRevision=outcome.revision;return outcome.result;}
     return undefined;
   }

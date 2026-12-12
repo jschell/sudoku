@@ -279,3 +279,8 @@ summary { cursor: pointer; min-height: 44px; display: list-item; padding: 0.6rem
 @media (max-width: 350px) { .saved-game { grid-template-columns: repeat(2,minmax(0,1fr)); } .saved-game > div { grid-column: 1 / -1; } }
 
 .play-area.paused .board { visibility: hidden; }
+/* Larger text may wrap a level's stars below its name without widening Home. */
+.level-row { grid-template-columns: minmax(0,1fr) auto; min-width: 0; }
+.levels button { min-width: 0; flex-wrap: wrap; gap: 0.25rem 0.5rem; }
+.levels button > span { min-width: 0; }
+.levels .stars { white-space: nowrap; font-size: clamp(0.75rem,4vw,1rem); letter-spacing: 0.03em; }

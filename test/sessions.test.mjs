@@ -42,3 +42,8 @@ test('older games retain unknown earlier time and paused/completed games do not 
 test('only an already-owned pagehide snapshot may complete after lock release',async()=>{
  let owner=true;const s=await openStore({indexedDB:null,canWrite:()=>owner}),state=fresh();await s.createSession(state);state.cells[2].notes=8;s.scheduleSave(state);const finishing=s.flush({handoff:true});owner=false;await finishing;assert.equal((await s.loadCurrent()).cells[2].notes,8);state.cells[2].notes=1;s.scheduleSave(state);await s.flush({handoff:true});assert.equal((await s.loadCurrent()).cells[2].notes,8);
 });
+test('an older client mirror is reconciled even after a backwards wall-clock change',async()=>{
+ const s=await openStore({indexedDB:null}),a=fresh('a'),b=fresh('b');await s.createSession(a);await s.createSession(b);const older={...a,cells:structuredClone(a.cells),savedAt:1};older.cells[2].notes=8;
+ await s.backend.run(['current'],'readwrite',t=>t.current.put('current',older));await s.migrateSessions();assert.equal((await s.loadSession(a.sessionId)).cells[2].notes,8);assert.equal(await s.getMeta('activeSession'),a.sessionId);assert.equal((await s.loadSession(b.sessionId)).cells[2].notes,0);assert.equal((await s.sessionList()).length,2);
+ const restored=await s.loadCurrent();restored.cells[3].notes=2;s.scheduleSave(restored);await s.flush();assert.equal((await s.loadCurrent()).cells[3].notes,2);assert.equal((await s.loadSession(a.sessionId)).cells[3].notes,2);
+});

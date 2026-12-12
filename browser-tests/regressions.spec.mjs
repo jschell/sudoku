@@ -201,6 +201,7 @@ test('five star levels follow SE categories for new and daily games', async ({ p
     await page.locator('#levels .daily').nth(i).click();
     await expect(page.locator('#level-label')).toHaveText(`Daily · ${labels[i]} ${'★'.repeat(i + 1)}`);
     await page.locator('#to-home').click();
+    await expect(page.locator('#home')).toBeVisible();
     // Each pair is removed explicitly so this rating test stays within five slots.
     while(await page.locator('#session-list .saved-game').count()){
       const count=await page.locator('#session-list .saved-game').count();await page.locator('#session-list .saved-game button').filter({hasText:'Remove'}).first().click();await page.locator('#confirm-ok').click();await expect(page.locator('#session-list .saved-game')).toHaveCount(count-1);

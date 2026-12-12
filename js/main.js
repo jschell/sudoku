@@ -94,12 +94,12 @@ async function beginSession(state,isCurrent=canWrite){
     const result=await store.createSession(state,{isCurrent});
     if(!result.ok){if(result.reason==='capacity')showSessionLimit();else if(result.reason!=='cancelled')toast('This puzzle could not be saved. Your existing games are still available.');return false;}
     if(!canWrite()||!isCurrent())return false;openGame(state);return true;
-  }finally{sessionTransition=false;resumeClock();render();}
+  }finally{sessionTransition=false;resumeClock();assist?.scheduleImmediate();render();}
 }
 async function resumeSession(id){
   if(!canWrite()||sessionTransition)return;sessionTransition=true;render();
   try{await pauseAndSave();if(!canWrite())return;const state=await store.activateSession(id);if(state&&canWrite()){game=new Game(state,{bus,settings:()=>settings});openGame(state);}else toast('This saved puzzle could not be opened.');}
-  finally{sessionTransition=false;resumeClock();render();}
+  finally{sessionTransition=false;resumeClock();assist?.scheduleImmediate();render();}
 }
 async function removeSession(id){
   if(!canWrite()||sessionTransition)return;const state=await store.loadSession(id);if(!state||!canWrite())return;
@@ -198,7 +198,7 @@ async function startPuzzle(puzzle, entries = null, isCurrent=canWrite) {
   const state = createGameState(puzzle);
   if (entries && entries.length === state.cells.length) {
     state.cells.forEach((c, i) => { if (!c.given && entries[i] >= '1' && entries[i] <= '9') c.value = Number(entries[i]); });
-    if(state.cells.some(c=>!c.given&&c.value))state.assistance=normaliseAssistance(null);
+    if(state.cells.some(c=>!c.given&&c.value)){state.assistance=normaliseAssistance(null);state.activeTime=normaliseActiveTime(null);}
   }
   if(!await beginSession(state,isCurrent))return false;
   if(settings?.generateOffline && canWrite()) filler?.start();
