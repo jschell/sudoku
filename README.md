@@ -9,7 +9,7 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 
 ## Gameplay roadmap
 
-See the [gameplay and mobile UX implementation plan](docs/gameplay-implementation-plan.md) for staged layout/navigation, printing, input, hints and session work, including acceptance criteria and migration gates. M1 is implemented in 0.9.0: reliability, compact mobile navigation and automatic print preparation with remembered choices. M2 adds digit-first input and multi-cell notes in 0.10.0. Physical iPhone/player acceptance remains pending; M3–M5 remain planned.
+See the [gameplay and mobile UX implementation plan](docs/gameplay-implementation-plan.md) for staged layout/navigation, printing, input, hints and session work, including acceptance criteria and migration gates. M1 is implemented in 0.9.0: reliability, compact mobile navigation and automatic print preparation with remembered choices. M2 adds digit-first input and multi-cell notes in 0.10.0. M3 adds progressive logical hints and checking choices in 0.11.0. Physical iPhone/player and teaching acceptance remains pending; M4–M5 remain planned.
 
 ## Status
 
@@ -240,3 +240,11 @@ Version 0.8.1 compacts folded sheets for iOS print enlargement: 88 mm grids, a s
 **Select notes** selects empty cells without placing final digits. Choose **Add** or **Remove**, then a keypad digit to edit all selected notes in one undoable action. Tap cells to toggle selection, use **Clear selection**, or press Escape to reset the tools. Desktop shortcuts: Ctrl/⌘ click, Shift+arrow to extend a selection, and Space to toggle the focused cell. Matching placed digits and pencil marks receive emphasis when Highlight the same digit is enabled.
 
 **Auto notes** offers **Add missing notes** (fill only unnoted empty cells, preserving existing eliminations) and **Replace all notes** (recalculate all empty cells from placed digits, restoring removed candidates). Undo reverses the entire operation. Notes remain player annotations, not proof that a candidate is logically possible after advanced eliminations.
+
+### Hints and checking (0.11.0)
+
+**Hint** reveals the technique first, then **Show area**, **Explain**, and optional **Apply**. Full houses, singles and locked candidates are supported. Apply is one undoable move. Pencil marks are annotations; hints reconstruct candidates and verify puzzle uniqueness independently. Locked-candidate progress is independently replayed, survives reload, and participates in undo/redo. Hints stop with an honest message when a harder technique is needed or placed entries need correction.
+
+Settings offers **Conflicts only** (default), **Check on request**, or **Immediate checking**. Clash triangles identify repeated digits in a unit. A correctness check uses × to mark entries that disagree with the verified unique solution; it does not reveal solution digits. Checks/hints run in a separate cancellable worker, with a two-second deadline and no main-thread solver fallback.
+
+New completions distinguish **Unassisted**, **Guided** and **Earlier assistance unknown**. Hint/check requests mark a finish Guided, even if no supported hint is found. Applied hints, requests, checks and full-solution reveals are recorded separately; undo does not erase assistance usage. Earlier totals stay intact and are not retroactively labelled unassisted. Full-solution reveals retain their prior exclusion from Completed. Beginner teaching review and physical-device acceptance remain pending.

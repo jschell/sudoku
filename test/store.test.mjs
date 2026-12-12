@@ -125,3 +125,17 @@ test('input mode defaults safely for old saves and validates the digit-first pre
  assert.equal(normaliseSettings({}).inputMode,'cell');assert.equal(normaliseSettings({inputMode:'unknown'}).inputMode,'cell');
  const store=await openStore({indexedDB:null});await store.saveSettings({inputMode:'digit'});assert.equal((await store.loadSettings()).inputMode,'digit');
 });
+
+test('checking defaults to conflicts only and preserves valid saved choices',async()=>{
+ assert.equal(normaliseSettings({checking:'bad'}).checking,'conflicts');const store=await openStore({indexedDB:null});await store.saveSettings({checking:'immediate'});assert.equal((await store.loadSettings()).checking,'immediate');
+});
+test('tracked finishes split guided and unassisted without relabelling older totals',async()=>{
+ const {createGameState,Game}=await import('../js/game.js');const store=await openStore({indexedDB:null});
+ await store.backend.run(['stats'],'readwrite',s=>s.stats.put('se5:2',{difficulty:2,played:10,completed:8}));
+ const puzzle={id:'new',shape:'9x9',givens:'.'.repeat(81),solution:'1'.repeat(81),stars:2,difficulty:2};
+ const clean=createGameState(puzzle,100);await store.finishGame(clean,'solved');
+ const guided=new Game(createGameState({...puzzle,id:'guided'},200));guided.recordAssistance('hintRequests');await store.finishGame(guided.state,'solved');
+ const legacy={...createGameState({...puzzle,id:'old'},300)};delete legacy.assistance;await store.finishGame(legacy,'solved');
+ const stats=(await store.loadSEStats())[2];assert.equal(stats.completed,11);assert.equal(stats.unassisted,1);assert.equal(stats.guided,1);assert.equal(stats.completed-stats.unassisted-stats.guided,9);
+ const history=await store.historyList();assert.equal(history.find(h=>h.puzzleId==='old').completionKind,'unknown');assert.equal(history.find(h=>h.puzzleId==='guided').assistance.hintRequests,1);
+});

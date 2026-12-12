@@ -2,6 +2,7 @@
 // IndexedDB is missing or fails to open (and by Node tests). Writes that fail keep the game
 // playable in memory and fire store:warning; the next successful write fires store:recovered.
 import { emit } from './events.js';
+import {normaliseAssistance,completionKind} from './assistance.js';
 
 export const DB_NAME = 'sudoku';
 export const DB_VERSION = 1;
@@ -9,7 +10,7 @@ export const STORES = ['current', 'history', 'stats', 'buffer', 'settings', 'met
 export const SAVE_DEBOUNCE_MS = 250;
 
 export const DEFAULT_SETTINGS = Object.freeze({
-  inputMode: 'cell',
+  checking: 'conflicts', inputMode: 'cell',
   printPreferences: null, challenge: 'any', theme: 'system', autoRemoveNotes: true, highlightSameDigit: true, highlightUnits: true, showClashes: true, generateOffline: false, bufferSize: 5,
 });
 
@@ -17,6 +18,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
 export function normaliseSettings(raw) {
   const s = { ...DEFAULT_SETTINGS };
   if (raw && typeof raw === 'object') {
+    if (['conflicts','request','immediate'].includes(raw.checking)) s.checking=raw.checking;
     if (['cell', 'digit'].includes(raw.inputMode)) s.inputMode = raw.inputMode;
     const p=raw.printPreferences;
     if(p&&Number.isInteger(p.level)&&p.level>=1&&p.level<=5&&['any','gentle','standard','challenging'].includes(p.preference)&&[2,4].includes(p.count))s.printPreferences={level:p.level,preference:p.preference,count:p.count};
@@ -190,12 +192,15 @@ export class Store {
       await s.history.put(`${state.startedAt}-${puzzle.id}`, {
         puzzleId: puzzle.id, stars: puzzle.stars, source: puzzle.source, status, startedAt: state.startedAt, endedAt,
         solutionSeen: Boolean(state.solutionSeen), difficulty: puzzle.difficulty ?? null,
+        assistance: normaliseAssistance(state.assistance), completionKind: completionKind(state),
       });
       // A game finished after looking at the solution is in history but is not "completed".
-      if (status === 'solved' && puzzle.stars && !state.solutionSeen) {
+      if (status === 'solved' && puzzle.stars && completionKind(state)!=='solution') {
         const key = puzzle.difficulty ? `se5:${puzzle.difficulty}` : puzzle.stars;
         const st = (await s.stats.get(key)) ?? { ...(puzzle.difficulty ? { difficulty: puzzle.difficulty } : { stars: puzzle.stars }), played: 0, completed: 0 };
         st.completed++;
+        const kind=completionKind(state);
+        if (kind==='guided'||kind==='unassisted') st[kind]=(st[kind]??0)+1;
         await s.stats.put(key, st);
       }
       await s.current.delete('current');
