@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-const ready=page=>expect(page.locator('#levels .level-row')).toHaveCount(5);
+async function ready(page){await expect(page.locator('#levels')).toBeVisible();await expect(page.locator('#levels .level-row')).toHaveCount(5);}
 const current=page=>page.evaluate(async()=>(await(await import('/js/store.js')).openStore()).loadCurrent());
 async function assertContained(page,selector){
  const bounds=await page.locator(selector).evaluate(el=>{const r=el.getBoundingClientRect();return{left:r.left,right:r.right,width:innerWidth,scroll:el.scrollWidth,client:el.clientWidth};});expect(bounds.left).toBeGreaterThanOrEqual(-1);expect(bounds.right).toBeLessThanOrEqual(bounds.width+1);expect(bounds.scroll).toBeLessThanOrEqual(bounds.client+1);
