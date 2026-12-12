@@ -81,7 +81,7 @@ export class Board {
     this.flash = new Set(cells);
   }
 
-  render(game, settings, { focus = false, input, editable = true } = {}) {
+  render(game, settings, { focus = false, input, editable = true, wrong = new Set(), hintCells = new Set(), hintTargets = new Set() } = {}) {
     const { cells: state } = game.state;
     const { geo } = this;
     const sel = this.selected;
@@ -94,6 +94,9 @@ export class Board {
     state.forEach((cs, i) => {
       const { b, v, notes } = this.cells[i];
       b.classList.toggle('given', cs.given);
+      b.classList.toggle('incorrect', wrong.has(i));
+      b.classList.toggle('hint-area', hintCells.has(i));
+      b.classList.toggle('hint-target', hintTargets.has(i));
       const selected = input?.multi ? input.selection.has(i) : i === sel;
       b.classList.toggle('sel', selected);
       b.classList.toggle('selection-cursor', Boolean(input?.multi) && i === sel && !selected);
@@ -112,7 +115,7 @@ export class Board {
         });
       }
       const r = Math.floor(i / geo.size) + 1, c = (i % geo.size) + 1;
-      b.setAttribute('aria-label', `Row ${r}, column ${c}${cs.value ? `, ${cs.value}${cs.given ? ' (given)' : ''}${clashes.has(i) ? ', clashes' : ''}` : `, empty${cs.notes ? ', notes ' + [...notes.children].map((s) => s.textContent).filter(Boolean).join(', ') : ''}`}`);
+      b.setAttribute('aria-label', `Row ${r}, column ${c}${cs.value ? `, ${cs.value}${cs.given ? ' (given)' : ''}${clashes.has(i) ? ', clashes' : ''}${wrong.has(i) ? ', incorrect entry' : ''}` : `, empty${cs.notes ? ', notes ' + [...notes.children].map((s) => s.textContent).filter(Boolean).join(', ') : ''}`}`);
       b.setAttribute('aria-selected', String(selected));
     });
     if (this.flash.size) {

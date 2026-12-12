@@ -62,7 +62,9 @@
           <button id="erase" class="tool">Erase</button>
           <button id="fill" class="tool">Auto notes</button>
         </div>
+        <div class="assist-tools"><button id="hint" class="tool">Hint</button><button id="check-entries" class="tool">Check entries</button></div>
         <div id="pad" class="pad"></div>
+        <p id="check-status" class="fine check-status" role="status"></p>
         <div id="selection-tools" hidden>
           <p class="fine">Select empty cells by tapping. Desktop: Ctrl/⌘ click or Shift + arrow keys.</p>
           <div class="selection-actions"><button id="notes-add" class="tool" aria-pressed="true">Add</button><button id="notes-remove" class="tool" aria-pressed="false">Remove</button><button id="selection-clear" class="tool">Clear selection</button></div>
@@ -84,6 +86,16 @@
     <button id="print" type="button" class="wide">Print this puzzle</button>
     <button id="solution" type="button" class="wide">Show solution</button>
     <button value="cancel" class="tool">Close</button>
+  </form></dialog>
+
+  <dialog id="hint-dialog" class="dialog" aria-labelledby="hint-title"><form method="dialog">
+    <h2 id="hint-title">Logical hint</h2><p id="hint-status" role="status"></p><p id="hint-technique"></p>
+    <p id="hint-area" hidden></p><p id="hint-explanation" hidden></p>
+    <div class="row dialog-actions"><button value="cancel" class="tool">Close</button><button id="hint-settings" type="button" class="tool" hidden>Checking settings</button><button id="hint-next" type="button" class="tool" hidden>Show area</button><button id="hint-apply" type="button" class="tool primary" hidden>Apply</button></div>
+  </form></dialog>
+  <dialog id="check-dialog" class="dialog" aria-labelledby="check-title"><form method="dialog">
+    <h2 id="check-title">Check entries</h2><p id="check-text" role="status"></p><p class="fine">× marks disagreement with a verified solution. Clash triangles mark repeated digits in a row, column or box. Checks do not reveal solution digits.</p>
+    <div class="row"><button value="close" class="tool primary">Close</button></div>
   </form></dialog>
 
   <dialog id="notes-dialog" class="dialog" aria-labelledby="notes-title"><form method="dialog">
@@ -164,6 +176,7 @@
     <nav class="menu-nav" aria-label="Main navigation"><button type="button" class="link" data-nav="home">Play</button><button type="button" class="link" data-nav="print">Print</button><button type="button" class="link" data-nav="stats">Statistics</button><button type="button" class="link" data-nav="settings">Settings</button></nav>
 
     <table class="stats"><thead><tr><th>Level</th><th>Played</th><th>Completed</th></tr></thead><tbody id="stats-body"></tbody></table>
+    <p class="fine">Completed keeps the previous total. Unassisted and Guided classify new tracked finishes; earlier/unknown results are not relabelled. Full-solution reveals remain excluded from Completed.</p>
     <details id="legacy-stats" hidden><summary>Statistics before SE alignment</summary><table class="stats"><thead><tr><th>Earlier level</th><th>Played</th><th>Completed</th></tr></thead><tbody id="legacy-stats-body"></tbody></table></details>
   </main>
 
@@ -173,6 +186,8 @@
     <form id="settings-form" class="settings">
       <label>Input order <select name="inputMode"><option value="cell">Cell first</option><option value="digit">Digit first</option></select></label>
       <details class="help"><summary>Input and notes help</summary><p>Cell first: tap a cell, then a digit. Digit first: choose a digit once, then tap cells; use Erase to remove a placed digit. Select notes edits candidates across selected empty cells: choose Add or Remove, then a digit. Escape clears the active selection and armed digit. Selection and armed digits reset on reload.</p></details>
+      <label>Checking <select name="checking"><option value="conflicts">Conflicts only</option><option value="request">Check on request</option><option value="immediate">Immediate checking</option></select></label>
+      <p class="fine">Conflicts are rule violations. Correctness checks compare entries with a verified unique solution. Hint/check requests mark new completions as Guided. Earlier saves retain unknown prior assistance.</p>
       <label>Theme
         <select name="theme"><option value="system">Match system</option><option value="light">Light</option><option value="dark">Dark</option></select>
       </label>

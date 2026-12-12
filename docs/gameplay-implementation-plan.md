@@ -1,6 +1,6 @@
 # Gameplay and mobile UX implementation plan
 
-Status: M1 shipped in 0.9.0. M2 input and notes is implemented for 0.10.0; automated acceptance is tracked in [PR #30](https://github.com/jschell/sudoku/pull/30). Physical iPhone and player acceptance remain pending. M3–M5 remain planned.
+Status: M1 shipped in 0.9.0. M2 input and notes is implemented for 0.10.0; automated acceptance is tracked in [PR #30](https://github.com/jschell/sudoku/pull/30). M3 checking and progressive logical hints is implemented for 0.11.0; automated acceptance is tracked in [PR #31](https://github.com/jschell/sudoku/pull/31). Physical iPhone, player and teaching acceptance remain pending. M4–M5 remain planned.
 Baseline: app 0.8.2, main `106d8771546a41c3cf9521a3e219f30f1741e5c9`.
 Last reviewed: 2026-12-11 (America/Los_Angeles).
 
@@ -28,7 +28,7 @@ Reference patterns: [Logic Wiz](https://apps.apple.com/us/app/sudoku-classic-num
 |---|---|---|---|---|
 | M1 | P0 reliability, P1 mobile layout/navigation, P2 print workflow | Existing baseline | Medium | Implemented; device acceptance pending |
 | M2 | P3 sticky input, note highlighting, multi-cell notes | M1 | Medium/large | Implemented; device/player acceptance pending |
-| M3 | P4 checking modes and first logical hints | M2 input/state contract | Large | Not started |
+| M3 | P4 checking modes and first logical hints | M2 input/state contract | Large | Implemented; teaching/device acceptance pending |
 | M4 | P5 concurrent sessions, active time and progress | M1; assistance fields from M3 | Large | Not started |
 | M5 | P6 dual notation, annotations and technique practice | M2–M4 | Large | Not started |
 
@@ -93,13 +93,13 @@ Acceptance: placement in five different cells with one repeated digit needs one 
 
 Proposed new modules: `js/hints.js` (state normalization/request contract), a bounded worker handler, and hint rendering/templates. Reuse frozen exported deductions through adapters; do not modify the historical engines.
 
-- [ ] Persist explicit checking preferences: Conflicts only (existing default), Check on request and optional Immediate correctness checking. Clearly distinguish rule conflicts from disagreement with a unique solution. Keep checking separate from full-solution reveal.
-- [ ] Define a versioned hint result with puzzle/state revision, technique ID, supporting cells/units/digits, placements/eliminations and explanation parameters. Discard results for stale revisions.
-- [ ] Rebuild legal candidates from current entries. Treat user pencil marks as annotations, not proven eliminations. Detect contradictions or wrong entries and offer a correction path before giving a misleading deduction. Handle unverified/non-unique imports conservatively.
-- [ ] First release only full houses, naked/hidden singles and locked candidates, with proof-checked fixtures and explanatory text. Unsupported/stuck positions get an honest message; never silently substitute a random solution digit.
-- [ ] Reveal help progressively: technique name → area → explanation → optional Apply. Applying a hint is one undoable transaction; describing one does not mutate the board.
-- [ ] Bound worker time, cancel on state change/hidden page/ownership loss, and retain responsive input. No network/LLM dependency is required for the deterministic hint path.
-- [ ] Add assistance metadata, distinguishing hint requests, applied hints, correctness checks and full-solution reveal. Present guided completions separately from unassisted completions. Preserve old aggregate statistics and the existing full-solution behavior; never relabel old records as proven unassisted where metadata is unknown.
+- [x] Persist explicit checking preferences: Conflicts only (existing default), Check on request and optional Immediate correctness checking. Clearly distinguish rule conflicts from disagreement with a unique solution. Keep checking separate from full-solution reveal.
+- [x] Define a versioned hint result with puzzle/state revision, technique ID, supporting cells/units/digits, placements/eliminations and explanation parameters. Discard results for stale revisions.
+- [x] Rebuild legal candidates from current entries. Treat user pencil marks as annotations, not proven eliminations. Detect contradictions or wrong entries and offer a correction path before giving a misleading deduction. Handle unverified/non-unique imports conservatively.
+- [x] First release only full houses, naked/hidden singles and locked candidates, with proof-checked fixtures and explanatory text. Unsupported/stuck positions get an honest message; never silently substitute a random solution digit.
+- [x] Reveal help progressively: technique name → area → explanation → optional Apply. Applying a hint is one undoable transaction; describing one does not mutate the board.
+- [x] Bound worker time, cancel on state change/hidden page/ownership loss, and retain responsive input. No network/LLM dependency is required for the deterministic hint path.
+- [x] Add assistance metadata, distinguishing hint requests, applied hints, correctness checks and full-solution reveal. Present guided completions separately from unassisted completions. Preserve old aggregate statistics and the existing full-solution behavior; never relabel old records as proven unassisted where metadata is unknown.
 
 Acceptance: every offered placement/elimination is valid for all solutions consistent with the verified puzzle assumptions; tests cover wrong entries, incomplete/incorrect notes, unsupported positions and stale replies. Explanation text must match the actual proof. Manually review examples with a beginner before broadening supported techniques. Never claim a teaching feature is validated from solver correctness alone.
 
@@ -149,7 +149,7 @@ Cloud sync/accounts, additional Sudoku variants, leaderboards and monetization a
 
 The plan-only commit preceded implementation. [PR #29](https://github.com/jschell/sudoku/pull/29) contains the 0.9.0 changes and required CI results. Local checks passed: 282 unit tests, engine rules, production build and whitespace checks. Added tests cover lock rejection/throw, cache eviction view refresh, independent print preferences, narrow/enlarged layouts, automatic preparation and cancellation, preserving saved progress through Settings, and same-level Next puzzle. Existing Chromium/WebKit regressions cover offline startup, historical codes, printing and competing windows.
 
-Physical iPhone Safari and Home Screen checks remain pending: native print activation/pagination, browser chrome and safe-area reachability, and device text scaling. Automated viewport and WebKit tests supplement those checks. M3–M5 have not been implemented.
+Physical iPhone Safari and Home Screen checks remain pending: native print activation/pagination, browser chrome and safe-area reachability, and device text scaling. Automated viewport and WebKit tests supplement those checks. M4–M5 have not been implemented.
 
 ## M2 implementation evidence
 
@@ -158,3 +158,15 @@ Version 0.10.0 adds a DOM-independent guarded input controller, saved Cell first
 Focused unit fixtures cover sticky placement, safe repeats, mode changes, atomic note editing, candidate replacement, ownership loss and restored history. Browser fixtures exercise the same actions through touch/click/keyboard controls, Settings, reload, window takeover and narrow/enlarged layouts. CI results are recorded in the implementation PR. Physical small-phone keypad comparisons and player error-rate/tap-count observations remain pending; the existing keypad arrangement remains the default.
 
 M2 validation: 291 local unit tests, production build, engine rules and whitespace checks passed. The implementation CI passed all 66 Chromium/WebKit browser tests plus Node 22/24/26 calibration and library checks. Normal and enlarged mobile screenshots were visually reviewed; final PR checks cover the subsequent Notes label refinement. Physical phone/player checks remain pending.
+
+## M3 implementation evidence
+
+Version 0.11.0 adds Conflicts only (default), Check on request and Immediate checking, alongside staged logical hints: technique → area → explanation → optional Apply. The supported techniques are full houses, naked/hidden singles and pointing/claiming locked candidates. Frozen deduction exports are called through a new teaching adapter; historical engine modules are unchanged. Unsupported positions return an explicit limitation. Player notes are never solver premises.
+
+Each check/hint runs in its own disposable worker with a two-second parent deadline. It verifies uniqueness and the saved solution before feedback. Closing, edits, screen changes, hiding, and ownership loss cancel outstanding work; versioned replies carry an exact state fingerprint and stale Apply is rejected. Locked-candidate progress stores only a versioned counter scoped to placed values. The worker independently replays each earlier deduction from legal candidates rather than trusting stored masks. Progress and affected notes form one reversible transaction, including the case where notes already reflect an elimination. Value changes invalidate the progress context, with undo/redo restoring it.
+
+Fresh games carry assistance metadata. Hint requests, applied hints, requested checks, immediate checks and full-solution reveals are counted separately; usage is not undone with a move. Classification is deliberately request-based: any hint/check request marks the finish Guided, including requests that return no supported hint. Older saves/history and transferred progress links retain unknown prior assistance. Existing Completed totals remain intact, with separate tracked Unassisted/Guided counts and an Earlier/unknown remainder; full-solution reveals remain excluded.
+
+Validation includes verified puzzle fixtures for each supported technique and independent forced-candidate contradiction checks; incorrect notes/entries, malformed/non-unique puzzles, unsupported positions, stale replies, worker failures/timeouts, proof replay, atomic undo/redo, saved progress and historical statistics. Browser tests cover offline hints, staged reveal, Apply, checking modes, cancellation, ownership loss, completion classification and narrow/enlarged layouts. CI results are recorded in the implementation PR. Beginner review of explanations, physical iPhone checks and player error-rate/tap-count observations remain pending. Advanced hint techniques stay outside this release.
+
+M3 local validation: 316 unit tests passed after separating hint-position fixtures from the pre-existing technique fixture loader. Engine rules, production build and whitespace checks passed. The first browser run passed 77/80 tests; the completion fixture and existing solution-seen label were corrected, with final CI recorded in PR #31. The enlarged hint screenshot was visually reviewed. Teaching/device acceptance remains pending.

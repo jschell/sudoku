@@ -1,6 +1,8 @@
 // Game state, moves, undo/redo and completion (README "game.js"). No DOM; testable in Node.
 import { makeGeometry, SHAPE_9x9 } from './engine/shapes.js';
 import { emit } from './events.js';
+import { normaliseAssistance } from './assistance.js';
+import { currentHint, valuesOf, HINT_VERSION } from './hint-state.js';
 
 export const SCHEMA_VERSION = 1;
 const SHAPES = { [SHAPE_9x9.id]: SHAPE_9x9 };
@@ -23,6 +25,7 @@ export function createGameState(puzzle, now = Date.now()) {
   return {
     schemaVersion: SCHEMA_VERSION, puzzle, cells, history: [], redo: [],
     status: 'playing', startedAt: now, firstMoveMade: false, solutionSeen: false,
+    assistance: normaliseAssistance(null, true), hintProgress: null,
   };
 }
 
@@ -33,6 +36,7 @@ export function createGameState(puzzle, now = Date.now()) {
 export class Game {
   constructor(state, { bus, settings = () => ({ autoRemoveNotes: true }), now = () => Date.now() } = {}) {
     this.state = state;
+    state.assistance = normaliseAssistance(state.assistance);
     this.bus = bus ?? new EventTarget();
     this.settings = settings;
     this.now = now;
@@ -45,7 +49,43 @@ export class Game {
   setNotesMode(on) { this.notesMode = Boolean(on); }
 
   /** The player looked at the solution: the game no longer counts as completed in Statistics. */
-  markSolutionSeen() { this.state.solutionSeen = true; }
+  markSolutionSeen() { this.state.solutionSeen = true; this.recordAssistance('solutionReveals'); }
+
+  recordAssistance(kind) {
+    if (!this.playing || !['hintRequests','hintsApplied','checks','immediateChecks','solutionReveals'].includes(kind)) return;
+    this.state.assistance[kind]++;
+  }
+
+  applyHint(result) {
+    if (!this.playing || typeof this.state.puzzle.solution!=='string' || !currentHint(this.state,result) || result.status !== 'hint') return null;
+    const placements=result.placements, eliminations=result.eliminations;
+    if (!Array.isArray(placements)||!Array.isArray(eliminations)||placements.length>1||(!placements.length&&!eliminations.length)) return null;
+    const valid=({cell,digit})=>Number.isInteger(cell)&&cell>=0&&cell<this.geo.cellCount&&Number.isInteger(digit)&&digit>=1&&digit<=this.geo.size&&!this.state.cells[cell].given&&!this.state.cells[cell].value;
+    if (![...placements,...eliminations].every(valid)||placements.some(e=>Number(this.state.puzzle.solution[e.cell])!==e.digit)||eliminations.some(e=>Number(this.state.puzzle.solution[e.cell])===e.digit)) return null;
+    let next=new Map(), progress=null;
+    if (placements.length) next=this.#placement(placements[0].cell,placements[0].digit);
+    else {
+      if (!Number.isInteger(result.progressUsed)||result.progressUsed<0||result.progressUsed>729) return null;
+      for (const {cell,digit} of eliminations) {
+        const c=next.get(cell)??this.state.cells[cell], mask=result.notesAfter?.[cell];
+        if (!Number.isInteger(mask)||mask<0||mask>this.geo.all||(mask&(1<<(digit-1)))) return null;
+        next.set(cell,{...c,notes:(c.notes||mask)&~(1<<(digit-1))});
+      }
+      progress={version:HINT_VERSION,values:valuesOf(this.state),steps:result.progressUsed+1};
+    }
+    // Assistance is historical usage, so undo reverses the move but not its usage count.
+    this.recordAssistance('hintsApplied');
+    return this.#commit(next,{progress});
+  }
+
+  #placement(cell,digit) {
+    const c=this.state.cells[cell], bit=1<<(digit-1), next=new Map([[cell,{...c,value:digit,notes:0}]]);
+    if (this.settings().autoRemoveNotes) for (const p of this.geo.PEERS[cell]) {
+      const pc=this.state.cells[p];
+      if (!pc.value&&(pc.notes&bit)) next.set(p,{...pc,notes:pc.notes&~bit});
+    }
+    return next;
+  }
 
   /** Cells whose value differs from the solution (player digits only). */
   wrongCells() {
@@ -98,13 +138,7 @@ export class Game {
       if (!toggle) return null;
       next.set(cell, { ...c, value: 0, notes: 0 });
     } else {
-      next.set(cell, { ...c, value: digit, notes: 0 });
-      if (this.settings().autoRemoveNotes) {
-        for (const p of this.geo.PEERS[cell]) {
-          const pc = this.state.cells[p];
-          if (!pc.value && pc.notes & bit) next.set(p, { ...pc, notes: pc.notes & ~bit });
-        }
-      }
+      return this.#commit(this.#placement(cell,digit));
     }
     return this.#commit(next);
   }
@@ -149,20 +183,29 @@ export class Game {
     if (!this.playing || from.length === 0) return null;
     const move = from.pop();
     for (const ch of move.changes) this.state.cells[ch.cell] = copyCell(ch[side]);
+    if ('hintProgressBefore' in move) this.state.hintProgress=structuredClone(side==='before'?move.hintProgressBefore:move.hintProgressAfter);
+    else if (move.changes.some(ch=>ch.before.value!==ch.after.value)) this.state.hintProgress=null;
     to.push(move);
     this.#after(move, kind, false);
     return move;
   }
 
-  #commit(next) {
+  #commit(next, { progress } = {}) {
     const changes = [];
     for (const [cell, after] of [...next].sort((a, b) => a[0] - b[0])) {
       const before = this.state.cells[cell];
       if (sameCell(before, after)) continue;
       changes.push({ cell, before: copyCell(before), after: copyCell(after) });
     }
-    if (changes.length === 0) return null;
+    const beforeProgress=this.state.hintProgress??null;
+    const afterProgress=progress!==undefined?progress:changes.some(ch=>ch.before.value!==ch.after.value)?null:beforeProgress;
+    const progressChanged=JSON.stringify(beforeProgress)!==JSON.stringify(afterProgress);
+    if (changes.length === 0 && !progressChanged) return null;
     const move = { changes, at: this.now() };
+    if (progressChanged) {
+      move.hintProgressBefore=structuredClone(beforeProgress);move.hintProgressAfter=structuredClone(afterProgress);
+      this.state.hintProgress=structuredClone(afterProgress);
+    }
     for (const ch of changes) this.state.cells[ch.cell] = copyCell(ch.after);
     this.state.history.push(move);
     this.state.redo = [];

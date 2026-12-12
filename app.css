@@ -256,3 +256,16 @@ summary { cursor: pointer; min-height: 44px; display: list-item; padding: 0.6rem
 }
 
 .pad .notes-toggle { padding: 2px; font-size: 0.75rem; line-height: 1.1; overflow-wrap: anywhere; }
+
+/* M3: solution disagreement has its own × marker, distinct from rule-clash triangles. */
+.assist-tools { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.check-status { margin: 0; max-width: 26rem; overflow-wrap: anywhere; }
+.check-status:empty { display: none; }
+.cell.incorrect::before { content: '×'; position: absolute; bottom: 1px; right: 2px; font: 700 12px/1 system-ui; color: var(--clash); }
+.cell.incorrect .v { text-decoration: underline wavy var(--clash); }
+.cell.hint-area { outline: 2px dotted var(--focus); outline-offset: -3px; }
+.cell.hint-target { outline: 3px solid var(--focus); outline-offset: -4px; }
+.assistance-breakdown { display: block; font-size: 0.75rem; font-weight: normal; max-width: 15rem; }
+.play-area { --chrome: 23rem; }
+.play-area.selecting { --chrome: 31rem; }
+@media (orientation: landscape) and (min-width: 600px) { .play-area, .play-area.selecting { --chrome: 5rem; } }

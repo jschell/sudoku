@@ -6,6 +6,8 @@ import { openStore } from './store.js';
 import { Game, createGameState, shapeById } from './game.js';
 import { Board } from './board.js';
 import { InputController } from './input.js';
+import { AssistUI } from './assist-ui.js';
+import { normaliseAssistance, assistanceLabel } from './assistance.js';
 import { PuzzleSource, BufferFiller, loadPack, loadDifficultyPack, GEN_LEVELS, SHAPE_ID, solutionOf } from './puzzles.js';
 import { openLibrary } from './library.js';
 import { selectable } from './library-format.js';
@@ -24,7 +26,7 @@ import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine-v4/version.js';
 import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.10.0';
+export const APP_VERSION = '0.11.0';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
 const levelText = (p) => difficultyLabel(p);
@@ -32,6 +34,7 @@ const levelText = (p) => difficultyLabel(p);
 const $ = (id) => document.getElementById(id);
 const screens = ['locked', 'home', 'play', 'stats', 'settings'];
 function show(name) {
+  if(name!=='play') assist?.cancel({refresh:false});
   for (const s of screens) $(s).hidden = s !== name;
   document.documentElement.dataset.screen = name;
   syncUrl();
@@ -50,7 +53,7 @@ function syncUrl() {
 }
 
 let startingNew = false, lastDifficulty = 1, lockFailure = false;
-let store, settings, source, filler, client, library, game = null, board = null, input = null, pack = null, salt = null;
+let store, settings, source, filler, client, library, game = null, board = null, input = null, assist = null, pack = null, salt = null;
 const packs = new Map();
 const packForPuzzle = (p) => library?.packForVersion(Number(/^p(\d+)-/.exec(p.id ?? '')?.[1])) ?? packs.get(Number(/^p(\d+)-/.exec(p.id ?? '')?.[1])) ?? pack;
 let lock, swReg = null, updateWaiting = false, started = false;
@@ -146,6 +149,7 @@ function startPuzzle(puzzle, entries = null) {
   const state = createGameState(puzzle);
   if (entries && entries.length === state.cells.length) {
     state.cells.forEach((c, i) => { if (!c.given && entries[i] >= '1' && entries[i] <= '9') c.value = Number(entries[i]); });
+    if(state.cells.some(c=>!c.given&&c.value))state.assistance=normaliseAssistance(null);
   }
   openGame(state);
   store.scheduleSave(game.state);
@@ -164,6 +168,7 @@ async function openDaily(stars) {
     if (game?.playing) { await store.flush(); previewResume = game; }
     const state = createGameState(puzzle, solved.startedAt);
     state.solutionSeen = Boolean(solved.solutionSeen);
+    state.assistance=normaliseAssistance(solved.assistance);
     state.cells.forEach((c, i) => { c.value = Number(puzzle.solution[i]); });
     state.status = 'solved';
     game = new Game(state, { bus, settings: () => settings });
@@ -358,6 +363,7 @@ function openGame(state) {
   $('done').hidden = true;
   $('toast').hidden = true;
   show('play');
+  assist?.opened();
   render(true);
   if (state.status === 'solved') showDone();
 }
@@ -365,7 +371,8 @@ function openGame(state) {
 function render(focus = false) {
   if (!game) return;
   board.selected = input.selected;
-  board.render(game, settings, { focus, input, editable: canWrite() });
+  board.render(game, settings, { focus, input, editable: canWrite(), wrong: assist?.wrong, hintCells: assist?.region(), hintTargets: assist?.targets() });
+  assist?.sync();
   $('input-mode').value = settings.inputMode;
   $('input-mode').disabled = !canWrite();
   $('multi-select').setAttribute('aria-pressed', String(input.multi));
@@ -400,7 +407,7 @@ function toast(text, ms = 3000) {
 
 function showDone() {
   $('done-new').textContent=previewResume?'Back to saved game':difficultyOf(game.state.puzzle)?'Next puzzle':'Choose puzzle';
-  $('done-level').textContent = levelText(game.state.puzzle) + (game.state.solutionSeen ? ' · solution seen' : '');
+  $('done-level').textContent = levelText(game.state.puzzle) + ' · ' + assistanceLabel(game.state);
   $('done').hidden = false;
   $('done-new').focus();
 }
@@ -530,8 +537,9 @@ function showPrintFallback(link,folded=false) {
 // ---- Events ----
 bus.addEventListener('game:changed', (e) => {
   const { move, kind, first } = e.detail;
+  assist?.changed(move);
   if (kind !== 'apply') {
-    input.selected = move.changes[0].cell;
+    input.selected = move.changes[0]?.cell ?? input.selected;
     board.flashCells(move.changes.map((c) => c.cell));
   }
   if (first) store.recordPlayed(game.state.puzzle.stars, game.state.puzzle.difficulty);
@@ -586,7 +594,7 @@ async function renderStats() {
   const stats = await store.loadSEStats();
   $('stats-body').replaceChildren(...SE_LEVELS.map(({ id: s, name }) => {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${name} ${starText(s)}</td><td>${stats[s].played}</td><td>${stats[s].completed}</td>`;
+    tr.innerHTML = `<td>${name} ${starText(s)}</td><td>${stats[s].played}</td><td>${stats[s].completed}<span class="assistance-breakdown">Unassisted ${stats[s].unassisted??0} · Guided ${stats[s].guided??0} · Earlier/unknown ${Math.max(0,stats[s].completed-(stats[s].unassisted??0)-(stats[s].guided??0))}</span></td>`;
     return tr;
   }));
   const older = await store.loadStats();
@@ -608,6 +616,7 @@ function renderSettings() {
   f.generateOffline.checked = settings.generateOffline;
   f.theme.value = settings.theme;
   f.elements.namedItem('inputMode').value = settings.inputMode;
+  f.elements.namedItem('checking').value = settings.checking;
   for (const k of ['autoRemoveNotes', 'highlightSameDigit', 'highlightUnits', 'showClashes']) f[k].checked = settings[k];
   renderPackStatus();
   $('version').textContent = versionsText();
@@ -665,6 +674,7 @@ async function checkOffline() {
 
 // ---- Wiring ----
 function wire() {
+  assist=new AssistUI({getGame:()=>game,getSettings:()=>settings,canEdit:canWrite,save:state=>store.scheduleSave(state),render:()=>render(),openSettings:renderSettings});
   $('to-home').addEventListener('click', () => renderHome());
   $('continue').addEventListener('click', () => openGame(game.state));
   $('undo').addEventListener('click', () => input?.undo());
@@ -731,7 +741,8 @@ function wire() {
     if (!canWrite()) return;
     const f = e.currentTarget;
     if (f.elements.namedItem('inputMode').value !== settings.inputMode) input?.reset();
-    settings = { ...settings, inputMode: f.elements.namedItem('inputMode').value, theme: f.theme.value, autoRemoveNotes: f.autoRemoveNotes.checked, highlightSameDigit: f.highlightSameDigit.checked, highlightUnits: f.highlightUnits.checked, showClashes: f.showClashes.checked, generateOffline: f.generateOffline.checked };
+    assist?.cancel({refresh:false});
+    settings = { ...settings, checking: f.elements.namedItem('checking').value, inputMode: f.elements.namedItem('inputMode').value, theme: f.theme.value, autoRemoveNotes: f.autoRemoveNotes.checked, highlightSameDigit: f.highlightSameDigit.checked, highlightUnits: f.highlightUnits.checked, showClashes: f.showClashes.checked, generateOffline: f.generateOffline.checked };
     applyTheme();
     await store.saveSettings(settings);
     if(filler){filler.bufferSize=settings.generateOffline?settings.bufferSize:0;if(settings.generateOffline)filler.start();else filler.stop();}
@@ -742,18 +753,21 @@ function wire() {
   window.addEventListener('hashchange', () => { if (started && $('locked').hidden) openLinkFromHash(location.hash); });
   document.addEventListener('visibilitychange', async () => {
     if (!started || !canWrite()) return;
-    if (document.visibilityState === 'hidden') {                          // shutdown 1–2
+    if (document.visibilityState === 'hidden') {
+      assist?.cancel();                          // shutdown 1–2
       if (game?.state.status === 'playing') store.scheduleSave(game.state);
       store.flush();
       filler?.stop();
       library?.stop();
-    } else if ($('locked').hidden) {                                      // resume 3–4
+    } else if ($('locked').hidden) {
+      assist?.scheduleImmediate();render();                                      // resume 3–4
       if(settings.generateOffline) filler?.start();
       library?.start();
       swReg?.update().catch(() => {});
     }
   });
   window.addEventListener('pagehide', () => {
+    assist?.cancel({refresh:false});
     cancelValidation();
     if (canWrite()) urlSync.flush(); else urlSync.cancel();
     if (!started) { lock?.drop(); return; }
