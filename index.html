@@ -57,6 +57,12 @@
           <label>Input <select id="input-mode"><option value="cell">Cell first</option><option value="digit">Digit first</option></select></label>
           <button id="multi-select" class="tool" aria-pressed="false">Select notes</button>
         </div>
+        <details id="notation-tools" class="notation-tools" hidden><summary>Notation and marks</summary>
+          <label>Layer <select id="notation-layer"><option value="values">Values</option><option value="notes">Notes</option><option value="corner">Corner</option><option value="centre">Centre</option></select></label>
+          <div class="mark-tools" role="group" aria-label="Personal marks"><button type="button" class="tool" data-mark="1">○ Circle</button><button type="button" class="tool" data-mark="2">△ Triangle</button><button type="button" class="tool" data-mark="3">◇ Diamond</button><button type="button" class="tool" data-mark="0">Clear marks</button></div>
+          <p id="notation-view" class="fine"></p>
+          <p class="fine">Each note layer has its own view. A dot means notes in the other view. Marks are personal labels. C: corner, M: centre, N: notes toggle. Erase clears the current layer; marks use Clear marks. Values clear corner/centre digits only on the placed cell. Escape resets tools. Annotations stay on this device; links and printouts carry digits only.</p>
+        </details>
         <p id="input-status" class="fine input-status" role="status"></p>
         <div class="toolbar">
           <button id="undo" class="tool">Undo</button>
@@ -117,7 +123,7 @@
 
   <dialog id="print-dialog" class="dialog" aria-labelledby="print-title">
     <form method="dialog">
-      <h2 id="print-title">Print</h2>
+      <h2 id="print-title">Print</h2><p class="fine">Pencil marks and personal annotations are not included. Progress and links contain entered digits only.</p>
       <fieldset><legend>Content</legend>
         <label><input type="radio" name="content" value="blank" checked> Blank puzzle</label>
         <label><input type="radio" name="content" value="progress"> With my progress</label>
@@ -192,6 +198,7 @@
     <header class="bar page-header"><button class="tool back">‹ Back</button><h1>Settings</h1></header>
     <nav class="menu-nav" aria-label="Main navigation"><button type="button" class="link" data-nav="home">Play</button><button type="button" class="link" data-nav="print">Print</button><button type="button" class="link" data-nav="stats">Statistics</button><button type="button" class="link" data-nav="settings">Settings</button></nav>
     <form id="settings-form" class="settings">
+      <label><input type="checkbox" name="advancedNotation"> Advanced notation and personal marks</label>
       <label>Input order <select name="inputMode"><option value="cell">Cell first</option><option value="digit">Digit first</option></select></label>
       <details class="help"><summary>Input and notes help</summary><p>Cell first: tap a cell, then a digit. Digit first: choose a digit once, then tap cells; use Erase to remove a placed digit. Select notes edits candidates across selected empty cells: choose Add or Remove, then a digit. Escape clears the active selection and armed digit. Selection and armed digits reset on reload.</p></details>
       <label><input type="checkbox" name="showTimer"> Show active play time</label>

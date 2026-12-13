@@ -284,3 +284,22 @@ summary { cursor: pointer; min-height: 44px; display: list-item; padding: 0.6rem
 .levels button { min-width: 0; flex-wrap: wrap; gap: 0.25rem 0.5rem; }
 .levels button > span { min-width: 0; }
 .levels .stars { white-space: nowrap; font-size: clamp(0.75rem,4vw,1rem); letter-spacing: 0.03em; }
+
+/* Optional notation uses separate legible views; hidden layers retain an explicit indicator. */
+.notation-tools { max-width: 26rem; border: 1px solid var(--line); border-radius: 8px; padding: 0.4rem; }
+.notation-tools summary { min-height: 44px; display: list-item; cursor: pointer; }
+.notation-tools label { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.notation-tools select { min-height: 44px; max-width: 100%; min-width: 0; }
+.mark-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+.mark-tools .tool { flex: 1 1 45%; }
+.notation-tools .fine { margin: 0.4rem 0; }
+.corner-notes, .centre-notes, .personal-mark, .other-notes { position: absolute; pointer-events: none; color: var(--note); font-weight: 500; }
+.corner-notes { inset: 1px 1px auto; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); font-size: calc(var(--board) / var(--n) * 0.28); line-height: 1.05; }
+.corner-notes span:nth-child(n+6) { transform: translateY(calc(var(--board) / var(--n) * 0.4)); }
+.centre-notes { inset: 18% 8%; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-content: center; justify-items: center; font-size: calc(var(--board) / var(--n) * 0.25); line-height: 1; }
+.corner-notes .em, .centre-notes .em { font-weight: 850; text-decoration: underline; }
+.personal-mark { bottom: 0; left: 1px; font-size: calc(var(--board) / var(--n) * 0.3); line-height: 1; color: var(--text); }
+.other-notes { bottom: 0; right: 1px; font-size: calc(var(--board) / var(--n) * 0.3); line-height: 1; }
+.cell[data-mark="1"] { background-image: linear-gradient(#3485cf30,#3485cf30); }
+.cell[data-mark="2"] { background-image: linear-gradient(#d5932430,#d5932430); }
+.cell[data-mark="3"] { background-image: linear-gradient(#b44fce30,#b44fce30); }

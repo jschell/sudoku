@@ -4,6 +4,7 @@ import { SE_LEVELS, difficultyOf, difficultyLabel, withPackRating } from './diff
 import { bus, emit } from './events.js';
 import { openStore } from './store.js';
 import { Game, createGameState, shapeById } from './game.js';
+import { normaliseNotation } from './notation.js';
 import { Board } from './board.js';
 import { InputController } from './input.js';
 import { AssistUI } from './assist-ui.js';
@@ -27,7 +28,7 @@ import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine-v4/version.js';
 import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.12.0';
+export const APP_VERSION = '0.13.0';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
 const levelText = (p) => difficultyLabel(p);
@@ -100,7 +101,8 @@ async function beginSession(state,isCurrent=canWrite){
 }
 async function resumeSession(id){
   if(!canWrite()||sessionTransition||handoffInProgress)return;setTransition(true);render();
-  try{await pauseAndSave();if(!canWrite()||handoffInProgress)return;const state=await store.activateSession(id);if(state&&canWrite()&&!handoffInProgress){game=new Game(state,{bus,settings:()=>settings});openGame(state);}else toast('This saved puzzle could not be opened.');}
+  try{const saved=await store.loadSession(id);if(saved)normaliseNotation(saved.annotations,saved.cells);await pauseAndSave();if(!canWrite()||handoffInProgress)return;const state=await store.activateSession(id);if(state&&canWrite()&&!handoffInProgress){game=new Game(state,{bus,settings:()=>settings});openGame(state);}else toast('This saved puzzle could not be opened.');}
+  catch(error){toast(error.message,10000);}
   finally{setTransition(false);resumeClock();assist?.scheduleImmediate();render();}
 }
 async function removeSession(id){
@@ -392,12 +394,13 @@ function openGame(state) {
   if (!game || game.state !== state) game = new Game(state, { bus, settings: () => settings });
   if(clock?.state!==state){clock?.pause();clock=new PlayClock(state);}
   const geo = makeGeometry(shapeById(state.puzzle.shape));
-  if (!input || input.game !== game) input = new InputController(game, { mode: () => settings.inputMode, canEdit: canPlayEdit });
+  if (!input || input.game !== game) input = new InputController(game, { mode: () => settings.inputMode, canEdit: canPlayEdit, advanced: () => settings.advancedNotation });
   board = new Board($('board'), $('pad'), geo, {
     select: (cell, options = {}) => { input.select(cell, options); render(options.focus); },
     digit: d => { input.digit(d); render(); },
     erase: () => { input.erase(); render(); },
     toggleNotes: () => { input.toggleNotes(); render(); },
+    layer: layer => { input.setLayer(layer); render(); },
     undo: () => input.undo(),
     redo: () => input.redo(),
     cancel: () => { input.reset(); render(); },
@@ -421,6 +424,12 @@ function render(focus = false) {
   $('pause-game').disabled=!canWrite()||!game.playing||sessionTransition;
   $('input-mode').value = settings.inputMode;
   $('input-mode').disabled = !canPlayEdit();
+  $('notation-tools').hidden=!settings.advancedNotation;
+  $('notation-layer').value=input.layer;
+  $('notation-layer').disabled=!canPlayEdit()||!game.playing;
+  for(const b of document.querySelectorAll('#notation-tools [data-mark]'))b.disabled=!canPlayEdit()||!game.playing;
+  $('notation-view').textContent=`${input.layer==='values'?'Notes':input.layer[0].toUpperCase()+input.layer.slice(1)} view · a dot indicates notes in another layer.`;
+  $('multi-select').textContent=settings.advancedNotation?'Select cells':'Select notes';
   $('multi-select').setAttribute('aria-pressed', String(input.multi));
   $('multi-select').disabled = !canPlayEdit() || !game.playing;
   $('selection-tools').hidden = !input.multi;
@@ -430,12 +439,12 @@ function render(focus = false) {
   $('notes-remove').setAttribute('aria-pressed', String(input.noteAction === 'remove'));
   $('selection-count').textContent = `${input.selection.size} cells selected`;
   $('input-status').textContent = input.multi
-    ? `Select notes · ${input.noteAction === 'add' ? 'Add' : 'Remove'} candidates`
-    : `${settings.inputMode === 'digit' ? `Digit first · ${input.armedDigit || 'Choose a digit'}` : 'Cell first'} · ${game.notesMode ? 'Notes' : 'Values'}`;
+    ? `Select ${settings.advancedNotation?'cells':'notes'} · ${input.noteAction === 'add' ? 'Add' : 'Remove'} ${input.layer==='notes'?'candidates':input.layer}`
+    : `${settings.inputMode === 'digit' ? `Digit first · ${input.armedDigit || 'Choose a digit'}` : 'Cell first'} · ${input.layer[0].toUpperCase()+input.layer.slice(1)}`;
   const playing = game.state.status === 'playing';
   $('undo').disabled = !canPlayEdit() || !playing || game.state.history.length === 0;
   $('redo').disabled = !canPlayEdit() || !playing || game.state.redo.length === 0;
-  for (const id of ['erase', 'fill']) $(id).disabled = !playing || !canPlayEdit() || (id === 'erase' && input.multi);
+  for (const id of ['erase', 'fill']) $(id).disabled = !playing || !canPlayEdit() || (id === 'erase' && input.multi && !['corner','centre'].includes(input.layer));
 }
 
 let toastTimer;
@@ -668,6 +677,7 @@ function renderSettings() {
   f.elements.namedItem('inputMode').value = settings.inputMode;
   f.elements.namedItem('checking').value = settings.checking;
   f.elements.namedItem('showTimer').checked=settings.showTimer;
+  f.elements.namedItem('advancedNotation').checked=settings.advancedNotation;
   for (const k of ['autoRemoveNotes', 'highlightSameDigit', 'highlightUnits', 'showClashes']) f[k].checked = settings[k];
   renderPackStatus();
   $('version').textContent = versionsText();
@@ -748,6 +758,8 @@ function wire() {
     settings = { ...settings, inputMode: $('input-mode').value };
     input?.reset(); render(); await store.saveSettings(settings);
   });
+  $('notation-layer').addEventListener('change',()=>{input?.setLayer($('notation-layer').value);render();});
+  for(const b of document.querySelectorAll('#notation-tools [data-mark]'))b.addEventListener('click',()=>{input?.mark(Number(b.dataset.mark));render();});
   $('multi-select').addEventListener('click', () => { input?.toggleMulti(); render(); });
   $('selection-clear').addEventListener('click', () => { input?.clearSelection(); render(); });
   for (const action of ['add', 'remove']) $('notes-' + action).addEventListener('click', () => { input?.setNoteAction(action); render(); });
@@ -800,9 +812,9 @@ function wire() {
   $('settings-form').addEventListener('change', async (e) => {
     if (!canWrite()) return;
     const f = e.currentTarget;
-    if (f.elements.namedItem('inputMode').value !== settings.inputMode) input?.reset();
+    if (f.elements.namedItem('inputMode').value !== settings.inputMode || f.elements.namedItem('advancedNotation').checked !== settings.advancedNotation) input?.reset();
     assist?.cancel({refresh:false});
-    settings = { ...settings, showTimer:f.elements.namedItem('showTimer').checked, checking: f.elements.namedItem('checking').value, inputMode: f.elements.namedItem('inputMode').value, theme: f.theme.value, autoRemoveNotes: f.autoRemoveNotes.checked, highlightSameDigit: f.highlightSameDigit.checked, highlightUnits: f.highlightUnits.checked, showClashes: f.showClashes.checked, generateOffline: f.generateOffline.checked };
+    settings = { ...settings, advancedNotation:f.elements.namedItem('advancedNotation').checked, showTimer:f.elements.namedItem('showTimer').checked, checking: f.elements.namedItem('checking').value, inputMode: f.elements.namedItem('inputMode').value, theme: f.theme.value, autoRemoveNotes: f.autoRemoveNotes.checked, highlightSameDigit: f.highlightSameDigit.checked, highlightUnits: f.highlightUnits.checked, showClashes: f.showClashes.checked, generateOffline: f.generateOffline.checked };
     applyTheme();
     await store.saveSettings(settings);
     if(filler){filler.bufferSize=settings.generateOffline?settings.bufferSize:0;if(settings.generateOffline)filler.start();else filler.stop();}
@@ -898,13 +910,13 @@ async function continueStartup(fallback = false) {
   } catch { /* play continues from the pack */ }
   const current = await store.loadCurrent();                              // 7
   if (!canWrite()) return;
-  if (current && current.status === 'playing') openGame(current);
+  if (current && current.status === 'playing') {try {openGame(current);}catch(error){await renderHome();toast(error.message,10000);}}
   else await renderHome();
   started = true;
   if(!library)toast('Starter puzzles could not load. Connect and reload.',8000);
   // A reload restores the stored active session even if the browser retained an
   // older fragment. A deliberate navigation to a puzzle link still opens it.
-  if(current?.status==='playing'&&performance.getEntriesByType('navigation')[0]?.type==='reload')syncUrl();
+  if(current?.status==='playing'&&performance.getEntriesByType('navigation')[0]?.type==='reload'){if(game)syncUrl();}
   else openLinkFromHash(location.hash);
   setTimeout(() => { if (canWrite() && document.visibilityState === 'visible') { library?.start();if(settings.generateOffline)filler?.start(); } }, 1000); // 8
 }

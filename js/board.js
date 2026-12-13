@@ -1,3 +1,4 @@
+import {annotationAt, annotationLabel, MARKS, digitsOf} from './notation.js';
 // Board rendering and input (README "Board presentation", "Input", "Highlighting").
 // One <button> per cell; sizes and box borders come from the geometry.
 
@@ -31,10 +32,14 @@ export class Board {
       const notes = document.createElement('span');
       notes.className = 'notes';
       for (let d = 1; d <= size; d++) notes.append(document.createElement('span'));
-      b.append(v, notes);
+      const corner=document.createElement('span');corner.className='corner-notes';
+      const centre=document.createElement('span');centre.className='centre-notes';
+      const mark=document.createElement('span');mark.className='personal-mark';
+      const other=document.createElement('span');other.className='other-notes';other.textContent='•';
+      b.append(v, notes, corner, centre, mark, other);
       b.addEventListener('click', e => this.h.select(i, { toggle: e.ctrlKey || e.metaKey || e.shiftKey }));
       el.append(b);
-      this.cells.push({ b, v, notes });
+      this.cells.push({ b, v, notes, corner, centre, mark, other });
     }
     pad.replaceChildren();
     this.padButtons = [];
@@ -63,6 +68,8 @@ export class Board {
     if (mod || e.altKey) return false;
     if (/^[1-9]$/.test(k) && Number(k) <= size) { this.h.digit(Number(k)); return true; }
     if (k === '0' || k === 'Backspace' || k === 'Delete') { this.h.erase(); return true; }
+    if (k === 'c' || k === 'C') { this.h.layer?.('corner'); return true; }
+    if (k === 'm' || k === 'M') { this.h.layer?.('centre'); return true; }
     if (k === 'n' || k === 'N') { this.h.toggleNotes(); return true; }
     if (k === 'Escape') { this.h.cancel(); return true; }
     const r = Math.floor(this.selected / size), c = this.selected % size;
@@ -92,7 +99,16 @@ export class Board {
     this.el.setAttribute('aria-multiselectable', String(Boolean(input?.multi)));
     const clashes = settings.showClashes ? game.clashes() : new Set();
     state.forEach((cs, i) => {
-      const { b, v, notes } = this.cells[i];
+      const { b, v, notes, corner, centre, mark, other } = this.cells[i];
+      const a=annotationAt(game.state,i), advanced=['corner','centre'].includes(input?.layer);
+      b.dataset.mark=String(a.mark);
+      mark.hidden=!a.mark;mark.textContent=MARKS[a.mark].symbol;
+      other.hidden=cs.value!==0 || !(input?.layer==='corner'?cs.notes||a.centre:input?.layer==='centre'?cs.notes||a.corner:a.corner||a.centre);
+      corner.hidden=input?.layer!=='corner'||cs.value!==0||!a.corner;
+      centre.hidden=input?.layer!=='centre'||cs.value!==0||!a.centre;
+      corner.replaceChildren(...[...digitsOf(a.corner)].map(d=>{const s=document.createElement('span');s.textContent=d;s.classList.toggle('em',Number(d)===sameDigit);return s;}));
+      centre.replaceChildren(...[...digitsOf(a.centre)].map(d=>{const s=document.createElement('span');s.textContent=d;s.classList.toggle('em',Number(d)===sameDigit);return s;}));
+
       b.classList.toggle('given', cs.given);
       b.classList.toggle('incorrect', wrong.has(i));
       b.classList.toggle('hint-area', hintCells.has(i));
@@ -106,7 +122,7 @@ export class Board {
       b.classList.remove('changed');
       b.tabIndex = i === sel ? 0 : -1;
       v.textContent = cs.value ? String(cs.value) : '';
-      notes.hidden = cs.value !== 0 || cs.notes === 0;
+      notes.hidden = advanced || cs.value !== 0 || cs.notes === 0;
       if (!notes.hidden) {
         [...notes.children].forEach((s, k) => {
           const on = (cs.notes >> k) & 1;
@@ -115,7 +131,7 @@ export class Board {
         });
       }
       const r = Math.floor(i / geo.size) + 1, c = (i % geo.size) + 1;
-      b.setAttribute('aria-label', `Row ${r}, column ${c}${cs.value ? `, ${cs.value}${cs.given ? ' (given)' : ''}${clashes.has(i) ? ', clashes' : ''}${wrong.has(i) ? ', incorrect entry' : ''}` : `, empty${cs.notes ? ', notes ' + [...notes.children].map((s) => s.textContent).filter(Boolean).join(', ') : ''}`}`);
+      b.setAttribute('aria-label', `Row ${r}, column ${c}${cs.value ? `, ${cs.value}${cs.given ? ' (given)' : ''}${clashes.has(i) ? ', clashes' : ''}${wrong.has(i) ? ', incorrect entry' : ''}` : `, empty${cs.notes ? ', notes ' + digitsOf(cs.notes).split('').join(', ') : ''}`}${annotationLabel(a)?', '+annotationLabel(a):''}${!other.hidden?', other-view notes available':''}`);
       b.setAttribute('aria-selected', String(selected));
     });
     if (this.flash.size) {
@@ -135,8 +151,8 @@ export class Board {
       b.setAttribute('aria-pressed', String(settings.inputMode === 'digit' && !input?.multi && input?.armedDigit === k + 1));
       b.setAttribute('aria-label', `${k + 1}, ${Math.max(left, 0)} left`);
     });
-    this.notesBtn.textContent = game.notesMode ? 'Notes on' : 'Notes off';
-    this.notesBtn.setAttribute('aria-pressed', String(game.notesMode));
+    this.notesBtn.textContent = ['corner','centre'].includes(input?.layer) ? `${input.layer==='corner'?'Corner':'Centre'} on` : game.notesMode ? 'Notes on' : 'Notes off';
+    this.notesBtn.setAttribute('aria-pressed', String(game.notesMode || ['corner','centre'].includes(input?.layer)));
     this.notesBtn.disabled = !editable || !game.playing || Boolean(input?.multi);
     if (focus) this.cells[sel].b.focus();
   }
