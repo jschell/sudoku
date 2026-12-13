@@ -1,8 +1,8 @@
 // Recognition metadata only; savedAt remains the persistence revision timestamp.
-export function sessionIdentity(state){return String(state.sessionId??'legacy').replace(/[^a-zA-Z0-9]/g,'').slice(-8).toUpperCase();}
+export function sessionIdentity(state){let hash=2166136261;for(const ch of String(state.sessionId??'legacy')){hash^=ch.charCodeAt(0);hash=Math.imul(hash,16777619);}return (hash>>>0).toString(16).padStart(8,'0').toUpperCase();}
 export function lastPlayedLabel(state){
  const at=state.lastPlayedAt;
- if(!Number.isFinite(at)||at<=0)return 'Last played unknown';
+ if(!Number.isFinite(at)||at<=0||!Number.isFinite(new Date(at).getTime()))return 'Last played unknown';
  return 'Last played '+new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'}).format(new Date(at));
 }
 export function sessionPreview(state){

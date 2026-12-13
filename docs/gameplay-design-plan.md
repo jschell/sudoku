@@ -1,6 +1,6 @@
 # Gameplay design implementation plan
 
-Status: **Q0–Q4 implemented through 0.19.0; final automated validation in progress; human acceptance pending**. Baseline: app 0.14.0. Updated 2026-12-13 (America/Los_Angeles).
+Status: **Q0–Q4 code implemented through 0.19.1; human acceptance pending**. Baseline: app 0.14.0. Updated 2026-12-13 (America/Los_Angeles).
 
 This document converts the [comparative review](gameplay-comparative-review.md) into concrete gameplay changes. It specifies player-visible behavior. The [UX polish and reliability plan](gameplay-ux-polish-plan.md) owns release sequencing, persistence fixes, layouts and accessibility gates; the [original implementation ledger](gameplay-implementation-plan.md) records shipped M1–M5 features.
 
@@ -152,3 +152,7 @@ Q0–Q4 code delivery is implemented. Automated acceptance is recorded per PR. [
 ## Q4 evidence (0.19.0)
 
 Six original positions remain demonstration/review material. Eighteen independently selected additional base positions provide three per teaching adapter, exceeding three per family; unit orientations are balanced for full houses, hidden line singles and locked candidates. Deterministic sampling and artifact generation are tested. Every position receives independent uniqueness, complete-candidate, named-premise and forced-value audits. The sequence groups Demonstration → Guided → Fresh attempt this visit. Reopening, restarting or printing an explanation marks review for this visit. Earlier exposure remains unknown; no mastery or durable learning score is claimed. Beginner explanation and transfer evaluations remain open.
+
+## Release evidence links
+
+Implementation and exact-head CI are tracked in [Q0 #37](https://github.com/jschell/sudoku/pull/37), [Q1 #38](https://github.com/jschell/sudoku/pull/38), [Q2 #39](https://github.com/jschell/sudoku/pull/39), [Q3 #40](https://github.com/jschell/sudoku/pull/40), [Q4 #41](https://github.com/jschell/sudoku/pull/41), and [release polish #42](https://github.com/jschell/sudoku/pull/42). Follow those checks for final merge/deployment evidence; the human acceptance register remains independent of code delivery. The full local Q4 unit suite passed 376 tests; release-polish metadata/paper-instruction checks also pass.
