@@ -2,7 +2,7 @@
 
 Reviewed: 2026-12-12 (America/Los_Angeles). Baseline: app 0.14.0, commit `4285c10774afcb32cde9f807e4455cc8e961793a`.
 
-Status: **Q0–Q4 implemented through 0.19.0; final automated validation in progress; human acceptance pending**. The original M1–M5 ledger remains historical. See the evidence sections below, [human acceptance tasks](gameplay-human-acceptance.md), and [advanced hint inventory](hint-adapter-inventory.md).
+Status: **Q0–Q4 code implemented through 0.19.1; human acceptance pending**. The original M1–M5 ledger remains historical. See the evidence sections below, [human acceptance tasks](gameplay-human-acceptance.md), and [advanced hint inventory](hint-adapter-inventory.md).
 
 ## Goal and constraints
 
@@ -210,3 +210,7 @@ Paper learning is available from Learn and each example. One example prints in p
 The 24-position collection retains six demonstrations and adds eighteen distinct-base positions (three per adapter), including balanced row/column and row/column/box orientations where applicable. Regeneration is deterministic. Independent tests enumerate legal candidates, validate each named premise, and prove every offered placement/removal by contradiction. Original demonstration records remain compatible. Small ordered sequences provide guided and fresh attempts; reopened/restarted/printed-answer work is labelled review, with prior exposure explicitly unknown. Learning state is transient and ordinary game statistics are unchanged.
 
 All autonomous implementation items in Q0–Q4 are covered; unchecked combined study, device, teaching and consented evaluation tasks require human observations. The current code uses Cell detail as the multi-layer inspection alternative and retains the original keypad default. Advanced teaching adapters are inventoried for separate proof/explanation work.
+
+## Release evidence links
+
+Implementation and exact-head CI are tracked in [Q0 #37](https://github.com/jschell/sudoku/pull/37), [Q1 #38](https://github.com/jschell/sudoku/pull/38), [Q2 #39](https://github.com/jschell/sudoku/pull/39), [Q3 #40](https://github.com/jschell/sudoku/pull/40), [Q4 #41](https://github.com/jschell/sudoku/pull/41), and [release polish #42](https://github.com/jschell/sudoku/pull/42). Follow those checks for final merge/deployment evidence; the human acceptance register remains independent of code delivery. The full local Q4 unit suite passed 376 tests; release-polish metadata/paper-instruction checks also pass.
