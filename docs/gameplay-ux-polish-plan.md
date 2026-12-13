@@ -214,3 +214,9 @@ All autonomous implementation items in Q0–Q4 are covered; unchecked combined s
 ## Release evidence links
 
 Implementation and exact-head CI are tracked in [Q0 #37](https://github.com/jschell/sudoku/pull/37), [Q1 #38](https://github.com/jschell/sudoku/pull/38), [Q2 #39](https://github.com/jschell/sudoku/pull/39), [Q3 #40](https://github.com/jschell/sudoku/pull/40), [Q4 #41](https://github.com/jschell/sudoku/pull/41), and [release polish #42](https://github.com/jschell/sudoku/pull/42). Follow those checks for final merge/deployment evidence; the human acceptance register remains independent of code delivery. The full local Q4 unit suite passed 376 tests; release-polish metadata/paper-instruction checks also pass.
+
+## Learning access follow-up (0.20.0)
+
+Implemented the navigation optimization follow-up: direct Learn in the play header; two-tap Learn → Start practice; a one-tap Continue practice action on Home preserving the current visit’s exact exercise/answer/help/cursor/feedback; a primary Start/Continue action per technique; readable exercise names shared with printing; direct per-example Print actions in the list; and grouped Next/Print/Return actions in the workspace. Topic selection follows the existing sequence and does not infer mastery from exposure. Explicitly reopening/restarting an example retains review semantics; continuing an in-progress attempt does not reclassify it.
+
+Automated coverage checks navigation counts, state/game preservation, topic sequencing, fresh-versus-reviewed continuation, direct print isolation, label uniqueness and 320px/200%-text layouts. The header may wrap to preserve touch targets and board width. Practice remains transient; physical-phone reachability and beginner review remain pending in the human acceptance register.
