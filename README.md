@@ -259,7 +259,7 @@ Migration keeps an exact legacy current-game recovery copy and atomically create
 
 ### Optional advanced notation (0.13.0)
 
-Enable **Advanced notation and personal marks** in Settings, then open **Notation and marks** while playing. Choose Values, Notes, Corner or Centre. Each note layer has its own view to keep a small board readable; a dot means notes in another layer. Accessible cell names describe all layers. The default stays ordinary notes; turning advanced tools off preserves annotations.
+Enable **Advanced notation and personal marks** in Settings, then choose Values, Notes, Corner or Centre from the **Layer** picker beside the input controls. **Personal marks and help**, below the keypad, contains the mark palette and optional help. Each note layer has its own view to keep a small board readable; a dot means notes in another layer. Accessible cell names describe all layers. The default stays ordinary notes; turning advanced tools off preserves annotations.
 
 C selects Corner, M selects Centre, N toggles ordinary notes, and Escape resets tools. In Select cells mode, Add/Remove edits the chosen numeric layer in one undo transaction. Erase clears only the selected Corner/Centre layer, including a multi-cell selection. Choose Circle, Triangle or Diamond to set a personal mark, or Clear marks to remove one; each mark combines shape, label and tint. Givens cannot be annotated. Marks are personal labels, never correctness feedback.
 

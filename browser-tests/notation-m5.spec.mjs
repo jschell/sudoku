@@ -8,7 +8,7 @@ async function seed(page,annotations=null){
  await page.evaluate(async({givens,solution,annotations})=>{const store=await(await import('/js/store.js')).openStore();const {createGameState}=await import('/js/game.js');const s=createGameState({id:'notation-fixture',givens,solution,shape:'9x9',stars:1,maxScore:12,source:'imported'});s.cells[2].notes=8;if(annotations)s.annotations=annotations;await store.saveSettings({bufferSize:0});store.scheduleSave(s);await store.flush();},{givens,solution,annotations});
  await page.reload();await expect(page.locator(annotations?.version===2?'#home':'#play')).toBeVisible();
 }
-async function enable(page){await page.locator('#game-settings').click();await page.locator('[name=advancedNotation]').check();await page.locator('#settings .back').click();await page.locator('#notation-tools summary').click();}
+async function enable(page){await page.locator('#game-settings').click();await page.locator('[name=advancedNotation]').check();await page.locator('#settings .back').click();await page.locator('#notation-tools > summary').click();}
 const layer=(p,value)=>p.locator('#notation-layer').selectOption(value);
 test('optional independent layers preserve ordinary notes, accessible marks and combined placement undo',async({page})=>{
  await seed(page);await expect(page.locator('#notation-tools')).toBeHidden();await enable(page);await cell(page,2).click();await layer(page,'corner');await digit(page,3).click();await layer(page,'centre');await digit(page,6).click();await page.locator('#notation-tools [data-mark="2"][type=button]').click();
@@ -35,12 +35,13 @@ test('printing and puzzle links explicitly exclude all personal notation without
 });
 test('all notation layers and controls fit phones with light, dark and enlarged text',async({page},info)=>{
  await seed(page,{version:1,cells:{2:{corner:511,centre:511,mark:1},3:{corner:8,centre:18,mark:2},5:{corner:16,centre:72,mark:3}}});await enable(page);
+ expect(await page.locator('#pad').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#notation-tools'))&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
  for(const [width,height,font,scheme]of [[320,568,'16px','light'],[375,667,'24px','dark'],[667,375,'16px','light']]){
   await page.setViewportSize({width,height});await page.evaluate(font=>document.documentElement.style.fontSize=font,font);await page.emulateMedia({colorScheme:scheme,reducedMotion:'reduce'});
   for(const value of ['notes','corner','centre']){await layer(page,value);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);for(const selector of ['#board','#notation-tools','#notation-layer','#pad']){const b=await page.locator(selector).evaluate(el=>{const r=el.getBoundingClientRect();return{l:r.left,r:r.right,w:innerWidth};});expect(b.l).toBeGreaterThanOrEqual(-1);expect(b.r).toBeLessThanOrEqual(b.w+1);}
    const active=cell(page,2).locator(value==='notes'?'.notes':'.'+value+'-notes');await expect(active).toBeVisible();const texts=await active.locator('span').evaluateAll(nodes=>nodes.filter(n=>n.textContent).map(n=>{const r=n.getBoundingClientRect(),p=n.closest('.cell').getBoundingClientRect();return {digit:n.textContent,inside:r.left>=p.left&&r.right<=p.right+1&&r.top>=p.top-1&&r.bottom<=p.bottom+1,rect:r.toJSON(),cell:p.toJSON()};}));expect(texts.every(n=>n.inside),JSON.stringify({width,font,value,texts})).toBe(true);
   }
-  if(width===375&&info.project.name==='chromium'){await page.locator('#board').scrollIntoViewIfNeeded();console.log('M5_NOTATION_SCREENSHOT:'+(await page.screenshot()).toString('base64'));await page.locator('#notation-tools').scrollIntoViewIfNeeded();console.log('M5_TOOLS_SCREENSHOT:'+(await page.screenshot()).toString('base64'));}
+  if(width===375&&info.project.name==='chromium'){await page.locator('#board').scrollIntoViewIfNeeded();console.log('M5_NOTATION_SCREENSHOT:'+(await page.screenshot()).toString('base64'));await page.locator('#pad').scrollIntoViewIfNeeded();console.log('M5_TOOLS_SCREENSHOT:'+(await page.screenshot()).toString('base64'));}
  }
 });
 

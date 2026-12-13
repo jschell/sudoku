@@ -55,14 +55,9 @@
       <div class="controls">
         <div class="input-tools">
           <label>Input <select id="input-mode"><option value="cell">Cell first</option><option value="digit">Digit first</option></select></label>
+          <label id="notation-control" hidden>Layer <select id="notation-layer"><option value="values">Values</option><option value="notes">Notes</option><option value="corner">Corner</option><option value="centre">Centre</option></select></label>
           <button id="multi-select" class="tool" aria-pressed="false">Select notes</button>
         </div>
-        <details id="notation-tools" class="notation-tools" hidden><summary>Notation and marks</summary>
-          <label>Layer <select id="notation-layer"><option value="values">Values</option><option value="notes">Notes</option><option value="corner">Corner</option><option value="centre">Centre</option></select></label>
-          <div class="mark-tools" role="group" aria-label="Personal marks"><button type="button" class="tool" data-mark="1">○ Circle</button><button type="button" class="tool" data-mark="2">△ Triangle</button><button type="button" class="tool" data-mark="3">◇ Diamond</button><button type="button" class="tool" data-mark="0">Clear marks</button></div>
-          <p id="notation-view" class="fine"></p>
-          <p class="fine">Each note layer has its own view. A dot means notes in the other view. Marks are personal labels. C: corner, M: centre, N: notes toggle. Erase clears the current layer; marks use Clear marks. Values clear corner/centre digits only on the placed cell. Escape resets tools. Annotations stay on this device; links and printouts carry digits only.</p>
-        </details>
         <p id="input-status" class="fine input-status" role="status"></p>
         <div class="toolbar">
           <button id="undo" class="tool">Undo</button>
@@ -72,6 +67,11 @@
         </div>
         <div class="assist-tools"><button id="hint" class="tool">Hint</button><button id="check-entries" class="tool">Check entries</button></div>
         <div id="pad" class="pad"></div>
+        <details id="notation-tools" class="notation-tools" hidden><summary>Personal marks and help</summary>
+          <div class="mark-tools" role="group" aria-label="Personal marks"><button type="button" class="tool" data-mark="1">○ Circle</button><button type="button" class="tool" data-mark="2">△ Triangle</button><button type="button" class="tool" data-mark="3">◇ Diamond</button><button type="button" class="tool" data-mark="0">Clear marks</button></div>
+          <p id="notation-view" class="fine"></p>
+          <details class="notation-help"><summary>Notation help</summary><p class="fine">Each note layer has its own view. A dot means notes in the other view. Marks are personal labels. C: corner, M: centre, N: notes toggle. Erase clears the current layer; marks use Clear marks. Values clear corner/centre digits only on the placed cell. Escape resets tools. Annotations stay on this device; links and printouts carry digits only.</p></details>
+        </details>
         <p id="check-status" class="fine check-status" role="status"></p>
         <div id="selection-tools" hidden>
           <p class="fine">Select empty cells by tapping. Desktop: Ctrl/⌘ click or Shift + arrow keys.</p>

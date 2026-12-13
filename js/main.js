@@ -425,6 +425,7 @@ function render(focus = false) {
   $('input-mode').value = settings.inputMode;
   $('input-mode').disabled = !canPlayEdit();
   $('notation-tools').hidden=!settings.advancedNotation;
+  $('notation-control').hidden=!settings.advancedNotation;
   $('notation-layer').value=input.layer;
   $('notation-layer').disabled=!canPlayEdit()||!game.playing;
   for(const b of document.querySelectorAll('#notation-tools [data-mark]'))b.disabled=!canPlayEdit()||!game.playing;
