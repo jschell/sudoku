@@ -2,7 +2,7 @@
 
 Reviewed: 2026-12-12 (America/Los_Angeles). Baseline: Sudoku PWA 0.14.0, commit `4285c10774afcb32cde9f807e4455cc8e961793a`.
 
-Status: research and design recommendations. This document changes no application behavior. Implementation work is specified in the [UX polish plan](gameplay-ux-polish-plan.md); the [original implementation ledger](gameplay-implementation-plan.md) records M1–M5.
+Status: research and design recommendations. This document changes no application behavior. Implementation work is specified in the [UX polish plan](gameplay-ux-polish-plan.md) and the [gameplay design plan](gameplay-design-plan.md); the [original implementation ledger](gameplay-implementation-plan.md) records M1–M5.
 
 ## Assessment
 

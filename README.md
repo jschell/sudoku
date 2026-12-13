@@ -11,7 +11,7 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 
 See the [gameplay and mobile UX implementation plan](docs/gameplay-implementation-plan.md) for staged layout/navigation, printing, input, hints and session work, including acceptance criteria and migration gates. M1 is implemented in 0.9.0: reliability, compact mobile navigation and automatic print preparation with remembered choices. M2 adds digit-first input and multi-cell notes in 0.10.0. M3 adds progressive logical hints and checking choices in 0.11.0. M4 adds five saved-game slots and optional active time in 0.12.0. Physical iPhone/player and teaching acceptance remains pending; M5a adds optional notation in 0.13.0; M5b adds an offline glossary and six verified worked positions in 0.14.0.
 
-The post-implementation [UX polish and reliability plan](docs/gameplay-ux-polish-plan.md) prioritizes save/completion recovery, navigation races, board readability, tool clarity and accessible interaction. The [gameplay comparison](docs/gameplay-comparative-review.md) reviews seven apps/projects and records which patterns fit this offline app. These follow-up changes are planned, not implemented.
+The post-implementation [UX polish and reliability plan](docs/gameplay-ux-polish-plan.md) prioritizes save/completion recovery, navigation races, board readability, tool clarity and accessible interaction. The [gameplay comparison](docs/gameplay-comparative-review.md) reviews seven apps/projects and records which patterns fit this offline app. The [gameplay design implementation plan](docs/gameplay-design-plan.md) converts those findings into G0–G7 player-visible behaviors, dependencies and acceptance tests. These follow-up changes are planned, not implemented.
 
 ## Status
 
