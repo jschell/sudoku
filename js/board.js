@@ -109,7 +109,7 @@ export class Board {
       corner.replaceChildren(...[...digitsOf(a.corner)].map(d=>{const s=document.createElement('span');s.textContent=d;s.classList.toggle('em',Number(d)===sameDigit);return s;}));
       centre.replaceChildren(...[...digitsOf(a.centre)].map(d=>{const s=document.createElement('span');s.textContent=d;s.classList.toggle('em',Number(d)===sameDigit);return s;}));
 
-      centre.style.setProperty('--rows',Math.max(1,Math.ceil(digitsOf(a.centre).length/3)));
+      centre.style.setProperty('--rows',Math.max(1,Math.ceil(digitsOf(a.centre).length/geo.shape.boxCols)));
       b.classList.toggle('given', cs.given);
       b.classList.toggle('incorrect', wrong.has(i));
       b.classList.toggle('hint-area', hintCells.has(i));
