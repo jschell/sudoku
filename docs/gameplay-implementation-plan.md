@@ -1,6 +1,9 @@
 # Gameplay and mobile UX implementation plan
 
 Status: M1 shipped in 0.9.0. M2 input and notes is implemented for 0.10.0; automated acceptance is tracked in [PR #30](https://github.com/jschell/sudoku/pull/30). M3 checking and progressive logical hints is implemented for 0.11.0; automated acceptance is tracked in [PR #31](https://github.com/jschell/sudoku/pull/31). M4 concurrent sessions and active time is implemented for 0.12.0; acceptance is tracked in [PR #32](https://github.com/jschell/sudoku/pull/32). Physical iPhone, player and teaching acceptance remain pending. M5a notation is implemented for 0.13.0; M5b practice is implemented for 0.14.0; acceptance evidence is recorded in its implementation PR.
+
+Post-implementation follow-up: the [UX polish and reliability plan](gameplay-ux-polish-plan.md) records save-failure, navigation, accessibility and interface issues found after M1–M5. The [comparative review](gameplay-comparative-review.md) evaluates patterns from seven other apps/projects. Feature implementation is complete; those quality issues and human acceptance remain open.
+
 Baseline: app 0.8.2, main `106d8771546a41c3cf9521a3e219f30f1741e5c9`.
 Last reviewed: 2026-12-12 (America/Los_Angeles).
 
@@ -8,7 +11,7 @@ Last reviewed: 2026-12-12 (America/Los_Angeles).
 
 Make frequent play and print actions quick, clear and comfortable on small phones. Retain the offline, account-free vanilla-JavaScript architecture. Deliver layout/navigation first, input efficiency second, and teaching assistance through separately validated work. This plan is an implementation handoff: unchecked items are future work, not existing capabilities.
 
-The screenshot review exposed a Settings explanation in the title's horizontal flex row, long native selects expanding the print form beyond the viewport, and repeated configuration/preparation steps. Current gameplay already includes cell-first entry, manual notes, peer-note removal, candidate fill, undo/redo, conflict highlighting and remaining-digit counts. It lacks sticky digits, multi-cell editing, candidate-digit highlighting, next-step hints and multiple unfinished games.
+The screenshot review exposed a Settings explanation in the title's horizontal flex row, long native selects expanding the print form beyond the viewport, and repeated configuration/preparation steps. At the 0.8.2 baseline, gameplay included cell-first entry, manual notes, peer-note removal, candidate fill, undo/redo, conflict highlighting and remaining-digit counts. Sticky digits, multi-cell editing, candidate-digit highlighting, next-step hints and multiple unfinished games were missing then; M2–M4 subsequently implemented them. The follow-on plan addresses the remaining interaction and reliability gaps.
 
 Reference patterns: [Logic Wiz](https://apps.apple.com/us/app/sudoku-classic-number-puzzles/id6443815428) for sticky digits, multiple selection, error modes and concurrent games; [SudokuPad](https://beta.sudokupad.app/) for advanced notation and keyboard tools; [Good Sudoku](https://www.playgoodsudoku.com/) for staged help and technique practice; [Sudoku.com](https://easybrain.com/sudoku) for accessible notes/checking controls. These references establish feature patterns, not benchmarked usability or permission to copy their assets.
 
