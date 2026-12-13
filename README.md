@@ -302,3 +302,9 @@ Learn now offers 24 audited positions: the original six demonstrations plus eigh
 Regenerate with `node tools/sample-practice.mjs && node tools/build-practice-data.mjs`. Tests cover deterministic selection, distinct bases/orientations, full candidate enumeration, technique premises and contradiction proofs for every accepted effect. [Human acceptance tasks](docs/gameplay-human-acceptance.md) and [advanced hint inventory](docs/hint-adapter-inventory.md) identify the remaining evaluations and separately scoped adapters.
 
 0.19.1 release polish: paper tasks use writing/cross-out instructions; unavailable native learning printing explains how to reprepare lessons in Safari without offering an unrelated puzzle link. Saved-game short identities derive from the full session key, including legacy sessions of the same puzzle. Invalid legacy timestamps remain unknown.
+
+### Faster learning access (0.20.0)
+
+From play, **Learn → Start practice** opens an exercise in two taps. Each technique has one primary action: continue its unfinished attempt, or start the first example not yet opened/explained in this visit. Explicit example choices remain available with readable labels such as **Practice 1 · Box**, alongside direct **Print** buttons. The print picker uses the same labels. Printing from the list does not open or reset an exercise.
+
+After an exercise has been opened, Home offers **Continue practice** to restore the exact current exercise, cursor, answer, help stage and feedback in one tap. This is the current visit’s transient state; reload still discards practice state and never changes game saves or statistics. Next example, Print example and Back to puzzle/Games share one action group beside practice controls. Advanced marks, puzzle history, assistance and active-time behavior remain unchanged.

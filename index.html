@@ -29,6 +29,7 @@
     <nav class="menu-nav" aria-label="Main navigation"><button id="to-learn" class="link">Learn &amp; practice</button><button id="to-stats" class="link">Statistics</button><button id="to-settings" class="link">Settings</button></nav>
     <div id="update" class="update" hidden><span>Update ready.</span> <button id="update-now" class="tool">Update now</button></div>
     <button id="continue" class="wide primary" hidden>Continue</button>
+    <button id="continue-practice" class="wide" hidden>Continue practice</button>
     <button id="print-batch" class="wide">Print puzzle sheet</button>
     <section id="sessions" hidden aria-labelledby="sessions-title"><h2 id="sessions-title">Saved games</h2><div id="session-list"></div></section>
     <h2>New game</h2>
@@ -47,6 +48,7 @@
     <header class="bar">
       <button id="to-home" class="tool" aria-label="Games">Games</button>
       <button id="game-settings" class="tool" aria-label="Settings">⚙</button>
+      <button id="game-learn-direct" class="tool">Learn</button>
       <button id="game-more" class="tool" aria-haspopup="dialog">More</button>
       <span id="level-label" class="level-label"></span>
     </header>
@@ -101,7 +103,7 @@
       <div id="technique-list"></div>
     </div>
     <section id="practice-workspace" hidden aria-labelledby="practice-title">
-      <div class="practice-heading"><h2 id="practice-title" tabindex="-1"></h2><button id="practice-print" class="tool">Print example</button><button id="practice-topics" class="tool">Techniques</button></div>
+      <div class="practice-heading"><h2 id="practice-title" tabindex="-1"></h2><button id="practice-topics" class="tool">Techniques</button></div>
       <p id="practice-stage" class="fine" role="status"></p><p id="practice-prompt"></p><p class="fine">One step at a time: the worked board stays fixed for review.</p>
       <div class="practice-panel">
         <div id="practice-board" class="board" role="grid" aria-label="Worked example board"></div>
@@ -110,7 +112,8 @@
           <label><input id="practice-candidates" type="checkbox" checked> Show legal candidates</label>
           <p id="practice-selection" class="fine" role="status"></p>
           <div id="practice-pad" class="practice-pad" role="group" aria-label="Choose a practice digit"></div>
-          <div class="practice-actions"><button id="practice-check" class="tool primary">Check placement</button><button id="practice-help" class="tool">Show area</button><button id="practice-next" class="tool" hidden>Next example</button><button id="practice-return" class="tool">Back to puzzle</button><button id="practice-restart" class="tool">Restart example</button></div>
+          <div class="practice-actions"><button id="practice-check" class="tool primary">Check placement</button><button id="practice-help" class="tool">Show area</button><button id="practice-restart" class="tool">Restart example</button></div>
+          <div id="practice-navigation" class="practice-actions" role="group" aria-label="Learning actions"><button id="practice-next" class="tool primary" hidden>Next example</button><button id="practice-print" class="tool">Print example</button><button id="practice-return" class="tool">Back to puzzle</button></div>
           <p id="practice-feedback" role="status"></p><p id="practice-area" class="fine" hidden></p><p id="practice-explanation" hidden></p>
           <details class="help"><summary>Practice controls</summary><p>Select an empty cell and a digit, then Check. Arrow keys move the board cursor; 1–9 choose a digit; Space selects the focused cell. Escape clears an unfinished answer. Help reveals the area, then the explained answer. Restart resets only this example. Nothing is written to your game, progress links or statistics.</p></details>
         </div>

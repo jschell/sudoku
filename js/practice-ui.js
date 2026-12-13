@@ -1,11 +1,12 @@
-import {EXAMPLES,GLOSSARY,PracticeSession,exampleById,practicePrompt,topicForTechnique,learningSequence,learningStage} from './practice.js';
+import {EXAMPLES,GLOSSARY,PracticeSession,exampleById,practicePrompt,topicForTechnique,learningSequence,learningStage,exerciseLabel,nextPracticeId} from './practice.js';
 import {makeGeometry,SHAPE_9x9} from './engine/shapes.js';
 import {digitsOf} from './engine/grid.js';
 import {cellName} from './hints.js';
 const geo=makeGeometry(SHAPE_9x9);
 const $=id=>document.getElementById(id);
 export class PracticeUI{
- constructor({canUse=()=>true}={}){
+ constructor({canUse=()=>true,onChange=()=>{},onPrint=()=>{}}={}){
+  this.onChange=onChange;this.onPrint=onPrint;this.topicButtons=[];
   this.canUse=()=>canUse()&&!$('learn').hidden;this.session=null;this.cursor=0;this.seen=new Set();
   const list=$('technique-list');
   for(const topic of GLOSSARY){
@@ -15,8 +16,14 @@ export class PracticeUI{
    const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Before you try';
    const help=document.createElement('p');help.textContent=`${topic.before} Watch out: ${topic.pitfall}`;details.append(summary,help);
    const actions=document.createElement('div');actions.className='practice-actions';
-   for(const id of learningSequence(topic)){const b=document.createElement('button');b.type='button';b.className='tool';b.dataset.example=id;const example=exampleById(id);b.dataset.stage=example.stage;b.textContent=example.stage==='demonstration'?'Demonstration · '+(id==='hiddenSingleBox'?'box':id==='hiddenSingleLine'?'line':'review'):example.stage==='guided'?'Guided attempt · '+id:'Fresh attempt · '+id;b.addEventListener('click',()=>{if(this.canUse())this.openLesson(id);});actions.append(b);}
-   card.append(h,p,details,actions);list.append(card);
+   const start=document.createElement('button');start.type='button';start.className='tool primary';start.dataset.startTopic=topic.id;start.textContent='Start practice';start.setAttribute('aria-label',`Start ${topic.name} practice`);start.addEventListener('click',()=>{if(!this.canUse())return;const id=nextPracticeId(topic,this.seen,this.session);if(this.session?.example.id===id&&!this.session.done)this.resume();else this.openLesson(id);});actions.append(start);this.topicButtons.push({button:start,topic});
+   const examples=document.createElement('ol');examples.className='exercise-list';examples.setAttribute('role','list');examples.setAttribute('aria-label',`${topic.name} examples`);
+   for(const id of learningSequence(topic)){
+    const example=exampleById(id),row=document.createElement('li'),b=document.createElement('button'),print=document.createElement('button');
+    b.type='button';b.className='tool exercise-open';b.dataset.example=id;b.dataset.stage=example.stage;b.textContent=exerciseLabel(example);b.addEventListener('click',()=>{if(this.canUse())this.openLesson(id);});
+    print.type='button';print.className='tool';print.dataset.printExample=id;print.textContent='Print';print.setAttribute('aria-label',`Print ${topic.name}, ${exerciseLabel(example)}`);print.addEventListener('click',()=>{if(this.canUse())this.onPrint(example);});row.append(b,print);examples.append(row);
+   }
+   card.append(h,p,details,actions,examples);list.append(card);
   }
   $('practice-candidates').addEventListener('change',()=>{if(this.canUse())this.render();});
   $('practice-check').addEventListener('click',()=>{if(this.canUse()&&this.session){this.session.check();this.render();}});
@@ -26,6 +33,14 @@ export class PracticeUI{
   $('practice-next').addEventListener('click',()=>{if(this.canUse()&&this.session){const sequence=learningSequence(this.session.example.step.technique),i=sequence.indexOf(this.session.example.id);if(i+1<sequence.length)this.openLesson(sequence[i+1]);else this.topics();}});
   $('practice-show-board').addEventListener('click',()=>{if(this.canUse()){this.cells[this.cursor].b.focus();$('practice-board').scrollIntoView({block:'start'});}});
   $('learn').addEventListener('keydown',e=>this.key(e));
+ }
+ resume(){
+  if(!this.session||!this.canUse())return false;
+  $('learn-topics').hidden=true;$('practice-workspace').hidden=false;this.render();this.cells[this.cursor].b.focus();return true;
+ }
+ syncEntries(){
+  for(const {button,topic} of this.topicButtons){const resume=this.session&&!this.session.done&&topic.examples.includes(this.session.example.step.technique);button.textContent=resume?'Continue practice':'Start practice';button.setAttribute('aria-label',`${resume?'Continue':'Start'} ${topic.name} practice`);}
+  this.onChange(this.session);
  }
  markReviewed(ids){for(const id of ids)this.seen.add(id);if(this.session&&ids.includes(this.session.example.id)){this.session.reviewed=true;this.render();}}
  open(technique){const topic=topicForTechnique(technique);if(topic)this.openLesson(topic.examples[0]);else this.topics(false);}
@@ -52,7 +67,7 @@ export class PracticeUI{
   this.render();$('practice-title').focus();
  }
  render(){
-  const s=this.session;if(!s)return;const e=s.example,can=this.canUse();
+  const s=this.session;if(!s)return;this.syncEntries();const e=s.example,can=this.canUse();
   this.cells.forEach(({b,notes},i)=>{
    const empty=!/[1-9]/.test(e.values[i]);notes.hidden=!$('practice-candidates').checked||!empty;
    b.classList.toggle('sel',i===s.selected);b.classList.toggle('hint-area',s.stage>=1&&e.step.areaCells.includes(i));
@@ -72,7 +87,7 @@ export class PracticeUI{
   $('practice-area').hidden=s.stage===0;$('practice-area').textContent=`Focus: ${e.step.area}. Outlines mark the area; solid outlines show targets after explanation or success.`;
  }
  key(e){
-  if(!this.canUse()||$('practice-workspace').hidden||!this.session||e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('input,select,textarea,summary'))return;
+  if(!this.canUse()||document.querySelector('dialog[open]')||$('practice-workspace').hidden||!this.session||e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('input,select,textarea,summary'))return;
   if(/^[1-9]$/.test(e.key)){this.session.choose(Number(e.key));this.render();e.preventDefault();return;}
   if(e.key==='Escape'&&!this.session.done){this.session.selected=-1;this.session.digit=0;this.session.feedback='';this.render();e.preventDefault();return;}
   if(!e.target.closest?.('#practice-board'))return;

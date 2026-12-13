@@ -16,6 +16,18 @@ export function learningSequence(topic){
  const base=typeof topic==='string'?topicForTechnique(topic):topic;if(!base)return [];
  return [...base.examples,...EXAMPLES.filter(e=>e.stage!=='demonstration'&&base.examples.includes(e.step.technique)).sort((a,b)=>(a.stage==='guided'?0:1)-(b.stage==='guided'?0:1)||a.id.localeCompare(b.id)).map(e=>e.id)];
 }
+// Human labels remain separate from stable example ids used for replay/printing.
+export function exerciseLabel(example){
+ const variant=example.step.technique==='hiddenSingleBox'?'Box':example.step.technique==='hiddenSingleLine'?'Line':'';
+ const peers=EXAMPLES.filter(e=>e.stage===example.stage&&e.step.technique===example.step.technique);
+ const label=example.stage==='demonstration'?'Demonstration':example.stage==='guided'?'Guided example':`Practice ${peers.findIndex(e=>e.id===example.id)+1}`;
+ return label+(variant?' · '+variant:'');
+}
+export function nextPracticeId(topic,seen,current){
+ const base=typeof topic==='string'?topicForTechnique(topic):topic,sequence=learningSequence(base);
+ if(current&&!current.done&&base?.examples.includes(current.example.step.technique))return current.example.id;
+ return sequence.find(id=>!seen.has(id))??sequence[0];
+}
 export function learningStage(session){
  if(session.example.stage==='demonstration')return 'Demonstration · review material';
  if(session.reviewed)return 'Review · previously opened or explained this visit';

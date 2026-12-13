@@ -7,7 +7,7 @@ import { Game, createGameState, shapeById } from './game.js';
 import { annotationAt, annotationLabel, digitsOf, normaliseNotation } from './notation.js';
 import { Board } from './board.js';
 import { InputController } from './input.js';
-import { EXAMPLES } from './practice.js';
+import { EXAMPLES, exerciseLabel } from './practice.js';
 import { buildLearningPrint, selectLearningExamples } from './learning-print.js';
 import { PracticeUI } from './practice-ui.js';
 import { AssistUI } from './assist-ui.js';
@@ -33,7 +33,7 @@ import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine-v4/version.js';
 import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.19.1';
+export const APP_VERSION = '0.20.0';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
 const levelText = (p) => difficultyLabel(p);
@@ -788,7 +788,7 @@ function wire() {
   $('save-retry').addEventListener('click',retrySave);
   for(const [id,delta] of [['cell-previous',-1],['cell-next',1]])$(id).addEventListener('click',()=>{input?.select((input.selected+delta+game.geo.cellCount)%game.geo.cellCount,{navigate:true});render();openCellDetail();});
   $('checking-settings').addEventListener('click',()=>{$('checking-policy').close();renderSettings();});
-  const practice=new PracticeUI({canUse:()=>canWrite()&&!handoffInProgress&&!sessionTransition});
+  const practice=new PracticeUI({canUse:()=>canWrite()&&!handoffInProgress&&!sessionTransition,onPrint:example=>openLearningPrint(example),onChange:session=>{$('continue-practice').hidden=!session;$('continue-practice').textContent=session?'Continue practice · '+session.example.step.name+' · '+exerciseLabel(session.example):'Continue practice';}});
   const printSelection=()=>Array.from(document.querySelectorAll('#learning-print-examples input:checked'),el=>el.value);
   const updateLearningPrint=()=>{
     const layout=$('learning-print-layout').value;
@@ -800,7 +800,7 @@ function wire() {
     $('learning-print-layout').value=current?'single':'booklet';$('learning-print-answers').checked=false;
     const defaults=current?[current.id]:['fullHouse','nakedSingle','hiddenSingleBox','pointing'];
     const field=$('learning-print-examples');field.replaceChildren();
-    for(const e of EXAMPLES){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=e.id;input.checked=defaults.includes(e.id);input.addEventListener('change',updateLearningPrint);label.append(input,document.createTextNode(e.step.name+' · '+e.stage+' · '+e.id));field.append(label);}
+    for(const e of EXAMPLES){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=e.id;input.checked=defaults.includes(e.id);input.addEventListener('change',updateLearningPrint);label.append(input,document.createTextNode(e.step.name+' · '+exerciseLabel(e)));field.append(label);}
     updateLearningPrint();$('learning-print-dialog').showModal();
   };
   $('learn-print').addEventListener('click',()=>openLearningPrint());$('practice-print').addEventListener('click',()=>openLearningPrint(practice.session?.example));
@@ -809,8 +809,8 @@ function wire() {
     if(!canWrite())return;const layout=$('learning-print-layout').value;
     try{const examples=selectLearningExamples(EXAMPLES,printSelection(),layout);buildLearningPrint($('print-sheet'),{examples,layout,includeAnswers:$('learning-print-answers').checked});if($('learning-print-answers').checked)practice.markReviewed(examples.map(e=>e.id));$('learning-print-dialog').close('printed');invokePrint(appBase(),layout==='booklet',true);}catch(error){$('learning-print-status').textContent=error.message;}
   });
-  const openLearn=async technique=>{if(!canWrite()||handoffInProgress||sessionTransition)return;const token=navigation.begin();rememberMenuOrigin();if($('game-menu').open)$('game-menu').close('learn');if(!await pauseAndSave()||!navigation.valid(token))return;show('learn',token);$('learn-back').textContent=$('practice-return').textContent=menuReturn==='play'?'Back to puzzle':'Back to Games';practice.open(typeof technique==='string'?technique:null);if(!technique)$('learn-title').focus();};
-  $('to-learn').addEventListener('click',()=>openLearn());$('game-learn').addEventListener('click',()=>openLearn());
+  const openLearn=async (technique,{resume=false}={})=>{if(!canWrite()||handoffInProgress||sessionTransition)return;const token=navigation.begin();rememberMenuOrigin();if($('game-menu').open)$('game-menu').close('learn');if(!await pauseAndSave()||!navigation.valid(token))return;show('learn',token);$('learn-back').textContent=$('practice-return').textContent=menuReturn==='play'?'Back to puzzle':'Back to Games';if(resume&&practice.resume())return;practice.open(typeof technique==='string'?technique:null);if(!technique)$('learn-title').focus();};
+  $('to-learn').addEventListener('click',()=>openLearn());$('game-learn-direct').addEventListener('click',()=>openLearn());$('continue-practice').addEventListener('click',()=>openLearn(null,{resume:true}));$('game-learn').addEventListener('click',()=>openLearn());
   $('practice-return').addEventListener('click',()=>{if(canWrite()&&!handoffInProgress&&!sessionTransition)returnFromMenu();});
   $('learn-back').addEventListener('click',()=>{if(canWrite()&&!handoffInProgress&&!sessionTransition)returnFromMenu();});
   assist=new AssistUI({getGame:()=>game,getSettings:()=>settings,canEdit:canPlayEdit,save:state=>store.scheduleSave(state),render:()=>render(),openSettings:renderSettings,openLesson:openLearn});

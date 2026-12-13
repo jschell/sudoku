@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {PRACTICE_DATA} from '../js/practice-data.js';
-import {EXAMPLES,GLOSSARY,PracticeSession,exampleById,practicePrompt,learningSequence,learningStage} from '../js/practice.js';
+import {EXAMPLES,GLOSSARY,PracticeSession,exampleById,practicePrompt,learningSequence,learningStage,exerciseLabel,nextPracticeId} from '../js/practice.js';
 import {buildPracticeData,serialisePracticeData} from '../tools/build-practice-data.mjs';
 import {fromString} from '../js/engine/grid.js';
 import {countSolutions,searchSolutions} from '../js/engine/uniqueness.js';
@@ -54,4 +54,11 @@ test('practice validates selections and ids; topic sessions are independent and 
 test('learning sequences retain demonstrations first and distinguish fresh, helped, repeated and exposed work',()=>{
  for(const topic of GLOSSARY){const seq=learningSequence(topic);assert.equal(exampleById(seq[0]).stage,'demonstration');assert.ok(seq.some(id=>exampleById(id).stage==='guided'));assert.ok(seq.some(id=>exampleById(id).stage==='unseen'));}
  const a=new PracticeSession('pointing-2');assert.equal(a.resultKind,'without-help-this-visit');assert.match(learningStage(a),/earlier exposure unknown/);a.reveal();assert.equal(a.resultKind,'assisted');a.reveal();assert.equal(a.resultKind,'reviewed');a.restart();assert.equal(a.resultKind,'reviewed');assert.equal(new PracticeSession('pointing-2',{reviewed:true}).resultKind,'reviewed');assert.equal(new PracticeSession('pointing').resultKind,'reviewed');
+});
+
+test('practice shortcuts choose ordered new material, resume an unfinished topic and never reset it',()=>{
+ const seen=new Set();assert.equal(nextPracticeId('fullHouse',seen),'fullHouse');seen.add('fullHouse');assert.equal(nextPracticeId('fullHouse',seen),'fullHouse-1');const current=new PracticeSession('fullHouse-2');current.select(4);current.choose(3);current.reveal();const snapshot=JSON.stringify(current);assert.equal(nextPracticeId('fullHouse',seen,current),'fullHouse-2');assert.equal(JSON.stringify(current),snapshot);assert.equal(nextPracticeId('claiming',seen,current),'claiming');current.done=true;assert.equal(nextPracticeId('fullHouse',seen,current),'fullHouse-1');for(const id of learningSequence('fullHouse'))seen.add(id);assert.equal(nextPracticeId('fullHouse',seen,current),'fullHouse');
+});
+test('exercise labels distinguish variants without exposing internal ids',()=>{
+ assert.equal(exerciseLabel(exampleById('hiddenSingleBox-2')),'Practice 1 · Box');assert.equal(exerciseLabel(exampleById('hiddenSingleLine-3')),'Practice 2 · Line');for(const topic of GLOSSARY){const labels=learningSequence(topic).map(id=>exerciseLabel(exampleById(id)));assert.equal(new Set(labels).size,labels.length);assert.ok(labels.every(label=>!label.includes('-')&&!label.includes('hiddenSingle')));}
 });

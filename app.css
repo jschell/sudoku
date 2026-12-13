@@ -47,7 +47,7 @@ h2 { font-size: 1.1rem; margin: 1.25rem 0 0.5rem; }
 .tool { min-height: 44px; min-width: 44px; padding: 0 0.75rem; border-radius: 10px; border: 1px solid var(--line); background: var(--btn); cursor: pointer; }
 .tool:disabled { opacity: 0.45; }
 .level-label { color: var(--muted); margin-left: auto; text-align: right; line-height: 1.2; }
-/* Play header: three buttons and the level on one row at phone width */
+/* Play header wraps at enlarged text sizes; direct Learn keeps practice nearby. */
 #play .bar { gap: 0.4rem; }
 #play .bar .tool { white-space: nowrap; padding: 0 0.6rem; }
 @media (max-width: 400px) { #play .level-label { font-size: 0.85rem; } }
@@ -382,3 +382,11 @@ summary { cursor: pointer; min-height: 44px; display: list-item; padding: 0.6rem
  .learning-answers article { break-inside: avoid; }
  .learning-answers h2 { margin: 5mm 0 2mm; }
 }
+
+/* Learning entry points: one primary start action, then explicit exercise/print pairs. */
+.exercise-list { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; gap: 0.4rem; }
+.exercise-list li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0.5rem; }
+.exercise-open { text-align: left; overflow-wrap: anywhere; padding: 0.5rem 0.75rem; }
+#continue-practice { padding: 0.6rem; overflow-wrap: anywhere; }
+#practice-navigation { margin: 0.75rem 0; }
+#practice-navigation .tool { flex: 1 1 auto; padding: 0.5rem; }
