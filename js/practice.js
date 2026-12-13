@@ -12,6 +12,16 @@ export const topicForTechnique=technique=>GLOSSARY.find(t=>t.id===technique||t.e
 const freeze=value=>{if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}return value;};
 freeze(PRACTICE_DATA);
 export const EXAMPLES=PRACTICE_DATA.examples;
+export function learningSequence(topic){
+ const base=typeof topic==='string'?topicForTechnique(topic):topic;if(!base)return [];
+ return [...base.examples,...EXAMPLES.filter(e=>e.stage!=='demonstration'&&base.examples.includes(e.step.technique)).sort((a,b)=>(a.stage==='guided'?0:1)-(b.stage==='guided'?0:1)||a.id.localeCompare(b.id)).map(e=>e.id)];
+}
+export function learningStage(session){
+ if(session.example.stage==='demonstration')return 'Demonstration · review material';
+ if(session.reviewed)return 'Review · previously opened or explained this visit';
+ if(session.example.stage==='guided')return 'Guided attempt · help is available';
+ return 'Fresh attempt this visit · earlier exposure unknown';
+}
 export function exampleById(id){const e=EXAMPLES.find(e=>e.id===id);if(!e||PRACTICE_DATA.version!==1)throw new RangeError('Practice example unavailable.');return e;}
 export function practicePrompt(example){
  const s=example.step,u=s.pattern.units;
@@ -21,11 +31,12 @@ export function practicePrompt(example){
  return `Use ${s.technique} from ${unitName(u[0])} to ${unitName(u[1])}. Select one cell outside the overlap and a candidate you can remove there.`;
 }
 export class PracticeSession{
- constructor(id){this.example=exampleById(id);this.restart();}
- restart(){this.selected=-1;this.digit=0;this.stage=0;this.done=false;this.feedback='';this.attempts=0;}
+ constructor(id,{reviewed=false}={}){this.example=exampleById(id);this.reviewed=reviewed;this.restart();}
+ restart(){if(this.started)this.reviewed=true;this.started=true;this.selected=-1;this.digit=0;this.stage=0;this.done=false;this.feedback='';this.attempts=0;}
  select(cell){if(this.done)return;if(Number.isInteger(cell)&&cell>=0&&cell<this.example.values.length){this.selected=cell;if(!this.done)this.feedback='';}}
  choose(digit){if(this.done)return;if(Number.isInteger(digit)&&digit>=1&&digit<=9){this.digit=digit;if(!this.done)this.feedback='';}}
  reveal(){this.stage=Math.min(2,this.stage+1);}
+ get resultKind(){return this.example.stage==='demonstration'||this.reviewed||this.stage===2?'reviewed':this.example.stage==='guided'||this.stage===1?'assisted':'without-help-this-visit';}
  get action(){return this.example.step.placements.length?'placement':'removal';}
  get effects(){return this.example.step.placements.length?this.example.step.placements:this.example.step.eliminations;}
  check(){
@@ -33,6 +44,6 @@ export class PracticeSession{
   if(this.selected<0||/[1-9]/.test(this.example.values[this.selected])||!this.digit){this.feedback='Select an empty cell and a digit first.';return 'choose';}
   this.attempts++;
   if(!this.effects.some(e=>e.cell===this.selected&&e.digit===this.digit)){this.feedback='That is not the target step in this worked example. Other valid moves may exist. Recheck the named technique and area, or reveal the next help stage.';return 'focus';}
-  this.done=true;this.feedback=this.stage===2?'Reviewed. That matches the explained step.':`Correct ${this.action}${this.stage?' with area help':''}. You found a target step.`;return this.stage===2?'reviewed':'correct';
+  this.done=true;this.feedback=this.stage===2?'Reviewed. That matches the explained step.':`Correct ${this.action}${this.stage?' with area help':''}. You found a target step.${this.resultKind==='reviewed'?' Demonstration/review; this is not an independent attempt.':this.resultKind==='assisted'?' Guided/assisted attempt.':' Answered without in-app help this visit; earlier exposure is unknown.'}`;return this.stage===2?'reviewed':'correct';
  }
 }
