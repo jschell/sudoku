@@ -40,7 +40,7 @@ P1 means release-critical progress integrity. P2 means a concrete behavior, acce
 
 | Release | Scope | Depends on | Completion evidence |
 |---|---|---|---|
-| Q0 | R1–R3: persistence and navigation contracts | Existing 0.14.0 | Storage-failure and delayed-navigation tests, verified recovery UI |
+| Q0 | R1–R3: persistence and navigation contracts | Existing 0.14.0 | Implemented for 0.15.0; validation in progress |
 | Q1 | U1–U4, A1, E1: board, essential tools, truthful labels and accessible structure | Q0 | Phone layouts, semantic accessibility checks, task-path measurements and a keypad comparison decision |
 | Q2 | U5–U6: recognizable saved games and explicit annotation actions | Q1 | Same-level/session recognition, layer isolation, undo/redo and context tests |
 | Q3 | L1: hint/learning integration and practice ergonomics | Q1 | Paused game preserved, short help paths, readable board/control flows |
@@ -178,3 +178,9 @@ Required human gates remain: physical iPhone Safari/Home Screen reachability, dy
 5. Merge using an expected-head check after required CI passes; verify deployed app assets for application changes. Update this register rather than treating a feature checkbox as proof of usability.
 
 This change records the requested plan and comparison only. Q0–Q4 remain unimplemented; an implementation turn should begin with Q0.
+
+## Q0 implementation evidence
+
+Version 0.15.0 retains dirty states until their exact snapshots commit, returns explicit flush/finish outcomes and blocks replacement on storage failure. Completions use a write-ahead session journal before the atomic history/statistics transaction; retries and reopened journals remain idempotent. Retry UI distinguishes unsaved progress/completion and visit-only memory storage. A failed owned save refuses a requested takeover rather than dropping the lock. Navigation generations reject stale Home/Statistics/Daily/puzzle/import results.
+
+Focused tests cover dirty retention, concurrent newer moves, failed journal/final writes, reopened completion retry, legacy finish identity and navigation ownership. Native browser cases abort IndexedDB writes and exercise replacement, completion reload, takeover refusal and delayed navigation. Final CI and deployment evidence are recorded in the implementation PR. A browser/OS termination cannot preserve a move that no storage backend successfully wrote; failure UI explicitly keeps the player in the recoverable window for retry. No physical-device acceptance is claimed.

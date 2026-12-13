@@ -113,6 +113,8 @@ export async function openStore({ indexedDB = globalThis.indexedDB, bus = new Ev
   store.canWrite = canWrite;
   store.lastRevision=await store.getMeta('sessionRevision')??0;
   await store.migrateSessions();
+  const records=await store.backend.run(['current'],'readonly',s=>s.current.getAll()).catch(()=>[]);
+  for(const r of records)if(r?.kind==='session'&&r.state?.completionPending?.version===1)store.pendingEnds.set(r.state.sessionId??legacySessionId(r.state),r.state);
   const mirror=await store.loadCurrent();store.lastSeen=Math.max(store.lastSeen,mirror?.savedAt??0);
   return store;
 }
@@ -123,6 +125,7 @@ export class Store {
     this.bus = bus;
     this.warned = warned;
     this.pending = null;
+    this.dirty = new Map();this.pendingEnds=new Map();this.saveSequence=0;
     this.timer = null;
     // Fallback when Web Locks are unavailable (README "Single-instance behaviour"): before
     // writing, check that no other window saved after this page last loaded or saved.
@@ -159,7 +162,7 @@ export class Store {
     const outcome=await this.#write(names,async s=>{
       const revision=await s.meta.get('sessionRevision')??0;
       if(this.guard&&revision!==this.lastRevision){emit(this.bus,'store:stale',{});return null;}
-      const result=await fn(s);if(!handoff&&!this.canWrite())cancelled();if(result===false||result?.ok===false)return {result,revision};
+      const result=await fn(s);if(!handoff&&!this.canWrite())cancelled();if(result===false||result?.ok===false||result?.ended)return {result,revision};
       const next=revision+1;await s.meta.put('sessionRevision',next);if(!handoff&&!this.canWrite())cancelled();return {result,revision:next};
     });if(outcome){this.lastRevision=outcome.revision;return outcome.result;}
     return undefined;
@@ -178,6 +181,7 @@ export class Store {
   async sessionList(){const all=await this.#read('current',s=>s.getAll())??[];return all.filter(r=>r?.kind==='session'&&r.state?.status==='playing').map(r=>r.state).sort((a,b)=>(b.savedAt??b.startedAt)-(a.savedAt??a.startedAt));}
   async loadSession(id){return (await this.#read('current',s=>s.get(sessionKey(id))))?.state;}
   async createSession(state,{isCurrent=()=>true}={}){
+    if(!(await this.flush()).ok)return {ok:false,reason:'unsaved'};
     state.sessionId??=legacySessionId(state);const valid=()=>this.canWrite()&&isCurrent();
     const result=await this.#sessionWrite(['current','meta'],async s=>{
       await migrateSessionsIn(s,valid);const records=(await s.current.getAll()).filter(r=>r?.kind==='session'&&r.state?.status==='playing');if(!valid())cancelled();
@@ -187,36 +191,54 @@ export class Store {
     });if(result?.ok)this.lastSeen=state.savedAt;return result??{ok:false,reason:valid()?'storage':'cancelled'};
   }
   async activateSession(id){
+    if(!(await this.flush()).ok)return undefined;
     const state=await this.#sessionWrite(['current','meta'],async s=>{
       await migrateSessionsIn(s,()=>this.canWrite());const record=await s.current.get(sessionKey(id));if(!record||record.state.status!=='playing')return null;
       if(!this.canWrite())cancelled();const saved=sessionState(record.state);saved.savedAt=Date.now();
       await s.current.put(sessionKey(id),{kind:'session',state:saved});await s.current.put('current',saved);await s.meta.put('activeSession',id);if(!this.canWrite())cancelled();return saved;
     });if(state)this.lastSeen=state.savedAt;return state;
   }
-  scheduleSave(state){if(!this.canWrite())return;this.pending=state;clearTimeout(this.timer);this.timer=setTimeout(()=>this.flush(),SAVE_DEBOUNCE_MS);}
+  get hasUnsaved(){return this.dirty.size>0||this.pendingEnds.size>0;}
+  notifySave(status){emit(this.bus,'store:save',{status,pending:this.hasUnsaved,visitOnly:this.kind==='memory'});}
+  scheduleSave(state){
+    if(!this.canWrite()||state.status!=='playing'||state.completionPending)return;
+    state.sessionId??=legacySessionId(state);this.pending=state;
+    this.dirty.set(state.sessionId,{state,version:++this.saveSequence});
+    clearTimeout(this.timer);this.timer=setTimeout(()=>this.flush(),SAVE_DEBOUNCE_MS);this.notifySave('saving');
+  }
   async flush({handoff=false}={}){
-    clearTimeout(this.timer);const state=this.pending;this.pending=null;if(!this.canWrite()||!state||state.status!=='playing')return;
-    state.sessionId??=legacySessionId(state);const savedAt=Date.now();
-    // A pagehide snapshot creates its transaction while still owning the lock.
-    // IndexedDB serializes it ahead of the next owner's transactions. Later calls
-    // still fail the ownership check above; only this already-started flush may finish.
-    const ownedHandoff=handoff&&this.canWrite(),valid=()=>ownedHandoff||this.canWrite();
-    const snapshot=structuredClone(state);snapshot.savedAt=savedAt;
-    const result=await this.#sessionWrite(['current','meta','history'],async s=>{
-      if(await s.history.get('session:'+snapshot.sessionId)||(snapshot.sessionId===legacySessionId(snapshot)&&await s.history.get(`${snapshot.startedAt}-${snapshot.puzzle.id}`)))return false;
-      const mirror=await s.current.get('current');
-      if(this.guard&&mirror?.savedAt>this.lastSeen){emit(this.bus,'store:stale',{});return false;}
-      await migrateSessionsIn(s,valid);const active=await s.meta.get('activeSession');if(!valid())cancelled();
-      await s.current.put(sessionKey(snapshot.sessionId),{kind:'session',state:snapshot});
-      if(!active||active===snapshot.sessionId){await s.current.put('current',snapshot);await s.meta.put('activeSession',snapshot.sessionId);}
-      if(!valid())cancelled();return true;
-    },{handoff:ownedHandoff});if(result){this.lastSeen=savedAt;state.savedAt=savedAt;}
+    clearTimeout(this.timer);
+    if(!this.canWrite())return {ok:false,reason:'ownership'};
+    if(this.pendingEnds.size){
+      for(const state of [...this.pendingEnds.values()]){const result=await this.persistEnd(state,{handoff});if(!result.ok){this.notifySave('error');return result;}}
+    }
+    // Start an owned pagehide snapshot before releasing the lock. Its transaction
+    // may finish afterwards; operations initiated by an inactive page cannot.
+    for(const [id,entry]of [...this.dirty]){
+      const state=entry.state;if(state.status!=='playing'){this.dirty.delete(id);continue;}
+      const ownedHandoff=handoff&&this.canWrite(),valid=()=>ownedHandoff||this.canWrite();
+      const savedAt=Date.now(),snapshot=structuredClone(state);snapshot.savedAt=savedAt;
+      const result=await this.#sessionWrite(['current','meta','history'],async s=>{
+        if(await s.history.get('session:'+id)||(id===legacySessionId(snapshot)&&await s.history.get(`${snapshot.startedAt}-${snapshot.puzzle.id}`)))return {ended:true};
+        const mirror=await s.current.get('current');
+        if(this.guard&&mirror?.savedAt>this.lastSeen){emit(this.bus,'store:stale',{});return false;}
+        await migrateSessionsIn(s,valid);const active=await s.meta.get('activeSession');if(!valid())cancelled();
+        await s.current.put(sessionKey(id),{kind:'session',state:snapshot});
+        if(!active||active===id){await s.current.put('current',snapshot);await s.meta.put('activeSession',id);}
+        if(!valid())cancelled();return {saved:true};
+      },{handoff:ownedHandoff});
+      if(!result){this.notifySave('error');return {ok:false,reason:valid()?'storage':'ownership'};}
+      if(!result.ended){this.lastSeen=savedAt;state.savedAt=savedAt;}
+      if(this.dirty.get(id)?.version===entry.version){this.dirty.delete(id);if(this.pending===state)this.pending=null;}
+    }
+    this.notifySave(this.hasUnsaved?'saving':'saved');
+    return {ok:!this.hasUnsaved,reason:this.hasUnsaved?'dirty':this.kind==='memory'?'memory':'saved',durable:this.kind!=='memory'};
   }
 
   /** Discard work owned by a window that has handed control to another window. */
   cancelPending() {
     clearTimeout(this.timer);
-    this.pending = null;
+    this.pending = null;this.dirty.clear();this.pendingEnds.clear();
   }
 
   /** Count a game as played (its first move). Unrated games are not counted. */
@@ -234,22 +256,46 @@ export class Store {
   }
 
   /** End a game ('solved' or 'abandoned'): history, stats and current in one transaction. */
-  finishGame(state,status){
-    const id=state.sessionId??legacySessionId(state);
-    if(this.pending&&(this.pending.sessionId??legacySessionId(this.pending))===id)this.cancelPending();
-    const {puzzle}=state,endedAt=state.endedAt??Date.now(),historyKey=state.sessionId?'session:'+id:`${state.startedAt}-${puzzle.id}`;
-    return this.#sessionWrite(['history','stats','current','meta'],async s=>{
-      await migrateSessionsIn(s,()=>this.canWrite());if(await s.history.get(historyKey))return false;
-      await s.history.put(historyKey,{sessionId:id,puzzleId:puzzle.id,stars:puzzle.stars,source:puzzle.source,status,startedAt:state.startedAt,endedAt,solutionSeen:Boolean(state.solutionSeen),difficulty:puzzle.difficulty??null,assistance:normaliseAssistance(state.assistance),completionKind:completionKind(state),activeTime:normaliseActiveTime(state.activeTime)});
-      if(status==='solved'&&puzzle.stars&&completionKind(state)!=='solution'){
-        const key=puzzle.difficulty?`se5:${puzzle.difficulty}`:puzzle.stars;
-        const st=await s.stats.get(key)??{...(puzzle.difficulty?{difficulty:puzzle.difficulty}:{stars:puzzle.stars}),played:0,completed:0};st.completed++;
-        const kind=completionKind(state);if(kind==='guided'||kind==='unassisted')st[kind]=(st[kind]??0)+1;await s.stats.put(key,st);
+  async finishGame(state,status){
+    if(!this.canWrite())return {ok:false,reason:'ownership'};
+    if(!['solved','abandoned'].includes(status))return {ok:false,reason:'invalid'};
+    const previousId=state.sessionId,id=previousId??legacySessionId(state);
+    const historyKey=state.completionPending?.historyKey??(id===legacySessionId(state)?`${state.startedAt}-${state.puzzle.id}`:'session:'+id);
+    state.sessionId=id;state.endedAt??=Date.now();state.status=status;
+    state.completionPending={version:1,status,historyKey};
+    this.dirty.delete(id);if(this.pending?.sessionId===id)this.pending=null;
+    this.pendingEnds.set(id,state);this.notifySave('saving');
+    const result=await this.persistEnd(state);this.notifySave(result.ok?'saved':'error');return result;
+  }
+  async persistEnd(state,{handoff=false}={}){
+    if(!this.canWrite())return {ok:false,reason:'ownership'};
+    const id=state.sessionId??legacySessionId(state),pending=state.completionPending;
+    if(pending?.version!==1)return {ok:false,reason:'invalid'};
+    const {status,historyKey}=pending,{puzzle}=state,ownedHandoff=handoff&&this.canWrite();
+    // Write-ahead journal: if the final history/stats transaction fails, reload
+    // still has the completed cells, annotations, undo history and elapsed time.
+    const journal=await this.#sessionWrite(['current','meta'],async s=>{
+      const saved=structuredClone(state);saved.savedAt=Date.now();
+      await s.current.put(sessionKey(id),{kind:'session',state:saved});
+      const mirror=await s.current.get('current');if(mirror&&(mirror.sessionId??legacySessionId(mirror))===id)await s.current.put('current',saved);
+      return true;
+    },{handoff:ownedHandoff});if(!journal)return {ok:false,reason:this.canWrite()?'storage':'ownership'};
+    const result=await this.#sessionWrite(['history','stats','current','meta'],async s=>{
+      const already=Boolean(await s.history.get(historyKey));
+      if(!already){
+        await s.history.put(historyKey,{sessionId:id,puzzleId:puzzle.id,stars:puzzle.stars,source:puzzle.source,status,startedAt:state.startedAt,endedAt:state.endedAt,solutionSeen:Boolean(state.solutionSeen),difficulty:puzzle.difficulty??null,assistance:normaliseAssistance(state.assistance),completionKind:completionKind(state),activeTime:normaliseActiveTime(state.activeTime)});
+        if(status==='solved'&&puzzle.stars&&completionKind(state)!=='solution'){
+          const key=puzzle.difficulty?`se5:${puzzle.difficulty}`:puzzle.stars;
+          const st=await s.stats.get(key)??{...(puzzle.difficulty?{difficulty:puzzle.difficulty}:{stars:puzzle.stars}),played:0,completed:0};st.completed++;
+          const kind=completionKind(state);if(kind==='guided'||kind==='unassisted')st[kind]=(st[kind]??0)+1;await s.stats.put(key,st);
+        }
       }
       await s.current.delete(sessionKey(id));const mirror=await s.current.get('current');
       if(mirror&&(mirror.sessionId??legacySessionId(mirror))===id){await s.current.delete('current');await s.meta.put('activeSession',null);}
-      if(!this.canWrite())cancelled();return true;
+      return {ok:true,reason:already?'already':'saved',durable:this.kind!=='memory'};
     });
+    if(result?.ok){this.pendingEnds.delete(id);delete state.completionPending;emit(this.bus,'store:finished',{id,status});return result;}
+    return {ok:false,reason:this.canWrite()?'storage':'ownership'};
   }
 
   async historyList() { return (await this.#read('history', (s) => s.getAll())) ?? []; }

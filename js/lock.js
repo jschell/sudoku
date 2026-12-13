@@ -14,7 +14,7 @@ export class TabLock {
     this.channel = globalThis.BroadcastChannel ? new BroadcastChannel(CHANNEL) : null;
     this.channel?.addEventListener('message', async (e) => {
       if (e.data?.type === 'takeover' && this.release) {
-        await this.beforeRelease?.();
+        try { if(await this.beforeRelease?.()===false)return; } catch { return; }
         this.drop();
         this.onLost?.();
       }
