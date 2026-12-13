@@ -6,7 +6,7 @@ export class AssistUI{
   Object.assign(this,{getGame,getSettings,canEdit,save,render,client});
   this.epoch=0;this.timer=null;this.busy=false;this.wrong=new Set();this.result=null;this.stage=0;
   $('hint').addEventListener('click',()=>this.request('hint',true));
-  $('check-entries').addEventListener('click',()=>this.request('check',true));
+  $('check-entries').addEventListener('click',()=>{if(this.getSettings().checking==='conflicts'){if(!this.canEdit())return;$('game-menu').close();$('checking-policy').showModal();}else{$('game-menu').close();this.request('check',true);}});
   $('hint-next').addEventListener('click',()=>{this.stage=Math.min(2,this.stage+1);this.paintHint();this.render();});
   $('hint-apply').addEventListener('click',()=>this.apply());
   $('hint-settings').addEventListener('click',()=>{this.cancel();openSettings();});
@@ -20,7 +20,7 @@ export class AssistUI{
  }
  sync(){
   const disabled=!this.canEdit()||!this.getGame()?.playing||this.busy;
-  $('hint').disabled=disabled;$('check-entries').disabled=disabled||this.getSettings().checking==='conflicts';
+  $('hint').disabled=disabled;$('check-entries').disabled=disabled;
   $('check-entries').title=this.getSettings().checking==='conflicts'?'Enable Check on request or Immediate checking in Settings':'';
  }
  region(){return this.result&&this.stage>=1?new Set(this.result.areaCells):new Set();}

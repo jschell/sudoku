@@ -34,7 +34,7 @@ test('play, notes, undo and reload preserve progress', async ({ page }) => {
   await expect(page.locator('#board .cell').nth(2).locator('.v')).toHaveText('');
   await page.locator('#redo').click();
   await page.locator('#board .cell').nth(3).click();
-  await page.locator('.notes-toggle').click();
+  await page.locator('#notation-layer').selectOption('notes');
   await page.locator('#pad button').nth(1).click();
   await expect(page.locator('#board .cell').nth(3)).toHaveAttribute('aria-label', /notes 2/);
   await expect.poll(async () => (await current(page))?.cells[3].notes).toBe(2);

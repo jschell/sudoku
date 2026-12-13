@@ -33,16 +33,16 @@ export class PracticeUI{
   exampleById(id);this.session=new PracticeSession(id);this.cursor=this.firstEmpty();
   $('learn-topics').hidden=true;$('practice-workspace').hidden=false;
   const e=this.session.example;$('practice-title').textContent=e.step.name;$('practice-prompt').textContent=practicePrompt(e);
-  const board=$('practice-board');board.style.setProperty('--n',geo.size);board.style.setProperty('--box-w',geo.shape.boxCols);board.style.setProperty('--box-h',geo.shape.boxRows);board.replaceChildren();this.cells=[];
+  const board=$('practice-board');board.style.setProperty('--n',geo.size);board.style.setProperty('--box-w',geo.shape.boxCols);board.style.setProperty('--box-h',geo.shape.boxRows);board.replaceChildren();this.cells=[];board.setAttribute('aria-rowcount',geo.size);board.setAttribute('aria-colcount',geo.size);const rows=Array.from({length:geo.size},(_,r)=>{const row=document.createElement('div');row.className='board-row';row.setAttribute('role','row');row.setAttribute('aria-rowindex',r+1);board.append(row);return row;});
   for(let i=0;i<geo.cellCount;i++){
    const b=document.createElement('button');b.type='button';b.className='cell';b.setAttribute('role','gridcell');
-   const r=Math.floor(i/geo.size),c=i%geo.size;
+   const r=Math.floor(i/geo.size),c=i%geo.size;b.setAttribute('aria-colindex',c+1);
    if((c+1)%geo.shape.boxCols===0)b.classList.add(c===geo.size-1?'last-c':'box-r');
    if((r+1)%geo.shape.boxRows===0)b.classList.add(r===geo.size-1?'last-r':'box-b');
    const v=document.createElement('span');v.className='v';v.textContent=/[1-9]/.test(e.values[i])?e.values[i]:'';
    const notes=document.createElement('span');notes.className='notes';for(let d=1;d<=geo.size;d++){const s=document.createElement('span');s.textContent=e.candidates[i]&(1<<(d-1))?String(d):'';notes.append(s);}
    b.classList.toggle('given',/[1-9]/.test(e.givens[i]));b.append(v,notes);
-   b.addEventListener('click',()=>{if(this.canUse()){this.cursor=i;this.session.select(i);this.render();}});board.append(b);this.cells.push({b,notes});
+   b.addEventListener('click',()=>{if(this.canUse()){this.cursor=i;this.session.select(i);this.render();}});rows[r].append(b);this.cells.push({b,notes});
   }
   const pad=$('practice-pad');pad.replaceChildren();this.digits=[];
   for(let d=1;d<=geo.size;d++){const b=document.createElement('button');b.type='button';b.textContent=String(d);b.setAttribute('aria-label',`Choose digit ${d}`);b.addEventListener('click',()=>{if(this.canUse()){this.session.choose(d);this.render();}});pad.append(b);this.digits.push(b);}

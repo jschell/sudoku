@@ -2,7 +2,7 @@
 
 Reviewed: 2026-12-12 (America/Los_Angeles). Baseline: app 0.14.0, commit `4285c10774afcb32cde9f807e4455cc8e961793a`.
 
-Status: **Q0 implemented for 0.15.0; Q1–Q4 planned**. This follow-on plan records the implementation critique, all UI/UX findings and recommendations from the [comparative review](gameplay-comparative-review.md). M1–M5 feature implementation remains recorded in the [original ledger](gameplay-implementation-plan.md); those completed features do not close the quality issues below. The [gameplay design plan](gameplay-design-plan.md) specifies the G0–G7 player-visible behavior within this Q0–Q4 delivery sequence. This change contains documentation only.
+Status: **Q0 implemented for 0.15.0; Q1 implemented for 0.16.0; Q2–Q4 planned**. This follow-on plan records the implementation critique, all UI/UX findings and recommendations from the [comparative review](gameplay-comparative-review.md). M1–M5 feature implementation remains recorded in the [original ledger](gameplay-implementation-plan.md); those completed features do not close the quality issues below. The [gameplay design plan](gameplay-design-plan.md) specifies the G0–G7 player-visible behavior within this Q0–Q4 delivery sequence. This change contains documentation only.
 
 ## Goal and constraints
 
@@ -41,7 +41,7 @@ P1 means release-critical progress integrity. P2 means a concrete behavior, acce
 | Release | Scope | Depends on | Completion evidence |
 |---|---|---|---|
 | Q0 | R1–R3: persistence and navigation contracts | Existing 0.14.0 | Implemented for 0.15.0; validation in progress |
-| Q1 | U1–U4, A1, E1: board, essential tools, truthful labels and accessible structure | Q0 | Phone layouts, semantic accessibility checks, task-path measurements and a keypad comparison decision |
+| Q1 | U1–U4, A1, E1: board, essential tools, truthful labels and accessible structure | Q0 | Implemented 0.16.0; automated checks in PR; physical VoiceOver/keypad comparison pending |
 | Q2 | U5–U6: recognizable saved games and explicit annotation actions | Q1 | Same-level/session recognition, layer isolation, undo/redo and context tests |
 | Q3 | L1: hint/learning integration and practice ergonomics | Q1 | Paused game preserved, short help paths, readable board/control flows |
 | Q4 | L2: independent examples and a small learning sequence | Q3 plus beginner review | Audited content, reviewed explanations and unseen-example evaluation |
@@ -186,3 +186,9 @@ Version 0.15.0 retains dirty states until their exact snapshots commit, returns 
 Focused tests cover dirty retention, concurrent newer moves, failed journal/final writes, reopened completion retry, legacy finish identity and navigation ownership. Native browser cases abort IndexedDB writes and exercise replacement, completion reload, takeover refusal and delayed navigation. Final CI and deployment evidence are recorded in the implementation PR. A browser/OS termination cannot preserve a move that no storage backend successfully wrote; failure UI explicitly keeps the player in the recoverable window for retry. No physical-device acceptance is claimed.
 
 Q0 CI follow-up: legacy memory-warning assertions now match visit-only storage feedback. Completion-reload tests first require the visible completion panel, preventing the hidden initial HTML title/button from passing before startup recovers the journal.
+
+## Q1 implementation evidence (0.16.0)
+
+Portrait play uses the available width; candidate and advanced annotation glyphs have 10px/11px floors. Cell detail shows all stored layers at 1.25rem and permits previous/next inspection, including at enlarged text sizes. Both boards contain nine semantic rows with column indices and preserve roving focus. One Tool selector replaces the duplicate notes toggle. The two-row keypad remains the default; its tenth key opens Cell detail. Games accurately names navigation, Settings remains one tap, and Auto notes/checking move into More. Default Check entries opens a touch-accessible policy explanation without recording assistance. Input order stays a separate preference; keyboard shortcuts remain unchanged.
+
+Automated regressions cover semantic ownership, width, annotation detail, enlarged text, checking semantics and the existing input/notation/printing paths. Large text deliberately permits vertical scrolling; inspection is available rather than further grid shrinking. Physical-phone reachability, VoiceOver, text readability and the balanced keypad study remain pending. No preference winner or human acceptance is claimed.

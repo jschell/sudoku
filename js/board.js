@@ -18,6 +18,8 @@ export class Board {
     el.style.setProperty('--box-h', boxH);
     el.replaceChildren();
     this.cells = [];
+    el.setAttribute('aria-rowcount',size);el.setAttribute('aria-colcount',size);
+    this.rows=Array.from({length:size},(_,r)=>{const row=document.createElement('div');row.className='board-row';row.setAttribute('role','row');row.setAttribute('aria-rowindex',r+1);el.append(row);return row;});
     for (let i = 0; i < geo.cellCount; i++) {
       const r = Math.floor(i / size), c = i % size;
       const b = document.createElement('button');
@@ -25,7 +27,7 @@ export class Board {
       b.className = 'cell';
       if ((c + 1) % boxW === 0) b.classList.add(c === size - 1 ? 'last-c' : 'box-r');
       if ((r + 1) % boxH === 0) b.classList.add(r === size - 1 ? 'last-r' : 'box-b');
-      b.setAttribute('role', 'gridcell');
+      b.setAttribute('role', 'gridcell');b.setAttribute('aria-colindex',c+1);
       b.tabIndex = -1;
       const v = document.createElement('span');
       v.className = 'v';
@@ -38,7 +40,7 @@ export class Board {
       const other=document.createElement('span');other.className='other-notes';other.textContent='•';
       b.append(v, notes, corner, centre, mark, other);
       b.addEventListener('click', e => this.h.select(i, { toggle: e.ctrlKey || e.metaKey || e.shiftKey }));
-      el.append(b);
+      this.rows[r].append(b);
       this.cells.push({ b, v, notes, corner, centre, mark, other });
     }
     pad.replaceChildren();
@@ -51,11 +53,8 @@ export class Board {
       pad.append(b);
       this.padButtons.push(b);
     }
-    this.notesBtn = document.createElement('button');
-    this.notesBtn.type = 'button';
-    this.notesBtn.className = 'notes-toggle';
-    this.notesBtn.addEventListener('click', () => this.h.toggleNotes());
-    pad.append(this.notesBtn);
+    const detail=document.createElement('button');detail.type='button';detail.className='cell-detail-button';detail.textContent='Cell detail';detail.addEventListener('click',()=>this.h.detail?.());pad.append(detail);
+
   }
 
   /** Map a key event to a game action. Returns true if handled (caller then prevents default). */
@@ -152,9 +151,6 @@ export class Board {
       b.setAttribute('aria-pressed', String(settings.inputMode === 'digit' && !input?.multi && input?.armedDigit === k + 1));
       b.setAttribute('aria-label', `${k + 1}, ${Math.max(left, 0)} left`);
     });
-    this.notesBtn.textContent = ['corner','centre'].includes(input?.layer) ? `${input.layer==='corner'?'Corner':'Centre'} on` : game.notesMode ? 'Notes on' : 'Notes off';
-    this.notesBtn.setAttribute('aria-pressed', String(game.notesMode || ['corner','centre'].includes(input?.layer)));
-    this.notesBtn.disabled = !editable || !game.playing || Boolean(input?.multi);
     if (focus) this.cells[sel].b.focus();
   }
 }

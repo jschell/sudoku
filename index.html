@@ -45,8 +45,8 @@
 
   <main id="play" class="screen" hidden>
     <header class="bar">
-      <button id="to-home" class="tool" aria-label="New game">☰ New</button>
-      <button id="game-settings" class="tool">Settings</button>
+      <button id="to-home" class="tool" aria-label="Games">Games</button>
+      <button id="game-settings" class="tool" aria-label="Settings">⚙</button>
       <button id="game-more" class="tool" aria-haspopup="dialog">More</button>
       <span id="level-label" class="level-label"></span>
     </header>
@@ -57,7 +57,7 @@
       <div class="controls">
         <div class="input-tools">
           <label>Input <select id="input-mode"><option value="cell">Cell first</option><option value="digit">Digit first</option></select></label>
-          <label id="notation-control" hidden>Layer <select id="notation-layer"><option value="values">Values</option><option value="notes">Notes</option><option value="corner">Corner</option><option value="centre">Centre</option></select></label>
+          <label id="notation-control">Tool <select id="notation-layer"><option value="values">Value</option><option value="notes">Notes</option><option value="corner">Corner</option><option value="centre">Centre</option></select></label>
           <button id="multi-select" class="tool" aria-pressed="false">Select notes</button>
         </div>
         <p id="input-status" class="fine input-status" role="status"></p>
@@ -65,9 +65,9 @@
           <button id="undo" class="tool">Undo</button>
           <button id="redo" class="tool">Redo</button>
           <button id="erase" class="tool">Erase</button>
-          <button id="fill" class="tool">Auto notes</button>
+          <button id="hint" class="tool">Hint</button>
         </div>
-        <div class="assist-tools"><button id="hint" class="tool">Hint</button><button id="check-entries" class="tool">Check entries</button></div>
+        
         <div id="pad" class="pad"></div>
         <details id="notation-tools" class="notation-tools" hidden><summary>Personal marks and help</summary>
           <div class="mark-tools" role="group" aria-label="Personal marks"><button type="button" class="tool" data-mark="1">○ Circle</button><button type="button" class="tool" data-mark="2">△ Triangle</button><button type="button" class="tool" data-mark="3">◇ Diamond</button><button type="button" class="tool" data-mark="0">Clear marks</button></div>
@@ -118,6 +118,8 @@
 
   <dialog id="game-menu" class="dialog" aria-labelledby="game-menu-title"><form method="dialog">
     <h2 id="game-menu-title">Game actions</h2>
+    <button id="fill" type="button" class="wide">Auto notes</button>
+    <button id="check-entries" type="button" class="wide">Check entries</button>
     <button id="game-learn" type="button" class="wide">Learn &amp; practice</button>
     <button id="print" type="button" class="wide">Print this puzzle</button>
     <button id="manage-sessions" type="button" class="wide">Saved games</button>
@@ -133,6 +135,15 @@
     <h2 id="hint-title">Logical hint</h2><p id="hint-status" role="status"></p><p id="hint-technique"></p>
     <p id="hint-area" hidden></p><p id="hint-explanation" hidden></p>
     <div class="row dialog-actions"><button value="cancel" class="tool">Close</button><button id="hint-settings" type="button" class="tool" hidden>Checking settings</button><button id="hint-next" type="button" class="tool" hidden>Show area</button><button id="hint-apply" type="button" class="tool primary" hidden>Apply</button></div>
+  </form></dialog>
+  <dialog id="cell-detail" class="dialog" aria-labelledby="cell-detail-title"><form method="dialog">
+    <h2 id="cell-detail-title">Selected cell</h2><div id="cell-detail-content" class="cell-detail-content"></div>
+    <p class="fine">All stored note layers are shown here. These are your annotations, not correctness checks. Close to continue editing the selected cell.</p>
+    <div class="row"><button id="cell-previous" type="button" class="tool">Previous cell</button><button id="cell-next" type="button" class="tool">Next cell</button><button value="close" class="tool primary">Back to board</button></div>
+  </form></dialog>
+  <dialog id="checking-policy" class="dialog" aria-labelledby="checking-policy-title"><form method="dialog"><h2 id="checking-policy-title">Checking choices</h2>
+    <p>Rule conflicts highlight repeated digits. Checking entries compares your digits with a verified solution and records assistance. Choose Check on request or Immediate checking in Settings to enable it.</p>
+    <div class="row"><button value="close" class="tool">Close</button><button id="checking-settings" type="button" class="tool primary">Checking settings</button></div>
   </form></dialog>
   <dialog id="check-dialog" class="dialog" aria-labelledby="check-title"><form method="dialog">
     <h2 id="check-title">Check entries</h2><p id="check-text" role="status"></p><p class="fine">× marks disagreement with a verified solution. Clash triangles mark repeated digits in a row, column or box. Checks do not reveal solution digits.</p>

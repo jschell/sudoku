@@ -29,10 +29,10 @@ test('multi-cell notes use explicit add/remove, single undo and keyboard selecti
  await page.keyboard.press('Escape');await expect(page.locator('#multi-select')).toHaveAttribute('aria-pressed','false');
 });
 test('highlighted pencil marks persist through tools; automatic replacement is reversible',async({page})=>{
- await seed(page,{2:8,3:8});await cell(page,2).click();await page.locator('.notes-toggle').click();await digit(page,4).click();await digit(page,4).click(); // restore note after two toggles
- await expect(page.locator('.notes span.em')).toHaveCount(2);await page.locator('.notes-toggle').click();await expect(page.locator('.notes span.em')).toHaveCount(2);
- await page.locator('#fill').click();await page.locator('#notes-fill').click();await expect.poll(async()=>(await current(page)).history.length).toBe(3);expect((await current(page)).cells[2].notes).toBe(8);const before=await current(page);
- await page.locator('#fill').click();await page.locator('#notes-replace').click();await expect.poll(async()=>(await current(page)).cells[2].notes).not.toBe(8);await page.locator('#undo').click();await expect.poll(async()=>(await current(page)).cells).toEqual(before.cells);
+ await seed(page,{2:8,3:8});await cell(page,2).click();await page.locator('#notation-layer').selectOption('notes');await digit(page,4).click();await digit(page,4).click(); // restore note after two toggles
+ await expect(page.locator('.notes span.em')).toHaveCount(2);await page.locator('#notation-layer').selectOption('values');await expect(page.locator('.notes span.em')).toHaveCount(2);
+ await page.locator('#game-more').click();await page.locator('#fill').click();await page.locator('#notes-fill').click();await expect.poll(async()=>(await current(page)).history.length).toBe(3);expect((await current(page)).cells[2].notes).toBe(8);const before=await current(page);
+ await page.locator('#game-more').click();await page.locator('#fill').click();await page.locator('#notes-replace').click();await expect.poll(async()=>(await current(page)).cells[2].notes).not.toBe(8);await page.locator('#undo').click();await expect.poll(async()=>(await current(page)).cells).toEqual(before.cells);
  await page.locator('#game-settings').click();await page.locator('[name=highlightSameDigit]').uncheck();await page.locator('#settings .back').click();await expect(page.locator('.notes span.em')).toHaveCount(0);
 });
 test('digit-first keyboard navigation does not place until activation; ownership loss blocks tools',async({page,context})=>{
