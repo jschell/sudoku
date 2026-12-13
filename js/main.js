@@ -22,6 +22,7 @@ import { applyTransform, transformId, identityTransform } from './engine/transfo
 import { seDailyPuzzle as dailyPuzzle, seDailyKey, localDate } from './daily.js';
 import {selectPrintBatch,foldedOrder} from './print-batch.js';
 import { buildFoldedSheet, buildPrintSheet, grid as gridTable } from './print.js';
+import { sessionIdentity, lastPlayedLabel, sessionPreview } from './session-card.js';
 import { Navigation } from './navigation.js';
 import { TabLock } from './lock.js';
 import { UrlSync } from './url-sync.js';
@@ -30,7 +31,7 @@ import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine-v4/version.js';
 import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.16.0';
+export const APP_VERSION = '0.17.0';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
 const levelText = (p) => difficultyLabel(p);
@@ -86,8 +87,8 @@ const versionsText = () => `app ${APP_VERSION} · engine ${ENGINE_VERSION} · pa
 const appBase = () => location.origin + location.pathname;
 
 // ---- Sessions and active play ----
-function pauseClock(){if(clock){clock.pause();if(canWrite()&&clock.state.status==='playing')store?.scheduleSave(clock.state);}updateTime();}
-function resumeClock(){if(clock?.state===game?.state&&canWrite()&&!sessionTransition&&!handoffInProgress&&game?.playing&&!game.state.paused&&document.visibilityState==='visible'&&!$('play').hidden&&!$('session-limit').open){if(!clock.running)checkpointAt=performance.now();clock.resume();}updateTime();}
+function pauseClock(){if(clock){if(clock.running)clock.state.lastPlayedAt=Date.now();clock.pause();if(canWrite()&&clock.state.status==='playing')store?.scheduleSave(clock.state);}updateTime();}
+function resumeClock(){if(clock?.state===game?.state&&canWrite()&&!sessionTransition&&!handoffInProgress&&game?.playing&&!game.state.paused&&document.visibilityState==='visible'&&!$('play').hidden&&!$('session-limit').open){if(!clock.running){checkpointAt=performance.now();clock.state.lastPlayedAt=Date.now();}clock.resume();}updateTime();}
 function updateTime(){
   if(!$('play-time'))return;$('play-time').hidden=!settings?.showTimer;
   if(game){const t={...game.state.activeTime,elapsedMs:clock?.state===game.state?clock.elapsed():game.state.activeTime?.elapsedMs??0};$('play-time').textContent=activeTimeLabel(t);}
@@ -140,11 +141,11 @@ function drawSessions(sessions){
   $('sessions-title').textContent=`Saved games (${sessions.length}/${SESSION_LIMIT})`;$('sessions').hidden=!sessions.length;
   $('session-list').replaceChildren(...sessions.map(state=>{
     const row=document.createElement('div');row.className='saved-game';row.dataset.sessionId=state.sessionId;
-    const text=document.createElement('div'),name=document.createElement('strong'),details=document.createElement('p');name.textContent=levelText(state.puzzle)+(state.puzzle.source==='daily'?' · Daily':'');
+    const text=document.createElement('div'),name=document.createElement('strong'),details=document.createElement('p');const identity=sessionIdentity(state);name.textContent=levelText(state.puzzle)+(state.puzzle.source==='daily'?' · Daily':'')+' · '+identity;
     const total=state.cells.filter(c=>!c.given).length,filled=state.cells.filter(c=>!c.given&&c.value).length;
-    details.className='fine';details.textContent=`${filled}/${total} cells filled · ${assistanceLabel(state)}`+(state.paused?' · Paused':'')+(settings.showTimer?' · '+activeTimeLabel(state.activeTime):'');text.append(name,details);
-    const resume=document.createElement('button');resume.type='button';resume.className='tool';resume.textContent='Resume';resume.setAttribute('aria-label',`Resume ${levelText(state.puzzle)} saved puzzle`);resume.addEventListener('click',()=>resumeSession(state.sessionId));
-    const remove=document.createElement('button');remove.type='button';remove.className='tool';remove.textContent='Remove';remove.setAttribute('aria-label',`Remove ${levelText(state.puzzle)} saved puzzle`);remove.addEventListener('click',()=>removeSession(state.sessionId));row.append(text,resume,remove);return row;
+    details.className='fine';details.textContent=`${filled}/${total} cells filled · ${assistanceLabel(state)}`+(state.paused?' · Paused':'')+(settings.showTimer?' · '+activeTimeLabel(state.activeTime):'');const played=document.createElement('p');played.className='fine';played.textContent=lastPlayedLabel(state)+(state.puzzle.challenge?' · '+state.puzzle.challenge:'');text.append(name,details,played);
+    const resume=document.createElement('button');resume.type='button';resume.className='tool';resume.textContent='Resume';resume.setAttribute('aria-label',`Resume ${levelText(state.puzzle)} saved puzzle ${identity}`);resume.addEventListener('click',()=>resumeSession(state.sessionId));
+    const remove=document.createElement('button');remove.type='button';remove.className='tool';remove.textContent='Remove';remove.setAttribute('aria-label',`Remove ${levelText(state.puzzle)} saved puzzle ${identity}`);remove.addEventListener('click',()=>removeSession(state.sessionId));const overview=document.createElement('div');overview.className='session-overview';overview.append(sessionPreview(state),text);row.append(overview,resume,remove);return row;
   }));
 }
 function showPaused(){if(!$('pause-dialog').open)$('pause-dialog').showModal();}
@@ -479,6 +480,7 @@ function render(focus = false) {
     : `${settings.inputMode === 'digit' ? `Digit first · ${input.armedDigit || 'Choose a digit'}` : 'Cell first'} · ${input.layer[0].toUpperCase()+input.layer.slice(1)}`;
   const playing = game.state.status === 'playing';
   $('undo').disabled = !canPlayEdit() || !playing || game.state.history.length === 0;
+  $('erase').setAttribute('aria-label',`Erase ${['corner','centre'].includes(input.layer)?input.layer+' notes':'value or ordinary notes'} in ${input.multi?'selected cells':'selected cell'}`);
   $('redo').disabled = !canPlayEdit() || !playing || game.state.redo.length === 0;
   for (const id of ['erase', 'fill']) $(id).disabled = !playing || !canPlayEdit() || (id === 'erase' && input.multi && !['corner','centre'].includes(input.layer));
 }

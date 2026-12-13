@@ -286,3 +286,7 @@ Failed move saves retain their dirty game and block replacement until retry. A s
 ### Board and tools (0.16.0 / Q1)
 
 Games returns to saved games and level selection; the gear opens Settings directly. Choose Value/Notes (plus Corner/Centre when enabled) with the single Tool control. Input order remains independent. N toggles notes; C/M select advanced layers. Auto notes and checking are in More. In conflict-only mode, checking explains the policy without recording a check. Cell detail shows all stored annotations at a larger text size, with previous/next navigation. Portrait grids use the available width; larger text can scroll to controls. Both boards have semantic rows and roving focus. The existing two-row keypad remains pending physical comparison with 3×3; VoiceOver and physical-phone acceptance remain pending.
+
+### Saved-game recognition and explicit notes (0.17.0 / Q2)
+
+Saved games include a board preview, short session identity and last-played information. Older saves show an unknown last-played time until actually resumed; revision/save timestamps are not substituted. Auto notes explicitly changes ordinary Notes, then switches to that view. Cell detail provides a larger all-layer inspection view; advanced layers and marks remain independent.

@@ -2,7 +2,7 @@
 
 Reviewed: 2026-12-12 (America/Los_Angeles). Baseline: app 0.14.0, commit `4285c10774afcb32cde9f807e4455cc8e961793a`.
 
-Status: **Q0 implemented for 0.15.0; Q1 implemented for 0.16.0; Q2–Q4 planned**. This follow-on plan records the implementation critique, all UI/UX findings and recommendations from the [comparative review](gameplay-comparative-review.md). M1–M5 feature implementation remains recorded in the [original ledger](gameplay-implementation-plan.md); those completed features do not close the quality issues below. The [gameplay design plan](gameplay-design-plan.md) specifies the G0–G7 player-visible behavior within this Q0–Q4 delivery sequence. This change contains documentation only.
+Status: **Q0 implemented for 0.15.0; Q1 implemented for 0.16.0; Q2 implemented for 0.17.0; Q3–Q4 planned**. This follow-on plan records the implementation critique, all UI/UX findings and recommendations from the [comparative review](gameplay-comparative-review.md). M1–M5 feature implementation remains recorded in the [original ledger](gameplay-implementation-plan.md); those completed features do not close the quality issues below. The [gameplay design plan](gameplay-design-plan.md) specifies the G0–G7 player-visible behavior within this Q0–Q4 delivery sequence. This change contains documentation only.
 
 ## Goal and constraints
 
@@ -42,7 +42,7 @@ P1 means release-critical progress integrity. P2 means a concrete behavior, acce
 |---|---|---|---|
 | Q0 | R1–R3: persistence and navigation contracts | Existing 0.14.0 | Implemented for 0.15.0; validation in progress |
 | Q1 | U1–U4, A1, E1: board, essential tools, truthful labels and accessible structure | Q0 | Implemented 0.16.0; automated checks in PR; physical VoiceOver/keypad comparison pending |
-| Q2 | U5–U6: recognizable saved games and explicit annotation actions | Q1 | Same-level/session recognition, layer isolation, undo/redo and context tests |
+| Q2 | U5–U6: recognizable saved games and explicit annotation actions | Q1 | Implemented 0.17.0; automated recognition/layer tests; player recognition evaluation pending |
 | Q3 | L1: hint/learning integration and practice ergonomics | Q1 | Paused game preserved, short help paths, readable board/control flows |
 | Q4 | L2: independent examples and a small learning sequence | Q3 plus beginner review | Audited content, reviewed explanations and unseen-example evaluation |
 
@@ -192,3 +192,9 @@ Q0 CI follow-up: legacy memory-warning assertions now match visit-only storage f
 Portrait play uses the available width; candidate and advanced annotation glyphs have 10px/11px floors. Cell detail shows all stored layers at 1.25rem and permits previous/next inspection, including at enlarged text sizes. Both boards contain nine semantic rows with column indices and preserve roving focus. One Tool selector replaces the duplicate notes toggle. The two-row keypad remains the default; its tenth key opens Cell detail. Games accurately names navigation, Settings remains one tap, and Auto notes/checking move into More. Default Check entries opens a touch-accessible policy explanation without recording assistance. Input order stays a separate preference; keyboard shortcuts remain unchanged.
 
 Automated regressions cover semantic ownership, width, annotation detail, enlarged text, checking semantics and the existing input/notation/printing paths. Large text deliberately permits vertical scrolling; inspection is available rather than further grid shrinking. Physical-phone reachability, VoiceOver, text readability and the balanced keypad study remain pending. No preference winner or human acceptance is claimed.
+
+## Q2 implementation evidence (0.17.0)
+
+Saved games show decorative board previews, stable eight-character session identities, textual progress, challenge and last-played cues. Resume remains primary; Remove is separate and confirmed. `lastPlayedAt` records actual visible play/resume, distinct from persistence revision `savedAt`; old saves without it explicitly say unknown. Same-puzzle sessions retain separate identities.
+
+Auto notes names ordinary Notes as its target before acting and switches to that view. Corner/Centre/marks remain independent and undoable. Erase labels name the active layer. Cell detail is the chosen inspection alternative for all layers; no combined-grid default is introduced without a phone readability study. Preview and inspection tests supplement existing layer/reload/undo/hint coverage. Human same-level recognition and combined-versus-detail evaluation remain pending.

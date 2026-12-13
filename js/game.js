@@ -27,7 +27,7 @@ export function createGameState(puzzle, now = Date.now()) {
   });
   return {
     schemaVersion: SCHEMA_VERSION, puzzle, cells, history: [], redo: [],
-    status: 'playing', startedAt: now, firstMoveMade: false, solutionSeen: false,
+    status: 'playing', startedAt: now, lastPlayedAt: now, firstMoveMade: false, solutionSeen: false,
     assistance: normaliseAssistance(null, true), hintProgress: null,
     sessionId:newSessionId(),activeTime:normaliseActiveTime(null,true),paused:false,
   };

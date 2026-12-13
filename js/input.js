@@ -89,5 +89,5 @@ export class InputController {
   erase() { if (!this.canEdit()) return; if (['corner','centre'].includes(this.layer)) return this.game.editAnnotations(this.multi?this.selection:[this.selected],this.layer,0,'clear'); if (!this.multi) return this.game.erase(this.selected); }
   undo() { if (this.canEdit()) return this.game.undo(); }
   redo() { if (this.canEdit()) return this.game.redo(); }
-  fill(replace = false) { if (this.canEdit()) return this.game.fillCandidates({ replace }); }
+  fill(replace = false) { if (this.canEdit()) {this.setLayer('notes');return this.game.fillCandidates({ replace });} }
 }

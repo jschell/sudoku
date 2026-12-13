@@ -72,7 +72,7 @@
         <details id="notation-tools" class="notation-tools" hidden><summary>Personal marks and help</summary>
           <div class="mark-tools" role="group" aria-label="Personal marks"><button type="button" class="tool" data-mark="1">○ Circle</button><button type="button" class="tool" data-mark="2">△ Triangle</button><button type="button" class="tool" data-mark="3">◇ Diamond</button><button type="button" class="tool" data-mark="0">Clear marks</button></div>
           <p id="notation-view" class="fine"></p>
-          <details class="notation-help"><summary>Notation help</summary><p class="fine">Each note layer has its own view. A dot means notes in the other view. Marks are personal labels. C: corner, M: centre, N: notes toggle. Erase clears the current layer; marks use Clear marks. Values clear corner/centre digits only on the placed cell. Escape resets tools. Annotations stay on this device; links and printouts carry digits only.</p></details>
+          <details class="notation-help"><summary>Notation help</summary><p class="fine">Each note layer has its own view. A dot means notes in another view; Cell detail shows all layers together in larger text. Marks are personal labels. C: corner, M: centre, N: notes toggle. Erase clears the current layer; marks use Clear marks. Values clear corner/centre digits only on the placed cell. Escape resets tools. Annotations stay on this device; links and printouts carry digits only.</p></details>
         </details>
         <p id="check-status" class="fine check-status" role="status"></p>
         <div id="selection-tools" hidden>
@@ -151,7 +151,8 @@
   </form></dialog>
 
   <dialog id="notes-dialog" class="dialog" aria-labelledby="notes-title"><form method="dialog">
-    <h2 id="notes-title">Automatic notes</h2>
+    <h2 id="notes-title">Auto notes · Notes layer</h2>
+    <p>These actions update ordinary Notes and switch to that view. Corner, Centre and personal marks stay unchanged.</p>
     <p class="fine">Add missing notes fills only empty, unnoted cells. Existing notes and your eliminations stay as they are.</p>
     <button id="notes-fill" type="button" class="wide">Add missing notes</button>
     <p class="fine">Replace all notes recalculates every empty cell from the current placed digits. This restores candidates you removed. Undo reverses the whole change.</p>
