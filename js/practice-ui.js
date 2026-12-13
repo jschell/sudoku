@@ -1,4 +1,4 @@
-import {EXAMPLES,GLOSSARY,PracticeSession,exampleById,practicePrompt,topicForTechnique} from './practice.js';
+import {EXAMPLES,GLOSSARY,PracticeSession,exampleById,practicePrompt,topicForTechnique,learningSequence,learningStage} from './practice.js';
 import {makeGeometry,SHAPE_9x9} from './engine/shapes.js';
 import {digitsOf} from './engine/grid.js';
 import {cellName} from './hints.js';
@@ -6,7 +6,7 @@ const geo=makeGeometry(SHAPE_9x9);
 const $=id=>document.getElementById(id);
 export class PracticeUI{
  constructor({canUse=()=>true}={}){
-  this.canUse=()=>canUse()&&!$('learn').hidden;this.session=null;this.cursor=0;
+  this.canUse=()=>canUse()&&!$('learn').hidden;this.session=null;this.cursor=0;this.seen=new Set();
   const list=$('technique-list');
   for(const topic of GLOSSARY){
    const card=document.createElement('article');card.className='technique-card';
@@ -15,7 +15,7 @@ export class PracticeUI{
    const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Before you try';
    const help=document.createElement('p');help.textContent=`${topic.before} Watch out: ${topic.pitfall}`;details.append(summary,help);
    const actions=document.createElement('div');actions.className='practice-actions';
-   for(const id of topic.examples){const b=document.createElement('button');b.type='button';b.className='tool';b.dataset.example=id;b.textContent=topic.examples.length>1?(id==='hiddenSingleBox'?'Try box example':'Try line example'):'Try example';b.addEventListener('click',()=>{if(this.canUse())this.openLesson(id);});actions.append(b);}
+   for(const id of learningSequence(topic)){const b=document.createElement('button');b.type='button';b.className='tool';b.dataset.example=id;const example=exampleById(id);b.dataset.stage=example.stage;b.textContent=example.stage==='demonstration'?'Demonstration · '+(id==='hiddenSingleBox'?'box':id==='hiddenSingleLine'?'line':'review'):example.stage==='guided'?'Guided attempt · '+id:'Fresh attempt · '+id;b.addEventListener('click',()=>{if(this.canUse())this.openLesson(id);});actions.append(b);}
    card.append(h,p,details,actions);list.append(card);
   }
   $('practice-candidates').addEventListener('change',()=>{if(this.canUse())this.render();});
@@ -23,16 +23,17 @@ export class PracticeUI{
   $('practice-help').addEventListener('click',()=>{if(this.canUse()&&this.session){this.session.reveal();this.render();}});
   $('practice-restart').addEventListener('click',()=>{if(this.canUse()&&this.session){this.session.restart();this.cursor=this.firstEmpty();this.render();}});
   $('practice-topics').addEventListener('click',()=>{if(this.canUse())this.topics();});
-  $('practice-next').addEventListener('click',()=>{if(this.canUse()&&this.session){const i=EXAMPLES.findIndex(e=>e.id===this.session.example.id);this.openLesson(EXAMPLES[(i+1)%EXAMPLES.length].id);}});
+  $('practice-next').addEventListener('click',()=>{if(this.canUse()&&this.session){const sequence=learningSequence(this.session.example.step.technique),i=sequence.indexOf(this.session.example.id);if(i+1<sequence.length)this.openLesson(sequence[i+1]);else this.topics();}});
   $('practice-show-board').addEventListener('click',()=>{if(this.canUse()){this.cells[this.cursor].b.focus();$('practice-board').scrollIntoView({block:'start'});}});
   $('learn').addEventListener('keydown',e=>this.key(e));
  }
+ markReviewed(ids){for(const id of ids)this.seen.add(id);if(this.session&&ids.includes(this.session.example.id)){this.session.reviewed=true;this.render();}}
  open(technique){const topic=topicForTechnique(technique);if(topic)this.openLesson(topic.examples[0]);else this.topics(false);}
  topics(focus=true){$('practice-workspace').hidden=true;$('learn-topics').hidden=false;if(focus)$('learn-title').focus();}
  firstEmpty(){return this.session.example.values.search(/[.0]/);}
  openLesson(id){
   // Check before changing the visible lesson, so an unknown id leaves the current view intact.
-  exampleById(id);this.session=new PracticeSession(id);this.cursor=this.firstEmpty();
+  exampleById(id);this.session=new PracticeSession(id,{reviewed:this.seen.has(id)});this.seen.add(id);this.cursor=this.firstEmpty();
   $('learn-topics').hidden=true;$('practice-workspace').hidden=false;
   const e=this.session.example;$('practice-title').textContent=e.step.name;$('practice-prompt').textContent=practicePrompt(e);$('practice-task').textContent=practicePrompt(e);
   const board=$('practice-board');board.style.setProperty('--n',geo.size);board.style.setProperty('--box-w',geo.shape.boxCols);board.style.setProperty('--box-h',geo.shape.boxRows);board.replaceChildren();this.cells=[];board.setAttribute('aria-rowcount',geo.size);board.setAttribute('aria-colcount',geo.size);const rows=Array.from({length:geo.size},(_,r)=>{const row=document.createElement('div');row.className='board-row';row.setAttribute('role','row');row.setAttribute('aria-rowindex',r+1);board.append(row);return row;});
@@ -64,6 +65,7 @@ export class PracticeUI{
   $('practice-selection').textContent=`${s.selected>=0?cellName(s.selected):'Choose a cell'} · ${s.digit?'digit '+s.digit:'choose a digit'} · ${s.action}`;
   $('practice-check').textContent=`Check ${s.action}`;$('practice-check').disabled=!can||s.done;
   $('practice-help').textContent=s.stage===0?'Show area':'Show explanation';$('practice-help').hidden=s.stage===2;$('practice-help').disabled=!can;
+  $('practice-stage').textContent=learningStage(s);const sequence=learningSequence(e.step.technique);$('practice-next').textContent=sequence.indexOf(e.id)===sequence.length-1?'Choose another technique':'Next example';
   $('practice-next').hidden=!(s.done||s.stage===2);
   $('practice-feedback').textContent=s.feedback;
   $('practice-explanation').hidden=!(s.stage===2||s.done);$('practice-explanation').textContent=e.step.explanation;

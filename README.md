@@ -11,7 +11,7 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 
 See the [gameplay and mobile UX implementation plan](docs/gameplay-implementation-plan.md) for staged layout/navigation, printing, input, hints and session work, including acceptance criteria and migration gates. M1 is implemented in 0.9.0: reliability, compact mobile navigation and automatic print preparation with remembered choices. M2 adds digit-first input and multi-cell notes in 0.10.0. M3 adds progressive logical hints and checking choices in 0.11.0. M4 adds five saved-game slots and optional active time in 0.12.0. Physical iPhone/player and teaching acceptance remains pending; M5a adds optional notation in 0.13.0; M5b adds an offline glossary and six verified worked positions in 0.14.0.
 
-The post-implementation [UX polish and reliability plan](docs/gameplay-ux-polish-plan.md) prioritizes save/completion recovery, navigation races, board readability, tool clarity and accessible interaction. The [gameplay comparison](docs/gameplay-comparative-review.md) reviews seven apps/projects and records which patterns fit this offline app. The [gameplay design implementation plan](docs/gameplay-design-plan.md) converts those findings into G0–G7 player-visible behaviors, dependencies and acceptance tests. These follow-up changes are planned, not implemented.
+The post-implementation [UX polish and reliability plan](docs/gameplay-ux-polish-plan.md) prioritizes save/completion recovery, navigation races, board readability, tool clarity and accessible interaction. The [gameplay comparison](docs/gameplay-comparative-review.md) reviews seven apps/projects and records which patterns fit this offline app. The [gameplay design implementation plan](docs/gameplay-design-plan.md) converts those findings into G0–G7 player-visible behaviors, dependencies and acceptance tests. Q0–Q4 are implemented through 0.19.0; automated CI is tracked per release PR. Physical-device and human acceptance remain [explicitly pending](docs/gameplay-human-acceptance.md).
 
 ## Status
 
@@ -294,3 +294,9 @@ Saved games include a board preview, short session identity and last-played info
 ### Learning flow and paper exercises (0.18.0 / Q3)
 
 A logical hint links directly to its lesson, with the game saved and active time paused. Practice offers Next example, Show board and Back to puzzle. Learn → Print learning examples selects four audited positions for a folded booklet (one landscape sheet, double-sided, short-edge flip); each example also offers an individual portrait print. Legal candidate marks and task prompts are included. Optional explanations print separately and are off by default. Exercises do not change game saves or statistics. Native iPhone printing and beginner explanations remain pending human acceptance.
+
+### Learning progression (0.19.0 / Q4)
+
+Learn now offers 24 audited positions: the original six demonstrations plus eighteen additional, independently selected puzzle bases. Each family has a small demonstration → guided → fresh-attempt sequence. Fresh only means not opened/explained during the current visit; earlier exposure is unknown. Restarted, reopened or printed-answer work is review. No mastery score or persistent learning record is introduced. The paper-print picker includes all 24 positions.
+
+Regenerate with `node tools/sample-practice.mjs && node tools/build-practice-data.mjs`. Tests cover deterministic selection, distinct bases/orientations, full candidate enumeration, technique premises and contradiction proofs for every accepted effect. [Human acceptance tasks](docs/gameplay-human-acceptance.md) and [advanced hint inventory](docs/hint-adapter-inventory.md) identify the remaining evaluations and separately scoped adapters.

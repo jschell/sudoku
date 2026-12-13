@@ -2,7 +2,7 @@
 
 Reviewed: 2026-12-12 (America/Los_Angeles). Baseline: app 0.14.0, commit `4285c10774afcb32cde9f807e4455cc8e961793a`.
 
-Status: **Q0 implemented for 0.15.0; Q1 implemented for 0.16.0; Q2 implemented for 0.17.0; Q3 implemented for 0.18.0; Q4 planned**. This follow-on plan records the implementation critique, all UI/UX findings and recommendations from the [comparative review](gameplay-comparative-review.md). M1–M5 feature implementation remains recorded in the [original ledger](gameplay-implementation-plan.md); those completed features do not close the quality issues below. The [gameplay design plan](gameplay-design-plan.md) specifies the G0–G7 player-visible behavior within this Q0–Q4 delivery sequence. This change contains documentation only.
+Status: **Q0–Q4 implemented through 0.19.0; final automated validation in progress; human acceptance pending**. The original M1–M5 ledger remains historical. See the evidence sections below, [human acceptance tasks](gameplay-human-acceptance.md), and [advanced hint inventory](hint-adapter-inventory.md).
 
 ## Goal and constraints
 
@@ -40,11 +40,11 @@ P1 means release-critical progress integrity. P2 means a concrete behavior, acce
 
 | Release | Scope | Depends on | Completion evidence |
 |---|---|---|---|
-| Q0 | R1–R3: persistence and navigation contracts | Existing 0.14.0 | Implemented for 0.15.0; validation in progress |
+| Q0 | R1–R3: persistence and navigation contracts | Existing 0.14.0 | Merged 0.15.0; CI passed |
 | Q1 | U1–U4, A1, E1: board, essential tools, truthful labels and accessible structure | Q0 | Implemented 0.16.0; automated checks in PR; physical VoiceOver/keypad comparison pending |
 | Q2 | U5–U6: recognizable saved games and explicit annotation actions | Q1 | Implemented 0.17.0; automated recognition/layer tests; player recognition evaluation pending |
 | Q3 | L1: hint/learning integration and practice ergonomics | Q1 | Implemented 0.18.0; integration/print tests; human teaching and phone acceptance pending |
-| Q4 | L2: independent examples and a small learning sequence | Q3 plus beginner review | Audited content, reviewed explanations and unseen-example evaluation |
+| Q4 | L2: independent examples and a small learning sequence | Q3 plus beginner review | Implemented 0.19.0; proof/content tests; beginner and transfer evaluations pending |
 
 Physical-device and human checks belong to each relevant release; they are not deferred until every release ships. Split releases into smaller PRs where needed. Each PR must update this register with implemented behavior, test evidence and pending acceptance. No release size implies a calendar promise.
 
@@ -52,14 +52,14 @@ Physical-device and human checks belong to each relevant release; they are not d
 
 Files: `js/store.js`, `js/main.js`, `js/session-state.js`, relevant session/navigation tests. Consider extracting a small navigation coordinator from `main.js`.
 
-- [ ] Make save and completion outcomes explicit. Distinguish success, unchanged/already persisted, cancellation, stale ownership and storage failure.
-- [ ] Retain failed dirty snapshots by session until a newer version is durably saved or the player explicitly removes that session. A retry must never overwrite a newer owned save.
-- [ ] Require `pauseAndSave`, creation, switching, removal, updates and handoff paths to handle the result rather than blindly continuing. Either retain safe per-session dirty state through switching or keep the current game open with a clear recovery action.
-- [ ] Preserve a pending completion record across transient failure. Show a local solve immediately if appropriate, but identify “Solved — saving…”/“Completion not saved” until history and statistics commit.
-- [ ] Keep retries idempotent. Repeated completion attempts must not increment completed totals twice or resurrect ended sessions.
-- [ ] Provide concise save/recovery feedback without a modal on every move. Retry and a future local backup/export route should be discoverable when recovery is needed.
-- [ ] Treat intentional memory-only operation separately from an unexpectedly failed IndexedDB write. Keep in-memory session switching functional, clearly indicate visit-only persistence and do not promise durable storage.
-- [ ] Introduce a navigation generation/token for asynchronous Home, Statistics, Daily, puzzle fetch/import and resume flows. Capture the intended destination and reject stale work after a later navigation, cancellation or ownership change.
+- [x] Make save and completion outcomes explicit. Distinguish success, unchanged/already persisted, cancellation, stale ownership and storage failure.
+- [x] Retain failed dirty snapshots by session until a newer version is durably saved or the player explicitly removes that session. A retry must never overwrite a newer owned save.
+- [x] Require `pauseAndSave`, creation, switching, removal, updates and handoff paths to handle the result rather than blindly continuing. Either retain safe per-session dirty state through switching or keep the current game open with a clear recovery action.
+- [x] Preserve a pending completion record across transient failure. Show a local solve immediately if appropriate, but identify “Solved — saving…”/“Completion not saved” until history and statistics commit.
+- [x] Keep retries idempotent. Repeated completion attempts must not increment completed totals twice or resurrect ended sessions.
+- [x] Provide concise save/recovery feedback without a modal on every move. Retry and a future local backup/export route should be discoverable when recovery is needed.
+- [x] Treat intentional memory-only operation separately from an unexpectedly failed IndexedDB write. Keep in-memory session switching functional, clearly indicate visit-only persistence and do not promise durable storage.
+- [x] Introduce a navigation generation/token for asynchronous Home, Statistics, Daily, puzzle fetch/import and resume flows. Capture the intended destination and reject stale work after a later navigation, cancellation or ownership change.
 
 Acceptance scenarios:
 
@@ -75,33 +75,33 @@ Files: `index.html`, `app.css`, `js/main.js`, `js/input.js`, `js/board.js`; prac
 
 ### Layout and visual hierarchy
 
-- [ ] Prefer a readable near-full-width board on portrait phones over shrinking it to fit every secondary control.
-- [ ] Keep essential entry controls stable: digit keypad, active Value/Notes tool, Undo/Redo, Erase and Hint. Move Auto notes, checking-policy configuration, personal marks and infrequent actions into contextual surfaces.
-- [ ] Keep Settings reachable in one app action from play. A compact, labelled gear control can preserve this without a wide text button. Do not trade the previous acceptance criterion for a hidden two-step route accidentally.
-- [ ] Rename the Home navigation action to Games or Home. Keep New puzzle explicit within that destination and retain one-tap normal level selection.
-- [ ] Keep SE provenance and full challenge explanations outside the permanent play header. A short level/challenge label is enough during ordinary solving.
-- [ ] Keep save status, selected digit and active tool understandable without adding several permanent status paragraphs.
+- [x] Prefer a readable near-full-width board on portrait phones over shrinking it to fit every secondary control.
+- [x] Keep essential entry controls stable: digit keypad, active Value/Notes tool, Undo/Redo, Erase and Hint. Move Auto notes, checking-policy configuration, personal marks and infrequent actions into contextual surfaces.
+- [x] Keep Settings reachable in one app action from play. A compact, labelled gear control can preserve this without a wide text button. Do not trade the previous acceptance criterion for a hidden two-step route accidentally.
+- [x] Rename the Home navigation action to Games or Home. Keep New puzzle explicit within that destination and retain one-tap normal level selection.
+- [x] Keep SE provenance and full challenge explanations outside the permanent play header. A short level/challenge label is enough during ordinary solving.
+- [x] Keep save status, selected digit and active tool understandable without adding several permanent status paragraphs.
 
 ### Input and checking
 
-- [ ] Use a single active-tool presentation: Value/Notes by default; Corner/Centre exposed when advanced tools are enabled. Eliminate the duplicate Layer-versus-Notes-toggle state presentation.
-- [ ] Keep Cell first/Digit first as an input-order preference, rather than a competing edit tool. Make an armed digit conspicuous and preserve keyboard shortcuts or provide a documented migration.
-- [ ] Show Add/Remove and selection count only during multi-selection. Leaving selection mode must be explicit and must not place bulk final values accidentally.
-- [ ] Replace a dead disabled Check control with an explanatory touch action, or omit it from the permanent toolbar and expose the policy contextually. Keep conflicts, wrong entries and unsupported solution verification distinct.
+- [x] Use a single active-tool presentation: Value/Notes by default; Corner/Centre exposed when advanced tools are enabled. Eliminate the duplicate Layer-versus-Notes-toggle state presentation.
+- [x] Keep Cell first/Digit first as an input-order preference, rather than a competing edit tool. Make an armed digit conspicuous and preserve keyboard shortcuts or provide a documented migration.
+- [x] Show Add/Remove and selection count only during multi-selection. Leaving selection mode must be explicit and must not place bulk final values accidentally.
+- [x] Replace a dead disabled Check control with an explanatory touch action, or omit it from the permanent toolbar and expose the policy contextually. Keep conflicts, wrong entries and unsupported solution verification distinct.
 
 ### Readability and accessibility
 
 - [ ] Start with a proposed default floor of 10 CSS pixels for displayed candidate/annotation digits. Validate this with users rather than treating it as a universal readability standard.
-- [ ] At larger text sizes, provide a genuinely larger-note/board-detail mode or zoom/pan behavior when a full grid cannot fit. Do not simply scale surrounding controls while leaving annotations at 6–7px.
-- [ ] Never conceal stored layers just to pass size assertions. If a layer is hidden, provide an understandable indicator and a direct way to inspect it.
-- [ ] Give both boards semantic rows owning their cells, with appropriate row/column information and roving focus. Verify the accessibility tree; visually correct CSS is insufficient. See [WAI-ARIA grid cells](https://www.w3.org/TR/wai-aria-1.2/#gridcell).
-- [ ] Preserve visible selected/focused states in light/dark themes and distinguish rule conflicts, correctness errors and hint targets using shape/text as well as color.
+- [x] At larger text sizes, provide a genuinely larger-note/board-detail mode or zoom/pan behavior when a full grid cannot fit. Do not simply scale surrounding controls while leaving annotations at 6–7px.
+- [x] Never conceal stored layers just to pass size assertions. If a layer is hidden, provide an understandable indicator and a direct way to inspect it.
+- [x] Give both boards semantic rows owning their cells, with appropriate row/column information and roving focus. Verify the accessibility tree; visually correct CSS is insufficient. See [WAI-ARIA grid cells](https://www.w3.org/TR/wai-aria-1.2/#gridcell).
+- [x] Preserve visible selected/focused states in light/dark themes and distinguish rule conflicts, correctness errors and hint targets using shape/text as well as color.
 
 ### Keypad decision experiment
 
 - [ ] Compare the current two-row arrangement with a 3×3 keypad using the same participants and balanced order on real small phones. Treat both layouts as candidates.
 - [ ] Measure repeated-digit entry, ordinary notes, erase/undo, multi-cell note edits, one-handed reach and accidental mode changes. Record board visibility and scrolling as well as speed.
-- [ ] Do not adopt a nine-digit single strip from a promotional image if it creates undersized targets. The reference image establishes a visual hierarchy, not suitability for our viewport.
+- [x] Do not adopt a nine-digit single strip from a promotional image if it creates undersized targets. The reference image establishes a visual hierarchy, not suitability for our viewport.
 
 Acceptance: test 320×568, 375×667 and 390×844, portrait/landscape, light/dark, 100%/150%/200% text and reduced motion. Inspect real glyph sizes, overlap and focus, not only control rectangles. Primary non-grid controls should have at least 44×44 CSS-pixel targets. A repeated digit across five cells still takes one digit choice plus five cell taps. Common placement should not repeatedly require scrolling between the same cell and keypad. If a viewport cannot satisfy both readability and no-scrolling, document and test the focus/enlargement interaction rather than silently shrinking the board.
 
@@ -109,13 +109,13 @@ Acceptance: test 320×568, 375×667 and 390×844, portrait/landscape, light/dark
 
 Files: session-card rendering in `js/main.js`, session metadata normalization as needed, `js/input.js`, `js/game.js`, `js/board.js`, `js/notation.js`, dialogs/styles.
 
-- [ ] Add a noninteractive board thumbnail, short identity and last-played cue to saved games. Distinguish source/challenge where useful without returning to a long technical card.
-- [ ] Make the primary card action Resume. Place removal clearly apart from it and preserve explicit confirmation. Different sessions using the same puzzle remain independent.
-- [ ] Define timestamp semantics and migration for old saves. Do not invent a last-played time or conflate elapsed active time with wall-clock age.
-- [ ] Give thumbnails appropriate accessible treatment and provide the same identifying information in text; a tiny visual board cannot be the only identifier.
-- [ ] Make Auto notes explicitly target ordinary Notes, or present a deliberate layer choice. Clarify Add missing versus Replace and make the resulting changes visible and reversible.
+- [x] Add a noninteractive board thumbnail, short identity and last-played cue to saved games. Distinguish source/challenge where useful without returning to a long technical card.
+- [x] Make the primary card action Resume. Place removal clearly apart from it and preserve explicit confirmation. Different sessions using the same puzzle remain independent.
+- [x] Define timestamp semantics and migration for old saves. Do not invent a last-played time or conflate elapsed active time with wall-clock age.
+- [x] Give thumbnails appropriate accessible treatment and provide the same identifying information in text; a tiny visual board cannot be the only identifier.
+- [x] Make Auto notes explicitly target ordinary Notes, or present a deliberate layer choice. Clarify Add missing versus Replace and make the resulting changes visible and reversible.
 - [ ] Evaluate a combined Corner/Centre presentation and a selected-cell detail alternative. Keep existing separate-view behavior available until readability and player evidence support a replacement.
-- [ ] Preserve independent note layers, mark shapes/labels, target-only clearing and atomic undo. Clarify which layer Erase and automatic peer cleanup affect.
+- [x] Preserve independent note layers, mark shapes/labels, target-only clearing and atomic undo. Clarify which layer Erase and automatic peer cleanup affect.
 
 Acceptance: identify the intended save among five same-level games, including two sessions of the same puzzle. Confirm one-action Resume, safe removal, stable identity after reorder/reload and legible cards with enlarged text. Auto notes while Centre is selected must explain its target and make the result discoverable. All notation combinations survive switching, reload, erase, hint application and undo/redo. Progress URLs/printing continue to state their annotation limitations unless a separately versioned sharing/print design is implemented.
 
@@ -123,25 +123,25 @@ Acceptance: identify the intended save among five same-level games, including tw
 
 Files: `js/assist-ui.js`, `js/practice-ui.js`, `js/practice.js`, `index.html`, styles and teaching content.
 
-- [ ] Connect a supported hint's technique name to the corresponding glossary/example and provide an explicit return to the paused puzzle. Do not replace the game or spend another save slot.
-- [ ] Keep the practice task concise and close to the answer controls. Consider a compact task summary with a direct Show board action or a board/keypad split view where it fits.
-- [ ] Keep explanations visually tied to source cells, affected units and targets. Use area then explanation then optional Apply for game hints; show what a correct practice answer changes conceptually.
-- [ ] Offer a clear Next example or Back to puzzle action after practice success/review, instead of leaving Restart as the only obvious continuation.
-- [ ] Keep Reviewed, area-assisted and independently answered examples distinct. Avoid implying that copying an exposed answer demonstrates mastery.
-- [ ] Explain hint coverage for harder games. Current hints stop at full houses, singles and locked candidates even though higher-level puzzles can require more. Return an honest unsupported-step state and a useful route to learning rather than a solution digit disguised as a hint.
-- [ ] Plan further named techniques only after independent deduction tests and explanation review. Reuse adapters around frozen engines; do not alter historical grader/generator bytes.
+- [x] Connect a supported hint's technique name to the corresponding glossary/example and provide an explicit return to the paused puzzle. Do not replace the game or spend another save slot.
+- [x] Keep the practice task concise and close to the answer controls. Consider a compact task summary with a direct Show board action or a board/keypad split view where it fits.
+- [x] Keep explanations visually tied to source cells, affected units and targets. Use area then explanation then optional Apply for game hints; show what a correct practice answer changes conceptually.
+- [x] Offer a clear Next example or Back to puzzle action after practice success/review, instead of leaving Restart as the only obvious continuation.
+- [x] Keep Reviewed, area-assisted and independently answered examples distinct. Avoid implying that copying an exposed answer demonstrates mastery.
+- [x] Explain hint coverage for harder games. Current hints stop at full houses, singles and locked candidates even though higher-level puzzles can require more. Return an honest unsupported-step state and a useful route to learning rather than a solution digit disguised as a hint.
+- [x] Plan further named techniques only after independent deduction tests and explanation review. Reuse adapters around frozen engines; do not alter historical grader/generator bytes.
 
 Acceptance: from a game, open help, visit a related lesson, return to exactly the same board/selection context, and resume time without counting the learning interval as active play. Game assistance semantics remain explicit; unrelated practice must not silently mark a puzzle Guided. On a short phone, selecting a cell, reading the task, choosing a digit and viewing feedback must have a predictable route without losing context.
 
 ## Q4 — Small learning progression with independent examples
 
-- [ ] Retain the six current positions as labelled demonstrations/review material.
+- [x] Retain the six current positions as labelled demonstrations/review material.
 - [ ] As an initial content target, audit at least three additional independently chosen positions per current technique family, balanced across row/column/box orientations where relevant. Confirm that the number is adequate through teaching review; it is not a mastery threshold.
-- [ ] Use Demonstration → Guided attempt → Unseen attempt as a small ordered list. Avoid building a large campaign map before the content and navigation are validated.
-- [ ] Make prerequisites and common mistakes concrete. For candidate removals, explain why the overlap retains the candidate and why the outside target loses it.
-- [ ] State the exercise's answer scope accurately; accept all effects matching that scope or explain the narrower target before checking. Other valid deductions must not be labelled mathematically wrong.
+- [x] Use Demonstration → Guided attempt → Unseen attempt as a small ordered list. Avoid building a large campaign map before the content and navigation are validated.
+- [x] Make prerequisites and common mistakes concrete. For candidate removals, explain why the overlap retains the candidate and why the outside target loses it.
+- [x] State the exercise's answer scope accurately; accept all effects matching that scope or explain the narrower target before checking. Other valid deductions must not be labelled mathematically wrong.
 - [ ] Keep proof audits and explanation review separate. A unique solution and forced-candidate contradiction prove a move's soundness under the assumptions, not that a beginner understands the wording.
-- [ ] If adding local learning records, define a separately versioned format, reset/export behavior and unknown legacy state. Track reviewed versus unseen attempts separately; leave ordinary game statistics unchanged.
+- [x] If adding local learning records, define a separately versioned format, reset/export behavior and unknown legacy state. Track reviewed versus unseen attempts separately; leave ordinary game statistics unchanged.
 - [ ] Use consented play sessions to assess transfer to unseen puzzles. Do not infer improvement solely from repeated success on fixed examples, time spent or observational competitor reports.
 
 Acceptance: deterministic artifact generation, complete-candidate checks, independent technique-premise checks, solution consistency and contradiction proofs for every offered effect; beginner explanation review; balanced unseen-example evaluation. No unconsented analytics or new difficulty-ranking model is part of this release.
@@ -177,7 +177,7 @@ Required human gates remain: physical iPhone Safari/Home Screen reachability, dy
 4. Proceed through Q2–Q4 only after each prior release's behavior and remaining limitations are recorded. Carry human acceptance forward explicitly.
 5. Merge using an expected-head check after required CI passes; verify deployed app assets for application changes. Update this register rather than treating a feature checkbox as proof of usability.
 
-Q0 is implemented for 0.15.0. Q1–Q4 remain planned; physical-device and player acceptance remain pending.
+Q0–Q4 code delivery is implemented through 0.19.0; physical-device and player acceptance remain pending.
 
 ## Q0 implementation evidence
 
@@ -204,3 +204,9 @@ Auto notes names ordinary Notes as its target before acting and switches to that
 Supported hints open the corresponding lesson and preserve the game/input context. Active play pauses and saves before the learning visit. Practice repeats the concise task beside its controls, offers Show board, Next example and Back to puzzle/Games, and explicitly limits current hint coverage.
 
 Paper learning is available from Learn and each example. One example prints in portrait; four selected examples use existing 4|1, 2|3 folded imposition: two portrait panels per landscape face, four exercises on one double-sided sheet, short-edge flip. Legal candidates and task context are printed. Optional explanations appear separately and are excluded by default. The final Print action stays synchronous for Safari activation. Print selection never changes game sessions/history/statistics. Browser tests verify imposed order, candidate inclusion, answer separation, single-example printing and two-page PDF pagination; physical Safari/printer acceptance remains pending.
+
+## Q4 implementation evidence (0.19.0)
+
+The 24-position collection retains six demonstrations and adds eighteen distinct-base positions (three per adapter), including balanced row/column and row/column/box orientations where applicable. Regeneration is deterministic. Independent tests enumerate legal candidates, validate each named premise, and prove every offered placement/removal by contradiction. Original demonstration records remain compatible. Small ordered sequences provide guided and fresh attempts; reopened/restarted/printed-answer work is labelled review, with prior exposure explicitly unknown. Learning state is transient and ordinary game statistics are unchanged.
+
+All autonomous implementation items in Q0–Q4 are covered; unchecked combined study, device, teaching and consented evaluation tasks require human observations. The current code uses Cell detail as the multi-layer inspection alternative and retains the original keypad default. Advanced teaching adapters are inventoried for separate proof/explanation work.

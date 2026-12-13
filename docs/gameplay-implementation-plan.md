@@ -228,3 +228,7 @@ M5b implementation evidence: app 0.14.0 adds Learn & practice on Home and under 
 The implementation sequence M1–M5 is complete when this PR is merged. Remaining acceptance is human work: physical iPhone/PWA printing and offline launch, beginner review of hints/exercises, keypad comparison, and balanced consented play tests of relative challenge. No player-validated ranking or teaching-effectiveness claim is made.
 
 M5b initial validation: 346 local unit tests passed. Initial browser CI passed 118/120 cases; the takeover fixture was updated to seed real annotation data rather than compare an absent legacy field against normal startup normalization. Initial enlarged/dark screenshots were reviewed. Final CI, screenshots and deployment evidence are tracked in [PR #34](https://github.com/jschell/sudoku/pull/34).
+
+## Follow-on delivery through 0.19.0
+
+Q0 saving/navigation and Q1 board/tool/accessibility code passed CI and merged in PRs #37–38. Q2 saved-game recognition/explicit Auto notes (#39), Q3 linked lessons/paper learning booklets (#40), and Q4 independent content/progression continue in separate reviewable PRs. The UX/design plans contain implementation evidence; [human acceptance](gameplay-human-acceptance.md) remains pending. No code completion is a claim of physical-device or teaching effectiveness.
