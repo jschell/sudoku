@@ -1,6 +1,6 @@
 # Gameplay and mobile UX implementation plan
 
-Status: M1 shipped in 0.9.0. M2 input and notes is implemented for 0.10.0; automated acceptance is tracked in [PR #30](https://github.com/jschell/sudoku/pull/30). M3 checking and progressive logical hints is implemented for 0.11.0; automated acceptance is tracked in [PR #31](https://github.com/jschell/sudoku/pull/31). M4 concurrent sessions and active time is implemented for 0.12.0; acceptance is tracked in [PR #32](https://github.com/jschell/sudoku/pull/32). Physical iPhone, player and teaching acceptance remain pending. M5a notation is implemented for 0.13.0; M5b practice remains planned.
+Status: M1 shipped in 0.9.0. M2 input and notes is implemented for 0.10.0; automated acceptance is tracked in [PR #30](https://github.com/jschell/sudoku/pull/30). M3 checking and progressive logical hints is implemented for 0.11.0; automated acceptance is tracked in [PR #31](https://github.com/jschell/sudoku/pull/31). M4 concurrent sessions and active time is implemented for 0.12.0; acceptance is tracked in [PR #32](https://github.com/jschell/sudoku/pull/32). Physical iPhone, player and teaching acceptance remain pending. M5a notation is implemented for 0.13.0; M5b practice is in progress.
 Baseline: app 0.8.2, main `106d8771546a41c3cf9521a3e219f30f1741e5c9`.
 Last reviewed: 2026-12-12 (America/Los_Angeles).
 
@@ -31,7 +31,7 @@ Reference patterns: [Logic Wiz](https://apps.apple.com/us/app/sudoku-classic-num
 | M3 | P4 checking modes and first logical hints | M2 input/state contract | Large | Implemented; teaching/device acceptance pending |
 | M4 | P5 concurrent sessions, active time and progress | M1; assistance fields from M3 | Large | Implemented; device acceptance pending |
 | M5a | P6 optional notation and personal marks | M2–M4 | Medium/large | Implemented; validation in progress |
-| M5b | P6 offline glossary, exercises and player evaluation | M5a | Medium/large | Planned |
+| M5b | P6 offline glossary and verified exercises | M5a | Medium/large | In progress; human evaluation pending |
 
 Sizes are relative scope estimates, not elapsed-time commitments. Ship and evaluate each release before broadening it. Split releases into independently reviewable PRs when a coherent change becomes too large. Each implementation PR must update this ledger and its acceptance evidence.
 
@@ -207,3 +207,15 @@ M5a implementation evidence: app 0.13.0 implements the independent annotation co
 M5a initial validation: 335 local unit tests passed, followed by an additional hint-isolation fixture. Initial CI passed 104/108 browser tests; keyboard fixture selection, live-save interference in fixture setup and corner-note clipping were corrected. Final CI and screenshot evidence are recorded in PR #33.
 
 M5a screenshot refinement: the first corrected run passed all 108 browser tests. Visual review then moved the always-available layer picker alongside Input and relocated personal marks/help below the keypad, with long help collapsed separately. Short centre-note lists use larger text while full nine-digit lists stay bounded. Final checks cover this refinement.
+
+## M5b practice contract (before implementation)
+
+Add Learn & practice directly on Home and in the secondary game-actions menu. Entering it pauses active game time and retains the current session, moves, notes, undo/redo, assistance and statistics. Back returns to the originating screen; practice never consumes a saved-game slot or updates play statistics. Practice is transient, with no accounts, analytics or exercise-history migration. Reload returns through normal game startup.
+
+Ship a small offline glossary for full houses, naked singles, hidden singles, pointing and claiming, with prerequisites, pitfalls and six explicitly labelled worked positions (hidden singles include box and line examples). These are fixed examples, not an unlimited exercise bank or player-validated curriculum. No new difficulty ranking model or star assignments ship.
+
+Generate a separate versioned practice-data artifact from the six existing audited hint fixtures. Freeze the position, original givens, solution, legal candidates and named step; runtime practice does not invoke a solver, mutate a Game or accept unverified downloaded exercises. Tests must verify unique solutions, consistency with original givens, exact deterministic artifact regeneration, independently checked candidate legality and forced-candidate contradiction proofs for every placement/elimination. Historical engines and puzzle banks remain unchanged.
+
+Practice asks for one placement or removal for a specific technique/area. Select an empty cell and digit, then Check. Accept every effect in the audited step. Other answers receive a scope reminder, not an unsupported claim that the move is mathematically wrong. Show area then Show explanation offers progressive help; answers after an explanation are labelled Reviewed rather than unaided success. Candidate display is optional and complete for the shown entries; it is distinct from player notes in ordinary games. Restart resets only the worked example.
+
+Use a readable full-width phone practice board, roving keyboard focus, arrow/digit shortcuts, accessible cell/candidate labels, visible selections and explanations, and viewport-bounded controls. Help and glossary details stay collapsible. All practice resources are precached for offline use. Verify game/time/statistics/session preservation, reload, offline use, ownership loss, focused keyboard operation, mobile/light/dark/enlarged layouts and screenshots. Beginner teaching review and physical-device/consented player testing remain explicitly pending.
