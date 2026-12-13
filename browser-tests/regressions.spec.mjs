@@ -108,7 +108,7 @@ test('memory fallback keeps its storage warning after successful memory writes',
     } });
   });
   await page.goto('/'); await ready(page);
-  await expect(page.locator('#banner')).toContainText('Progress isn’t being saved');
+  await expect(page.locator('#banner')).toContainText('Games are kept for this visit only');
   await page.locator('#levels .level-row button').first().click();
   await page.locator('#pad button').first().click();
   await page.waitForTimeout(350);

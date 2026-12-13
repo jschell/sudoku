@@ -1,6 +1,6 @@
 # Gameplay design implementation plan
 
-Status: **planned, not implemented**. Baseline: app 0.14.0. Written 2026-12-12 (America/Los_Angeles).
+Status: **Q0 implemented for 0.15.0; Q1–Q4 planned**. Baseline: app 0.14.0. Written 2026-12-12 (America/Los_Angeles).
 
 This document converts the [comparative review](gameplay-comparative-review.md) into concrete gameplay changes. It specifies player-visible behavior. The [UX polish and reliability plan](gameplay-ux-polish-plan.md) owns release sequencing, persistence fixes, layouts and accessibility gates; the [original implementation ledger](gameplay-implementation-plan.md) records shipped M1–M5 features.
 

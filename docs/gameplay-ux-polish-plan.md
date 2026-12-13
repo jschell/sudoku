@@ -2,7 +2,7 @@
 
 Reviewed: 2026-12-12 (America/Los_Angeles). Baseline: app 0.14.0, commit `4285c10774afcb32cde9f807e4455cc8e961793a`.
 
-Status: **planned, not implemented**. This follow-on plan records the implementation critique, all UI/UX findings and recommendations from the [comparative review](gameplay-comparative-review.md). M1–M5 feature implementation remains recorded in the [original ledger](gameplay-implementation-plan.md); those completed features do not close the quality issues below. The [gameplay design plan](gameplay-design-plan.md) specifies the G0–G7 player-visible behavior within this Q0–Q4 delivery sequence. This change contains documentation only.
+Status: **Q0 implemented for 0.15.0; Q1–Q4 planned**. This follow-on plan records the implementation critique, all UI/UX findings and recommendations from the [comparative review](gameplay-comparative-review.md). M1–M5 feature implementation remains recorded in the [original ledger](gameplay-implementation-plan.md); those completed features do not close the quality issues below. The [gameplay design plan](gameplay-design-plan.md) specifies the G0–G7 player-visible behavior within this Q0–Q4 delivery sequence. This change contains documentation only.
 
 ## Goal and constraints
 
@@ -177,10 +177,12 @@ Required human gates remain: physical iPhone Safari/Home Screen reachability, dy
 4. Proceed through Q2–Q4 only after each prior release's behavior and remaining limitations are recorded. Carry human acceptance forward explicitly.
 5. Merge using an expected-head check after required CI passes; verify deployed app assets for application changes. Update this register rather than treating a feature checkbox as proof of usability.
 
-This change records the requested plan and comparison only. Q0–Q4 remain unimplemented; an implementation turn should begin with Q0.
+Q0 is implemented for 0.15.0. Q1–Q4 remain planned; physical-device and player acceptance remain pending.
 
 ## Q0 implementation evidence
 
 Version 0.15.0 retains dirty states until their exact snapshots commit, returns explicit flush/finish outcomes and blocks replacement on storage failure. Completions use a write-ahead session journal before the atomic history/statistics transaction; retries and reopened journals remain idempotent. Retry UI distinguishes unsaved progress/completion and visit-only memory storage. A failed owned save refuses a requested takeover rather than dropping the lock. Navigation generations reject stale Home/Statistics/Daily/puzzle/import results.
 
 Focused tests cover dirty retention, concurrent newer moves, failed journal/final writes, reopened completion retry, legacy finish identity and navigation ownership. Native browser cases abort IndexedDB writes and exercise replacement, completion reload, takeover refusal and delayed navigation. Final CI and deployment evidence are recorded in the implementation PR. A browser/OS termination cannot preserve a move that no storage backend successfully wrote; failure UI explicitly keeps the player in the recoverable window for retry. No physical-device acceptance is claimed.
+
+Q0 CI follow-up: legacy memory-warning assertions now match visit-only storage feedback. Completion-reload tests first require the visible completion panel, preventing the hidden initial HTML title/button from passing before startup recovers the journal.
