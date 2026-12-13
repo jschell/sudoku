@@ -58,6 +58,7 @@ export function buildPrintSheet(el, { geo, state, content, includeSolution, link
   // even when the browser scales it up (iPhone Safari prints about 18% larger).
   const rows = [
     ...(code ? [['Code', code, true]] : []),
+    ...(content==='progress'?[['Progress','Entered digits only; notes and personal marks excluded',true]]:[]),
     ['Puzzle ID', p.id], ['Source', sourceLabel(p)],
     ...(p.seed != null ? [['Seed', p.seed]] : []), ['Givens', `${givensCount} givens`],
     ['Difficulty', difficultyLabel(p) + (p.challenge && p.source !== 'daily' ? ` · ${p.challenge}` : '')], ['Printed', formatLocal(now)], ['Version', versions, true], ['Link', link, true],

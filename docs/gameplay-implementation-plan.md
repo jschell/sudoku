@@ -1,8 +1,8 @@
 # Gameplay and mobile UX implementation plan
 
-Status: M1 shipped in 0.9.0. M2 input and notes is implemented for 0.10.0; automated acceptance is tracked in [PR #30](https://github.com/jschell/sudoku/pull/30). M3 checking and progressive logical hints is implemented for 0.11.0; automated acceptance is tracked in [PR #31](https://github.com/jschell/sudoku/pull/31). M4 concurrent sessions and active time is implemented for 0.12.0; acceptance is tracked in [PR #32](https://github.com/jschell/sudoku/pull/32). Physical iPhone, player and teaching acceptance remain pending. M5 remains planned.
+Status: M1 shipped in 0.9.0. M2 input and notes is implemented for 0.10.0; automated acceptance is tracked in [PR #30](https://github.com/jschell/sudoku/pull/30). M3 checking and progressive logical hints is implemented for 0.11.0; automated acceptance is tracked in [PR #31](https://github.com/jschell/sudoku/pull/31). M4 concurrent sessions and active time is implemented for 0.12.0; acceptance is tracked in [PR #32](https://github.com/jschell/sudoku/pull/32). Physical iPhone, player and teaching acceptance remain pending. M5a notation is implemented for 0.13.0; M5b practice remains planned.
 Baseline: app 0.8.2, main `106d8771546a41c3cf9521a3e219f30f1741e5c9`.
-Last reviewed: 2026-12-11 (America/Los_Angeles).
+Last reviewed: 2026-12-12 (America/Los_Angeles).
 
 ## Objective and scope
 
@@ -30,7 +30,8 @@ Reference patterns: [Logic Wiz](https://apps.apple.com/us/app/sudoku-classic-num
 | M2 | P3 sticky input, note highlighting, multi-cell notes | M1 | Medium/large | Implemented; device/player acceptance pending |
 | M3 | P4 checking modes and first logical hints | M2 input/state contract | Large | Implemented; teaching/device acceptance pending |
 | M4 | P5 concurrent sessions, active time and progress | M1; assistance fields from M3 | Large | Implemented; device acceptance pending |
-| M5 | P6 dual notation, annotations and technique practice | M2–M4 | Large | Not started |
+| M5a | P6 optional notation and personal marks | M2–M4 | Medium/large | Implemented; validation in progress |
+| M5b | P6 offline glossary, exercises and player evaluation | M5a | Medium/large | Planned |
 
 Sizes are relative scope estimates, not elapsed-time commitments. Ship and evaluate each release before broadening it. Split releases into independently reviewable PRs when a coherent change becomes too large. Each implementation PR must update this ledger and its acceptance evidence.
 
@@ -117,9 +118,9 @@ Acceptance: regular game → Daily → regular game restores exact cells/notes/h
 
 ## P6 — Advanced solving workspace and practice
 
-- [ ] Design corner/centre notation and personal colors/symbols before changing the schema. Define independent meanings, toggles, clearing, bulk editing, undo and rendering. Keep the current simple notes mode as the default.
-- [ ] Version game state when needed. Migrate legacy `notes` into the existing-note representation without inventing corner/centre semantics. Keep givens, codes and immutable banks unchanged.
-- [ ] Define progress sharing and printing behavior for new annotations. Old `e=` URLs only carry existing digit entries; do not silently claim they share notes/colors. Add a separately versioned format only if full-state sharing is required.
+- [x] Design corner/centre notation and personal colors/symbols before changing the schema. Define independent meanings, toggles, clearing, bulk editing, undo and rendering. Keep the current simple notes mode as the default.
+- [x] Version game state when needed. Migrate legacy `notes` into the existing-note representation without inventing corner/centre semantics. Keep givens, codes and immutable banks unchanged.
+- [x] Define progress sharing and printing behavior for new annotations. Old `e=` URLs only carry existing digit entries; do not silently claim they share notes/colors. Add a separately versioned format only if full-state sharing is required.
 - [ ] Build an offline technique glossary and targeted exercises from audited examples or separately held practice data. Explain technique prerequisites in approachable language, with SE details behind help.
 - [ ] Use consented play tests to evaluate relative challenge ranks; record perceived effort, completion time and hint use with balanced puzzle order. Any revised ranking model must be versioned and preserve historical assignments.
 
@@ -186,3 +187,23 @@ M4 validation: the first full local suite passed 326 tests. An additional backwa
 M4 takeover validation additionally freezes interaction while waiting for session transitions and the final owned save, rejects delayed snapshots of ended sessions, and clears an old tab’s puzzle URL before restoring the current active session. Browser coverage exercises a delayed handoff and a second takeover after changing the active puzzle.
 
 Reload restores the stored active-session pointer even if the browser retains an older puzzle fragment. Deliberately navigating to a puzzle link still opens that link. The bidirectional takeover browser fixture also injects an old fragment before reload and verifies the active session and slot count stay unchanged.
+
+## M5a notation contract (before implementation)
+
+Simple notes remain the default. An optional Advanced notation setting exposes a layer chooser (Values, Notes, Corner, Centre) and three personal marks: circle, triangle and diamond. Marks pair a shape and accessible name with a tint, so color is never the only meaning. They are personal annotations, not solver premises or correctness feedback. Givens cannot be annotated. Selection continues to include only empty cells.
+
+Legacy `notes` and their undo/redo snapshots keep their existing meaning and bytes. New annotations use a separate versioned sparse object, independent of the base game schema and IndexedDB version. Missing annotations mean empty; malformed masks/marks are discarded. Unknown annotation versions must fail closed rather than be silently reinterpreted. No puzzle identity, generator, grading or historical code changes are needed.
+
+Corner/centre entry toggles digits; selection Add/Remove applies to the chosen layer atomically. Erase clears only that layer, including a selection in advanced layers. Value placement clears corner/centre digits on that cell, preserves its personal mark and leaves peers' advanced annotations alone. Automatic notes, hint eliminations and peer cleanup continue to affect only legacy notes. Each action, including placement that clears annotations, has one undo transaction restoring every affected layer. Escape, reload and ownership loss reset transient tools, never saved annotations.
+
+To retain readable digits on small boards, each note layer has a separate view: ordinary 3×3 notes, corner digits at the edges, or compact centred digits. Selecting a layer changes its view without altering any annotations. A small dot indicates annotations in another view; accessible cell names always describe all layers. Values uses Notes view. Disabling advanced tools preserves saved advanced annotations and the other-view indicator.
+
+Progress URLs still share entered digits only. Both existing print modes continue to print puzzle digits, not pencil marks or personal annotations; the print dialog and sheet must state that limitation. Full-state sharing and annotation printing are outside M5a.
+
+M5a acceptance covers legacy history/redo migration, independent layers, combined placement undo, bulk edits, automatic/hint isolation, reload/session switching, ownership guards, keyboard shortcuts, hidden-layer indicators, accessible labels, narrow/enlarged light/dark screenshots, and the explicit print/share boundary. Physical phone and player acceptance remains pending. M5b will use audited examples; no new technique/ranking claims ship with notation.
+
+M5a implementation evidence: app 0.13.0 implements the independent annotation contract through `js/notation.js`, additive versioned saved data, atomic history snapshots and guarded input tools. The notation setting is off by default; tools, selection and armed digits remain transient. Corner and centre each use a separate visible layer to avoid crowded overlapping digits; a hidden-layer dot and full accessible labels retain discoverability. Printout/progress URL limitations are explicit. Unit coverage includes legacy history/redo, layer isolation, value-placement undo, bounded malformed data, future-version rejection and ownership guards. Browser tests cover keyboard/bulk editing, reload, settings, session switching, takeover, printing and narrow/enlarged light/dark layouts. Required CI and screenshot/deployment verification are recorded in the implementation PR. M5b glossary/exercises and human validation remain outstanding.
+
+M5a initial validation: 335 local unit tests passed, followed by an additional hint-isolation fixture. Initial CI passed 104/108 browser tests; keyboard fixture selection, live-save interference in fixture setup and corner-note clipping were corrected. Final CI and screenshot evidence are recorded in PR #33.
+
+M5a screenshot refinement: the first corrected run passed all 108 browser tests. Visual review then moved the always-available layer picker alongside Input and relocated personal marks/help below the keypad, with long help collapsed separately. Short centre-note lists use larger text while full nine-digit lists stay bounded. Final checks cover this refinement.

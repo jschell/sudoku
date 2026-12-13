@@ -5,6 +5,8 @@ import { normaliseAssistance } from './assistance.js';
 import { currentHint, valuesOf, HINT_VERSION } from './hint-state.js';
 import {newSessionId,legacySessionId,normaliseActiveTime} from './session-state.js';
 
+import { normaliseNotation, annotationAt, setAnnotation, MARKS } from './notation.js';
+
 export const SCHEMA_VERSION = 1;
 const SHAPES = { [SHAPE_9x9.id]: SHAPE_9x9 };
 
@@ -37,6 +39,7 @@ export function createGameState(puzzle, now = Date.now()) {
  */
 export class Game {
   constructor(state, { bus, settings = () => ({ autoRemoveNotes: true }), now = () => Date.now() } = {}) {
+    state.annotations = normaliseNotation(state.annotations, state.cells);
     this.state = state;
     state.assistance = normaliseAssistance(state.assistance);
     state.sessionId??=legacySessionId(state);state.activeTime=normaliseActiveTime(state.activeTime);state.paused=Boolean(state.paused);
@@ -167,6 +170,21 @@ export class Game {
     return this.#commit(next);
   }
 
+  /** One layer per transaction; annotations never alter digits or legacy notes. */
+  editAnnotations(cells, layer, digit, action = 'toggle') {
+    if (!this.playing || !['corner','centre','mark'].includes(layer) || !['add','remove','toggle','clear'].includes(action)) return null;
+    if (action!=='clear' && (!Number.isInteger(digit) || digit < (layer==='mark'?0:1) || digit > (layer==='mark'?MARKS.length-1:9))) return null;
+    const annotations=structuredClone(this.state.annotations);
+    for (const cell of new Set(cells)) {
+      const c=this.state.cells[cell];
+      if (!Number.isInteger(cell)||!c||c.given||(layer!=='mark'&&c.value)) continue;
+      const a={...annotationAt(this.state,cell)}, bit=1<<(digit-1);
+      a[layer]=action==='clear'?0:layer==='mark'?digit:action==='add'?a[layer]|bit:action==='remove'?a[layer]&~bit:a[layer]^bit;
+      setAnnotation(annotations,cell,a);
+    }
+    return this.#commit(new Map(),{annotations});
+  }
+
   fillCandidates({ replace = false } = {}) {
     if (!this.playing) return null;
     const all = (1 << this.geo.size) - 1;
@@ -186,6 +204,7 @@ export class Game {
     if (!this.playing || from.length === 0) return null;
     const move = from.pop();
     for (const ch of move.changes) this.state.cells[ch.cell] = copyCell(ch[side]);
+    if ('annotationsBefore' in move) this.state.annotations=normaliseNotation(side==='before'?move.annotationsBefore:move.annotationsAfter,this.state.cells);
     if ('hintProgressBefore' in move) this.state.hintProgress=structuredClone(side==='before'?move.hintProgressBefore:move.hintProgressAfter);
     else if (move.changes.some(ch=>ch.before.value!==ch.after.value)) this.state.hintProgress=null;
     to.push(move);
@@ -193,18 +212,29 @@ export class Game {
     return move;
   }
 
-  #commit(next, { progress } = {}) {
+  #commit(next, { progress, annotations } = {}) {
     const changes = [];
     for (const [cell, after] of [...next].sort((a, b) => a[0] - b[0])) {
       const before = this.state.cells[cell];
       if (sameCell(before, after)) continue;
       changes.push({ cell, before: copyCell(before), after: copyCell(after) });
     }
+    const beforeAnnotations=this.state.annotations;
+    // Placement clears only the target's digit annotations, retaining its mark.
+    const afterAnnotations=annotations ?? structuredClone(beforeAnnotations);
+    for (const ch of changes) if (ch.after.value && ch.before.value!==ch.after.value) {
+      setAnnotation(afterAnnotations,ch.cell,{...annotationAt({annotations:afterAnnotations},ch.cell),corner:0,centre:0});
+    }
+    const annotationsChanged=JSON.stringify(beforeAnnotations)!==JSON.stringify(afterAnnotations);
     const beforeProgress=this.state.hintProgress??null;
     const afterProgress=progress!==undefined?progress:changes.some(ch=>ch.before.value!==ch.after.value)?null:beforeProgress;
     const progressChanged=JSON.stringify(beforeProgress)!==JSON.stringify(afterProgress);
-    if (changes.length === 0 && !progressChanged) return null;
+    if (changes.length === 0 && !progressChanged && !annotationsChanged) return null;
     const move = { changes, at: this.now() };
+    if (annotationsChanged) {
+      move.annotationsBefore=structuredClone(beforeAnnotations);move.annotationsAfter=structuredClone(afterAnnotations);
+      this.state.annotations=afterAnnotations;
+    }
     if (progressChanged) {
       move.hintProgressBefore=structuredClone(beforeProgress);move.hintProgressAfter=structuredClone(afterProgress);
       this.state.hintProgress=structuredClone(afterProgress);

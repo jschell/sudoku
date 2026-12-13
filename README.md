@@ -9,7 +9,7 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 
 ## Gameplay roadmap
 
-See the [gameplay and mobile UX implementation plan](docs/gameplay-implementation-plan.md) for staged layout/navigation, printing, input, hints and session work, including acceptance criteria and migration gates. M1 is implemented in 0.9.0: reliability, compact mobile navigation and automatic print preparation with remembered choices. M2 adds digit-first input and multi-cell notes in 0.10.0. M3 adds progressive logical hints and checking choices in 0.11.0. M4 adds five saved-game slots and optional active time in 0.12.0. Physical iPhone/player and teaching acceptance remains pending; M5 remains planned.
+See the [gameplay and mobile UX implementation plan](docs/gameplay-implementation-plan.md) for staged layout/navigation, printing, input, hints and session work, including acceptance criteria and migration gates. M1 is implemented in 0.9.0: reliability, compact mobile navigation and automatic print preparation with remembered choices. M2 adds digit-first input and multi-cell notes in 0.10.0. M3 adds progressive logical hints and checking choices in 0.11.0. M4 adds five saved-game slots and optional active time in 0.12.0. Physical iPhone/player and teaching acceptance remains pending; M5a adds optional notation in 0.13.0; M5b technique practice remains planned.
 
 ## Status
 
@@ -256,3 +256,13 @@ Keep up to **five saved games**. Home lists each puzzle's progress with **Resume
 Settings → **Show active play time** enables the optional display. Time counts only while a visible game is active and owned. **More → Pause game** pauses time and hides the board; Resume or Escape returns to play. Home/Settings, switching games, backgrounding and window takeover also stop the clock. Checkpoints persist every 15 seconds and on normal shutdown; a crash can lose the last uncheckpointed interval. Reload never adds wall-clock time spent away. Earlier games/history retain unknown prior time.
 
 Migration keeps an exact legacy current-game recovery copy and atomically creates the session collection and active pointer without changing IndexedDB's database version. Existing cells, notes, undo/redo, assistance and logical hint progress remain intact. Daily pins, statistics, puzzle codes and immutable engine banks are preserved.
+
+### Optional advanced notation (0.13.0)
+
+Enable **Advanced notation and personal marks** in Settings, then choose Values, Notes, Corner or Centre from the **Layer** picker beside the input controls. **Personal marks and help**, below the keypad, contains the mark palette and optional help. Each note layer has its own view to keep a small board readable; a dot means notes in another layer. Accessible cell names describe all layers. The default stays ordinary notes; turning advanced tools off preserves annotations.
+
+C selects Corner, M selects Centre, N toggles ordinary notes, and Escape resets tools. In Select cells mode, Add/Remove edits the chosen numeric layer in one undo transaction. Erase clears only the selected Corner/Centre layer, including a multi-cell selection. Choose Circle, Triangle or Diamond to set a personal mark, or Clear marks to remove one; each mark combines shape, label and tint. Givens cannot be annotated. Marks are personal labels, never correctness feedback.
+
+Placing a final value clears that cell's corner/centre digits and ordinary notes, retaining its personal mark. Undo restores all affected layers together. Peer cleanup, automatic notes and hint eliminations affect only ordinary notes. New annotations use an independent versioned object; legacy cells/history/redo retain their original meaning. Unsupported future annotation formats stay saved and show an update message.
+
+Annotations stay in saved games on this device. Existing progress URLs and printouts carry entered digits only, with explicit text in the print dialog and progress sheet. There is no full-state sharing format in this release. Physical phone/player acceptance remains pending.

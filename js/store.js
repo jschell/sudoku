@@ -11,7 +11,7 @@ export const STORES = ['current', 'history', 'stats', 'buffer', 'settings', 'met
 export const SAVE_DEBOUNCE_MS = 250;
 
 export const DEFAULT_SETTINGS = Object.freeze({
-  showTimer: false, checking: 'conflicts', inputMode: 'cell',
+  advancedNotation: false, showTimer: false, checking: 'conflicts', inputMode: 'cell',
   printPreferences: null, challenge: 'any', theme: 'system', autoRemoveNotes: true, highlightSameDigit: true, highlightUnits: true, showClashes: true, generateOffline: false, bufferSize: 5,
 });
 
@@ -25,7 +25,7 @@ export function normaliseSettings(raw) {
     if(p&&Number.isInteger(p.level)&&p.level>=1&&p.level<=5&&['any','gentle','standard','challenging'].includes(p.preference)&&[2,4].includes(p.count))s.printPreferences={level:p.level,preference:p.preference,count:p.count};
     if (['any','gentle','standard','challenging'].includes(raw.challenge)) s.challenge = raw.challenge;
     if (['system', 'light', 'dark'].includes(raw.theme)) s.theme = raw.theme;
-    for (const k of ['showTimer', 'autoRemoveNotes', 'highlightSameDigit', 'highlightUnits', 'showClashes', 'generateOffline']) if (typeof raw[k] === 'boolean') s[k] = raw[k];
+    for (const k of ['advancedNotation', 'showTimer', 'autoRemoveNotes', 'highlightSameDigit', 'highlightUnits', 'showClashes', 'generateOffline']) if (typeof raw[k] === 'boolean') s[k] = raw[k];
     if (Number.isInteger(raw.bufferSize) && raw.bufferSize >= 0 && raw.bufferSize <= 20) s.bufferSize = raw.bufferSize;
   }
   return s;

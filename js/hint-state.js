@@ -2,7 +2,7 @@
 export const HINT_VERSION=1;
 export const valuesOf=state=>state.cells.map(c=>c.value||'.').join('');
 export function hintRevision(state){
- return JSON.stringify([state.sessionId??null,Boolean(state.paused),state.puzzle.id,state.puzzle.shape,state.puzzle.givens,state.puzzle.solution,state.startedAt,state.cells.map(c=>[c.value,c.notes,c.given]),state.hintProgress??null]);
+ return JSON.stringify([state.sessionId??null,Boolean(state.paused),state.puzzle.id,state.puzzle.shape,state.puzzle.givens,state.puzzle.solution,state.startedAt,state.cells.map(c=>[c.value,c.notes,c.given]),state.hintProgress??null,state.annotations??null]);
 }
 export function makeHintRequest(state,mode='hint'){
  return {version:HINT_VERSION,revision:hintRevision(state),mode,shape:state.puzzle.shape,givens:state.puzzle.givens,solution:state.puzzle.solution,values:valuesOf(state),progress:state.hintProgress??null};
