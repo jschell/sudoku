@@ -95,20 +95,22 @@
   <main id="learn" class="screen" hidden>
     <header class="bar"><button id="learn-back" class="tool">Back</button><h1 id="learn-title" tabindex="-1">Learn &amp; practice</h1></header>
     <div id="learn-topics">
+      <button id="learn-print" class="wide">Print learning examples</button>
       <p>Six worked positions to practise five technique families. Your saved games and statistics stay separate.</p>
       <details class="help"><summary>About these examples</summary><p>Fixed examples from audited puzzle positions, not an unlimited exercise bank. Candidate marks here list every digit legal from the shown entries. They are separate from your personal notes in games. Each exercise targets one named step; other valid deductions may exist. Original givens are bold; previously filled digits are lighter. Examples have no star rating. Full-puzzle SE ranges remain in Settings. Teaching and physical-device review remain pending.</p></details>
       <div id="technique-list"></div>
     </div>
     <section id="practice-workspace" hidden aria-labelledby="practice-title">
-      <div class="practice-heading"><h2 id="practice-title" tabindex="-1"></h2><button id="practice-topics" class="tool">Techniques</button></div>
+      <div class="practice-heading"><h2 id="practice-title" tabindex="-1"></h2><button id="practice-print" class="tool">Print example</button><button id="practice-topics" class="tool">Techniques</button></div>
       <p id="practice-prompt"></p><p class="fine">One step at a time: the worked board stays fixed for review.</p>
       <div class="practice-panel">
         <div id="practice-board" class="board" role="grid" aria-label="Worked example board"></div>
         <div class="practice-controls">
+          <p id="practice-task" class="practice-task"></p><button id="practice-show-board" class="tool">Show board</button>
           <label><input id="practice-candidates" type="checkbox" checked> Show legal candidates</label>
           <p id="practice-selection" class="fine" role="status"></p>
           <div id="practice-pad" class="practice-pad" role="group" aria-label="Choose a practice digit"></div>
-          <div class="practice-actions"><button id="practice-check" class="tool primary">Check placement</button><button id="practice-help" class="tool">Show area</button><button id="practice-restart" class="tool">Restart example</button></div>
+          <div class="practice-actions"><button id="practice-check" class="tool primary">Check placement</button><button id="practice-help" class="tool">Show area</button><button id="practice-next" class="tool" hidden>Next example</button><button id="practice-return" class="tool">Back to puzzle</button><button id="practice-restart" class="tool">Restart example</button></div>
           <p id="practice-feedback" role="status"></p><p id="practice-area" class="fine" hidden></p><p id="practice-explanation" hidden></p>
           <details class="help"><summary>Practice controls</summary><p>Select an empty cell and a digit, then Check. Arrow keys move the board cursor; 1–9 choose a digit; Space selects the focused cell. Escape clears an unfinished answer. Help reveals the area, then the explained answer. Restart resets only this example. Nothing is written to your game, progress links or statistics.</p></details>
         </div>
@@ -131,10 +133,20 @@
   <dialog id="session-limit" class="dialog" aria-labelledby="session-limit-title"><form method="dialog"><h2 id="session-limit-title">Five saved games</h2><p>Resume or remove a saved puzzle to make room for another. Your progress stays saved until you choose to remove it.</p><div class="row"><button value="cancel" class="tool">Cancel</button><button id="session-manage" type="button" class="tool primary">Manage saved games</button></div></form></dialog>
   <dialog id="pause-dialog" class="dialog" aria-labelledby="pause-title"><form method="dialog"><h2 id="pause-title">Paused</h2><p>Active play time is paused.</p><div class="row"><button id="pause-home" type="button" class="tool">Saved games</button><button id="pause-resume" type="button" class="tool primary">Resume</button></div></form></dialog>
 
+  <dialog id="learning-print-dialog" class="dialog" aria-labelledby="learning-print-title"><form method="dialog">
+    <h2 id="learning-print-title">Print learning examples</h2>
+    <label>Format <select id="learning-print-layout"><option value="single">One example</option><option value="booklet">Four-example folded booklet</option></select></label>
+    <p id="learning-print-instructions">Four portrait examples on one landscape sheet, two per face. Print double-sided with short-edge flip, then fold. Explanations add a separate answer sheet.</p>
+    <fieldset id="learning-print-examples"><legend>Choose examples</legend></fieldset>
+    <label><input id="learning-print-answers" type="checkbox"> Include separate explanations</label>
+    <p id="learning-print-status" role="status"></p>
+    <div class="row"><button value="cancel" class="tool">Cancel</button><button id="learning-print-go" type="button" class="tool primary">Print</button></div>
+  </form></dialog>
   <dialog id="hint-dialog" class="dialog" aria-labelledby="hint-title"><form method="dialog">
     <h2 id="hint-title">Logical hint</h2><p id="hint-status" role="status"></p><p id="hint-technique"></p>
+    <p class="fine">Hints cover full houses, singles and locked candidates. Harder puzzles can need other techniques.</p>
     <p id="hint-area" hidden></p><p id="hint-explanation" hidden></p>
-    <div class="row dialog-actions"><button value="cancel" class="tool">Close</button><button id="hint-settings" type="button" class="tool" hidden>Checking settings</button><button id="hint-next" type="button" class="tool" hidden>Show area</button><button id="hint-apply" type="button" class="tool primary" hidden>Apply</button></div>
+    <div class="row dialog-actions"><button value="cancel" class="tool">Close</button><button id="hint-settings" type="button" class="tool" hidden>Checking settings</button><button id="hint-lesson" type="button" class="tool" hidden>Learn this technique</button><button id="hint-next" type="button" class="tool" hidden>Show area</button><button id="hint-apply" type="button" class="tool primary" hidden>Apply</button></div>
   </form></dialog>
   <dialog id="cell-detail" class="dialog" aria-labelledby="cell-detail-title"><form method="dialog">
     <h2 id="cell-detail-title">Selected cell</h2><div id="cell-detail-content" class="cell-detail-content"></div>

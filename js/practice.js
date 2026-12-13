@@ -8,6 +8,7 @@ export const GLOSSARY=Object.freeze([
  {id:'pointing',name:'Locked candidates · pointing',rule:'In a box, every possible place for a digit lies on one row or column. Remove that digit from the rest of that line outside the box.',before:'Understand legal candidates and the overlap between a box and a line.',pitfall:'The box must have no other possible place for that digit. Never remove it from the overlap.',examples:['pointing']},
  {id:'claiming',name:'Locked candidates · claiming',rule:'In a row or column, every possible place for a digit lies in one box. Remove that digit from the rest of that box outside the line.',before:'Understand legal candidates; compare this direction with pointing.',pitfall:'Start with the entire line. Other boxes on that line must have no possible place for the digit.',examples:['claiming']},
 ]);
+export const topicForTechnique=technique=>GLOSSARY.find(t=>t.id===technique||t.examples.includes(technique));
 const freeze=value=>{if(value&&typeof value==='object'){Object.values(value).forEach(freeze);Object.freeze(value);}return value;};
 freeze(PRACTICE_DATA);
 export const EXAMPLES=PRACTICE_DATA.examples;

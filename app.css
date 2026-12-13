@@ -362,3 +362,23 @@ summary { cursor: pointer; min-height: 44px; display: list-item; padding: 0.6rem
 .preview-given { fill: var(--given); font-weight: 700; }
 .preview-entry { fill: var(--entry); }
 @media (max-width:350px) { .session-overview { flex-wrap: wrap; } }
+
+.practice-task { font-weight: 600; margin: 0.25rem 0; }
+#practice-board { scroll-margin-top: 5rem; }
+#practice-prompt { margin-bottom: 0.25rem; }
+
+#learning-print-examples { max-height: 40dvh; overflow-y: auto; }
+#learning-print-dialog select { min-height: 44px; min-width: 0; max-width: 100%; }
+@media print {
+ .learning-grid td { position: relative; }
+ .paper-candidates { position: absolute; inset: 0.4mm; display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(3,1fr); font: 9pt/1 Helvetica,Arial,sans-serif; color: #000; }
+ .paper-candidates > span { display: grid; place-items: center; }
+ .learning-panel > .paper-task { font-size: 10pt; line-height: 1.25; margin: 2mm 0; }
+ .learning-panel > .paper-context { font-size: 8pt; line-height: 1.2; margin: 2mm 0; }
+ .learning-panel .fold-note { font-size: 7pt; margin: 1mm 0; }
+ .fold-panel.learning-panel h1 { font-size: 13pt; }
+ .fold-panel .paper-candidates { font-size: 7pt; }
+ .learning-answers { page: auto; break-before: page; font-size: 11pt; }
+ .learning-answers article { break-inside: avoid; }
+ .learning-answers h2 { margin: 5mm 0 2mm; }
+}

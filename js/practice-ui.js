@@ -1,4 +1,4 @@
-import {GLOSSARY,PracticeSession,exampleById,practicePrompt} from './practice.js';
+import {EXAMPLES,GLOSSARY,PracticeSession,exampleById,practicePrompt,topicForTechnique} from './practice.js';
 import {makeGeometry,SHAPE_9x9} from './engine/shapes.js';
 import {digitsOf} from './engine/grid.js';
 import {cellName} from './hints.js';
@@ -23,16 +23,18 @@ export class PracticeUI{
   $('practice-help').addEventListener('click',()=>{if(this.canUse()&&this.session){this.session.reveal();this.render();}});
   $('practice-restart').addEventListener('click',()=>{if(this.canUse()&&this.session){this.session.restart();this.cursor=this.firstEmpty();this.render();}});
   $('practice-topics').addEventListener('click',()=>{if(this.canUse())this.topics();});
+  $('practice-next').addEventListener('click',()=>{if(this.canUse()&&this.session){const i=EXAMPLES.findIndex(e=>e.id===this.session.example.id);this.openLesson(EXAMPLES[(i+1)%EXAMPLES.length].id);}});
+  $('practice-show-board').addEventListener('click',()=>{if(this.canUse()){this.cells[this.cursor].b.focus();$('practice-board').scrollIntoView({block:'start'});}});
   $('learn').addEventListener('keydown',e=>this.key(e));
  }
- open(){this.topics(false);}
+ open(technique){const topic=topicForTechnique(technique);if(topic)this.openLesson(topic.examples[0]);else this.topics(false);}
  topics(focus=true){$('practice-workspace').hidden=true;$('learn-topics').hidden=false;if(focus)$('learn-title').focus();}
  firstEmpty(){return this.session.example.values.search(/[.0]/);}
  openLesson(id){
   // Check before changing the visible lesson, so an unknown id leaves the current view intact.
   exampleById(id);this.session=new PracticeSession(id);this.cursor=this.firstEmpty();
   $('learn-topics').hidden=true;$('practice-workspace').hidden=false;
-  const e=this.session.example;$('practice-title').textContent=e.step.name;$('practice-prompt').textContent=practicePrompt(e);
+  const e=this.session.example;$('practice-title').textContent=e.step.name;$('practice-prompt').textContent=practicePrompt(e);$('practice-task').textContent=practicePrompt(e);
   const board=$('practice-board');board.style.setProperty('--n',geo.size);board.style.setProperty('--box-w',geo.shape.boxCols);board.style.setProperty('--box-h',geo.shape.boxRows);board.replaceChildren();this.cells=[];board.setAttribute('aria-rowcount',geo.size);board.setAttribute('aria-colcount',geo.size);const rows=Array.from({length:geo.size},(_,r)=>{const row=document.createElement('div');row.className='board-row';row.setAttribute('role','row');row.setAttribute('aria-rowindex',r+1);board.append(row);return row;});
   for(let i=0;i<geo.cellCount;i++){
    const b=document.createElement('button');b.type='button';b.className='cell';b.setAttribute('role','gridcell');
@@ -62,6 +64,7 @@ export class PracticeUI{
   $('practice-selection').textContent=`${s.selected>=0?cellName(s.selected):'Choose a cell'} · ${s.digit?'digit '+s.digit:'choose a digit'} · ${s.action}`;
   $('practice-check').textContent=`Check ${s.action}`;$('practice-check').disabled=!can||s.done;
   $('practice-help').textContent=s.stage===0?'Show area':'Show explanation';$('practice-help').hidden=s.stage===2;$('practice-help').disabled=!can;
+  $('practice-next').hidden=!(s.done||s.stage===2);
   $('practice-feedback').textContent=s.feedback;
   $('practice-explanation').hidden=!(s.stage===2||s.done);$('practice-explanation').textContent=e.step.explanation;
   $('practice-area').hidden=s.stage===0;$('practice-area').textContent=`Focus: ${e.step.area}. Outlines mark the area; solid outlines show targets after explanation or success.`;

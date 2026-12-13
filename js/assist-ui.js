@@ -2,13 +2,14 @@ import {HintClient} from './hint-client.js';
 import {makeHintRequest,hintRevision,currentHint} from './hint-state.js';
 const $=id=>document.getElementById(id);
 export class AssistUI{
- constructor({getGame,getSettings,canEdit,save,render,openSettings,client=new HintClient()}){
+ constructor({getGame,getSettings,canEdit,save,render,openSettings,openLesson,client=new HintClient()}){
   Object.assign(this,{getGame,getSettings,canEdit,save,render,client});
   this.epoch=0;this.timer=null;this.busy=false;this.wrong=new Set();this.result=null;this.stage=0;
   $('hint').addEventListener('click',()=>this.request('hint',true));
   $('check-entries').addEventListener('click',()=>{if(this.getSettings().checking==='conflicts'){if(!this.canEdit())return;$('game-menu').close();$('checking-policy').showModal();}else{$('game-menu').close();this.request('check',true);}});
   $('hint-next').addEventListener('click',()=>{this.stage=Math.min(2,this.stage+1);this.paintHint();this.render();});
   $('hint-apply').addEventListener('click',()=>this.apply());
+  $('hint-lesson').addEventListener('click',()=>{const technique=this.result?.technique;if(!technique||!this.canEdit())return;this.cancel();openLesson?.(technique);});
   $('hint-settings').addEventListener('click',()=>{this.cancel();openSettings();});
   for(const id of ['hint-dialog','check-dialog'])$(id).addEventListener('close',()=>{if(this.modalId===id&&!$(id).open)this.cancel({clear:this.busy});});
  }
@@ -38,7 +39,7 @@ export class AssistUI{
  }
  paintHint(){
   const r=this.result;if(!r)return;
-  $('hint-technique').textContent=r.name;$('hint-area').textContent=`Look at ${r.area}.`;
+  $('hint-lesson').hidden=false;$('hint-technique').textContent=r.name;$('hint-area').textContent=`Look at ${r.area}.`;
   $('hint-area').hidden=this.stage<1;$('hint-explanation').hidden=this.stage<2;
   $('hint-explanation').textContent=(r.progressUsed?`This builds on ${r.progressUsed} earlier applied locked-candidate step(s). `:'')+r.explanation+(r.eliminations.length?' Apply updates the affected pencil marks.':'');
   $('hint-next').hidden=this.stage>=2;$('hint-next').textContent=this.stage===0?'Show area':'Explain';
@@ -53,7 +54,7 @@ export class AssistUI{
   const request=makeHintRequest(game.state,kind==='hint'?'hint':'check');
   if(kind==='hint'){
    $('hint-status').textContent='Finding a logical step…';
-   for(const id of ['hint-area','hint-explanation','hint-next','hint-apply','hint-settings'])$(id).hidden=true;
+   for(const id of ['hint-area','hint-explanation','hint-next','hint-apply','hint-settings','hint-lesson'])$(id).hidden=true;
    $('hint-technique').textContent='';if(modal){this.modalId='hint-dialog';$('hint-dialog').showModal();}
   }else{
    $('check-status').textContent='Checking placed entries…';$('check-text').textContent='Checking placed entries…';if(modal){this.modalId='check-dialog';$('check-dialog').showModal();}
