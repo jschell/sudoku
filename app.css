@@ -295,7 +295,7 @@ summary { cursor: pointer; min-height: 44px; display: list-item; padding: 0.6rem
 .notation-tools .fine { margin: 0.4rem 0; }
 .corner-notes, .centre-notes, .personal-mark, .other-notes { position: absolute; pointer-events: none; color: var(--note); font-weight: 500; }
 .corner-notes { inset: 1px 1px auto; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); font-size: calc(var(--board) / var(--n) * 0.28); line-height: 1.05; }
-.corner-notes span:nth-child(n+6) { transform: translateY(calc(var(--board) / var(--n) * 0.4)); }
+.corner-notes span:nth-child(n+6) { transform: translateY(calc(var(--board) / var(--n) * 0.15)); }
 .centre-notes { inset: 18% 8%; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-content: center; justify-items: center; font-size: calc(var(--board) / var(--n) * 0.25); line-height: 1; }
 .corner-notes .em, .centre-notes .em { font-weight: 850; text-decoration: underline; }
 .personal-mark { bottom: 0; left: 1px; font-size: calc(var(--board) / var(--n) * 0.3); line-height: 1; color: var(--text); }

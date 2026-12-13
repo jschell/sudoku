@@ -2,7 +2,7 @@
 
 Status: M1 shipped in 0.9.0. M2 input and notes is implemented for 0.10.0; automated acceptance is tracked in [PR #30](https://github.com/jschell/sudoku/pull/30). M3 checking and progressive logical hints is implemented for 0.11.0; automated acceptance is tracked in [PR #31](https://github.com/jschell/sudoku/pull/31). M4 concurrent sessions and active time is implemented for 0.12.0; acceptance is tracked in [PR #32](https://github.com/jschell/sudoku/pull/32). Physical iPhone, player and teaching acceptance remain pending. M5a notation is implemented for 0.13.0; M5b practice remains planned.
 Baseline: app 0.8.2, main `106d8771546a41c3cf9521a3e219f30f1741e5c9`.
-Last reviewed: 2026-12-11 (America/Los_Angeles).
+Last reviewed: 2026-12-12 (America/Los_Angeles).
 
 ## Objective and scope
 
@@ -203,3 +203,5 @@ Progress URLs still share entered digits only. Both existing print modes continu
 M5a acceptance covers legacy history/redo migration, independent layers, combined placement undo, bulk edits, automatic/hint isolation, reload/session switching, ownership guards, keyboard shortcuts, hidden-layer indicators, accessible labels, narrow/enlarged light/dark screenshots, and the explicit print/share boundary. Physical phone and player acceptance remains pending. M5b will use audited examples; no new technique/ranking claims ship with notation.
 
 M5a implementation evidence: app 0.13.0 implements the independent annotation contract through `js/notation.js`, additive versioned saved data, atomic history snapshots and guarded input tools. The notation setting is off by default; tools, selection and armed digits remain transient. Corner and centre each use a separate visible layer to avoid crowded overlapping digits; a hidden-layer dot and full accessible labels retain discoverability. Printout/progress URL limitations are explicit. Unit coverage includes legacy history/redo, layer isolation, value-placement undo, bounded malformed data, future-version rejection and ownership guards. Browser tests cover keyboard/bulk editing, reload, settings, session switching, takeover, printing and narrow/enlarged light/dark layouts. Required CI and screenshot/deployment verification are recorded in the implementation PR. M5b glossary/exercises and human validation remain outstanding.
+
+M5a initial validation: 335 local unit tests passed, followed by an additional hint-isolation fixture. Initial CI passed 104/108 browser tests; keyboard fixture selection, live-save interference in fixture setup and corner-note clipping were corrected. Final CI and screenshot evidence are recorded in PR #33.
