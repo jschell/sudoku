@@ -55,7 +55,7 @@ export class PracticeUI{
    b.classList.toggle('sel',i===s.selected);b.classList.toggle('hint-area',s.stage>=1&&e.step.areaCells.includes(i));
    b.classList.toggle('hint-target',(s.stage===2||s.done)&&s.effects.some(x=>x.cell===i));
    b.tabIndex=i===this.cursor?0:-1;b.setAttribute('aria-selected',String(i===s.selected));
-   b.setAttribute('aria-label',`${cellName(i)}, ${empty?'empty'+(!notes.hidden?', candidates '+digitsOf(e.candidates[i]).join(', '):''):'fixed '+e.values[i]}${s.stage>=1&&e.step.areaCells.includes(i)?', focus area':''}`);
+   b.setAttribute('aria-label',`${cellName(i)}, ${empty?'empty'+(!notes.hidden?', candidates '+digitsOf(e.candidates[i]).join(', '):''):(/[1-9]/.test(e.givens[i])?'given ':'worked entry ')+e.values[i]}${s.stage>=1&&e.step.areaCells.includes(i)?', focus area':''}`);
    b.disabled=!can;
   });
   this.digits.forEach((b,i)=>{b.setAttribute('aria-pressed',String(s.digit===i+1));b.disabled=!can||s.done;});

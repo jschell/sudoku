@@ -30,7 +30,7 @@ Reference patterns: [Logic Wiz](https://apps.apple.com/us/app/sudoku-classic-num
 | M2 | P3 sticky input, note highlighting, multi-cell notes | M1 | Medium/large | Implemented; device/player acceptance pending |
 | M3 | P4 checking modes and first logical hints | M2 input/state contract | Large | Implemented; teaching/device acceptance pending |
 | M4 | P5 concurrent sessions, active time and progress | M1; assistance fields from M3 | Large | Implemented; device acceptance pending |
-| M5a | P6 optional notation and personal marks | M2–M4 | Medium/large | Implemented; validation in progress |
+| M5a | P6 optional notation and personal marks | M2–M4 | Medium/large | Implemented; device/player acceptance pending |
 | M5b | P6 offline glossary and verified exercises | M5a | Medium/large | Implemented; human evaluation pending |
 
 Sizes are relative scope estimates, not elapsed-time commitments. Ship and evaluate each release before broadening it. Split releases into independently reviewable PRs when a coherent change becomes too large. Each implementation PR must update this ledger and its acceptance evidence.
@@ -223,3 +223,5 @@ Use a readable full-width phone practice board, roving keyboard focus, arrow/dig
 M5b implementation evidence: app 0.14.0 adds Learn & practice on Home and under More. Five glossary topics and six fixed worked positions are precached offline. Generated practice data carries version 1 and is verified against the audited fixtures. Runtime exercise state is separate from Game/storage; it cannot mutate session data or statistics. Candidate display, staged help, scope-aware answer feedback and keyboard controls stay local to practice. The existing navigation pauses active game time and Back restores the originating screen. Unit tests independently audit candidate legality, named-technique premises, uniqueness and every effect via forced-value contradiction, alongside reproducible artifact and model tests. Browser acceptance covers all six examples, progressive help, game/time/statistics preservation, offline/reload, keyboard/takeover and narrow/enlarged light/dark layouts. Required CI, screenshot review and live deployment checks are recorded in the implementation PR.
 
 The implementation sequence M1–M5 is complete when this PR is merged. Remaining acceptance is human work: physical iPhone/PWA printing and offline launch, beginner review of hints/exercises, keypad comparison, and balanced consented play tests of relative challenge. No player-validated ranking or teaching-effectiveness claim is made.
+
+M5b initial validation: 346 local unit tests passed. Initial browser CI passed 118/120 cases; the takeover fixture was updated to seed real annotation data rather than compare an absent legacy field against normal startup normalization. Initial enlarged/dark screenshots were reviewed. Final CI, screenshots and deployment evidence are tracked in [PR #34](https://github.com/jschell/sudoku/pull/34).
