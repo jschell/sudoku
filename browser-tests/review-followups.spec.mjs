@@ -53,7 +53,7 @@ test('generated-code cleanup preserves a memory-only storage warning', async ({ 
   await controlledWorker(page, true); await page.goto('/'); await ready(page); await enterCode(page);
   await page.evaluate(() => window.replyToPuzzle());
   await expect(page.locator('#play')).toBeVisible();
-  await expect(page.locator('#banner')).toBeVisible(); await expect(page.locator('#banner')).toContainText('Progress isn’t being saved');
+  await expect(page.locator('#banner')).toBeVisible(); await expect(page.locator('#banner')).toContainText('Games are kept for this visit only');
 });
 
 test('closing Enter cancels a pending result and permits a fresh request', async ({ page }) => {

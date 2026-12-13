@@ -15,7 +15,7 @@ test('five slots are reserved transactionally and only explicit removal frees on
 });
 test('identical puzzles retain independent states, histories and finish identities',async()=>{
  const s=await openStore({indexedDB:null}),a=fresh(),b=fresh();assert.notEqual(a.sessionId,b.sessionId);await s.createSession(a);const g=new Game(a);g.setNotesMode(true);g.input(2,4);g.undo();s.scheduleSave(g.state);await s.flush();await s.createSession(b);
- const loaded=await s.activateSession(a.sessionId);assert.deepEqual(loaded.cells,a.cells);assert.deepEqual(loaded.redo,a.redo);assert.equal(loaded.sessionId,a.sessionId);await s.finishGame(a,'solved');assert.equal(await s.finishGame(a,'solved'),false);await s.finishGame(b,'solved');assert.equal((await s.historyList()).length,2);assert.equal((await s.loadSEStats())[1].completed,2);assert.equal((await s.sessionList()).length,0);
+ const loaded=await s.activateSession(a.sessionId);assert.deepEqual(loaded.cells,a.cells);assert.deepEqual(loaded.redo,a.redo);assert.equal(loaded.sessionId,a.sessionId);await s.finishGame(a,'solved');assert.equal((await s.finishGame(a,'solved')).reason,'already');await s.finishGame(b,'solved');assert.equal((await s.historyList()).length,2);assert.equal((await s.loadSEStats())[1].completed,2);assert.equal((await s.sessionList()).length,0);
 });
 test('a delayed save of an inactive session does not reactivate it or overwrite the active mirror',async()=>{
  const s=await openStore({indexedDB:null}),a=fresh('a'),b=fresh('b');await s.createSession(a);await s.createSession(b);a.cells[2].notes=8;s.scheduleSave(a);await s.flush();assert.equal((await s.loadCurrent()).sessionId,b.sessionId);assert.equal((await s.loadSession(a.sessionId)).cells[2].notes,8);assert.equal((await s.loadSession(b.sessionId)).cells[2].notes,0);
@@ -23,7 +23,7 @@ test('a delayed save of an inactive session does not reactivate it or overwrite 
 test('cancelled and lost-owner session transactions roll back every pointer and record',async()=>{
  const base=await openStore({indexedDB:null}),a=fresh('a');await base.createSession(a);let valid=true;
  const backend={kind:'test',run:(names,mode,fn)=>base.backend.run(names,mode,async s=>{if(mode==='readwrite'&&s.current){const put=s.current.put;s.current.put=async(k,v)=>{await put(k,v);if(k.startsWith('session:'))valid=false;};}return fn(s);})};
- const guarded=new Store(backend,new EventTarget()),b=fresh('b');assert.equal((await guarded.createSession(b,{isCurrent:()=>valid})).ok,false);assert.equal((await base.sessionList()).length,1);assert.equal((await base.loadCurrent()).sessionId,a.sessionId);guarded.canWrite=()=>false;assert.equal(await guarded.activateSession(a.sessionId),undefined);assert.equal(await guarded.finishGame(a,'abandoned'),undefined);assert.equal((await base.historyList()).length,0);
+ const guarded=new Store(backend,new EventTarget()),b=fresh('b');assert.equal((await guarded.createSession(b,{isCurrent:()=>valid})).ok,false);assert.equal((await base.sessionList()).length,1);assert.equal((await base.loadCurrent()).sessionId,a.sessionId);guarded.canWrite=()=>false;assert.equal(await guarded.activateSession(a.sessionId),undefined);assert.equal((await guarded.finishGame(a,'abandoned')).reason,'ownership');assert.equal((await base.historyList()).length,0);
 });
 test('fallback writer revision detects changes to inactive sessions',async()=>{
  const a=await openStore({indexedDB:null}),first=fresh('a'),second=fresh('b');await a.createSession(first);await a.createSession(second);

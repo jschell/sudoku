@@ -324,3 +324,7 @@ summary { cursor: pointer; min-height: 44px; display: list-item; padding: 0.6rem
 #practice-selection, #practice-feedback, #practice-area, #practice-explanation, #practice-prompt { overflow-wrap: anywhere; }
 #practice-feedback:empty { display: none; }
 #learn summary { min-height: 44px; cursor: pointer; }
+
+.save-state { margin: 0; text-align: right; font-size: 0.7rem; color: var(--muted); min-width: 3.5em; }
+.save-notice { padding: 0.5rem; background: var(--tint-clash); color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.save-notice span { flex: 1 1 15rem; }

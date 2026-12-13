@@ -1,6 +1,6 @@
 # Gameplay design implementation plan
 
-Status: **planned, not implemented**. Baseline: app 0.14.0. Written 2026-12-12 (America/Los_Angeles).
+Status: **Q0 implemented for 0.15.0; Q1–Q4 planned**. Baseline: app 0.14.0. Written 2026-12-12 (America/Los_Angeles).
 
 This document converts the [comparative review](gameplay-comparative-review.md) into concrete gameplay changes. It specifies player-visible behavior. The [UX polish and reliability plan](gameplay-ux-polish-plan.md) owns release sequencing, persistence fixes, layouts and accessibility gates; the [original implementation ledger](gameplay-implementation-plan.md) records shipped M1–M5 features.
 
@@ -20,7 +20,7 @@ Retain these decisions:
 
 | ID | Gameplay change | Delivery phase | Dependency / gate | Status |
 |---|---|---|---|---|
-| G0 | Trustworthy saving and completion feedback | Q0 | Failure/retry and stale-navigation tests | Planned |
+| G0 | Trustworthy saving and completion feedback | Q0 | Failure/retry and stale-navigation tests | Implemented for 0.15.0; validation in progress |
 | G1 | One active tool and efficient placement loop | Q1 | Readable board, semantic accessibility and keypad evaluation | Planned |
 | G2 | Predictable manual and automatic notes | Q2 | Independent-layer migration and undo tests | Planned |
 | G3 | Clear checking and explanatory assistance | Q1/Q3 | Verified state, assistance semantics and cancellation | Planned |
@@ -147,4 +147,4 @@ The repeat loop is: select a cell/digit → confirm the active tool → place or
 4. Use the UX plan's viewport, target-size, glyph-readability, accessibility, print and physical-device gates. Keyboard and touch behavior must agree.
 5. Run existing required CI, merge with expected-head checks, and verify deployed app assets for runtime changes. Record which gameplay packages actually shipped and which human checks remain pending.
 
-This document is an implementation handoff. All G0–G7 changes remain planned; this documentation update changes no game behavior or application version.
+This document is an implementation handoff. G0 is implemented for 0.15.0 with acceptance tracked in the Q0 release. G1–G7 remain planned.

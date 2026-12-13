@@ -15,6 +15,7 @@
   <meta name="apple-mobile-web-app-title" content="Sudoku">
 </head>
 <body>
+  <div id="save-notice" class="save-notice" role="status" hidden><span id="save-notice-text"></span><button id="save-retry" class="tool">Retry save</button></div>
   <div id="banner" class="banner" role="status" hidden></div>
 
   <main id="locked" class="screen" hidden>
@@ -49,6 +50,7 @@
       <button id="game-more" class="tool" aria-haspopup="dialog">More</button>
       <span id="level-label" class="level-label"></span>
     </header>
+    <p id="save-state" class="save-state" role="status"></p>
     <p id="play-time" class="fine play-time" hidden></p>
     <div class="play-area">
       <div id="board" class="board" role="grid" aria-label="Sudoku board"></div>
