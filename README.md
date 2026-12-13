@@ -290,3 +290,7 @@ Games returns to saved games and level selection; the gear opens Settings direct
 ### Saved-game recognition and explicit notes (0.17.0 / Q2)
 
 Saved games include a board preview, short session identity and last-played information. Older saves show an unknown last-played time until actually resumed; revision/save timestamps are not substituted. Auto notes explicitly changes ordinary Notes, then switches to that view. Cell detail provides a larger all-layer inspection view; advanced layers and marks remain independent.
+
+### Learning flow and paper exercises (0.18.0 / Q3)
+
+A logical hint links directly to its lesson, with the game saved and active time paused. Practice offers Next example, Show board and Back to puzzle. Learn → Print learning examples selects four audited positions for a folded booklet (one landscape sheet, double-sided, short-edge flip); each example also offers an individual portrait print. Legal candidate marks and task prompts are included. Optional explanations print separately and are off by default. Exercises do not change game saves or statistics. Native iPhone printing and beginner explanations remain pending human acceptance.

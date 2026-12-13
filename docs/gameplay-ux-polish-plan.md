@@ -2,7 +2,7 @@
 
 Reviewed: 2026-12-12 (America/Los_Angeles). Baseline: app 0.14.0, commit `4285c10774afcb32cde9f807e4455cc8e961793a`.
 
-Status: **Q0 implemented for 0.15.0; Q1 implemented for 0.16.0; Q2 implemented for 0.17.0; Q3–Q4 planned**. This follow-on plan records the implementation critique, all UI/UX findings and recommendations from the [comparative review](gameplay-comparative-review.md). M1–M5 feature implementation remains recorded in the [original ledger](gameplay-implementation-plan.md); those completed features do not close the quality issues below. The [gameplay design plan](gameplay-design-plan.md) specifies the G0–G7 player-visible behavior within this Q0–Q4 delivery sequence. This change contains documentation only.
+Status: **Q0 implemented for 0.15.0; Q1 implemented for 0.16.0; Q2 implemented for 0.17.0; Q3 implemented for 0.18.0; Q4 planned**. This follow-on plan records the implementation critique, all UI/UX findings and recommendations from the [comparative review](gameplay-comparative-review.md). M1–M5 feature implementation remains recorded in the [original ledger](gameplay-implementation-plan.md); those completed features do not close the quality issues below. The [gameplay design plan](gameplay-design-plan.md) specifies the G0–G7 player-visible behavior within this Q0–Q4 delivery sequence. This change contains documentation only.
 
 ## Goal and constraints
 
@@ -43,7 +43,7 @@ P1 means release-critical progress integrity. P2 means a concrete behavior, acce
 | Q0 | R1–R3: persistence and navigation contracts | Existing 0.14.0 | Implemented for 0.15.0; validation in progress |
 | Q1 | U1–U4, A1, E1: board, essential tools, truthful labels and accessible structure | Q0 | Implemented 0.16.0; automated checks in PR; physical VoiceOver/keypad comparison pending |
 | Q2 | U5–U6: recognizable saved games and explicit annotation actions | Q1 | Implemented 0.17.0; automated recognition/layer tests; player recognition evaluation pending |
-| Q3 | L1: hint/learning integration and practice ergonomics | Q1 | Paused game preserved, short help paths, readable board/control flows |
+| Q3 | L1: hint/learning integration and practice ergonomics | Q1 | Implemented 0.18.0; integration/print tests; human teaching and phone acceptance pending |
 | Q4 | L2: independent examples and a small learning sequence | Q3 plus beginner review | Audited content, reviewed explanations and unseen-example evaluation |
 
 Physical-device and human checks belong to each relevant release; they are not deferred until every release ships. Split releases into smaller PRs where needed. Each PR must update this register with implemented behavior, test evidence and pending acceptance. No release size implies a calendar promise.
@@ -198,3 +198,9 @@ Automated regressions cover semantic ownership, width, annotation detail, enlarg
 Saved games show decorative board previews, stable eight-character session identities, textual progress, challenge and last-played cues. Resume remains primary; Remove is separate and confirmed. `lastPlayedAt` records actual visible play/resume, distinct from persistence revision `savedAt`; old saves without it explicitly say unknown. Same-puzzle sessions retain separate identities.
 
 Auto notes names ordinary Notes as its target before acting and switches to that view. Corner/Centre/marks remain independent and undoable. Erase labels name the active layer. Cell detail is the chosen inspection alternative for all layers; no combined-grid default is introduced without a phone readability study. Preview and inspection tests supplement existing layer/reload/undo/hint coverage. Human same-level recognition and combined-versus-detail evaluation remain pending.
+
+## Q3 implementation evidence (0.18.0)
+
+Supported hints open the corresponding lesson and preserve the game/input context. Active play pauses and saves before the learning visit. Practice repeats the concise task beside its controls, offers Show board, Next example and Back to puzzle/Games, and explicitly limits current hint coverage.
+
+Paper learning is available from Learn and each example. One example prints in portrait; four selected examples use existing 4|1, 2|3 folded imposition: two portrait panels per landscape face, four exercises on one double-sided sheet, short-edge flip. Legal candidates and task context are printed. Optional explanations appear separately and are excluded by default. The final Print action stays synchronous for Safari activation. Print selection never changes game sessions/history/statistics. Browser tests verify imposed order, candidate inclusion, answer separation, single-example printing and two-page PDF pagination; physical Safari/printer acceptance remains pending.

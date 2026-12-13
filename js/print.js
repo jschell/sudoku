@@ -39,7 +39,7 @@ export function grid(geo, values, cls) {
  * link, code, versions, now }. code is the puzzle code or null; the QR code holds the link.
  */
 export function buildPrintSheet(el, { geo, state, content, includeSolution, link, code = null, versions, now = new Date() }) {
-  el.classList.remove('folded-print');
+  el.classList.remove('folded-print','learning-print');
   const p = state.puzzle;
   const values = state.cells.map((c, i) => {
     if (c.given) return { text: p.givens[i], cls: 'g' };
@@ -99,7 +99,7 @@ export function buildPrintSheet(el, { geo, state, content, includeSolution, link
 
 /** Two portrait panels per landscape face; a four-puzzle booklet is imposed 4|1, 2|3. */
 export function buildFoldedSheet(el,{puzzles,geo,links,codes,versions,order}){
- el.classList.add('folded-print');el.replaceChildren();
+ el.classList.remove('learning-print');el.classList.add('folded-print');el.replaceChildren();
  for(const [face,indices]of order.entries()){
   const sheet=document.createElement('section');sheet.className='fold-sheet';sheet.setAttribute('aria-label',`Sheet face ${face+1}`);
   const fold=document.createElement('span');fold.className='fold-guide';fold.textContent='Fold';sheet.append(fold);

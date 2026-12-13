@@ -7,6 +7,8 @@ import { Game, createGameState, shapeById } from './game.js';
 import { annotationAt, annotationLabel, digitsOf, normaliseNotation } from './notation.js';
 import { Board } from './board.js';
 import { InputController } from './input.js';
+import { EXAMPLES } from './practice.js';
+import { buildLearningPrint, selectLearningExamples } from './learning-print.js';
 import { PracticeUI } from './practice-ui.js';
 import { AssistUI } from './assist-ui.js';
 import { normaliseAssistance, assistanceLabel } from './assistance.js';
@@ -31,7 +33,7 @@ import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine-v4/version.js';
 import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.17.0';
+export const APP_VERSION = '0.18.0';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
 const levelText = (p) => difficultyLabel(p);
@@ -541,7 +543,7 @@ async function openSolution() {
 let batchJob = null, batchEpoch = 0, printSerial = 0, batchTimer = null;
 function invalidateBatch() {
   batchEpoch++;clearTimeout(batchTimer);batchTimer=null;batchJob=null;
-  $('batch-go').disabled=true;$('print-sheet').replaceChildren();$('print-sheet').classList.remove('folded-print');
+  $('batch-go').disabled=true;$('print-sheet').replaceChildren();$('print-sheet').classList.remove('folded-print','learning-print');
 }
 function openBatchDialog() {
   if($('game-menu').open)$('game-menu').close();
@@ -785,10 +787,31 @@ function wire() {
   for(const [id,delta] of [['cell-previous',-1],['cell-next',1]])$(id).addEventListener('click',()=>{input?.select((input.selected+delta+game.geo.cellCount)%game.geo.cellCount,{navigate:true});render();openCellDetail();});
   $('checking-settings').addEventListener('click',()=>{$('checking-policy').close();renderSettings();});
   const practice=new PracticeUI({canUse:()=>canWrite()&&!handoffInProgress&&!sessionTransition});
-  const openLearn=()=>{if(!canWrite()||handoffInProgress||sessionTransition)return;rememberMenuOrigin();if($('game-menu').open)$('game-menu').close('learn');show('learn');practice.open();$('learn-title').focus();};
-  $('to-learn').addEventListener('click',openLearn);$('game-learn').addEventListener('click',openLearn);
+  const printSelection=()=>Array.from(document.querySelectorAll('#learning-print-examples input:checked'),el=>el.value);
+  const updateLearningPrint=()=>{
+    const layout=$('learning-print-layout').value;
+    $('learning-print-instructions').textContent=layout==='booklet'?'Four portrait examples on one landscape sheet, two per face. Print double-sided with short-edge flip, then fold. Explanations add a separate answer sheet.':'One portrait example. Legal candidate marks are included; explanations are on a separate optional page.';
+    try{selectLearningExamples(EXAMPLES,printSelection(),layout);$('learning-print-status').textContent='Ready to print.';$('learning-print-go').disabled=false;}catch(error){$('learning-print-status').textContent=error.message;$('learning-print-go').disabled=true;}
+  };
+  const openLearningPrint=current=>{
+    if(!canWrite())return;
+    $('learning-print-layout').value=current?'single':'booklet';$('learning-print-answers').checked=false;
+    const defaults=current?[current.id]:['fullHouse','nakedSingle','hiddenSingleBox','pointing'];
+    const field=$('learning-print-examples');field.replaceChildren();
+    for(const e of EXAMPLES){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=e.id;input.checked=defaults.includes(e.id);input.addEventListener('change',updateLearningPrint);label.append(input,document.createTextNode(e.step.name+' · '+e.id));field.append(label);}
+    updateLearningPrint();$('learning-print-dialog').showModal();
+  };
+  $('learn-print').addEventListener('click',()=>openLearningPrint());$('practice-print').addEventListener('click',()=>openLearningPrint(practice.session?.example));
+  $('learning-print-layout').addEventListener('change',updateLearningPrint);
+  $('learning-print-go').addEventListener('click',()=>{
+    if(!canWrite())return;const layout=$('learning-print-layout').value;
+    try{const examples=selectLearningExamples(EXAMPLES,printSelection(),layout);buildLearningPrint($('print-sheet'),{examples,layout,includeAnswers:$('learning-print-answers').checked});$('learning-print-dialog').close('printed');invokePrint(appBase(),layout==='booklet');}catch(error){$('learning-print-status').textContent=error.message;}
+  });
+  const openLearn=async technique=>{if(!canWrite()||handoffInProgress||sessionTransition)return;const token=navigation.begin();rememberMenuOrigin();if($('game-menu').open)$('game-menu').close('learn');if(!await pauseAndSave()||!navigation.valid(token))return;show('learn',token);$('learn-back').textContent=$('practice-return').textContent=menuReturn==='play'?'Back to puzzle':'Back to Games';practice.open(typeof technique==='string'?technique:null);if(!technique)$('learn-title').focus();};
+  $('to-learn').addEventListener('click',()=>openLearn());$('game-learn').addEventListener('click',()=>openLearn());
+  $('practice-return').addEventListener('click',()=>{if(canWrite()&&!handoffInProgress&&!sessionTransition)returnFromMenu();});
   $('learn-back').addEventListener('click',()=>{if(canWrite()&&!handoffInProgress&&!sessionTransition)returnFromMenu();});
-  assist=new AssistUI({getGame:()=>game,getSettings:()=>settings,canEdit:canPlayEdit,save:state=>store.scheduleSave(state),render:()=>render(),openSettings:renderSettings});
+  assist=new AssistUI({getGame:()=>game,getSettings:()=>settings,canEdit:canPlayEdit,save:state=>store.scheduleSave(state),render:()=>render(),openSettings:renderSettings,openLesson:openLearn});
   setInterval(()=>{if(!clock?.running)return;if(!canWrite()||document.visibilityState!=='visible'||$('play').hidden||game?.state.paused){pauseClock();return;}updateTime();if(performance.now()-checkpointAt>=15000){clock.checkpoint();checkpointAt=performance.now();store.scheduleSave(clock.state);}},1000);
   $('pause-game').addEventListener('click',pauseGame);
   $('pause-resume').addEventListener('click',resumePaused);
