@@ -33,7 +33,7 @@ import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine-v4/version.js';
 import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.19.0';
+export const APP_VERSION = '0.19.1';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
 const levelText = (p) => difficultyLabel(p);
@@ -608,7 +608,7 @@ function doPrint() {
   d.close('print');
   invokePrint(link);
 }
-function invokePrint(link, folded=false) {
+function invokePrint(link, folded=false,learning=false) {
   // print() returns at once on some browsers and does nothing at all in some Home Screen apps;
   // beforeprint tells us whether the print window really opened.
   let opened = false;
@@ -617,20 +617,22 @@ function invokePrint(link, folded=false) {
   try { window.print(); } catch { /* fallback below */ }
   setTimeout(() => {
     window.removeEventListener('beforeprint', mark);
-    if (!opened) showPrintFallback(link,folded);
+    if (!opened) showPrintFallback(link,folded,learning);
   }, 1500);
 }
 
-function showPrintFallback(link,folded=false) {
+function showPrintFallback(link,folded=false,learning=false) {
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   $('pf-text').textContent = standalone
     ? 'Printing isn’t available in the Home Screen app. Open the puzzle in your browser (Safari on iPhone), then tap Print there.'
     : 'Use your browser’s own Print command (Share › Print on iPhone and iPad, or File › Print), or open the puzzle in a new tab and print from there.';
   if(folded)$('pf-text').textContent='The sheet is prepared here. Use your browser’s Print command (Share › Print on iPhone/iPad), select landscape, and for four puzzles enable double-sided printing with short-edge flip. If your Home Screen app cannot print, reopen Sudoku in Safari and prepare the sheet there.';
-  $('pf-open').hidden=folded;$('pf-copy').hidden=folded;
+  if(learning)$('pf-text').textContent='The learning sheet is prepared here. Use your browser’s Print command (Share › Print on iPhone/iPad). '+(folded?'Choose landscape and double-sided printing with short-edge flip. ':'Choose portrait. ')+'If printing is unavailable in the Home Screen app, reopen Sudoku in Safari, open Learn, and prepare the learning examples there.';
+  $('pf-note').hidden=learning||folded;
+  $('pf-open').hidden=folded||learning;$('pf-copy').hidden=folded||learning;
   $('pf-open').href = link;
   $('pf-copy').textContent = 'Copy link';
-  $('print-fallback').showModal();
+  if(!$('print-fallback').open)$('print-fallback').showModal();
 }
 
 // ---- Events ----
@@ -805,7 +807,7 @@ function wire() {
   $('learning-print-layout').addEventListener('change',updateLearningPrint);
   $('learning-print-go').addEventListener('click',()=>{
     if(!canWrite())return;const layout=$('learning-print-layout').value;
-    try{const examples=selectLearningExamples(EXAMPLES,printSelection(),layout);buildLearningPrint($('print-sheet'),{examples,layout,includeAnswers:$('learning-print-answers').checked});if($('learning-print-answers').checked)practice.markReviewed(examples.map(e=>e.id));$('learning-print-dialog').close('printed');invokePrint(appBase(),layout==='booklet');}catch(error){$('learning-print-status').textContent=error.message;}
+    try{const examples=selectLearningExamples(EXAMPLES,printSelection(),layout);buildLearningPrint($('print-sheet'),{examples,layout,includeAnswers:$('learning-print-answers').checked});if($('learning-print-answers').checked)practice.markReviewed(examples.map(e=>e.id));$('learning-print-dialog').close('printed');invokePrint(appBase(),layout==='booklet',true);}catch(error){$('learning-print-status').textContent=error.message;}
   });
   const openLearn=async technique=>{if(!canWrite()||handoffInProgress||sessionTransition)return;const token=navigation.begin();rememberMenuOrigin();if($('game-menu').open)$('game-menu').close('learn');if(!await pauseAndSave()||!navigation.valid(token))return;show('learn',token);$('learn-back').textContent=$('practice-return').textContent=menuReturn==='play'?'Back to puzzle':'Back to Games';practice.open(typeof technique==='string'?technique:null);if(!technique)$('learn-title').focus();};
   $('to-learn').addEventListener('click',()=>openLearn());$('game-learn').addEventListener('click',()=>openLearn());
