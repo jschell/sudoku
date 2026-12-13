@@ -4,7 +4,7 @@ import { SE_LEVELS, difficultyOf, difficultyLabel, withPackRating } from './diff
 import { bus, emit } from './events.js';
 import { openStore } from './store.js';
 import { Game, createGameState, shapeById } from './game.js';
-import { normaliseNotation } from './notation.js';
+import { annotationAt, annotationLabel, digitsOf, normaliseNotation } from './notation.js';
 import { Board } from './board.js';
 import { InputController } from './input.js';
 import { PracticeUI } from './practice-ui.js';
@@ -30,7 +30,7 @@ import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine-v4/version.js';
 import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.15.0';
+export const APP_VERSION = '0.16.0';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
 const levelText = (p) => difficultyLabel(p);
@@ -422,6 +422,7 @@ function openGame(state) {
   const geo = makeGeometry(shapeById(state.puzzle.shape));
   if (!input || input.game !== game) input = new InputController(game, { mode: () => settings.inputMode, canEdit: canPlayEdit, advanced: () => settings.advancedNotation });
   board = new Board($('board'), $('pad'), geo, {
+    detail: openCellDetail,
     select: (cell, options = {}) => { input.select(cell, options); render(options.focus); },
     digit: d => { input.digit(d); render(); },
     erase: () => { input.erase(); render(); },
@@ -442,6 +443,14 @@ function openGame(state) {
   else if(state.paused)showPaused();
 }
 
+function openCellDetail(){
+  if(!game||!canWrite())return;
+  const i=input.selected,c=game.state.cells[i],a=annotationAt(game.state,i);
+  $('cell-detail-title').textContent=`Row ${Math.floor(i/game.geo.size)+1}, column ${i%game.geo.size+1}`;
+  const lines=[c.value?`Value: ${c.value}${c.given?' (given)':''}`:'Empty cell',`Notes: ${digitsOf(c.notes).split('').join(' ')||'none'}`,`Corner: ${digitsOf(a.corner).split('').join(' ')||'none'}`,`Centre: ${digitsOf(a.centre).split('').join(' ')||'none'}`,annotationLabel({...a,corner:0,centre:0})||'No personal mark'];
+  $('cell-detail-content').replaceChildren(...lines.map(text=>{const p=document.createElement('p');p.textContent=text;return p;}));
+  if(!$('cell-detail').open)$('cell-detail').showModal();
+}
 function render(focus = false) {
   if (!game) return;
   board.selected = input.selected;
@@ -451,12 +460,12 @@ function render(focus = false) {
   $('input-mode').value = settings.inputMode;
   $('input-mode').disabled = !canPlayEdit();
   $('notation-tools').hidden=!settings.advancedNotation;
-  $('notation-control').hidden=!settings.advancedNotation;
+  for(const option of $('notation-layer').options)option.hidden=!settings.advancedNotation&&['corner','centre'].includes(option.value);
   $('notation-layer').value=input.layer;
   $('notation-layer').disabled=!canPlayEdit()||!game.playing;
   for(const b of document.querySelectorAll('#notation-tools [data-mark]'))b.disabled=!canPlayEdit()||!game.playing;
   $('notation-view').textContent=`${input.layer==='values'?'Notes':input.layer[0].toUpperCase()+input.layer.slice(1)} view · a dot indicates notes in another layer.`;
-  $('multi-select').textContent=settings.advancedNotation?'Select cells':'Select notes';
+  $('multi-select').textContent=input.multi?'Finish selection':settings.advancedNotation?'Select cells':'Select notes';
   $('multi-select').setAttribute('aria-pressed', String(input.multi));
   $('multi-select').disabled = !canPlayEdit() || !game.playing;
   $('selection-tools').hidden = !input.multi;
@@ -771,6 +780,8 @@ function wire() {
   bus.addEventListener('store:save',e=>paintSave(e.detail.status));
   bus.addEventListener('store:finished',e=>{if(game?.state.sessionId!==e.detail.id)return;if(e.detail.status==='abandoned'){clock?.pause();game=null;input=null;clock=null;}else delete game.state.completionPending;});
   $('save-retry').addEventListener('click',retrySave);
+  for(const [id,delta] of [['cell-previous',-1],['cell-next',1]])$(id).addEventListener('click',()=>{input?.select((input.selected+delta+game.geo.cellCount)%game.geo.cellCount,{navigate:true});render();openCellDetail();});
+  $('checking-settings').addEventListener('click',()=>{$('checking-policy').close();renderSettings();});
   const practice=new PracticeUI({canUse:()=>canWrite()&&!handoffInProgress&&!sessionTransition});
   const openLearn=()=>{if(!canWrite()||handoffInProgress||sessionTransition)return;rememberMenuOrigin();if($('game-menu').open)$('game-menu').close('learn');show('learn');practice.open();$('learn-title').focus();};
   $('to-learn').addEventListener('click',openLearn);$('game-learn').addEventListener('click',openLearn);
@@ -789,7 +800,7 @@ function wire() {
   $('undo').addEventListener('click', () => input?.undo());
   $('redo').addEventListener('click', () => input?.redo());
   $('erase').addEventListener('click', () => { input?.erase(); render(); });
-  $('fill').addEventListener('click', () => { if(canWrite()) $('notes-dialog').showModal(); });
+  $('fill').addEventListener('click', () => { if(canPlayEdit()){$('game-menu').close();$('notes-dialog').showModal();} });
   for (const [id, replace] of [['notes-fill', false], ['notes-replace', true]]) $(id).addEventListener('click', () => {
     input?.fill(replace); $('notes-dialog').close('done'); render();
   });

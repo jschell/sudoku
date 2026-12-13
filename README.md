@@ -282,3 +282,7 @@ Practice never mutates a Game, uses a saved-game slot, changes assistance/histor
 ### Save recovery and navigation (0.15.0 / Q0)
 
 Failed move saves retain their dirty game and block replacement until retry. A solved game first writes its complete state to a session journal, then commits history/statistics atomically. A failed completion remains labelled unsaved and can be retried or recovered from its journal on reload, without duplicate credit. The active window refuses a requested handoff if its save fails. Visit-only memory operation is labelled separately. Browser/OS termination can still lose changes that no backend successfully wrote. Navigation tokens prevent earlier asynchronous requests from overriding a later destination. Q1–Q4 interface/learning work and physical-device acceptance remain open.
+
+### Board and tools (0.16.0 / Q1)
+
+Games returns to saved games and level selection; the gear opens Settings directly. Choose Value/Notes (plus Corner/Centre when enabled) with the single Tool control. Input order remains independent. N toggles notes; C/M select advanced layers. Auto notes and checking are in More. In conflict-only mode, checking explains the policy without recording a check. Cell detail shows all stored annotations at a larger text size, with previous/next navigation. Portrait grids use the available width; larger text can scroll to controls. Both boards have semantic rows and roving focus. The existing two-row keypad remains pending physical comparison with 3×3; VoiceOver and physical-phone acceptance remain pending.
