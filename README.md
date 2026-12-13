@@ -9,7 +9,7 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 
 ## Gameplay roadmap
 
-See the [gameplay and mobile UX implementation plan](docs/gameplay-implementation-plan.md) for staged layout/navigation, printing, input, hints and session work, including acceptance criteria and migration gates. M1 is implemented in 0.9.0: reliability, compact mobile navigation and automatic print preparation with remembered choices. M2 adds digit-first input and multi-cell notes in 0.10.0. M3 adds progressive logical hints and checking choices in 0.11.0. M4 adds five saved-game slots and optional active time in 0.12.0. Physical iPhone/player and teaching acceptance remains pending; M5a adds optional notation in 0.13.0; M5b technique practice remains planned.
+See the [gameplay and mobile UX implementation plan](docs/gameplay-implementation-plan.md) for staged layout/navigation, printing, input, hints and session work, including acceptance criteria and migration gates. M1 is implemented in 0.9.0: reliability, compact mobile navigation and automatic print preparation with remembered choices. M2 adds digit-first input and multi-cell notes in 0.10.0. M3 adds progressive logical hints and checking choices in 0.11.0. M4 adds five saved-game slots and optional active time in 0.12.0. Physical iPhone/player and teaching acceptance remains pending; M5a adds optional notation in 0.13.0; M5b adds an offline glossary and six verified worked positions in 0.14.0.
 
 ## Status
 
@@ -266,3 +266,13 @@ C selects Corner, M selects Centre, N toggles ordinary notes, and Escape resets 
 Placing a final value clears that cell's corner/centre digits and ordinary notes, retaining its personal mark. Undo restores all affected layers together. Peer cleanup, automatic notes and hint eliminations affect only ordinary notes. New annotations use an independent versioned object; legacy cells/history/redo retain their original meaning. Unsupported future annotation formats stay saved and show an update message.
 
 Annotations stay in saved games on this device. Existing progress URLs and printouts carry entered digits only, with explicit text in the print dialog and progress sheet. There is no full-state sharing format in this release. Physical phone/player acceptance remains pending.
+
+### Learn & practice (0.14.0)
+
+Open **Learn & practice** from Home or **More** in a game. The offline glossary covers full houses, naked/hidden singles and pointing/claiming locked candidates. Six fixed worked positions include separate box/line hidden-single examples. These are introductory worked examples, not an unlimited exercise bank or a validated curriculum. Before you try explains prerequisites and common pitfalls.
+
+Choose a technique example, select an empty cell and digit, then Check the placement/removal. Candidate display is optional and lists every digit legal from the shown entries. **Show area**, then **Show explanation**, progressively reveals help; an answer after the explanation is labelled Reviewed. Other answers are described as outside this exercise's target step, since other valid deductions may exist. Restart resets only the example. Arrow/digit keys and Space work on the practice board.
+
+Practice never mutates a Game, uses a saved-game slot, changes assistance/history/statistics, or adds exercise state to URLs. Active game time pauses while learning; Back restores the originating game or Home. Practice state is transient and is discarded on reload. No network, analytics, account or runtime solver is needed.
+
+`tools/build-practice-data.mjs` deterministically regenerates the versioned `js/practice-data.js` artifact from six audited hint fixtures. Tests independently check each named technique's premises, complete legal candidates, unique solution and forced-value contradictions for every offered effect. The examples have no star/challenge assignments; historical banks, engines and ratings remain unchanged. Beginner teaching review, physical-phone checks and consented difficulty/keypad play tests remain outstanding.

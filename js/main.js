@@ -7,6 +7,7 @@ import { Game, createGameState, shapeById } from './game.js';
 import { normaliseNotation } from './notation.js';
 import { Board } from './board.js';
 import { InputController } from './input.js';
+import { PracticeUI } from './practice-ui.js';
 import { AssistUI } from './assist-ui.js';
 import { normaliseAssistance, assistanceLabel } from './assistance.js';
 import {SESSION_LIMIT,PlayClock,activeTimeLabel,normaliseActiveTime} from './session-state.js';
@@ -28,13 +29,13 @@ import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine-v4/version.js';
 import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.13.0';
+export const APP_VERSION = '0.14.0';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
 const levelText = (p) => difficultyLabel(p);
 
 const $ = (id) => document.getElementById(id);
-const screens = ['locked', 'home', 'play', 'stats', 'settings'];
+const screens = ['locked', 'home', 'play', 'stats', 'settings', 'learn'];
 function show(name) {
   if(name!=='play'){assist?.cancel({refresh:false});pauseClock();if($('pause-dialog').open)$('pause-dialog').close('navigation');}
   for (const s of screens) $(s).hidden = s !== name;
@@ -736,6 +737,10 @@ async function checkOffline() {
 
 // ---- Wiring ----
 function wire() {
+  const practice=new PracticeUI({canUse:()=>canWrite()&&!handoffInProgress&&!sessionTransition});
+  const openLearn=()=>{if(!canWrite()||handoffInProgress||sessionTransition)return;rememberMenuOrigin();if($('game-menu').open)$('game-menu').close('learn');show('learn');practice.open();$('learn-title').focus();};
+  $('to-learn').addEventListener('click',openLearn);$('game-learn').addEventListener('click',openLearn);
+  $('learn-back').addEventListener('click',()=>{if(canWrite()&&!handoffInProgress&&!sessionTransition)returnFromMenu();});
   assist=new AssistUI({getGame:()=>game,getSettings:()=>settings,canEdit:canPlayEdit,save:state=>store.scheduleSave(state),render:()=>render(),openSettings:renderSettings});
   setInterval(()=>{if(!clock?.running)return;if(!canWrite()||document.visibilityState!=='visible'||$('play').hidden||game?.state.paused){pauseClock();return;}updateTime();if(performance.now()-checkpointAt>=15000){clock.checkpoint();checkpointAt=performance.now();store.scheduleSave(clock.state);}},1000);
   $('pause-game').addEventListener('click',pauseGame);

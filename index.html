@@ -25,7 +25,7 @@
 
   <main id="home" class="screen" hidden>
     <h1>Sudoku</h1>
-    <nav class="menu-nav" aria-label="Main navigation"><button id="to-stats" class="link">Statistics</button><button id="to-settings" class="link">Settings</button></nav>
+    <nav class="menu-nav" aria-label="Main navigation"><button id="to-learn" class="link">Learn &amp; practice</button><button id="to-stats" class="link">Statistics</button><button id="to-settings" class="link">Settings</button></nav>
     <div id="update" class="update" hidden><span>Update ready.</span> <button id="update-now" class="tool">Update now</button></div>
     <button id="continue" class="wide primary" hidden>Continue</button>
     <button id="print-batch" class="wide">Print puzzle sheet</button>
@@ -90,8 +90,33 @@
     </div>
   </main>
 
+  <main id="learn" class="screen" hidden>
+    <header class="bar"><button id="learn-back" class="tool">Back</button><h1 id="learn-title" tabindex="-1">Learn &amp; practice</h1></header>
+    <div id="learn-topics">
+      <p>Six worked positions to practise five technique families. Your saved games and statistics stay separate.</p>
+      <details class="help"><summary>About these examples</summary><p>Fixed examples from audited puzzle positions, not an unlimited exercise bank. Candidate marks here list every digit legal from the shown entries. They are separate from your personal notes in games. Each exercise targets one named step; other valid deductions may exist. Original givens are bold; previously filled digits are lighter. Examples have no star rating. Full-puzzle SE ranges remain in Settings. Teaching and physical-device review remain pending.</p></details>
+      <div id="technique-list"></div>
+    </div>
+    <section id="practice-workspace" hidden aria-labelledby="practice-title">
+      <div class="practice-heading"><h2 id="practice-title" tabindex="-1"></h2><button id="practice-topics" class="tool">Techniques</button></div>
+      <p id="practice-prompt"></p><p class="fine">One step at a time: the worked board stays fixed for review.</p>
+      <div class="practice-panel">
+        <div id="practice-board" class="board" role="grid" aria-label="Worked example board"></div>
+        <div class="practice-controls">
+          <label><input id="practice-candidates" type="checkbox" checked> Show legal candidates</label>
+          <p id="practice-selection" class="fine" role="status"></p>
+          <div id="practice-pad" class="practice-pad" role="group" aria-label="Choose a practice digit"></div>
+          <div class="practice-actions"><button id="practice-check" class="tool primary">Check placement</button><button id="practice-help" class="tool">Show area</button><button id="practice-restart" class="tool">Restart example</button></div>
+          <p id="practice-feedback" role="status"></p><p id="practice-area" class="fine" hidden></p><p id="practice-explanation" hidden></p>
+          <details class="help"><summary>Practice controls</summary><p>Select an empty cell and a digit, then Check. Arrow keys move the board cursor; 1–9 choose a digit; Space selects the focused cell. Escape clears an unfinished answer. Help reveals the area, then the explained answer. Restart resets only this example. Nothing is written to your game, progress links or statistics.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <dialog id="game-menu" class="dialog" aria-labelledby="game-menu-title"><form method="dialog">
     <h2 id="game-menu-title">Game actions</h2>
+    <button id="game-learn" type="button" class="wide">Learn &amp; practice</button>
     <button id="print" type="button" class="wide">Print this puzzle</button>
     <button id="manage-sessions" type="button" class="wide">Saved games</button>
     <button id="pause-game" type="button" class="wide">Pause game</button>

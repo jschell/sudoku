@@ -303,3 +303,24 @@ summary { cursor: pointer; min-height: 44px; display: list-item; padding: 0.6rem
 .cell[data-mark="1"] { background-image: linear-gradient(#3485cf30,#3485cf30); }
 .cell[data-mark="2"] { background-image: linear-gradient(#d5932430,#d5932430); }
 .cell[data-mark="3"] { background-image: linear-gradient(#b44fce30,#b44fce30); }
+
+/* Practice is a separate, transient workspace; it never uses the game keypad or timer. */
+#learn .bar { flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+#learn h1 { font-size: 1.4rem; margin: 0; min-width: 0; }
+.technique-card { border-bottom: 1px solid var(--line); padding: 0.8rem 0; }
+.technique-card h2 { font-size: 1.1rem; margin: 0 0 0.4rem; }
+.technique-card p { margin: 0.4rem 0; }
+.technique-card details { margin: 0.5rem 0; }
+.practice-heading, .practice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.practice-heading { justify-content: space-between; }
+.practice-heading h2 { font-size: 1.15rem; min-width: 0; margin: 0.7rem 0; }
+.practice-panel { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+#practice-board { --board: min(100vw - 1.5rem - env(safe-area-inset-left) - env(safe-area-inset-right), 30rem); flex: none; }
+.practice-controls { width: min(100%,30rem); min-width: 0; }
+.practice-controls label { display: flex; align-items: center; gap: 0.4rem; }
+.practice-pad { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 0.4rem; margin: 0.6rem 0; }
+.practice-pad button { min-width: 0; min-height: 44px; background: var(--btn); color: var(--entry); border: 1px solid var(--line); border-radius: 8px; font-size: 1.2rem; }
+.practice-pad [aria-pressed="true"] { outline: 3px solid var(--outline); outline-offset: -3px; font-weight: 800; }
+#practice-selection, #practice-feedback, #practice-area, #practice-explanation, #practice-prompt { overflow-wrap: anywhere; }
+#practice-feedback:empty { display: none; }
+#learn summary { min-height: 44px; cursor: pointer; }
