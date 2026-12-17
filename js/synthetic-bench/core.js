@@ -13,8 +13,10 @@ export const timings = values => ({ n: values.length, p50Ms: quantile(values,.5)
 export function summarize(rows) {
   return [...new Set(rows.map(r=>r.group))].map(group=>{
     const all=rows.filter(r=>r.group===group), ok=all.filter(r=>r.status==='ok');
+    const work=all.filter(r=>Number.isFinite(r.result?.attempts)),observedMs=work.reduce((n,r)=>n+r.computeMs,0);
     return {group,trials:all.length,succeeded:ok.length,failures:all.length-ok.length,
       timeouts:all.filter(r=>r.status==='timeout'||r.status==='watchdog').length,
+      ...(group.startsWith('generate:')?{workObservedTrials:work.length,workUnobservedTrials:all.length-work.length,attemptsObserved:work.reduce((n,r)=>n+r.result.attempts,0),gradedObserved:work.reduce((n,r)=>n+r.result.graded,0),attemptsPerSecond:observedMs>0?work.reduce((n,r)=>n+r.result.attempts,0)/(observedMs/1000):null}:{}),
       allAttempts:timings(all.map(r=>r.elapsedMs)),successfulOnly:timings(ok.map(r=>r.elapsedMs))};
   });
 }
@@ -72,7 +74,7 @@ export function verifySlowdown(baseline, slowed, rate) {
 export function buildTasks(corpus, mode='quick') {
   const cfg=MODES[mode]; if(!cfg) throw RangeError('unknown benchmark mode');
   const tasks=[];
-  for(const f of corpus.cases)for(const kind of ['count','grade'])for(let i=0;i<cfg.repeats;i++) tasks.push({kind,fixture:f,group:`${kind}:${f.id}`,repeat:i,budgetMs:8000});
+  for(const f of corpus.cases)for(const kind of ['count','grade'])for(const limit of kind==='count'?[1,2]:[null])for(let i=0;i<cfg.repeats;i++) tasks.push({kind,fixture:f,limit,group:`${kind}:${f.id}${limit?`:cap-${limit}`:''}`,repeat:i,budgetMs:8000});
   const g=corpus.generation;
   for(const level of g.levels)for(const symmetry of g.symmetries)for(let i=0;i<cfg.generationSeeds;i++) tasks.push({kind:'generate',level,symmetry,seed:`${g.seedPrefix}:${symmetry}:${level}:${i}`,group:`generate:${level}:${symmetry}`,budgetMs:g.budgetMs});
   return tasks;

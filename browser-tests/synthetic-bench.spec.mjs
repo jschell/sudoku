@@ -38,7 +38,7 @@ test('quick suite records the whole corpus and generation failures as data',asyn
     const rows=await window.syntheticBench.runSuite(corpus);
     return {rows,n:corpus.cases.length};
   });
-  expect(result.rows.filter(r=>r.kind==='count')).toHaveLength(result.n*3);
+  expect(result.rows.filter(r=>r.kind==='count')).toHaveLength(result.n*3*2);
   expect(result.rows.filter(r=>r.kind==='grade')).toHaveLength(result.n*3);
   expect(result.rows.filter(r=>r.kind==='generate')).toHaveLength(4);
   expect(result.rows.filter(r=>['mismatch','error','off-target'].includes(r.status))).toEqual([]);

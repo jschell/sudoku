@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Synthetic browser scenarios; never relabel host measurements as device observations.
+import {attachThrottle} from './synthetic-throttle.mjs';
 import {chromium} from '@playwright/test';
 import {createServer} from 'node:http';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
@@ -27,7 +28,7 @@ const readJSON=p=>JSON.parse(readFileSync(resolve(p),'utf8'));
 const corpus=readJSON(resolve(root,'js/synthetic-bench/corpus.json'));
 report.corpusSha256=createHash('sha256').update(readFileSync(resolve(root,'js/synthetic-bench/corpus.json'))).digest('hex');
 // Record all runner sources, too; browser-side identity adds the loaded dependency graph.
-const runnerSources=['tools/bench-synthetic.mjs','package.json','package-lock.json'];
+const runnerSources=['tools/bench-synthetic.mjs','tools/synthetic-throttle.mjs','package.json','package-lock.json'];
 report.runnerHashes=Object.fromEntries(runnerSources.map(p=>[p,createHash('sha256').update(readFileSync(resolve(root,p))).digest('hex')]));
 mkdirSync(dirname(out),{recursive:true});
 const save=()=>writeFileSync(out,JSON.stringify(report,null,2)+'\n');save();
@@ -54,7 +55,7 @@ try{
   report.deviceIdentity=assessIdentity(report.environment,null,null,{synthetic:true});
   Object.assign(report,await page.evaluate(()=>window.syntheticBench.sourceIdentity()));
   const cdp=await page.context().newCDPSession(page);
-  const setRate=rate=>cdp.send('Emulation.setCPUThrottlingRate',{rate});
+  const setRate=await attachThrottle(cdp,report);
   const calibration=()=>page.evaluate(()=>window.syntheticBench.calibration());
   await setRate(1);report.baselineCalibration=await calibration();save();
   // A mandatory 4x sanity check catches unsupported or page-only throttling.
@@ -64,6 +65,7 @@ try{
   let factors=null;
   if(args.reference){report.reference=readJSON(args.reference);factors=referenceFactors(report.reference,report.environment);}
   if(args.device){report.deviceEvidence=readJSON(args.device);factors=deviceFactors(report.deviceEvidence,report.baselineCalibration.worker,report.corpusSha256);}
+  report.target={...TARGET,calibrationStatus:factors?'estimated-from-evidence':'pending'};
   report.calibrationFactors=factors;report.profiles=makeProfiles(factors);
   if(args.rates){const rates=args.rates.split(',').map(Number);if(!rates.length||rates.some(r=>!Number.isFinite(r)||r<1||r>20))throw Error('rates must be 1..20');report.profiles=rates.map(rate=>({id:`stress-${rate}x`,kind:'uncalibrated-stress',rate}));}
   if(report.profiles.some(p=>p.rate>20))throw Error('calibration exceeds supported 20x slowdown; use a faster host');

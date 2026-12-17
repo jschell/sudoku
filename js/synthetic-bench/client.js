@@ -9,7 +9,7 @@ export class BenchWorker {
       if(data.ready){this.readyResolve(performance.now()-start);return;}
       if(this.pending?.id===data.id)this.pending.finish(data);
     };
-    this.worker.onerror=()=>{this.readyResolve(null);this.pending?.finish({status:'error',error:'worker failed'});};
+    this.worker.onerror=()=>{this.readyResolve(null);this.pending?.finish({status:'error',error:'worker failed'});this.close();};
   }
   async request(task,{signal,timeoutMs=(task.budgetMs??30000)+250}={}) {
     if(this.closed)return {status:'error',elapsedMs:0,error:'worker closed'};
@@ -48,13 +48,13 @@ export async function runSuite(corpus,{mode='quick',signal,onRow=()=>{}}={}) {
   const {MODES,buildTasks}=await import('./core.js');
   if(!MODES[mode])throw Error('invalid mode');
   const rows=[];let worker=null;
-  const record=row=>{rows.push(row);onRow(row,rows);};
+  const record=async row=>{rows.push(row);await onRow(row,rows);};
   try{
     for(let i=0;i<MODES[mode].coldStarts;i++){
       if(signal?.aborted)break;
       worker=new BenchWorker();
       const r=await worker.request({kind:'count',fixture:corpus.cases[0],budgetMs:8000},{signal});
-      record({...r,kind:'cold-count',group:'cold-worker-count',repeat:i});worker.close();worker=null;
+      await record({...r,kind:'cold-count',group:'cold-worker-count',repeat:i});worker.close();worker=null;
     }
     for(const task of buildTasks(corpus,mode)){
       if(signal?.aborted)break;
@@ -62,11 +62,11 @@ export async function runSuite(corpus,{mode='quick',signal,onRow=()=>{}}={}) {
       if(!worker||worker.closed||task.kind==='generate'){worker?.close();worker=new BenchWorker();}
       if(task.repeat===0){
         const warmup=await worker.request(task,{signal});
-        record({...warmup,kind:'warmup',group:`warmup:${task.group}`});
+        await record({...warmup,kind:'warmup',group:`warmup:${task.group}`});
         if(warmup.status!=='ok')continue;
       }
       const r=await worker.request(task,{signal});
-      record({...r,kind:task.kind,group:task.group,repeat:task.repeat,level:task.level,symmetry:task.symmetry,seed:task.seed});
+      await record({...r,kind:task.kind,group:task.group,repeat:task.repeat,level:task.level,symmetry:task.symmetry,seed:task.seed});
     }
     return rows;
   }finally{worker?.close();}

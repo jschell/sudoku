@@ -9,8 +9,8 @@ self.onmessage=async({data:{id,task}})=>{
     let result,status='ok';
     if(task.kind==='probe') result=await probe(task.options);
     else if(task.kind==='count') {
-      const count=countSolutions(Uint8Array.from(task.fixture.givens,c=>c==='.'?0:Number(c)),2);
-      result={count};if(count!==task.fixture.expectedCount)status='mismatch';
+      const count=countSolutions(Uint8Array.from(task.fixture.givens,c=>c==='.'?0:Number(c)),task.limit??2);
+      result={count};if(count!==Math.min(task.fixture.expectedCount,task.limit??2))status='mismatch';
     } else if(task.kind==='grade') {
       const g=gradeImport(task.fixture.givens);
       result={status:g.status,reason:g.reason??null,maxScore:g.maxScore??null,stars:g.stars??null,effort:g.effort??null};

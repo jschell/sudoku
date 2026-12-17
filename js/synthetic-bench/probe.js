@@ -35,5 +35,6 @@ export async function probe({ repeats = 5, iterations = PROBE_ITERATIONS } = {})
   };
   const js = run(mixJS), wasm = run(instance.exports.mix);
   if (js.checksum !== wasm.checksum) throw Error('calibration JS/Wasm checksum mismatch');
-  return { version: PROBE_VERSION, iterations, repeats, compileMs, js, wasm };
+  const wasmSha256=[...new Uint8Array(await crypto.subtle.digest('SHA-256',PROBE_WASM))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  return { wasmSha256, version: PROBE_VERSION, iterations, repeats, compileMs, js, wasm };
 }

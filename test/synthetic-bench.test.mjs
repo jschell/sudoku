@@ -19,7 +19,7 @@ test('Wasm probe executes the same defined integer work, including signed overfl
 test('corpus remains exact against engine 4 and includes invalid/multiple/stuck cases',()=>{
   const statuses=new Set();
   for(const f of corpus.cases){
-    const n=countSolutions(Uint8Array.from(f.givens,c=>c==='.'?0:Number(c)),2);assert.equal(n,f.expectedCount,f.id);
+    const n=countSolutions(Uint8Array.from(f.givens,c=>c==='.'?0:Number(c)),2);assert.equal(n,f.expectedCount,f.id);assert.equal(countSolutions(Uint8Array.from(f.givens,c=>c==='.'?0:Number(c)),1),Math.min(1,f.expectedCount));
     const g=gradeImport(f.givens);statuses.add(g.status);
     assert.deepEqual({status:g.status,reason:g.reason??null,maxScore:g.maxScore??null,stars:g.stars??null,effort:g.effort??null},f.expectedGrade,f.id);
   }
@@ -30,7 +30,7 @@ test('full workload freezes 50 distinct seeds for each level and symmetry',()=>{
   assert.equal(generated.length,200);assert.equal(new Set(generated.map(t=>t.seed)).size,200);
   for(const level of [4,5])for(const symmetry of ['rot180','none'])assert.equal(generated.filter(t=>t.level===level&&t.symmetry===symmetry).length,50);
   assert.equal(tasks.filter(t=>t.kind==='grade').length,corpus.cases.length*30);assert.deepEqual(buildTasks(corpus,'full'),tasks);
-  assert.equal(MODES.full.coldStarts,10);assert.throws(()=>buildTasks(corpus,'bad'));
+  assert.equal(tasks.filter(t=>t.kind==='count').length,corpus.cases.length*30*2);assert.equal(MODES.full.coldStarts,10);assert.throws(()=>buildTasks(corpus,'bad'));
 });
 test('stress labels do not imply an SE calibration; below-host estimates are clamped explicitly',()=>{
   assert.ok(makeProfiles().every(p=>p.kind==='uncalibrated-stress'));
