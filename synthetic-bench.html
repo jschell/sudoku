@@ -8,10 +8,16 @@ section,details{background:white;border:1px solid #cbd5df;border-radius:.6rem;pa
 label{display:block;margin:.75rem 0}button,select,input{font:inherit;padding:.5rem;max-width:100%;box-sizing:border-box}
 button{margin:.25rem;min-height:44px}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#15549a}
 progress{width:100%;height:1.5rem;accent-color:#1766b8}fieldset{border:0;padding:0;margin:0}dt{font-weight:600}dd{margin:0 0 .5rem}
-#run-id{overflow-wrap:anywhere;font-size:.85rem}#status{font-weight:600}#current-test{min-height:1.5em}#timing{font-variant-numeric:tabular-nums}
+#run-id,#kernel-version,#loaded-kernel{overflow-wrap:anywhere;font-size:.85rem}#status{font-weight:600}#current-test{min-height:1.5em}#timing{font-variant-numeric:tabular-nums}
 </style></head><body>
 <h1>Sudoku performance benchmark</h1>
 <p>Run a quick check or a full measurement on this device. Keep this page visible; switching apps or locking the screen stops the run.</p>
+<section aria-labelledby="release-heading"><h2 id="release-heading">Diagnostics version</h2>
+<dl><dt>Release</dt><dd id="diagnostic-version">Loading…</dd><dt>Build</dt><dd id="diagnostic-build" data-build="__DIAGNOSTIC_BUILD__">__DIAGNOSTIC_BUILD__</dd>
+<dt>Bundled Wasm kernel</dt><dd id="kernel-version">Loading…</dd><dt>Loaded Wasm kernel</dt><dd id="loaded-kernel">Not loaded.</dd><dt>Offline cache build</dt><dd id="cache-version">Checking…</dd></dl>
+<p id="release-consistency" role="status"></p><p id="release-status" role="status"></p>
+<button id="check-release" type="button">Check for updates</button> <a href="./">Open Sudoku to apply updates</a>
+</section>
 <section aria-labelledby="device-heading"><h2 id="device-heading">Detected device</h2>
 <dl><dt>Device</dt><dd id="detected-device">Detecting…</dd><dt>Browser</dt><dd id="detected-browser"></dd><dt>Operating system</dt><dd id="detected-os"></dd><dt>Display</dt><dd id="detected-display"></dd></dl>
 <p id="detection-note"></p></section>
