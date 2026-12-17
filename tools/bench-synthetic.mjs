@@ -40,12 +40,13 @@ const server=createServer((req,res)=>{
     res.setHeader('Content-Type',mime[extname(path)]);res.setHeader('Cache-Control','no-store');res.end(readFileSync(path));
   }catch{res.writeHead(404);res.end('Not found');}
 });
-let browser,interrupted=false;
-const interrupt=()=>{interrupted=true;browser?.close().catch(()=>{});};
+let browser,browserServer,throttle,interrupted=false;
+const interrupt=()=>{interrupted=true;throttle?.close();browser?.close().catch(()=>{});};
 process.once('SIGINT',interrupt);process.once('SIGTERM',interrupt);
 try{
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
-  browser=await chromium.launch({headless:true,...(args.executable?{executablePath:args.executable}:{})});
+  browserServer=await chromium.launchServer({headless:true,...(args.executable?{executablePath:args.executable}:{})});
+  browser=await chromium.connect(browserServer.wsEndpoint());
   report.environment.chromium=browser.version();
   const page=await browser.newPage({viewport:{width:375,height:667}});
   await page.goto(`http://127.0.0.1:${server.address().port}/synthetic-bench.html`);
@@ -54,8 +55,8 @@ try{
   Object.assign(report.environment,await page.evaluate(()=>window.syntheticBench.observeEnvironment()));
   report.deviceIdentity=assessIdentity(report.environment,null,null,{synthetic:true});
   Object.assign(report,await page.evaluate(()=>window.syntheticBench.sourceIdentity()));
-  const cdp=await page.context().newCDPSession(page);
-  const setRate=await attachThrottle(cdp,report);
+  throttle=attachThrottle(browserServer.process().pid,report);
+  const setRate=rate=>throttle.setRate(rate);
   const calibration=()=>page.evaluate(()=>window.syntheticBench.calibration());
   await setRate(1);report.baselineCalibration=await calibration();save();
   // A mandatory 4x sanity check catches unsupported or page-only throttling.
@@ -90,5 +91,5 @@ try{
   report.correctnessPassed=report.scenarios.every(s=>s.rows.every(r=>!['error','mismatch','off-target'].includes(r.status)));
   if(!report.correctnessPassed)process.exitCode=1;
 }catch(error){report.error=String(error?.message??error);process.exitCode=1;console.error(report.error);}
-finally{save();await browser?.close().catch(()=>{});await new Promise(r=>server.close(r));process.removeListener('SIGINT',interrupt);process.removeListener('SIGTERM',interrupt);}
+finally{throttle?.close();save();await browser?.close().catch(()=>{});await browserServer?.close().catch(()=>{});await new Promise(r=>server.close(r));process.removeListener('SIGINT',interrupt);process.removeListener('SIGTERM',interrupt);}
 console.log(`Report: ${out}`);

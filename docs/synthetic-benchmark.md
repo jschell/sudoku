@@ -18,7 +18,7 @@ npm run bench:synthetic -- --mode=quick
 npm run bench:synthetic -- --mode=full --out=calibration/synthetic-results/full.json
 ```
 
-Optional `--executable=/absolute/path/to/chromium` uses an installed browser; its version is recorded. Custom stress settings: `--rates=1,3,6`. Output defaults to `calibration/synthetic-results/latest.json` (ignored by Git). Keep selected reports separately when accepting a performance decision. Interrupted/failed runs retain partial rows and an incomplete/error marker. The CLI exits unsuccessfully on initialization/verification/correctness errors; expected generation timeouts are reported as data.
+The synthetic CLI requires Linux so it can throttle the entire owned renderer process, including workers. On macOS/Windows, use the manual GitHub Actions workflow below; the device page itself runs across supported browsers. Optional `--executable=/absolute/path/to/chromium` uses an installed browser; its version is recorded. Custom stress settings: `--rates=1,3,6`. Output defaults to `calibration/synthetic-results/latest.json` (ignored by Git). Keep selected reports separately when accepting a performance decision. Interrupted/failed runs retain partial rows and an incomplete/error marker. The CLI exits unsuccessfully on initialization/verification/correctness errors; expected generation timeouts are reported as data.
 
 Without calibration, defaults are **uncalibrated stress scenarios** at 1×, 2×, 4× and 6× the current host. They are never labeled measured SE performance. `quick` is a smoke check, not a statistical adoption report.
 
@@ -39,9 +39,13 @@ Reports contain all raw rows, worker compute time, parent elapsed time, warmups,
 
 Identity hashing primes asset caches before timing. **Cold means fresh worker initialization, not cold network download or a fresh browser process.** JS/Wasm probes each include two untimed warmups. Source byte counts exclude browser/runtime/HTTP overhead. Peak memory, battery and thermal state are not measured. These require separate physical-device evaluation. Ordinary prebuilt game startup and UI regressions remain covered by existing browser tests; this harness does not measure their p95. It also does not yet attribute generation time to individual phases: profiler instrumentation remains the next S0 task.
 
+## Run synthetic scenarios through GitHub Actions
+
+After merging, open repository **Actions → Synthetic device benchmark → Run workflow**. Choose `quick` or `full` and comma-separated rates. The Linux runner verifies page/worker slowdown and uploads `synthetic-benchmark-results`, including partial JSON on failure. This needs no local Linux installation and no CLI on the phone. It measures a hosted runner under synthetic constraints; it does not remotely run on your SE. The manual job allows 180 minutes; full runs can still be incomplete if that limit is reached. Cancelled runs may lose the final in-flight trial; completed rows are checkpointed to the artifact directory.
+
 ## Calibrate with a physical device
 
-Deploy/open `synthetic-bench.html` on the phone, mark the physical SE declaration, enter actual iOS/browser versions, and optionally supply the Settings A-model number or an Apple `.ips` crash report. Download JSON. Alternatively serve the built site on a LAN address:
+After merging and deploying this release, open [the device benchmark on GitHub Pages](https://jschell.github.io/sudoku/synthetic-bench.html) on the phone, mark the physical SE declaration, enter actual iOS/browser versions, and optionally supply the Settings A-model number or an Apple `.ips` crash report. Download JSON. Alternatively serve the built site on a LAN address:
 
 ```sh
 node tools/build-site.mjs _site
@@ -88,7 +92,7 @@ The numbers above are **schema examples, not device measurements**. `higher` sco
 
 ## Verify slowdown and failures
 
-The runner auto-attaches a CDP session to each worker before its script starts, applies that worker’s own CPU override, and resumes it. Page-only throttling does not reliably affect worker threads. Attachments/rates/errors are retained in the report. Before any scenario, the runner measures the exact same fixed-work probe in both the page and a dedicated worker at 1× and 4×. Each JS and Wasm ratio must be within `[max(1.4, rate × 0.5), rate × 2]`. This broad sanity interval detects unsupported/page-only throttling; it does not certify precise device emulation. Each scenario at ≥2× repeats that verification against baseline. Lower rates are covered by the mandatory preflight, with no exact-rate claim. Verification failure aborts estimates and preserves the diagnostic report.
+The runner duty-cycles only the renderer processes descended from its own launched Chromium PID using Linux SIGSTOP/SIGCONT. All threads in those renderers, including workers, pause together; the Node controller and browser control process stay live. A 20 ms nominal period varies active time by the requested factor. It discovers new owned renderers every cycle, checks process start identities against PID reuse, and resumes all tracked renderers before cleanup/interruption. Renderer identities, requested rates, cycles and errors are retained. Scheduling overhead means the requested factor is approximate; measured probes remain authoritative. Current Chromium’s page-only CDP override leaves workers unthrottled, and its worker override rejects the operation, so neither is accepted as worker simulation. Before any scenario, the runner measures the exact same fixed-work probe in both the page and a dedicated worker at 1× and 4×. Each JS and Wasm ratio must be within `[max(1.4, rate × 0.5), rate × 2]`. This broad sanity interval detects unsupported/page-only throttling; it does not certify precise device emulation. Each scenario at ≥2× repeats that verification against baseline. Lower rates are covered by the mandatory preflight, with no exact-rate claim. Verification failure aborts estimates and preserves the diagnostic report.
 
 Node tests exercise report accounting, calibration provenance rejection, count/grade equivalence, and the probe checksum. Browser tests cover actual worker execution, cancellation/watchdog termination, source hashing and quick end-to-end trials. The CI synthetic smoke job records 1×/4× results and uploads partial/full JSON as an informational artifact. Timing/ratio noise on shared runners never sets the adoption gate.
 

@@ -13,7 +13,7 @@ See the [Wasm implementation plan](docs/wasm-implementation-plan.md) for current
 
 ## Synthetic device benchmark
 
-Run `npm run bench:synthetic` for verified worker slowdown scenarios, or open `synthetic-bench.html` to export observations on a device. See the [benchmark guide](docs/synthetic-benchmark.md) for calibration, device identity evidence, full workloads and limitations. Default stress profiles are uncalibrated; physical iPhone SE acceptance remains pending.
+Run `npm run bench:synthetic` for verified worker slowdown scenarios, or open the [device benchmark on GitHub Pages](https://jschell.github.io/sudoku/synthetic-bench.html) to export observations on a phone. See the [benchmark guide](docs/synthetic-benchmark.md) for calibration, device identity evidence, full workloads and limitations. Default stress profiles are uncalibrated; physical iPhone SE acceptance remains pending.
 
 ## Gameplay roadmap
 
