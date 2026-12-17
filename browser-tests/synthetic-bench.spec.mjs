@@ -179,12 +179,12 @@ test('installed release restarts offline and generates through the Wasm backend'
       const worker=new BenchWorker();
       try{
         const init=await worker.request({kind:'initialize-generation',backend:'wasm-uniqueness'});
-        const generation=await worker.request({kind:'generate',backend:'wasm-uniqueness',level:1,seed:'offline-wasm-release',symmetry:'rot180',budgetMs:8000,maxAttempts:1});
+        const generation=await worker.request({kind:'generate',backend:'wasm-uniqueness',level:1,seed:'offline-wasm-release:2',symmetry:'rot180',budgetMs:8000,maxAttempts:1});
         return {init,generation};
       }finally{worker.close();}
     });
     expect(result.init.status).toBe('ok');expect(result.init.result.metadata.binarySha256).toMatch(/^[0-9a-f]{64}$/);
-    expect(['ok','failed','timeout']).toContain(result.generation.status);
+    expect(result.generation.status).toBe('ok');
     expect(result.generation.result.attempts).toBe(1);
   }finally{await context.setOffline(false);}
 });
