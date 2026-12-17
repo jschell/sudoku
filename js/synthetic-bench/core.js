@@ -1,0 +1,79 @@
+// Report/calibration math shared by browser and CLI. No puzzle-engine changes.
+export const MODES = Object.freeze({
+  quick: { repeats: 3, generationSeeds: 1, coldStarts: 2 },
+  full: { repeats: 30, generationSeeds: 50, coldStarts: 10 },
+});
+export const TARGET = Object.freeze({ id: 'iphone-se-2022', model: 'iPhone SE (3rd generation, 2022)', chip: 'A15 Bionic',
+  source: 'https://support.apple.com/en-us/111866', calibrationStatus: 'pending' });
+export function quantile(values, p) {
+  const sorted = values.filter(Number.isFinite).sort((a,b)=>a-b);
+  return sorted.length ? sorted[Math.max(0, Math.ceil(sorted.length*p)-1)] : null;
+}
+export const timings = values => ({ n: values.length, p50Ms: quantile(values,.5), p95Ms: quantile(values,.95), maxMs: quantile(values,1) });
+export function summarize(rows) {
+  return [...new Set(rows.map(r=>r.group))].map(group=>{
+    const all=rows.filter(r=>r.group===group), ok=all.filter(r=>r.status==='ok');
+    return {group,trials:all.length,succeeded:ok.length,failures:all.length-ok.length,
+      timeouts:all.filter(r=>r.status==='timeout'||r.status==='watchdog').length,
+      allAttempts:timings(all.map(r=>r.elapsedMs)),successfulOnly:timings(ok.map(r=>r.elapsedMs))};
+  });
+}
+const positive = x => typeof x === 'number' && Number.isFinite(x) && x > 0;
+const text = x => typeof x === 'string' && x.trim().length > 0;
+const source = x => text(x) && /^https:\/\//.test(x);
+// A reference contains paired, same-version scores, separately for JS and Wasm.
+// The ratio is an initial estimate only, even when the evidence is genuine.
+export function validateReference(ref) {
+  if(ref?.format!==1 || ref.target?.id!==TARGET.id || !text(ref.target?.os) || !text(ref.target?.browser)) throw Error('reference requires SE 2022 target, OS and browser');
+  for(const backend of ['js','wasm']) {
+    const pair=ref[backend];
+    if(!text(pair?.benchmark)||!text(pair?.version)||!text(pair?.subtest)||!['higher','lower'].includes(pair?.better)) throw Error(`${backend}: specify benchmark, version, subtest and score direction`);
+    for(const side of ['host','target']) {
+      const e=pair[side];
+      if(!positive(e?.score)||!source(e?.source)||!text(e?.measuredAt)||!text(e?.os)||!text(e?.browser)||!text(e?.device)) throw Error(`${backend}.${side}: missing score or provenance`);
+      if(!Number.isFinite(Date.parse(e.measuredAt))) throw Error('invalid evidence date');
+    }
+    if(pair.target.device!==ref.target.id||pair.target.os!==ref.target.os||pair.target.browser!==ref.target.browser) throw Error('reference target metadata disagrees');
+  }
+  return ref;
+}
+export function referenceFactors(ref,host=null) {
+  validateReference(ref);
+  if(!text(ref.hostBinding?.cpu)||!text(ref.hostBinding?.chromium)||!text(ref.hostBinding?.platform))throw Error('reference requires hostBinding CPU, Chromium version and platform');
+  if(host&&['cpu','chromium','platform'].some(key=>ref.hostBinding[key]!==host[key]))throw Error('reference hostBinding does not match this runner');
+  return Object.fromEntries(['js','wasm'].map(b=>[b,ref[b].better==='higher'?ref[b].host.score/ref[b].target.score:ref[b].target.score/ref[b].host.score]));
+}
+export function deviceFactors(target, host, corpusHash) {
+  if(target?.format!==1 || target.kind!=='physical-device' || target.target?.id!==TARGET.id || !text(target.target?.os)||!text(target.target?.browser)||target.corpusSha256!==corpusHash) throw Error('device export requires matching corpus, SE model, OS and browser');
+  if(!['declared','evidence-supported'].includes(target.deviceIdentity?.status)||target.environment?.webdriver===true) throw Error('device identity is missing, inconsistent or automated');
+  const t=target.calibration?.worker,h=host;
+  if(t?.version!==h?.version||t?.iterations!==h?.iterations) throw Error('incompatible probe versions/work');
+  return Object.fromEntries(['js','wasm'].map(b=>{
+    if(!positive(t[b]?.medianMs)||!positive(h[b]?.medianMs)||t[b].checksum!==h[b].checksum) throw Error(`invalid ${b} probe evidence`);
+    return [b,t[b].medianMs/h[b].medianMs];
+  }));
+}
+export function makeProfiles(factors=null) {
+  if(!factors) return [1,2,4,6].map(rate=>({id:`stress-${rate}x`,kind:'uncalibrated-stress',rate}));
+  // Current Sudoku is JS. The Wasm factor is recorded separately and is never used
+  // to predict a Wasm Sudoku speedup. Faster-than-host targets cannot be CPU-emulated.
+  if(!positive(factors.js)||!positive(factors.wasm)) throw Error('invalid calibration factors');
+  return [1,1.5,2].map((stress,i)=>({id:['estimated-se','estimated-se-slower','estimated-se-stress'][i],kind:'estimated-device',
+    rate:Math.max(1,factors.js*stress),requestedRate:factors.js*stress,clamped:factors.js*stress<1,stress,factors}));
+}
+export function verifySlowdown(baseline, slowed, rate) {
+  if(!positive(rate)||rate<2) throw Error('verification rate must be at least 2');
+  const checks=Object.fromEntries(['page','worker'].map(scope=>[scope,Object.fromEntries(['js','wasm'].map(b=>{
+    const a=baseline[scope]?.[b]?.medianMs,c=slowed[scope]?.[b]?.medianMs,ratio=c/a;
+    return [b,{ratio:Number.isFinite(ratio)?ratio:null,pass:positive(a)&&positive(c)&&ratio>=Math.max(1.4,rate*.5)&&ratio<=rate*2}];
+  }))]));
+  return {rate,checks,pass:Object.values(checks).every(c=>Object.values(c).every(x=>x.pass))};
+}
+export function buildTasks(corpus, mode='quick') {
+  const cfg=MODES[mode]; if(!cfg) throw RangeError('unknown benchmark mode');
+  const tasks=[];
+  for(const f of corpus.cases)for(const kind of ['count','grade'])for(let i=0;i<cfg.repeats;i++) tasks.push({kind,fixture:f,group:`${kind}:${f.id}`,repeat:i,budgetMs:8000});
+  const g=corpus.generation;
+  for(const level of g.levels)for(const symmetry of g.symmetries)for(let i=0;i<cfg.generationSeeds;i++) tasks.push({kind:'generate',level,symmetry,seed:`${g.seedPrefix}:${symmetry}:${level}:${i}`,group:`generate:${level}:${symmetry}`,budgetMs:g.budgetMs});
+  return tasks;
+}

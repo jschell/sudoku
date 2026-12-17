@@ -1,0 +1,73 @@
+// One sequential diagnostic worker. Parent deadlines include startup and replies.
+export class BenchWorker {
+  constructor() {
+    this.worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
+    this.n=0;this.closed=false;this.pending=null;
+    const start=performance.now();
+    this.ready=new Promise(resolve=>{this.readyResolve=resolve;});
+    this.worker.onmessage=({data})=>{
+      if(data.ready){this.readyResolve(performance.now()-start);return;}
+      if(this.pending?.id===data.id)this.pending.finish(data);
+    };
+    this.worker.onerror=()=>{this.readyResolve(null);this.pending?.finish({status:'error',error:'worker failed'});};
+  }
+  async request(task,{signal,timeoutMs=(task.budgetMs??30000)+250}={}) {
+    if(this.closed)return {status:'error',elapsedMs:0,error:'worker closed'};
+    if(this.pending)throw Error('benchmark requests must be sequential');
+    const id=++this.n,start=performance.now();
+    return new Promise(resolve=>{
+      let timer;
+      const finish=data=>{
+        if(this.pending?.id!==id)return;
+        clearTimeout(timer);signal?.removeEventListener('abort',cancel);this.pending=null;
+        resolve({...data,elapsedMs:performance.now()-start});
+      };
+      const cancel=()=>{finish({status:'cancelled'});this.close();};
+      this.pending={id,finish};signal?.addEventListener('abort',cancel,{once:true});
+      if(signal?.aborted){cancel();return;}
+      timer=setTimeout(()=>{finish({status:'watchdog'});this.close();},timeoutMs);
+      this.ready.then(startupMs=>{
+        if(this.pending?.id!==id)return;
+        if(startupMs===null){finish({status:'error',error:'worker startup failed'});this.close();return;}
+        this.worker.postMessage({id,task});
+      }).catch(error=>finish({status:'error',error:String(error)}));
+    });
+  }
+  close(){this.closed=true;this.pending?.finish({status:'cancelled'});this.worker.terminate();this.readyResolve(null);}
+}
+export async function calibration({signal}={}) {
+  const {probe}=await import('./probe.js');
+  const page=await probe(),worker=new BenchWorker();
+  try {
+    const r=await worker.request({kind:'probe'},{signal,timeoutMs:60000});
+    if(r.status!=='ok')throw Error(`worker calibration ${r.status}`);
+    return {page,worker:r.result};
+  }finally{worker.close();}
+}
+export async function runSuite(corpus,{mode='quick',signal,onRow=()=>{}}={}) {
+  const {MODES,buildTasks}=await import('./core.js');
+  if(!MODES[mode])throw Error('invalid mode');
+  const rows=[];let worker=null;
+  const record=row=>{rows.push(row);onRow(row,rows);};
+  try{
+    for(let i=0;i<MODES[mode].coldStarts;i++){
+      if(signal?.aborted)break;
+      worker=new BenchWorker();
+      const r=await worker.request({kind:'count',fixture:corpus.cases[0],budgetMs:8000},{signal});
+      record({...r,kind:'cold-count',group:'cold-worker-count',repeat:i});worker.close();worker=null;
+    }
+    for(const task of buildTasks(corpus,mode)){
+      if(signal?.aborted)break;
+      // Generation includes fresh worker startup, like parent hard termination/recreation.
+      if(!worker||worker.closed||task.kind==='generate'){worker?.close();worker=new BenchWorker();}
+      if(task.repeat===0){
+        const warmup=await worker.request(task,{signal});
+        record({...warmup,kind:'warmup',group:`warmup:${task.group}`});
+        if(warmup.status!=='ok')continue;
+      }
+      const r=await worker.request(task,{signal});
+      record({...r,kind:task.kind,group:task.group,repeat:task.repeat,level:task.level,symmetry:task.symmetry,seed:task.seed});
+    }
+    return rows;
+  }finally{worker?.close();}
+}

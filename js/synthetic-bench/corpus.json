@@ -1,0 +1,184 @@
+{
+  "version": "sudoku-synthetic-v1",
+  "purpose": "Performance and exact-output regression corpus, selected before synthetic measurements. Reuses development examples; no fresh independent rating claim or untouched holdout.",
+  "generation": {
+    "seedPrefix": "synthetic-se-v1",
+    "levels": [
+      4,
+      5
+    ],
+    "symmetries": [
+      "rot180",
+      "none"
+    ],
+    "budgetMs": 8000,
+    "expertHardSteps": 1,
+    "mutations": 3
+  },
+  "cases": [
+    {
+      "id": "reference-1.2",
+      "givens": "59.4.....43.5...1....37...5.2.1..56.1.......8.63..8.9.9...13....5...7.21.....5.73",
+      "source": "calibration/development-v4.txt",
+      "referenceSE": 1.2,
+      "expectedCount": 1,
+      "expectedGrade": {
+        "status": "solved",
+        "reason": null,
+        "maxScore": 12,
+        "stars": 1,
+        "effort": 572
+      }
+    },
+    {
+      "id": "reference-1.5",
+      "givens": "......2....5641...63..5...4.....25.8.6.....3.5.39.....8...2..16...5179....2......",
+      "source": "calibration/development-v4.txt",
+      "referenceSE": 1.5,
+      "expectedCount": 1,
+      "expectedGrade": {
+        "status": "solved",
+        "reason": null,
+        "maxScore": 15,
+        "stars": 2,
+        "effort": 634
+      }
+    },
+    {
+      "id": "reference-2.5",
+      "givens": "5.......7.6.8.5.2.....6.....4.2.8.9.1.......3...3.9.....3...5..9.......1..15768..",
+      "source": "calibration/development-v4.txt",
+      "referenceSE": 2.5,
+      "expectedCount": 1,
+      "expectedGrade": {
+        "status": "solved",
+        "reason": null,
+        "maxScore": 25,
+        "stars": 3,
+        "effort": 694
+      }
+    },
+    {
+      "id": "reference-5",
+      "givens": "75.1.3.69.3.2.6.5..........61.....489.54.86.2..................3..5.1..65216.7384",
+      "source": "calibration/development-v4.txt",
+      "referenceSE": 5,
+      "expectedCount": 1,
+      "expectedGrade": {
+        "status": "solved",
+        "reason": null,
+        "maxScore": 50,
+        "stars": 4,
+        "effort": 707
+      }
+    },
+    {
+      "id": "reference-5.6",
+      "givens": "..3...4...4.....8.1.5.8.7.2.6.....1.4.23.16.5.5..2..7...46.28....8.9.1...........",
+      "source": "calibration/development-v4.txt",
+      "referenceSE": 5.6,
+      "expectedCount": 1,
+      "expectedGrade": {
+        "status": "solved",
+        "reason": null,
+        "maxScore": 56,
+        "stars": 4,
+        "effort": 730
+      }
+    },
+    {
+      "id": "reference-6.2",
+      "givens": "96.....48..8.6.1...7.814.9.....9......43.15....7...8..6.......2.3.....8.7.52.69.3",
+      "source": "calibration/development-v4.txt",
+      "referenceSE": 6.2,
+      "expectedCount": 1,
+      "expectedGrade": {
+        "status": "solved",
+        "reason": null,
+        "maxScore": 62,
+        "stars": 4,
+        "effort": 806
+      }
+    },
+    {
+      "id": "reference-6.5",
+      "givens": "...8.5....19...75............12.45..3.......6...361...8.2...3.5.9.....7.74..9..82",
+      "source": "calibration/development-v4.txt",
+      "referenceSE": 6.6,
+      "expectedCount": 1,
+      "expectedGrade": {
+        "status": "solved",
+        "reason": null,
+        "maxScore": 71,
+        "stars": 5,
+        "effort": 786
+      }
+    },
+    {
+      "id": "reference-7.2",
+      "givens": ".1..9..8.3.......96...5...49...2...65..473..1.4.....3.82..1..754.......8..9...1..",
+      "source": "calibration/development-v4.txt",
+      "referenceSE": 7.2,
+      "expectedCount": 1,
+      "expectedGrade": {
+        "status": "solved",
+        "reason": null,
+        "maxScore": 72,
+        "stars": 5,
+        "effort": 1574
+      }
+    },
+    {
+      "id": "stuck-hard",
+      "givens": "8..........36......7..9.2...5...7.......457.....1...3...1....68..85...1..9....4..",
+      "source": "test/uniqueness.test.mjs",
+      "expectedCount": 1,
+      "expectedGrade": {
+        "status": "stuck",
+        "reason": null,
+        "maxScore": 0,
+        "stars": null,
+        "effort": 0
+      }
+    },
+    {
+      "id": "multiple-empty",
+      "givens": ".................................................................................",
+      "source": "synthetic",
+      "expectedCount": 2,
+      "expectedGrade": {
+        "status": "invalid",
+        "reason": "multiple-solutions",
+        "maxScore": null,
+        "stars": null,
+        "effort": null
+      }
+    },
+    {
+      "id": "duplicate",
+      "givens": "11...............................................................................",
+      "source": "synthetic",
+      "expectedCount": 0,
+      "expectedGrade": {
+        "status": "invalid",
+        "reason": "no-solution",
+        "maxScore": null,
+        "stars": null,
+        "effort": null
+      }
+    },
+    {
+      "id": "no-room",
+      "givens": "12345678.........9...............................................................",
+      "source": "test/uniqueness.test.mjs",
+      "expectedCount": 0,
+      "expectedGrade": {
+        "status": "invalid",
+        "reason": "no-solution",
+        "maxScore": null,
+        "stars": null,
+        "effort": null
+      }
+    }
+  ]
+}

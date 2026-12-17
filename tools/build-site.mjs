@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 
 const root = new URL('..', import.meta.url).pathname;
 const out = process.argv[2] ?? join(root, '_site');
-export const SITE_FILES = ['index.html', 'app.css', 'manifest.webmanifest', 'check.html', 'bench.html', 'generation-study.html', 'icons', 'js', 'puzzles', 'packs'];
+export const SITE_FILES = ['index.html', 'app.css', 'manifest.webmanifest', 'check.html', 'bench.html', 'generation-study.html', 'synthetic-bench.html', 'icons', 'js', 'puzzles', 'packs'];
 
 const walk = (d) => readdirSync(d).flatMap((n) => {
   const p = join(d, n);
