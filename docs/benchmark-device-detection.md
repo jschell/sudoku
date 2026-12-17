@@ -35,6 +35,7 @@ A bounded parser is isolated in `detectDevice()` and is used only for presentati
 Before test execution the page shows source-file preparation and separate browser/worker calibration stages. During execution it shows:
 
 - Completed/total recorded checks and a progress bar, including warmups and worker startup.
+- Separate category counts (for example Generation 10 / 200), so a high overall check percentage does not imply most generation time has elapsed.
 - Current task, fixture, repeat, level and symmetry where relevant.
 - Total elapsed time and a live current-task timer with its work budget. Elapsed time is not presented as an invented percentage of a generation search.
 - Counts of unsuccessful checks/timeouts, with JSON details collapsed by default.

@@ -53,9 +53,14 @@ export async function runSuite(corpus,{mode='quick',signal,onRow=()=>{},onProgre
   const {MODES,buildTasks,suiteSize}=await import('./core.js');
   if(!MODES[mode])throw Error('invalid mode');
   const rows=[];let worker=null;
-  const total=suiteSize(corpus,mode).total;
-  const begin=task=>onProgress({stage:'tests',phase:'running',completed:rows.length,total,task});
-  const record=async row=>{rows.push(row);await onRow(row,rows);onProgress({stage:'tests',phase:'recorded',completed:rows.length,total,task:row});};
+  const tasks=buildTasks(corpus,mode),size=suiteSize(corpus,mode),total=size.total;
+  const categoryTotals={'cold-count':MODES[mode].coldStarts,warmup:size.warmups};
+  for(const task of tasks)categoryTotals[task.kind]=(categoryTotals[task.kind]??0)+1;
+  const categoryCounts={};
+  const progress=(phase,task)=>onProgress({stage:'tests',phase,completed:rows.length,total,task,
+    category:task.kind,categoryCompleted:categoryCounts[task.kind]??0,categoryTotal:categoryTotals[task.kind]});
+  const begin=task=>progress('running',task);
+  const record=async row=>{rows.push(row);categoryCounts[row.kind]=(categoryCounts[row.kind]??0)+1;await onRow(row,rows);progress('recorded',row);};
   try{
     for(let i=0;i<MODES[mode].coldStarts;i++){
       if(signal?.aborted)break;
@@ -64,7 +69,7 @@ export async function runSuite(corpus,{mode='quick',signal,onRow=()=>{},onProgre
       const r=await worker.request({kind:'count',fixture:corpus.cases[0],budgetMs:8000},{signal});
       await record({...r,kind:'cold-count',group:'cold-worker-count',repeat:i});worker.close();worker=null;
     }
-    for(const task of buildTasks(corpus,mode)){
+    for(const task of tasks){
       if(signal?.aborted)break;
       // Generation includes fresh worker startup, like parent hard termination/recreation.
       if(!worker||worker.closed||task.kind==='generate'){worker?.close();worker=new BenchWorker();}

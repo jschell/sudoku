@@ -73,6 +73,7 @@ test('generation shows a live timer and Stop retains a clear partial-run reason'
   await expect(page.locator('#timing')).toContainText(/Current check: [1-9][0-9]*\.[0-9] s/,{timeout:5000});
   const progress=Number(await page.locator('#progress').getAttribute('value'));
   expect(progress).toBeGreaterThan(0);expect(progress).toBeLessThan(150);
+  await expect(page.locator('#phase-progress')).toContainText('Generation: 0 / 4');
   await page.locator('#stop').click();
   await expect(page.locator('#status')).toContainText('Stopped');
   await expect(page.locator('#current-test')).toHaveText('Stopped by you.');

@@ -42,7 +42,7 @@ const seconds = ms => `${(ms/1000).toFixed(1)} s`;
 function updateClock() {
   if (!runStarted) return;
   const elapsed = `Total elapsed: ${seconds(performance.now()-runStarted)}`;
-  const taskTime = activeTask ? ` · Current check: ${seconds(performance.now()-taskStarted)}${activeTask.budgetMs?` / ${seconds(activeTask.budgetMs)} limit`:''}` : '';
+  const taskTime = activeTask ? ` · Current check: ${seconds(performance.now()-taskStarted)}${activeTask.budgetMs?` / ${seconds(activeTask.budgetMs)} budget`:''}` : '';
   $('timing').textContent = elapsed + taskTime;
 }
 function taskLabel(task) {
@@ -52,16 +52,18 @@ function taskLabel(task) {
   return `${kind} · ${task.fixture?.id ?? task.group}${task.limit?` · cap ${task.limit}`:''}${task.repeat!=null?` · repeat ${task.repeat+1}`:''}`;
 }
 function suiteProgress(event) {
-  $('status').textContent = 'Running checks';
+  if($('status').textContent!=='Running checks') $('status').textContent = 'Running checks';
   $('progress').max = event.total;
   $('progress').value = event.completed;
   $('completed').textContent = `${event.completed} / ${event.total} checks recorded (${Math.floor(event.completed/event.total*100)}%)`;
+  const categoryNames={'cold-count':'Worker startups',warmup:'Warmups',count:'Solution counting',grade:'Import grading',generate:'Generation'};
+  $('phase-progress').textContent = `${categoryNames[event.category]}: ${event.categoryCompleted} / ${event.categoryTotal} checks recorded`;
   if (event.phase === 'running') {
     activeTask = event.task;
     taskStarted = performance.now();
-    $('current-test').textContent = taskLabel(event.task);
+    $('current-test').textContent = `${taskLabel(event.task)} · check ${event.categoryCompleted+1} of ${event.categoryTotal}`;
   } else activeTask = null;
-  if (report) report.progress = {stage:event.stage,completed:event.completed,total:event.total,currentCheck:taskLabel(event.task)};
+  if (report) report.progress = {stage:event.stage,completed:event.completed,total:event.total,currentCheck:taskLabel(event.task),category:event.category,categoryCompleted:event.categoryCompleted,categoryTotal:event.categoryTotal};
   updateClock();
 }
 function updateResults() {
@@ -80,7 +82,7 @@ $('run').onclick = async () => {
   $('run').disabled = true; $('configuration').disabled = true; $('stop').disabled = false; $('save').disabled = true;
   $('run-progress').hidden = false; $('progress').removeAttribute('value');
   $('completed').textContent = 'Preparing…'; $('current-test').textContent = ''; $('outcomes').textContent = '';
-  $('results').textContent = 'No checks recorded yet.';
+  $('results').textContent = 'No checks recorded yet.'; $('phase-progress').textContent = '';
   $('status').textContent = 'Preparing benchmark';
   window.syntheticBench.runId = newRunId(); $('run-id').textContent = window.syntheticBench.runId;
   const environment = observeEnvironment(), detected = showDetection(environment);
