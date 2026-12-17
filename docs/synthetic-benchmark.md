@@ -131,3 +131,7 @@ For stronger procedural evidence, compare the displayed fresh `runId` against th
 - [Apple crash JSON documentation](https://developer.apple.com/documentation/xcode/interpreting-the-json-format-of-a-crash-report)
 - [Safari Apps and Devices](https://developer.apple.com/documentation/safari-developer-tools/inspect-apps-and-devices)
 - [Xcode Device Hub](https://developer.apple.com/documentation/xcode/managing-your-simulated-and-physical-devices-in-device-hub)
+
+## Experimental paired generation
+
+See [the Wasm prototype guide](wasm-prototype.md). On the device page, select **Compare JavaScript with experimental Wasm uniqueness** to add balanced sequential generation pairs. This compares JS against a hybrid with Wasm clue-removal uniqueness and JS filling/grading; it is not a Wasm Sudoku grader. Paired quick records 162 checks; paired full records 1,926, including separate backend initializations. Standard JS-only totals remain unchanged. Errors and unsuccessful attempts remain visible and exported.

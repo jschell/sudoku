@@ -9,7 +9,7 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 
 ## WebAssembly implementation plan
 
-See the [Wasm implementation plan](docs/wasm-implementation-plan.md) for current-engine benchmarks, a staged uniqueness/grading prototype, frozen-code compatibility, offline worker integration and physical-device adoption gates. This is proposed work; prebuilt puzzles remain the default and no Wasm backend is implemented.
+See the [Wasm implementation plan](docs/wasm-implementation-plan.md) for current-engine benchmarks, a staged uniqueness/grading prototype, frozen-code compatibility, offline worker integration and physical-device adoption gates. An [experimental Wasm uniqueness-backed generation prototype](docs/wasm-prototype.md) and paired benchmark are available. Prebuilt puzzles remain the default; production generation and grading stay JavaScript.
 
 ## Synthetic device benchmark
 

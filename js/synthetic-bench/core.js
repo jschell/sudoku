@@ -71,18 +71,50 @@ export function verifySlowdown(baseline, slowed, rate) {
   }))]));
   return {rate,checks,pass:Object.values(checks).every(c=>Object.values(c).every(x=>x.pass))};
 }
-export function buildTasks(corpus, mode='quick') {
+export function buildTasks(corpus, mode='quick', {pairedGeneration=false}={}) {
   const cfg=MODES[mode]; if(!cfg) throw RangeError('unknown benchmark mode');
   const tasks=[];
   for(const f of corpus.cases)for(const kind of ['count','grade'])for(const limit of kind==='count'?[1,2]:[null])for(let i=0;i<cfg.repeats;i++) tasks.push({kind,fixture:f,limit,group:`${kind}:${f.id}${limit?`:cap-${limit}`:''}`,repeat:i,budgetMs:8000});
   const g=corpus.generation;
-  for(const level of g.levels)for(const symmetry of g.symmetries)for(let i=0;i<cfg.generationSeeds;i++) tasks.push({kind:'generate',level,symmetry,seed:`${g.seedPrefix}:${symmetry}:${level}:${i}`,group:`generate:${level}:${symmetry}`,budgetMs:g.budgetMs});
+  let pairIndex=0;
+  for(const level of g.levels)for(const symmetry of g.symmetries)for(let i=0;i<cfg.generationSeeds;i++) {
+    const seed=`${g.seedPrefix}:${symmetry}:${level}:${i}`,base={kind:'generate',level,symmetry,seed,budgetMs:g.budgetMs};
+    if(!pairedGeneration) tasks.push({...base,group:`generate:${level}:${symmetry}`});
+    else {
+      const order=pairIndex++%2===0?['js','wasm-uniqueness']:['wasm-uniqueness','js'];
+      for(const [pairPosition,backend] of order.entries()) tasks.push({...base,backend,pairId:seed,pairPosition,pairOrder:order,
+        group:`generate:${level}:${symmetry}:${backend}`});
+    }
+  }
   return tasks;
 }
 
-export function suiteSize(corpus, mode = 'quick') {
-  const tasks = buildTasks(corpus, mode);
+export function suiteSize(corpus, mode = 'quick', options = {}) {
+  const tasks = buildTasks(corpus, mode, options);
   const warmups = tasks.filter(t => t.repeat === 0).length;
+  const initializations=options.pairedGeneration?tasks.filter(t=>t.kind==='generate').length:0;
   return { measured: tasks.length + MODES[mode].coldStarts, warmups,
-    total: tasks.length + MODES[mode].coldStarts + warmups };
+    ...(options.pairedGeneration?{initializations}:{}),
+    total: tasks.length + MODES[mode].coldStarts + warmups + initializations };
+}
+
+// Both backends run sequentially. Keep failed/incomplete pairs in the comparison.
+// Output equality is observational here; deterministic equivalence is a separate test.
+export function compareGenerationPairs(rows) {
+  const pairs=new Map();
+  for(const row of rows)if(row.kind==='generate'&&row.pairId){
+    if(!pairs.has(row.pairId))pairs.set(row.pairId,{pairId:row.pairId,level:row.level,symmetry:row.symmetry,order:row.pairOrder});
+    pairs.get(row.pairId)[row.backend]=row;
+  }
+  return [...pairs.values()].map(pair=>{
+    const js=pair.js,wasm=pair['wasm-uniqueness'];
+    const bothSucceeded=js?.status==='ok'&&wasm?.status==='ok';
+    return {pairId:pair.pairId,level:pair.level,symmetry:pair.symmetry,order:pair.order,
+      complete:Boolean(js&&wasm),jsStatus:js?.status??'not-run',wasmStatus:wasm?.status??'not-run',bothSucceeded,
+      samePuzzle:bothSucceeded?JSON.stringify(js.result.puzzle)===JSON.stringify(wasm.result.puzzle):null,
+      jsElapsedMs:js?.elapsedMs??null,wasmElapsedMs:wasm?.elapsedMs??null,
+      jsTotalElapsedMs:js?.totalElapsedMs??null,wasmTotalElapsedMs:wasm?.totalElapsedMs??null,
+      // Positive means the Wasm uniqueness hybrid was faster for this pair.
+      elapsedSavedMs:bothSucceeded?js.elapsedMs-wasm.elapsedMs:null};
+  });
 }

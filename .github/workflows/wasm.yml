@@ -1,0 +1,31 @@
+name: Reproduce Wasm kernel
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install pinned compiler and browser target
+        run: rustup toolchain install 1.85.1 --profile minimal --target wasm32-unknown-unknown
+      - name: Rebuild and compare committed binary
+        run: node tools/build-wasm.mjs --verify-build
+      - name: Differential solver and generation tests
+        run: node --test test/wasm-kernel.test.mjs test/wasm-generation.test.mjs
+      - name: Record paired developer benchmark (informational timings)
+        run: node tools/bench-wasm.mjs --mode=quick --max-attempts=2 --out=wasm-node.json > /dev/null
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wasm-node-comparison
+          path: wasm-node.json
+          retention-days: 30

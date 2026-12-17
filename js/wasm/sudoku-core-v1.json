@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "abiVersion": 1,
+  "toolchain": "rustc 1.85.1",
+  "target": "wasm32-unknown-unknown",
+  "binary": "sudoku-core-v1.wasm",
+  "binarySha256": "c3d2ff2f3637b995a38f79360b99df5fcc98e0703d93b07c5dc973604f370889",
+  "bytes": 6022,
+  "memoryBytes": 262144,
+  "buildRecipeSha256": "994d44ed33a132eac2e4ab98ae0e339d2bcb54e9b948a4f680003257d8e4e45e",
+  "sourceFiles": {
+    "Cargo.toml": "336104d68ef4f90ccf81160b2828419ed35bfe26b557414a42d935f049b02bae",
+    "Cargo.lock": "b889f484c6bbf61e82ba26121757f1be6941b695ad4a4da1ec3779d00e04ff35",
+    "rust-toolchain.toml": "786ee110c9435e186f7b8ce09d23281ad2ab2b0224483f52df1adc00ef44599e",
+    "src/lib.rs": "26af7605f4b3e0e3ecc21b3c44fe32d462be832408ce461f29b940233a85212b"
+  }
+}

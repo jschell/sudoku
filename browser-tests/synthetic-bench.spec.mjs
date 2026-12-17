@@ -110,3 +110,81 @@ test('missing and inconsistent optional metadata never block measurement',async(
   expect(r.metadataWarnings.length).toBeGreaterThan(0);expect(r.error).toBeUndefined();
   expect(r.deviceIdentity.status).toBe('inconsistent');expect(r.rows.length).toBeGreaterThan(0);
 });
+
+test('paired generation runs sequential balanced backends and exports binary identity',async({page})=>{
+  test.setTimeout(180000);
+  await page.goto('/synthetic-bench.html');await page.locator('#paired-generation').check();
+  await page.locator('#run').click();
+  await expect(page.locator('#status')).toContainText('Completed',{timeout:165000});
+  const r=await page.evaluate(()=>window.syntheticBench.report);
+  expect(r.complete).toBe(true);expect(r.rows).toHaveLength(162);expect(r.generationPairs).toHaveLength(4);
+  expect(r.files['js/wasm/sudoku-core-v1.wasm'].sha256).toMatch(/^[0-9a-f]{64}$/);
+  const generated=r.rows.filter(row=>row.kind==='generate');
+  expect(generated).toHaveLength(8);
+  for(let i=0;i<4;i++){
+    const pair=generated.slice(i*2,i*2+2);
+    expect(pair.map(row=>row.backend)).toEqual(i%2===0?['js','wasm-uniqueness']:['wasm-uniqueness','js']);
+    expect(pair[0].seed).toBe(pair[1].seed);
+    for(const row of pair){expect(row.initializationStatus).toBe('ok');expect(row.totalElapsedMs).toBeGreaterThanOrEqual(row.elapsedMs);}
+    expect(pair.find(row=>row.backend==='wasm-uniqueness').backendMetadata.binarySha256).toBe(r.files['js/wasm/sudoku-core-v1.wasm'].sha256);
+    if(pair.every(row=>row.status==='ok'))expect(pair[0].result.puzzle).toEqual(pair[1].result.puzzle);
+  }
+  await expect(page.locator('#completed')).toContainText('162 / 162');
+});
+
+for(const failure of ['missing','corrupt'])test(`optional ${failure} Wasm asset records unavailable while JS generation continues`,async({page})=>{
+  test.setTimeout(60000);
+  await page.route('**/js/wasm/sudoku-core-v1.wasm',route=>failure==='missing'?route.abort():route.fulfill({status:200,contentType:'application/wasm',body:Buffer.from([0,1,2,3])}));
+  await page.goto('/synthetic-bench.html');
+  const result=await page.evaluate(async()=>{
+    const identity=await window.syntheticBench.sourceIdentity({pairedGeneration:true});
+    const corpus=await(await fetch('/js/synthetic-bench/corpus.json')).json();
+    corpus.cases=corpus.cases.slice(0,1);corpus.generation.levels=[4];corpus.generation.symmetries=['none'];
+    const rows=await window.syntheticBench.runSuite(corpus,{pairedGeneration:true});
+    return {identity,rows};
+  });
+  const generation=result.rows.filter(row=>row.kind==='generate');
+  expect(generation).toHaveLength(2);
+  expect(generation.find(row=>row.backend==='wasm-uniqueness').status).toBe('unavailable');
+  expect(['ok','timeout','watchdog']).toContain(generation.find(row=>row.backend==='js').status);
+  expect(result.rows.find(row=>row.kind==='backend-init'&&row.backend==='wasm-uniqueness').status).toBe('error');
+  if(failure==='missing')expect(result.identity.identityWarnings.some(w=>w.path.endsWith('.wasm'))).toBe(true);
+});
+
+test('initialized Wasm worker keeps parent cancellation and hard deadline protection',async({page})=>{
+  await page.goto('/synthetic-bench.html');
+  const result=await page.evaluate(async()=>{
+    const {BenchWorker}=await import('/js/synthetic-bench/client.js');
+    const first=new BenchWorker(),init=await first.request({kind:'initialize-generation',backend:'wasm-uniqueness'});
+    const timeout=await first.request({kind:'generate',backend:'wasm-uniqueness',level:5,seed:'deadline-wasm',symmetry:'rot180',budgetMs:8000},{timeoutMs:1});
+    const second=new BenchWorker(),init2=await second.request({kind:'initialize-generation',backend:'wasm-uniqueness'});
+    const controller=new AbortController(),pending=second.request({kind:'generate',backend:'wasm-uniqueness',level:5,seed:'cancel-wasm',symmetry:'rot180',budgetMs:8000},{signal:controller.signal});
+    controller.abort();const cancelled=await pending;
+    return {init,init2,timeout,cancelled,closed:first.closed&&second.closed};
+  });
+  expect(result.init.status).toBe('ok');expect(result.init2.status).toBe('ok');
+  expect(result.timeout.status).toBe('watchdog');expect(result.cancelled.status).toBe('cancelled');expect(result.closed).toBe(true);
+});
+
+test('installed release restarts offline and generates through the Wasm backend',async({page,context})=>{
+  test.setTimeout(60000);
+  await page.goto('/');
+  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
+  await page.goto('/synthetic-bench.html');
+  await context.setOffline(true);
+  try{
+    await page.reload();
+    const result=await page.evaluate(async()=>{
+      const {BenchWorker}=await import('/js/synthetic-bench/client.js');
+      const worker=new BenchWorker();
+      try{
+        const init=await worker.request({kind:'initialize-generation',backend:'wasm-uniqueness'});
+        const generation=await worker.request({kind:'generate',backend:'wasm-uniqueness',level:1,seed:'offline-wasm-release:2',symmetry:'rot180',budgetMs:8000,maxAttempts:1});
+        return {init,generation};
+      }finally{worker.close();}
+    });
+    expect(result.init.status).toBe('ok');expect(result.init.result.metadata.binarySha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(result.generation.status).toBe('ok');
+    expect(result.generation.result.attempts).toBe(1);
+  }finally{await context.setOffline(false);}
+});

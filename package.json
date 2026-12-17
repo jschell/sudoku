@@ -11,14 +11,18 @@
   "scripts": {
     "check": "node tools/check-engine-rules.mjs",
     "test": "node --test test/*.test.mjs",
-    "ci": "npm run check && npm test && npm run calibrate && npm run verify-pack",
+    "ci": "npm run check && npm run check:wasm && npm test && npm run calibrate && npm run verify-pack",
     "bench": "node tools/bench.mjs",
     "calibrate": "node tools/validate-v3.mjs && node tools/validate-v4.mjs",
     "build-pack": "node tools/build-diverse-pack.mjs",
     "verify-pack": "node tools/verify-library.mjs && node tools/verify-pack.mjs puzzles/pack-v4.txt && node tools/verify-pack.mjs puzzles/pack-v3.txt && node tools/verify-expanded-pack.mjs && node tools/verify-pack.mjs && node tools/verify-pack.mjs puzzles/pack-v1.txt --legacy",
     "test:browser": "playwright test",
     "audit:se": "node tools/audit-se-v3.mjs",
-    "bench:synthetic": "node tools/bench-synthetic.mjs"
+    "bench:synthetic": "node tools/bench-synthetic.mjs",
+    "build:wasm": "node tools/build-wasm.mjs",
+    "check:wasm": "node tools/build-wasm.mjs --check",
+    "profile:generation": "node tools/profile-generation.mjs",
+    "bench:wasm": "node tools/bench-wasm.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2"
