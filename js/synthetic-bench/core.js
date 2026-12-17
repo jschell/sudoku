@@ -79,3 +79,10 @@ export function buildTasks(corpus, mode='quick') {
   for(const level of g.levels)for(const symmetry of g.symmetries)for(let i=0;i<cfg.generationSeeds;i++) tasks.push({kind:'generate',level,symmetry,seed:`${g.seedPrefix}:${symmetry}:${level}:${i}`,group:`generate:${level}:${symmetry}`,budgetMs:g.budgetMs});
   return tasks;
 }
+
+export function suiteSize(corpus, mode = 'quick') {
+  const tasks = buildTasks(corpus, mode);
+  const warmups = tasks.filter(t => t.repeat === 0).length;
+  return { measured: tasks.length + MODES[mode].coldStarts, warmups,
+    total: tasks.length + MODES[mode].coldStarts + warmups };
+}

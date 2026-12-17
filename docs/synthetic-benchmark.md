@@ -1,6 +1,8 @@
 # Synthetic iPhone SE benchmark
 
 Status: diagnostic implementation; physical SE calibration and Wasm Sudoku backend remain pending.
+The page now [detects browser/device information automatically and shows live progress](benchmark-device-detection.md). All manual details and artifacts are optional and never block measurements.
+
 Target: iPhone SE (3rd generation, 2022), A15. No published device timing is fabricated or bundled as a default.
 
 ## What this delivers
@@ -45,7 +47,7 @@ After merging, open repository **Actions → Synthetic device benchmark → Run 
 
 ## Calibrate with a physical device
 
-After merging and deploying this release, open [the device benchmark on GitHub Pages](https://jschell.github.io/sudoku/synthetic-bench.html) on the phone, mark the physical SE declaration, enter actual iOS/browser versions, and optionally supply the Settings A-model number or an Apple `.ips` crash report. Download JSON. Alternatively serve the built site on a LAN address:
+After merging and deploying this release, open [the device benchmark on GitHub Pages](https://jschell.github.io/sudoku/synthetic-bench.html) on the phone, press Run with no data entry. To identify the exact SE for a calibration export, expand Optional device details and confirm the SE or supply its A-model number. OS/browser overrides and an Apple `.ips` crash report are optional. Reported browser data is used by default; a hidden actual OS version stays explicitly unavailable. Download JSON. Alternatively serve the built site on a LAN address:
 
 ```sh
 node tools/build-site.mjs _site
@@ -98,7 +100,7 @@ Node tests exercise report accounting, calibration provenance rejection, count/g
 
 ## Device identity and evidence
 
-The report separates browser `environment`, declared `target`, optional `deviceArtifact`, and `deviceIdentity`. Status is `unknown`, `declared`, `evidence-supported`, `inconsistent`, or `synthetic`; `exactModelVerified` remains false. The CLI always marks synthetic identity even if its viewport resembles an SE.
+The report separates browser `environment`, declared `target`, optional `deviceArtifact`, and `deviceIdentity`. Status is `unknown`, `observed`, `declared`, `evidence-supported`, `inconsistent`, or `synthetic`; `exactModelVerified` remains false. The CLI always marks synthetic identity even if its viewport resembles an SE.
 
 Automatically observed: raw UA, basic UA Client Hints when available, platform, touch points, hardware concurrency, optional memory hint, screen/viewport/DPR, standalone mode, secure context and `webdriver`. Values may be unavailable, coarsened or overridden. A true automation flag conflicts with a physical-device declaration; a false flag does not prove physical hardware. An incompatible A-model number or non-iPhone UA is flagged. Screen differences produce a note because zoom/privacy can affect them. Speed is never used to infer model: that would make calibration circular.
 

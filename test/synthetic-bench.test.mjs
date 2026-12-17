@@ -2,8 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {assessIdentity,parseCrashArtifact} from '../js/synthetic-bench/device.js';
-import {MODES,buildTasks,makeProfiles,referenceFactors,deviceFactors,verifySlowdown,summarize} from '../js/synthetic-bench/core.js';
+import {assessIdentity,parseCrashArtifact,detectDevice} from '../js/synthetic-bench/device.js';
+import {MODES,buildTasks,suiteSize,makeProfiles,referenceFactors,deviceFactors,verifySlowdown,summarize} from '../js/synthetic-bench/core.js';
 import {PROBE_WASM,mixJS,probe} from '../js/synthetic-bench/probe.js';
 import {gradeImport} from '../js/gen-protocol.js';
 import {countSolutions} from '../js/engine/uniqueness.js';
@@ -73,4 +73,23 @@ test('crash parser excludes private fields and never treats isSimulated as devic
   const text=JSON.stringify({bug_type:'309',incident_id:'secret'})+'\n'+JSON.stringify({modelCode:'iPhone14,6',osVersion:{train:'iPhone OS 27.2',build:'test'},captureTime:'2026-12-16',isSimulated:true,crashReporterKey:'secret',threads:[{private:'secret'}]});
   const parsed=parseCrashArtifact(text);assert.equal(parsed.deviceModelCode,'iPhone14,6');assert.ok(!JSON.stringify(parsed).includes('secret'));assert.ok(!('isSimulated' in parsed));
   assert.throws(()=>parseCrashArtifact('{}'));assert.throws(()=>parseCrashArtifact('{"bug_type":"999"}\n{}'));
+});
+
+test('device detection labels the reported Safari version without inventing a model or frozen iOS version',()=>{
+  const d=detectDevice({userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1',screen:{width:375,height:667,pixelRatio:2},maxTouchPoints:5});
+  assert.equal(d.family,'iPhone');assert.equal(d.browser.label,'Safari 27.2');assert.equal(d.os.version,null);
+  assert.equal(d.os.reportedVersion,'18.7');assert.equal(d.seDisplayCompatible,true);assert.equal(d.exactModelVerified,false);
+  assert.equal(assessIdentity({userAgent:'iPhone Version/27.2 Safari/604.1'}).status,'observed');
+});
+test('browser-specific iOS tokens, desktop-mode iPads, Edge and unknown browsers remain distinct',()=>{
+  assert.equal(detectDevice({userAgent:'iPhone OS 18_7 CriOS/143.0.0.0 Mobile Safari/604.1'}).browser.name,'Chrome');
+  const ipad=detectDevice({userAgent:'Macintosh Version/27.2 Safari/605.1',platform:'MacIntel',maxTouchPoints:5});
+  assert.equal(ipad.family,'iPad');assert.equal(ipad.os.family,'iPadOS');assert.equal(ipad.os.version,null);
+  assert.equal(detectDevice({userAgent:'Windows Chrome/143.0 Safari/537.36 Edg/143.0'}).browser.name,'Edge');
+  assert.equal(detectDevice({userAgent:'Linux Android 16 Chrome/143.0 Safari/537.36'}).os.version,'16');
+  assert.equal(detectDevice({userAgent:''}).browser.version,null);
+});
+test('progress totals include warmups and retain the frozen measured task counts',()=>{
+  assert.deepEqual(suiteSize(corpus,'quick'),{measured:114,warmups:36,total:150});
+  assert.deepEqual(suiteSize(corpus,'full'),{measured:1290,warmups:36,total:1326});
 });

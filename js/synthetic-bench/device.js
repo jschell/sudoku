@@ -10,12 +10,67 @@ export function observeEnvironment() {
     viewport:{width:innerWidth,height:innerHeight},
     standalone:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,
     secureContext:isSecureContext,
+    capabilities:{
+      worker:typeof Worker==='function',webAssembly:typeof WebAssembly==='object'&&typeof WebAssembly.instantiate==='function',
+      webCrypto:Boolean(globalThis.crypto?.subtle),monotonicClock:typeof performance?.now==='function',
+      webGPUExposed:Boolean(navigator.gpu),serviceWorker:'serviceWorker' in navigator,
+      coarsePointer:matchMedia('(pointer: coarse)').matches,hover:matchMedia('(hover: hover)').matches,
+    },
+  };
+}
+// Parse only the information the browser reports. Display dimensions can suggest
+// compatibility, but never identify one exact iPhone generation.
+export function detectDevice(observed) {
+  const ua = observed.userAgent ?? '';
+  const definitions = [
+    ['Edge', /(?:EdgiOS|EdgA|Edg)\/([\d.]+)/],
+    ['Chrome', /(?:CriOS|Chrome)\/([\d.]+)/],
+    ['Firefox', /(?:FxiOS|Firefox)\/([\d.]+)/],
+    ['Opera', /(?:OPiOS|OPR)\/([\d.]+)/],
+    ['Safari', /Version\/([\d.]+).*Safari\//],
+  ];
+  let browser = { name: 'Browser', version: null, label: 'Browser version unavailable', source: 'unavailable' };
+  // Opera/Edge UAs can also contain Chrome, so prefer their specific tokens.
+  const ordered = [definitions[0], definitions[3], definitions[1], definitions[2], definitions[4]];
+  for (const [name, pattern] of ordered) {
+    const match = pattern.exec(ua);
+    if (match) { browser = { name, version: match[1], label: `${name} ${match[1]}`, source: 'user-agent' }; break; }
+  }
+  if (browser.source === 'unavailable') {
+    const brand = observed.userAgentData?.brands?.find(b => /Chromium|Chrome|Edge|Firefox/.test(b.brand));
+    if (brand) browser = { name: brand.brand, version: brand.version, label: `${brand.brand} ${brand.version}`, source: 'client-hints' };
+  }
+  const iphone = /iPhone/.test(ua);
+  const ipad = /iPad/.test(ua) || (/Mac/.test(observed.platform ?? '') && observed.maxTouchPoints > 1);
+  const ios = iphone || ipad;
+  const osToken = /(?:CPU (?:iPhone )?OS|iPhone OS) ([\d_]+)/.exec(ua)?.[1]?.replaceAll('_', '.') ?? null;
+  // Safari's Version token is a browser version, not an actual OS version.
+  const frozenIOS = ios && (Number.parseInt(browser.version, 10) >= 26 && browser.name === 'Safari' || osToken === '18.6' || osToken === '18.7');
+  let os = { family: ios ? (ipad ? 'iPadOS' : 'iOS') : 'OS', version: null, reportedVersion: osToken, source: 'unavailable' };
+  if (ios) os = { ...os, version: frozenIOS ? null : osToken, source: frozenIOS ? 'user-agent-version-unreliable' : osToken ? 'user-agent' : 'device-family' };
+  else if (/Android/.test(ua)) os = { family: 'Android', version: /Android ([\d.]+)/.exec(ua)?.[1] ?? null, source: 'user-agent' };
+  else if (/Windows/.test(ua)) os = { family: 'Windows', version: null, source: 'user-agent-family' };
+  else if (/Mac/.test(ua)) os = { family: 'macOS', version: null, source: 'user-agent-family' };
+  else if (/Linux/.test(ua)) os = { family: 'Linux', version: null, source: 'user-agent-family' };
+  os.label = os.version ? `${os.family} ${os.version}` : `${os.family} (version unavailable)`;
+  const family = iphone ? 'iPhone' : ipad ? 'iPad' : /Android/.test(ua) ? 'Android device' : /Windows|Mac|Linux/.test(ua) ? 'Computer' : 'Device';
+  const screen = observed.screen;
+  const seDisplayCompatible = iphone && screen && Math.min(screen.width, screen.height) === 375 && Math.max(screen.width, screen.height) === 667 && screen.pixelRatio === 2;
+  return {
+    family, label: `${family} (exact model unavailable)`, browser, os,
+    automationReported: observed.webdriver === true, exactModelVerified: false,
+    display: screen ? `${screen.width} × ${screen.height}, ${screen.pixelRatio}×` : 'Display unavailable',
+    seDisplayCompatible: Boolean(seDisplayCompatible),
+    notes: [
+      ...(seDisplayCompatible ? ['Display is compatible with SE 2020/2022 and other iPhones; generation cannot be distinguished.'] : []),
+      ...(frozenIOS ? ['The browser does not reliably report the actual iOS version.'] : []),
+    ],
   };
 }
 export function assessIdentity(observed,declaration=null,artifact=null,{synthetic=false}={}) {
   const inconsistencies=[],notes=[];
   if(synthetic)return {status:'synthetic',exactModelVerified:false,inconsistencies,notes:['Desktop/browser automation run; no physical-device claim.']};
-  if(!declaration)return {status:'unknown',exactModelVerified:false,inconsistencies,notes:['No device model declared.']};
+  if(!declaration){const detected=detectDevice(observed);return {status:detected.family==='Device'?'unknown':'observed',exactModelVerified:false,inconsistencies,notes:[`${detected.family} and ${detected.browser.label} detected; exact model is unavailable.`,...detected.notes]};}
   if(observed.webdriver===true)inconsistencies.push('Browser reports automation (webdriver=true).');
   if(!/iPhone/.test(observed.userAgent??''))inconsistencies.push('User agent does not report an iPhone.');
   if(!(observed.maxTouchPoints>0))notes.push('Touch capability unavailable; cannot confirm an iPhone-like browser.');
