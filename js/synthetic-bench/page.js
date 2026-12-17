@@ -81,6 +81,8 @@ $('run').onclick = async () => {
   runStarted = performance.now(); activeTask = null; stopReason = null;
   $('run').disabled = true; $('configuration').disabled = true; $('stop').disabled = false; $('save').disabled = true;
   $('run-progress').hidden = false; $('progress').removeAttribute('value');
+  $('stop').focus({preventScroll:true});
+  $('run-progress').scrollIntoView({block:'start',behavior:'auto'});
   $('completed').textContent = 'Preparing…'; $('current-test').textContent = ''; $('outcomes').textContent = '';
   $('results').textContent = 'No checks recorded yet.'; $('phase-progress').textContent = '';
   $('status').textContent = 'Preparing benchmark';
