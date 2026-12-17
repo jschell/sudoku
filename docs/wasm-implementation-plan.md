@@ -1,7 +1,7 @@
 # WebAssembly implementation plan
 
 Date: 2026-12-16 (America/Los_Angeles).
-Status: proposed implementation sequence; documentation only.
+Status: proposed implementation sequence; initial synthetic benchmark harness implemented separately. No Wasm Sudoku backend or adoption claim.
 Reviewed main: `9c21c7acd832d5565403b854b51d98d6ea67b1d4`.
 Baseline: app 0.20.0; current generated/import grading engine 4; frozen older engines and all published puzzle identities retained.
 
@@ -44,6 +44,9 @@ The uniqueness solver is already designed for efficient JS. A small port can be 
 - UI, printing, persistence, learning presentation and content distribution stay JavaScript. Maintain existing shape/geometry rules; do not silently make general solver APIs 9x9-only.
 
 ## S0 — Freeze current-engine benchmark and profile
+
+The [synthetic benchmark guide](synthetic-benchmark.md) defines the implemented corpus, generation seeds, worker-throttling verification, calibration evidence, identity statuses and report accounting. The harness supports S0 development; physical-device calibration, phase profiling and adoption evidence remain pending. Its small Wasm loop is calibration infrastructure only.
+
 
 Commit workload definitions, fixtures, seed sets and metrics before new comparative results. Proposed additions: tools/bench-wasm.mjs, a browser benchmark adapter, versioned synthetic/public puzzle fixtures and calibration/wasm-performance-results.md. Reuse existing runner conventions; names are tentative until implementation.
 

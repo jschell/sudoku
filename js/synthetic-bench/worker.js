@@ -1,0 +1,26 @@
+import { probe } from './probe.js';
+import { countSolutions } from '../engine/uniqueness.js';
+import { gradeImport } from '../gen-protocol.js';
+import { generateAsync } from '../engine-v4/generator.js';
+import { selectable } from '../library-format.js';
+self.onmessage=async({data:{id,task}})=>{
+  const start=performance.now();
+  try {
+    let result,status='ok';
+    if(task.kind==='probe') result=await probe(task.options);
+    else if(task.kind==='count') {
+      const count=countSolutions(Uint8Array.from(task.fixture.givens,c=>c==='.'?0:Number(c)),task.limit??2);
+      result={count};if(count!==Math.min(task.fixture.expectedCount,task.limit??2))status='mismatch';
+    } else if(task.kind==='grade') {
+      const g=gradeImport(task.fixture.givens);
+      result={status:g.status,reason:g.reason??null,maxScore:g.maxScore??null,stars:g.stars??null,effort:g.effort??null};
+      if(JSON.stringify(result)!==JSON.stringify(task.fixture.expectedGrade))status='mismatch';
+    } else if(task.kind==='generate') {
+      const r=await generateAsync(task.level,task.seed,{symmetry:task.symmetry,budgetMs:task.budgetMs,expertHardSteps:1,mutations:3});
+      result=r;
+      status=r.puzzle?(selectable(r.puzzle,task.level)?'ok':'off-target'):(r.reason==='timeout'?'timeout':'failed');
+    } else throw Error('unknown task');
+    self.postMessage({id,status,computeMs:performance.now()-start,result});
+  }catch(error){self.postMessage({id,status:'error',computeMs:performance.now()-start,error:String(error?.message??error)});}
+};
+self.postMessage({ready:true});

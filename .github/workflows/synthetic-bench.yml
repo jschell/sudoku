@@ -1,0 +1,38 @@
+name: Synthetic device benchmark
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Workload (full can take hours)
+        type: choice
+        options: [quick, full]
+        default: quick
+      rates:
+        description: Comma-separated host slowdown factors (1..20)
+        type: string
+        default: '1,2,4,6'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Run selected workloads
+        env:
+          SYNTHETIC_MODE: ${{ inputs.mode }}
+          SYNTHETIC_RATES: ${{ inputs.rates }}
+        run: npm run bench:synthetic -- --mode="$SYNTHETIC_MODE" --rates="$SYNTHETIC_RATES" --out=calibration/synthetic-results/actions.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: synthetic-benchmark-results
+          path: calibration/synthetic-results/
+          retention-days: 30

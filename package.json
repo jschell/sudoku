@@ -17,7 +17,8 @@
     "build-pack": "node tools/build-diverse-pack.mjs",
     "verify-pack": "node tools/verify-library.mjs && node tools/verify-pack.mjs puzzles/pack-v4.txt && node tools/verify-pack.mjs puzzles/pack-v3.txt && node tools/verify-expanded-pack.mjs && node tools/verify-pack.mjs && node tools/verify-pack.mjs puzzles/pack-v1.txt --legacy",
     "test:browser": "playwright test",
-    "audit:se": "node tools/audit-se-v3.mjs"
+    "audit:se": "node tools/audit-se-v3.mjs",
+    "bench:synthetic": "node tools/bench-synthetic.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2"

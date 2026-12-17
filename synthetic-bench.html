@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sudoku synthetic benchmark</title>
+<style>body{font:16px system-ui;max-width:60rem;margin:auto;padding:1rem;line-height:1.5}label{display:block;margin:.75rem 0}button,select,input{font:inherit;padding:.5rem}button{margin:.25rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:inherit}</style></head><body>
+<h1>Sudoku performance benchmark</h1>
+<p>Run identifier: <code id="run-id"></code></p>
+<p>Runs engine 4 in a separate worker. Browser measurements are local observations. The CLI adds synthetic slowdown scenarios; this page does not emulate an iPhone CPU. The small Wasm calibration loop is not a Sudoku Wasm backend.</p>
+<p>Quick: 3 repeats per count/grade case and 4 generation trials. Full: 30 repeats and 200 generation trials, plus 10 fresh worker starts. Full can take over 30 minutes on a slow device. Keep this page visible.</p>
+<label>Workload <select id="mode"><option value="quick">Quick smoke run</option><option value="full">Full measurement</option></select></label>
+<label><input type="checkbox" id="physical"> I am running on a physical iPhone SE (3rd generation, 2022)</label>
+<label>iOS version <input id="os" placeholder="Required for an SE calibration export"></label>
+<label>Browser and version <input id="browser" placeholder="Required for an SE calibration export"></label>
+<label>A-model number from Settings (optional) <input id="model-number" placeholder="For example, A2595" maxlength="5"></label>
+<label>Optional Apple crash report (.ips), processed locally <input id="artifact" type="file" accept=".ips,.json"></label>
+<p>Only modelCode, OS metadata, capture time and a file hash enter the export. Crash contents are not uploaded. An artifact supports a declaration; it cannot prove this browser run came from that device.</p>
+<button id="run">Run benchmark</button><button id="stop" disabled>Stop</button><button id="save" disabled>Download JSON</button>
+<p id="status" role="status">Not started.</p><pre id="results"></pre>
+<p><a href="./">Back to Sudoku</a></p>
+<script type="module" src="./js/synthetic-bench/page.js"></script></body></html>
