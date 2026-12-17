@@ -7,6 +7,10 @@ The specification lives in [jschell/Ideas-for-projects](https://github.com/jsche
 - `sudoku-pwa/README.md`: the game and app.
 - `sudoku-pwa/generation-and-grading.md`: the puzzle engine. Its §11 sets the build phases.
 
+## WebAssembly implementation plan
+
+See the [Wasm implementation plan](docs/wasm-implementation-plan.md) for current-engine benchmarks, a staged uniqueness/grading prototype, frozen-code compatibility, offline worker integration and physical-device adoption gates. This is proposed work; prebuilt puzzles remain the default and no Wasm backend is implemented.
+
 ## Gameplay roadmap
 
 See the [gameplay and mobile UX implementation plan](docs/gameplay-implementation-plan.md) for staged layout/navigation, printing, input, hints and session work, including acceptance criteria and migration gates. M1 is implemented in 0.9.0: reliability, compact mobile navigation and automatic print preparation with remembered choices. M2 adds digit-first input and multi-cell notes in 0.10.0. M3 adds progressive logical hints and checking choices in 0.11.0. M4 adds five saved-game slots and optional active time in 0.12.0. Physical iPhone/player and teaching acceptance remains pending; M5a adds optional notation in 0.13.0; M5b adds an offline glossary and six verified worked positions in 0.14.0.
