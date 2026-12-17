@@ -9,9 +9,21 @@ static mut FIRST: [u8;81] = [0;81];
 static mut VALS: [[u8;81];82] = [[0;81];82];
 static mut CANDS: [[u16;81];82] = [[0;81];82];
 const ALL:u16=511;
-fn peer(a:usize,b:usize)->bool {a!=b&&(a/9==b/9||a%9==b%9||(a/27==b/27&&a%9/3==b%9/3))}
-fn cell(u:usize,i:usize)->usize {if u<9 {u*9+i} else if u<18 {i*9+u-9} else {let b=u-18;(b/3*3+i/3)*9+b%3*3+i%3}}
-unsafe fn assign(d:usize,c:usize,v:u8) {VALS[d][c]=v;CANDS[d][c]=0;let clear=!(1u16<<(v-1));for p in 0..81 {if peer(c,p){CANDS[d][p]&=clear;}}}
+// Compile-time standard geometry. The JS reference already uses cached peer/unit
+// lists; avoid rescanning 81 cells and recomputing row/box arithmetic per assignment.
+const fn peer(a:usize,b:usize)->bool {a!=b&&(a/9==b/9||a%9==b%9||(a/27==b/27&&a%9/3==b%9/3))}
+const fn make_peers()->[[u8;20];81] {
+ let mut peers=[[0;20];81];let mut a=0;
+ while a<81 {let(mut b,mut n)=(0,0);while b<81 {if peer(a,b){peers[a][n]=b as u8;n+=1;}b+=1;}a+=1;}peers
+}
+const fn make_units()->[[u8;9];27] {
+ let mut units=[[0;9];27];let mut u=0;
+ while u<27 {let mut i=0;while i<9 {units[u][i]=(if u<9 {u*9+i} else if u<18 {i*9+u-9} else {let b=u-18;(b/3*3+i/3)*9+b%3*3+i%3})as u8;i+=1;}u+=1;}units
+}
+const PEERS:[[u8;20];81]=make_peers();
+const UNITS:[[u8;9];27]=make_units();
+fn cell(u:usize,i:usize)->usize {UNITS[u][i] as usize}
+unsafe fn assign(d:usize,c:usize,v:u8) {VALS[d][c]=v;CANDS[d][c]=0;let clear=!(1u16<<(v-1));for p in PEERS[c] {CANDS[d][p as usize]&=clear;}}
 unsafe fn propagate(d:usize)->bool {
  loop {
  let mut changed=false;
@@ -40,6 +52,6 @@ unsafe fn search(d:usize,limit:u32,count:&mut u32)->bool {
  if limit==0||limit>100{return -1;}
  FIRST=[0;81];CANDS[0]=[0;81];VALS[0]=INPUT;
  for c in 0..81 {if INPUT[c]>9{return -1;}}
- for c in 0..81 {let v=INPUT[c];let mut used=0u16;for p in 0..81 {if peer(c,p)&&INPUT[p]!=0 {if v!=0&&v==INPUT[p]{return 0;}used|=1<<(INPUT[p]-1);}}if v==0 {CANDS[0][c]=ALL&!used;}}
+ for c in 0..81 {let v=INPUT[c];let mut used=0u16;for p in PEERS[c] {let p=p as usize;if INPUT[p]!=0 {if v!=0&&v==INPUT[p]{return 0;}used|=1<<(INPUT[p]-1);}}if v==0 {CANDS[0][c]=ALL&!used;}}
  let mut count=0;search(0,limit,&mut count);count as i32
 }

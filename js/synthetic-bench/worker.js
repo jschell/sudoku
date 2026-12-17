@@ -3,16 +3,23 @@ import { countSolutions } from '../engine/uniqueness.js';
 import { gradeImport } from '../gen-protocol.js';
 import { generateAsync } from '../engine-v4/generator.js';
 import { selectable } from '../library-format.js';
-let generationBackend=null;
+let generationBackend=null,backendProfile=false;
 self.onmessage=async({data:{id,task}})=>{
   const start=performance.now();
   try {
     let result,status='ok';
     if(task.kind==='probe') result=await probe(task.options);
     else if(task.kind==='initialize-generation') {
-      const {createGenerationBackend}=await import('../experimental/generator.js');
-      generationBackend=await createGenerationBackend({backend:task.backend});
-      result={metadata:generationBackend.metadata,initMs:performance.now()-start};
+      if(task.reuse&&generationBackend?.metadata.backend===task.backend&&backendProfile===(task.profile===true)){
+        result={metadata:generationBackend.metadata,initMs:performance.now()-start,reused:true,initializationPhases:{moduleImportMs:0,backendFactoryMs:0}};
+      }else{
+        const importStart=task.profile?performance.now():0;
+        const {createGenerationBackend}=await import('../experimental/generator.js');
+        const moduleImportMs=task.profile?performance.now()-importStart:null,factoryStart=task.profile?performance.now():0;
+        generationBackend=await createGenerationBackend({backend:task.backend,profile:task.profile===true});
+        backendProfile=task.profile===true;
+        result={metadata:generationBackend.metadata,initMs:performance.now()-start,reused:false,...(task.profile?{initializationPhases:{moduleImportMs,backendFactoryMs:performance.now()-factoryStart}}:{})};
+      }
     }
     else if(task.kind==='count') {
       const count=countSolutions(Uint8Array.from(task.fixture.givens,c=>c==='.'?0:Number(c)),task.limit??2);
@@ -24,7 +31,7 @@ self.onmessage=async({data:{id,task}})=>{
     } else if(task.kind==='generate') {
       if(task.backend&&generationBackend?.metadata.backend!==task.backend)throw Error('requested generation backend is not initialized');
       const generate=task.backend?generationBackend.generateAsync:generateAsync;
-      const r=await generate(task.level,task.seed,{symmetry:task.symmetry,budgetMs:task.budgetMs,maxAttempts:task.maxAttempts??Infinity,expertHardSteps:1,mutations:3});
+      const r=await generate(task.level,task.seed,{symmetry:task.symmetry,budgetMs:task.budgetMs,maxAttempts:task.maxAttempts??Infinity,expertHardSteps:1,mutations:3,...(task.profile?{profile:true}:{})});
       result=r;
       status=r.puzzle?(selectable(r.puzzle,task.level)?'ok':'off-target'):(r.reason==='timeout'?'timeout':'failed');
     } else throw Error('unknown task');

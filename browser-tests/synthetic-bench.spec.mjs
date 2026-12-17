@@ -132,17 +132,17 @@ test('paired generation runs sequential balanced backends and exports binary ide
   await expect(page.locator('#completed')).toContainText('162 / 162');
 });
 
-for(const failure of ['missing','corrupt'])test(`optional ${failure} Wasm asset records unavailable while JS generation continues`,async({page})=>{
+for(const diagnosticProfile of [false,true])for(const failure of ['missing','corrupt'])test(`optional ${failure} Wasm asset records unavailable while JS generation continues (diagnostics=${diagnosticProfile})`,async({page})=>{
   test.setTimeout(60000);
   await page.route('**/js/wasm/sudoku-core-v1.wasm',route=>failure==='missing'?route.abort():route.fulfill({status:200,contentType:'application/wasm',body:Buffer.from([0,1,2,3])}));
   await page.goto('/synthetic-bench.html');
-  const result=await page.evaluate(async()=>{
+  const result=await page.evaluate(async diagnosticProfile=>{
     const identity=await window.syntheticBench.sourceIdentity({pairedGeneration:true});
     const corpus=await(await fetch('/js/synthetic-bench/corpus.json')).json();
     corpus.cases=corpus.cases.slice(0,1);corpus.generation.levels=[4];corpus.generation.symmetries=['none'];
-    const rows=await window.syntheticBench.runSuite(corpus,{pairedGeneration:true});
+    const rows=await window.syntheticBench.runSuite(corpus,{pairedGeneration:true,diagnosticProfile});
     return {identity,rows};
-  });
+  },diagnosticProfile);
   const generation=result.rows.filter(row=>row.kind==='generate');
   expect(generation).toHaveLength(2);
   expect(generation.find(row=>row.backend==='wasm-uniqueness').status).toBe('unavailable');
@@ -187,4 +187,65 @@ test('installed release restarts offline and generates through the Wasm backend'
     expect(result.generation.status).toBe('ok');
     expect(result.generation.result.attempts).toBe(1);
   }finally{await context.setOffline(false);}
+});
+
+test('diagnostic paired run attributes finder and timer work with separate warm workers',async({page})=>{
+  test.setTimeout(180000);
+  await page.goto('/synthetic-bench.html');
+  await page.locator('#paired-generation').check();
+  await page.getByText('Advanced diagnostics',{exact:true}).click();
+  await expect(page.locator('#reuse-workers')).toBeDisabled();
+  await page.locator('#diagnostic-profile').check();await page.locator('#reuse-workers').check();
+  await page.locator('#run').click();
+  await expect(page.locator('#diagnostic-state')).toContainText('instrumentation overhead');
+  await expect(page.locator('#status')).toContainText('Completed',{timeout:165000});
+  const r=await page.evaluate(()=>window.syntheticBench.report);
+  expect(r.complete).toBe(true);expect(r.diagnosticInstrumentation).toBe(true);
+  expect(r.workerPolicy).toBe('reuse-per-backend');expect(r.rows).toHaveLength(162);
+  const generation=r.rows.filter(row=>row.kind==='generate');
+  expect(generation.filter(row=>row.workerLifecycle==='fresh')).toHaveLength(2);
+  expect(generation.filter(row=>row.workerLifecycle==='reused')).toHaveLength(6);
+  for(const row of generation){
+    expect(row.result.profile.instrumented).toBe(true);
+    expect(row.result.profile.yield.calls).toBeGreaterThan(0);
+    expect(row.result.profile.yield.elapsedMs).toBeGreaterThan(0);
+    expect(Object.keys(row.result.profile.grading.finders).length).toBeGreaterThan(0);
+    if(row.workerLifecycle==='reused'){
+      expect(row.initializationTiming.workerReadyMs).toBeNull();
+      expect(row.initializationTiming.backendFactoryMs).toBe(0);
+    }
+  }
+  const wasm=generation.find(row=>row.backend==='wasm-uniqueness'&&row.workerLifecycle==='fresh');
+  for(const key of ['manifestLoadMs','binaryLoadMs','hashMs','compileMs','instantiateMs'])expect(wasm.backendMetadata.initializationProfile[key]).toBeGreaterThanOrEqual(0);
+  expect(r.diagnostics.backends).toHaveLength(2);
+  for(const backend of r.diagnostics.backends){expect(backend.trials).toBe(4);expect(backend.observedTrials).toBe(4);expect(backend.unobservedTrials).toBe(0);}
+  await expect(page.locator('#completed')).toContainText('162 / 162');
+});
+
+test('stopping diagnostic reuse terminates both backend workers and retains partial attribution',async({page})=>{
+  test.setTimeout(90000);
+  await page.addInitScript(()=>{
+    const Original=window.Worker;window.trackedWorkers=[];
+    window.Worker=function(...args){
+      const worker=new Original(...args),record={terminated:false};window.trackedWorkers.push(record);
+      const terminate=worker.terminate.bind(worker);worker.terminate=()=>{record.terminated=true;terminate();};
+      return worker;
+    };
+    window.Worker.prototype=Original.prototype;
+  });
+  await page.route('**/js/synthetic-bench/worker.js',async route=>{
+    const response=await route.fetch(),source=await response.text();
+    await route.fulfill({response,body:source+`\nlet diagnosticGenerations=0;const handle=self.onmessage;self.onmessage=event=>{if(event.data.task.kind==='generate'&&event.data.task.profile&&++diagnosticGenerations>1)setTimeout(()=>handle(event),3000);else handle(event);};`});
+  });
+  await page.goto('/synthetic-bench.html');await page.locator('#paired-generation').check();
+  await page.getByText('Advanced diagnostics',{exact:true}).click();
+  await page.locator('#diagnostic-profile').check();await page.locator('#reuse-workers').check();
+  await page.locator('#run').click();
+  await page.waitForFunction(()=>window.syntheticBench.report?.rows.some(row=>row.kind==='backend-init'&&row.result?.reused),{},{timeout:75000});
+  await page.locator('#stop').click();await expect(page.locator('#status')).toContainText('Stopped');
+  const state=await page.evaluate(()=>({report:window.syntheticBench.report,workers:window.trackedWorkers}));
+  expect(state.report.complete).toBe(false);expect(state.report.stopReason).toBe('user');
+  expect(state.report.diagnostics.backends.length).toBeGreaterThan(0);
+  expect(state.workers.every(w=>w.terminated)).toBe(true);
+  await expect(page.locator('#save')).toBeEnabled();
 });

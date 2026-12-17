@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {buildTasks,suiteSize,compareGenerationPairs} from '../js/synthetic-bench/core.js';
+import {buildTasks,suiteSize,compareGenerationPairs,summarizeDiagnostics} from '../js/synthetic-bench/core.js';
 const corpus=JSON.parse(await readFile(new URL('../js/synthetic-bench/corpus.json',import.meta.url)));
 test('paired generation preserves fixtures and seeds with balanced sequential ordering',()=>{
   for(const mode of ['quick','full']){
@@ -33,4 +33,27 @@ test('pair comparison retains failures and unfinished pairs instead of asserting
   assert.equal(pairs.length,3);assert.equal(pairs[0].samePuzzle,true);assert.equal(pairs[0].elapsedSavedMs,2);
   assert.equal(pairs[1].complete,true);assert.equal(pairs[1].bothSucceeded,false);assert.equal(pairs[1].samePuzzle,null);
   assert.equal(pairs[2].complete,false);assert.equal(pairs[2].wasmStatus,'not-run');
+});
+
+test('diagnostics preserve workload accounting and finder errors without mixing ordinary runs',()=>{
+ assert.deepEqual(suiteSize(corpus,'quick',{diagnosticProfile:true}),{measured:114,warmups:36,initializations:4,total:154});
+ assert.equal(suiteSize(corpus,'full',{diagnosticProfile:true}).total,1526);
+ assert.equal(suiteSize(corpus,'quick',{pairedGeneration:true,diagnosticProfile:true}).total,162);
+ const plain=buildTasks(corpus,'quick'),diagnostic=buildTasks(corpus,'quick',{diagnosticProfile:true});
+ assert.ok(plain.every(t=>!t.profile));
+ assert.deepEqual(plain.filter(t=>t.kind!=='generate'),diagnostic.filter(t=>t.kind!=='generate'));
+ assert.ok(diagnostic.filter(t=>t.kind==='generate').every(t=>t.profile===true&&t.backend==='js'));
+ const profile={phases:{grade:{calls:2,elapsedMs:10,errors:1}},yield:{calls:3,elapsedMs:6,errors:0},grading:{finders:{search:{calls:2,elapsedMs:7,hits:0,nulls:1,errors:1}}}};
+ const r=summarizeDiagnostics([
+  {kind:'generate',backend:'js',status:'timeout',diagnosticInstrumentation:true,result:{elapsedMs:20,profile}},
+  {kind:'generate',backend:'js',status:'watchdog',diagnosticInstrumentation:true},
+  {kind:'generate',backend:'wasm-uniqueness',status:'unavailable',diagnosticInstrumentation:true},
+  {kind:'generate',backend:'ignored',status:'ok'},
+ ]);
+ const a=r.backends.find(b=>b.backend==='js');
+ assert.equal(r.backends.length,2);assert.equal(a.trials,2);assert.equal(a.observedTrials,1);assert.equal(a.unobservedTrials,1);
+ assert.equal(a.grading.finders.search.errors,1);assert.equal(a.grading.finders.search.nulls,1);
+ assert.equal(a.phases.grade.elapsedMs,10);assert.equal(a.otherAndInstrumentationMs,4);
+ assert.deepEqual(a.statusCounts,{timeout:1,watchdog:1});
+ assert.equal(r.backends.find(b=>b.backend==='wasm-uniqueness').unobservedTrials,1);
 });

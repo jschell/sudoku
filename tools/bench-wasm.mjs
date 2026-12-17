@@ -6,7 +6,7 @@ import {dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {cpus} from 'node:os';
 import {createGenerationBackend} from '../js/experimental/generator.js';
-import {buildTasks,summarize,compareGenerationPairs} from '../js/synthetic-bench/core.js';
+import {buildTasks,summarize,summarizeDiagnostics,compareGenerationPairs} from '../js/synthetic-bench/core.js';
 import {selectable} from '../js/library-format.js';
 const args=process.argv.slice(2);
 const option=(name,fallback)=>args.find(a=>a.startsWith(`--${name}=`))?.slice(name.length+3)??fallback;
@@ -25,14 +25,14 @@ await identity(new URL('tools/bench-wasm.mjs',root));
 await identity(new URL('js/experimental/generator.js',root));
 await identity(new URL('js/synthetic-bench/core.js',root));await identity(new URL('js/synthetic-bench/corpus.json',root));
 for(const asset of ['js/wasm/sudoku-core-v1.wasm','js/wasm/sudoku-core-v1.json'])try{await identity(new URL(asset,root));}catch(error){identityWarnings.push({path:asset,error:String(error?.message??error)});}
-const report={format:1,kind:'node-paired-generation',date:new Date().toISOString(),mode,
+const report={format:1,kind:'node-paired-generation',date:new Date().toISOString(),mode,diagnosticInstrumentation:profile,
  description:'Hybrid Wasm clue-removal uniqueness; JavaScript filling and grading. Sequential alternating backend order. Bounded fixed-attempt comparisons; timeouts can truncate work.',
  host:{node:process.version,platform:process.platform,arch:process.arch,cpu:cpus()[0]?.model??null},
  policy:{maxAttempts,budgetMs,profile,profileOverheadIncluded:profile,watchdog:'Cooperative checks only in Node; browser benchmark additionally terminates workers at parent deadlines'},files,identityWarnings,corpusSha256:files['js/synthetic-bench/corpus.json'].sha256,sourceSha256:createHash('sha256').update(JSON.stringify(files)).digest('hex'),rows:[],complete:false};
 const start=performance.now();
 for(const task of tasks){
  const requestStart=performance.now();let backend,initialization;
- try{backend=await createGenerationBackend({backend:task.backend});initialization={status:'ok',elapsedMs:performance.now()-requestStart,metadata:backend.metadata};}
+ try{backend=await createGenerationBackend({backend:task.backend,profile});initialization={status:'ok',elapsedMs:performance.now()-requestStart,metadata:backend.metadata};}
  catch(error){initialization={status:'error',elapsedMs:performance.now()-requestStart,error:String(error?.message??error)};}
  const executionStart=performance.now();let row;
  if(!backend)row={status:'unavailable',error:initialization.error,elapsedMs:0};
@@ -43,7 +43,7 @@ for(const task of tasks){
  report.rows.push({...task,...row,computeMs:row.elapsedMs,initialization,totalElapsedMs:performance.now()-requestStart,backendMetadata:backend?.metadata??null});
 }
 report.complete=true;report.elapsedMs=performance.now()-start;report.finishedAt=new Date().toISOString();
-report.summary=summarize(report.rows);report.generationPairs=compareGenerationPairs(report.rows);
+report.summary=summarize(report.rows);if(profile)report.diagnostics=summarizeDiagnostics(report.rows);report.generationPairs=compareGenerationPairs(report.rows);
 const out=option('out',null);
 if(out){const path=resolve(out);await mkdir(dirname(path),{recursive:true});await writeFile(path,JSON.stringify(report,null,2)+'\n');}
-console.log(JSON.stringify({kind:report.kind,complete:report.complete,elapsedMs:report.elapsedMs,policy:report.policy,summary:report.summary,generationPairs:report.generationPairs,...(out?{out}: {})},null,2));
+console.log(JSON.stringify({kind:report.kind,complete:report.complete,elapsedMs:report.elapsedMs,policy:report.policy,...(profile?{diagnostics:report.diagnostics}:{}),summary:report.summary,generationPairs:report.generationPairs,...(out?{out}: {})},null,2));
