@@ -118,6 +118,9 @@ test('paired generation runs sequential balanced backends and exports binary ide
   await expect(page.locator('#status')).toContainText('Completed',{timeout:165000});
   const r=await page.evaluate(()=>window.syntheticBench.report);
   expect(r.complete).toBe(true);expect(r.rows).toHaveLength(162);expect(r.generationPairs).toHaveLength(4);
+  expect(r.diagnosticRelease.version).toBe('1.0.0');expect(r.diagnosticRelease.buildId).toMatch(/^[a-f0-9]{12}$/);
+  expect(r.diagnosticRelease.loadedKernel.binarySha256).toBe(r.files['js/wasm/sudoku-core-v1.wasm'].sha256);
+  await expect(page.locator('#loaded-kernel')).toContainText(r.diagnosticRelease.loadedKernel.binarySha256);
   expect(r.files['js/wasm/sudoku-core-v1.wasm'].sha256).toMatch(/^[0-9a-f]{64}$/);
   const generated=r.rows.filter(row=>row.kind==='generate');
   expect(generated).toHaveLength(8);
@@ -248,4 +251,45 @@ test('stopping diagnostic reuse terminates both backend workers and retains part
   expect(state.report.diagnostics.backends.length).toBeGreaterThan(0);
   expect(state.workers.every(w=>w.terminated)).toBe(true);
   await expect(page.locator('#save')).toBeEnabled();
+});
+
+
+test('Settings links to diagnostics with stamped release and deployed build status',async({page})=>{
+ await page.goto('/');await page.locator('#to-settings').click();
+ await page.locator('#benchmark-link').click();
+ await expect(page).toHaveURL(/synthetic-bench\.html$/);
+ await expect(page.locator('#diagnostic-version')).toHaveText('Diagnostics 1.0.0');
+ await expect(page.locator('#diagnostic-build')).toHaveText(/^[a-f0-9]{12}$/);
+ await expect(page.locator('#kernel-version')).toContainText('6,949 bytes');
+ await expect(page.locator('#release-status')).toHaveText('This build matches the deployed release.');
+ await expect(page.locator('#cache-version')).toHaveText(await page.locator('#diagnostic-build').textContent(),{timeout:20000});
+});
+
+test('different deployed builds are visible and retained in exports without blocking runs',async({page})=>{
+ await page.route('**/release.json',route=>route.fulfill({json:{format:1,diagnostics:{buildId:'ffffffffffff',version:'next'}}}));
+ await page.goto('/synthetic-bench.html');
+ await expect(page.locator('#release-status')).toContainText('A different build is deployed');
+ await page.locator('#run').click();await expect(page.locator('#check-release')).toBeDisabled();
+ await page.locator('#stop').click();await expect(page.locator('#status')).toContainText('Stopped');
+ const r=await page.evaluate(()=>window.syntheticBench.report);
+ expect(r.diagnosticRelease.update.status).toBe('different-build');
+ expect(r.diagnosticRelease.update.serverBuildId).toBe('ffffffffffff');
+ expect(r.diagnosticRelease.pageBuildId).toBe(r.diagnosticRelease.buildId);
+});
+
+test('unavailable update checks and mismatched cached HTML remain explicit',async({page})=>{
+ await page.route('**/release.json',route=>route.abort());
+ await page.route('**/synthetic-bench.html',async route=>{
+  const response=await route.fetch(),html=await response.text();
+  await route.fulfill({response,body:html.replace(/data-build="[a-f0-9]{12}"/,'data-build="ffffffffffff"')});
+ });
+ await page.goto('/synthetic-bench.html');
+ await expect(page.locator('#release-status')).toContainText('could not be checked');
+ await expect(page.locator('#release-consistency')).toContainText('versions differ');
+ await expect(page.locator('#run')).toBeEnabled();
+ await page.locator('#run').click();await page.locator('#stop').click();
+ await expect(page.locator('#status')).toContainText('Stopped');
+ const r=await page.evaluate(()=>window.syntheticBench.report);
+ expect(r.diagnosticRelease.identityConsistent).toBe(false);
+ expect(r.diagnosticRelease.update.status).toBe('unavailable');
 });

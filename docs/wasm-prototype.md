@@ -67,3 +67,14 @@ Diagnostic initialization separates worker readiness, module import/factory work
 The optional reused-worker diagnostic keeps one worker per backend and runs requests sequentially. Initialization rows explicitly distinguish first initialization from reuse; the original factory profile is not charged repeatedly to reused requests. A reused worker is not proof the browser reached its top optimization tier. Original default runs continue to create fresh generation workers.
 
 Diagnostic JS-only schedules 154 checks in Quick or 1,526 in Full. Diagnostic paired totals stay 162 and 1,926, respectively. Missing device identity still never blocks a supported run. No scheduler policy, frozen engine, grading technique or default gameplay backend changes in this update.
+
+
+## Visible diagnostic identity
+
+The version panel at the top of diagnostics shows the diagnostic UI release (initially 1.0.0), the content build ID, bundled kernel ABI/bytes/full SHA-256, the kernel actually initialized by a successful Wasm request, and the controlling service worker's cache build. An unused Wasm backend says **Not loaded**. These observations are exported together under `diagnosticRelease`; legacy reports without that field are unversioned diagnostics.
+
+Build IDs are deterministic hashes of the source release payload, the build recipe and the service-worker template, computed before stamping their generated identifiers. The HTML, executed release module, generated `release.json` and offline cache share this ID. They are content identities, not Git commit SHAs or hardware attestations. Raw unbuilt source says **development** rather than inventing a production build ID.
+
+The automatic update check reads the deployed `release.json` with `cache: no-store`, which the existing service worker passes through to the network. It compares the reported build; a different hash means a different deployment, not a numeric ordering of hashes. Offline, unavailable, unchecked and mismatched states are explicit and never block measurements. Update checks are aborted during measurements; the manual check button becomes available afterwards. No update is activated and no saved data is cleared by this page. Open Sudoku and use its normal update flow, then reopen diagnostics.
+
+Settings has a visible **Performance diagnostics** link outside the Advanced controls. Page/script/cache mismatches and loaded-kernel mismatches are shown so cached releases can be distinguished without inspecting JSON. The loaded-kernel hash is observed from the actual backend initialization; bundled metadata alone is not labeled as an executed kernel.

@@ -1,3 +1,4 @@
+import {mountReleaseView} from './release-view.js';
 import { calibration, runSuite } from './client.js';
 import { summarize, summarizeDiagnostics, compareGenerationPairs, MODES, TARGET, suiteSize } from './core.js';
 import { sourceIdentity } from './identity.js';
@@ -9,6 +10,7 @@ let controller = null, report = null, tick = null, runStarted = 0, taskStarted =
 let stopReason = null;
 window.syntheticBench = { calibration, runSuite, sourceIdentity, observeEnvironment, runId:newRunId(), get report(){ return report; } };
 $('run-id').textContent = window.syntheticBench.runId;
+const releaseView=mountReleaseView();
 $('diagnostic-profile').onchange=()=>{ $('reuse-workers').disabled=!$('diagnostic-profile').checked; };
 
 function showDetection(environment) {
@@ -70,6 +72,8 @@ function suiteProgress(event) {
 }
 const detailData=()=>report?.pairedGeneration||report?.diagnosticInstrumentation?{summary:report.summary,...(report.pairedGeneration?{generationPairs:report.generationPairs}:{}),...(report.diagnosticInstrumentation?{diagnostics:report.diagnostics}: {})}:report?.summary??[];
 function updateResults() {
+  releaseView.observeRows(report.rows);
+  report.diagnosticRelease=releaseView.snapshot();
   report.summary = summarize(report.rows);
   if(report.pairedGeneration)report.generationPairs=compareGenerationPairs(report.rows);
   if(report.diagnosticInstrumentation)report.diagnostics=summarizeDiagnostics(report.rows);
@@ -81,6 +85,7 @@ function updateResults() {
 $('results').parentElement.addEventListener('toggle',()=>{ if(report) $('results').textContent=JSON.stringify(detailData(),null,2); });
 
 $('run').onclick = async () => {
+  releaseView.pause();
   controller = new AbortController();
   const signal = controller.signal, mode = $('mode').value, pairedGeneration=$('paired-generation').checked, diagnosticProfile=$('diagnostic-profile').checked, reuseWorkers=diagnosticProfile&&$('reuse-workers').checked;
   runStarted = performance.now(); activeTask = null; stopReason = null;
@@ -100,7 +105,7 @@ $('run').onclick = async () => {
     osSource:declared.os?'declared':detected.os.source,browserSource:declared.browser?'declared':detected.browser.source,
     calibrationStatus:'pending',modelNumber:declared.modelNumber} : null;
   report = {format:1,runId:window.syntheticBench.runId,kind:physical?'physical-device':'local-browser',date:new Date().toISOString(),
-    mode,pairedGeneration,diagnosticInstrumentation:diagnosticProfile,workerPolicy:reuseWorkers?'reuse-per-backend':'fresh-per-generation',comparison:pairedGeneration?'Sequential balanced pairs; same generation seeds; JavaScript grading with Wasm clue-removal uniqueness only':null,policy:MODES[mode],target,declared,detected,environment,rows:[],complete:false,metadataWarnings:[],
+    diagnosticRelease:releaseView.snapshot(),mode,pairedGeneration,diagnosticInstrumentation:diagnosticProfile,workerPolicy:reuseWorkers?'reuse-per-backend':'fresh-per-generation',comparison:pairedGeneration?'Sequential balanced pairs; same generation seeds; JavaScript grading with Wasm clue-removal uniqueness only':null,policy:MODES[mode],target,declared,detected,environment,rows:[],complete:false,metadataWarnings:[],
     cache:'Assets primed by identity hashing; cold starts mean fresh workers, not cold network downloads.'};
   tick = setInterval(updateClock,250); updateClock();
   try {
@@ -142,10 +147,11 @@ $('run').onclick = async () => {
     if(report.complete){$('progress').max=report.planned.total;$('progress').value=report.planned.total;}
     else if(!report.rows.length){$('progress').max=1;$('progress').value=0;}
     $('results').textContent=JSON.stringify(detailData(),null,2);
-    $('run').disabled=false;$('configuration').disabled=false;$('stop').disabled=true;$('save').disabled=false;controller=null;
+    $('run').disabled=false;$('configuration').disabled=false;$('stop').disabled=true;$('save').disabled=false;controller=null;releaseView.resume();
   }
 };
 $('save').onclick = () => {
+  report.diagnosticRelease=releaseView.snapshot();
   const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');
   a.href=url;a.download='sudoku-device-benchmark.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
