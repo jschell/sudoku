@@ -71,7 +71,7 @@ export function verifySlowdown(baseline, slowed, rate) {
   }))]));
   return {rate,checks,pass:Object.values(checks).every(c=>Object.values(c).every(x=>x.pass))};
 }
-export function buildTasks(corpus, mode='quick', {pairedGeneration=false}={}) {
+export function buildTasks(corpus, mode='quick', {pairedGeneration=false,diagnosticProfile=false}={}) {
   const cfg=MODES[mode]; if(!cfg) throw RangeError('unknown benchmark mode');
   const tasks=[];
   for(const f of corpus.cases)for(const kind of ['count','grade'])for(const limit of kind==='count'?[1,2]:[null])for(let i=0;i<cfg.repeats;i++) tasks.push({kind,fixture:f,limit,group:`${kind}:${f.id}${limit?`:cap-${limit}`:''}`,repeat:i,budgetMs:8000});
@@ -79,11 +79,11 @@ export function buildTasks(corpus, mode='quick', {pairedGeneration=false}={}) {
   let pairIndex=0;
   for(const level of g.levels)for(const symmetry of g.symmetries)for(let i=0;i<cfg.generationSeeds;i++) {
     const seed=`${g.seedPrefix}:${symmetry}:${level}:${i}`,base={kind:'generate',level,symmetry,seed,budgetMs:g.budgetMs};
-    if(!pairedGeneration) tasks.push({...base,group:`generate:${level}:${symmetry}`});
+    if(!pairedGeneration) tasks.push({...base,group:`generate:${level}:${symmetry}`,...(diagnosticProfile?{backend:'js',profile:true}: {})});
     else {
       const order=pairIndex++%2===0?['js','wasm-uniqueness']:['wasm-uniqueness','js'];
       for(const [pairPosition,backend] of order.entries()) tasks.push({...base,backend,pairId:seed,pairPosition,pairOrder:order,
-        group:`generate:${level}:${symmetry}:${backend}`});
+        group:`generate:${level}:${symmetry}:${backend}`,...(diagnosticProfile?{profile:true}: {})});
     }
   }
   return tasks;
@@ -92,9 +92,9 @@ export function buildTasks(corpus, mode='quick', {pairedGeneration=false}={}) {
 export function suiteSize(corpus, mode = 'quick', options = {}) {
   const tasks = buildTasks(corpus, mode, options);
   const warmups = tasks.filter(t => t.repeat === 0).length;
-  const initializations=options.pairedGeneration?tasks.filter(t=>t.kind==='generate').length:0;
+  const initializations=tasks.filter(t=>t.kind==='generate'&&t.backend).length;
   return { measured: tasks.length + MODES[mode].coldStarts, warmups,
-    ...(options.pairedGeneration?{initializations}:{}),
+    ...(options.pairedGeneration||options.diagnosticProfile?{initializations}:{}),
     total: tasks.length + MODES[mode].coldStarts + warmups + initializations };
 }
 
@@ -117,4 +117,26 @@ export function compareGenerationPairs(rows) {
       // Positive means the Wasm uniqueness hybrid was faster for this pair.
       elapsedSavedMs:bothSucceeded?js.elapsedMs-wasm.elapsedMs:null};
   });
+}
+
+// Diagnostic attribution is instrumented wall time. Grade subparts are nested
+// inside the grade phase; do not add them again to the top-level phase total.
+export function summarizeDiagnostics(rows) {
+  const backends=new Map();
+  const add=(target,source)=>{for(const key of ['calls','elapsedMs','hits','nulls','errors'])if(Number.isFinite(source?.[key]))target[key]=(target[key]??0)+source[key];};
+  for(const row of rows){
+    if(row.kind!=='generate'||(!row.diagnosticInstrumentation&&!row.result?.profile))continue;
+    const p=row.result?.profile,key=row.backend??'js';
+    if(!backends.has(key))backends.set(key,{backend:key,trials:0,observedTrials:0,unobservedTrials:0,statusCounts:{},phases:{},grading:{finders:{},stateInit:{},uniqueness:{},applyStep:{}},yield:{},otherAndInstrumentationMs:0});
+    const out=backends.get(key);out.trials++;out.statusCounts[row.status]=(out.statusCounts[row.status]??0)+1;
+    if(!p){out.unobservedTrials++;continue;}
+    out.observedTrials++;
+    for(const [phase,stats] of Object.entries(p.phases??{}))add(out.phases[phase]??=( {}),stats);
+    for(const [id,stats] of Object.entries(p.grading?.finders??{}))add(out.grading.finders[id]??=( {}),stats);
+    for(const name of ['stateInit','uniqueness','applyStep'])add(out.grading[name],p.grading?.[name]);
+    add(out.yield,p.yield);
+    const accounted=Object.values(p.phases??{}).reduce((n,v)=>n+(v.elapsedMs??0),0)+(p.yield?.elapsedMs??0);
+    if(Number.isFinite(row.result.elapsedMs))out.otherAndInstrumentationMs+=row.result.elapsedMs-accounted;
+  }
+  return {scope:'Instrumented generation wall-time attribution; not adoption timings. Grading subparts overlap the grade phase.',backends:[...backends.values()]};
 }

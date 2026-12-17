@@ -6,7 +6,7 @@ export class BenchWorker {
     const start=performance.now();
     this.ready=new Promise(resolve=>{this.readyResolve=resolve;});
     this.worker.onmessage=({data})=>{
-      if(data.ready){this.readyResolve(performance.now()-start);return;}
+      if(data.ready){this.startupMs=performance.now()-start;this.readyResolve(this.startupMs);return;}
       if(this.pending?.id===data.id)this.pending.finish(data);
     };
     this.worker.onerror=()=>{this.readyResolve(null);this.pending?.finish({status:'error',error:'worker failed'});this.close();};
@@ -49,11 +49,11 @@ export async function calibration({signal,onProgress=()=>{}}={}) {
     return {page,worker:r.result};
   }finally{worker.close();}
 }
-export async function runSuite(corpus,{mode='quick',pairedGeneration=false,signal,onRow=()=>{},onProgress=()=>{}}={}) {
+export async function runSuite(corpus,{mode='quick',pairedGeneration=false,diagnosticProfile=false,reuseWorkers=false,signal,onRow=()=>{},onProgress=()=>{}}={}) {
   const {MODES,buildTasks,suiteSize}=await import('./core.js');
   if(!MODES[mode])throw Error('invalid mode');
-  const rows=[];let worker=null;
-  const tasks=buildTasks(corpus,mode,{pairedGeneration}),size=suiteSize(corpus,mode,{pairedGeneration}),total=size.total;
+  const rows=[],generationWorkers=new Map();let worker=null;
+  const tasks=buildTasks(corpus,mode,{pairedGeneration,diagnosticProfile}),size=suiteSize(corpus,mode,{pairedGeneration,diagnosticProfile}),total=size.total;
   const categoryTotals={'cold-count':MODES[mode].coldStarts,warmup:size.warmups,'backend-init':size.initializations??0};
   for(const task of tasks)categoryTotals[task.kind]=(categoryTotals[task.kind]??0)+1;
   const categoryCounts={};
@@ -72,7 +72,11 @@ export async function runSuite(corpus,{mode='quick',pairedGeneration=false,signa
     for(const task of tasks){
       if(signal?.aborted)break;
       // Generation includes fresh worker startup, like parent hard termination/recreation.
-      if(!worker||worker.closed||task.kind==='generate'){worker?.close();worker=new BenchWorker();}
+      if(diagnosticProfile&&reuseWorkers&&task.kind==='generate'){
+        if(worker&&![...generationWorkers.values()].includes(worker))worker.close();
+        worker=generationWorkers.get(task.backend);
+        if(!worker||worker.closed){worker=new BenchWorker();generationWorkers.set(task.backend,worker);}
+      }else if(!worker||worker.closed||task.kind==='generate'){worker?.close();worker=new BenchWorker();}
       if(task.repeat===0){
         begin({...task,kind:'warmup',group:`warmup:${task.group}`});
         const warmup=await worker.request(task,{signal});
@@ -81,11 +85,12 @@ export async function runSuite(corpus,{mode='quick',pairedGeneration=false,signa
       }
       if(signal?.aborted)break;
       let initialization=null;
-      const pairFields=task.backend?{backend:task.backend,pairId:task.pairId,pairPosition:task.pairPosition,pairOrder:task.pairOrder}:{};
+      const pairFields=task.backend?{backend:task.backend,...(task.pairId?{pairId:task.pairId,pairPosition:task.pairPosition,pairOrder:task.pairOrder}:{}),...(task.profile?{diagnosticInstrumentation:true}: {})}:{};
       if(task.backend){
         const initTask={kind:'backend-init',group:`backend-init:${task.backend}`,backend:task.backend,...pairFields};
         begin(initTask);
-        initialization=await worker.request({kind:'initialize-generation',backend:task.backend},{signal,timeoutMs:15000});
+        initialization=await worker.request({kind:'initialize-generation',backend:task.backend,profile:task.profile===true,reuse:diagnosticProfile&&reuseWorkers},{signal,timeoutMs:15000});
+        if(task.profile)initialization.initializationTiming={workerReadyMs:initialization.result?.reused?null:worker.startupMs??null,requestElapsedMs:initialization.elapsedMs,workerComputeMs:initialization.computeMs??null,...initialization.result?.initializationPhases,reused:initialization.result?.reused===true};
         await record({...initialization,...initTask});
         if(signal?.aborted)break;
       }
@@ -95,8 +100,9 @@ export async function runSuite(corpus,{mode='quick',pairedGeneration=false,signa
       await record({...r,kind:task.kind,group:task.group,repeat:task.repeat,level:task.level,symmetry:task.symmetry,seed:task.seed,...pairFields,
         ...(initialization?{initializationStatus:initialization.status,initializationMs:initialization.result?.initMs??null,
           initializationElapsedMs:initialization.elapsedMs,totalElapsedMs:initialization.elapsedMs+r.elapsedMs,
-          backendMetadata:initialization.result?.metadata??null}:{} )});
+          backendMetadata:initialization.result?.metadata??null,
+          ...(task.profile?{initializationTiming:initialization.initializationTiming,workerLifecycle:initialization.result?.reused?'reused':'fresh'}:{})}:{} )});
     }
     return rows;
-  }finally{worker?.close();}
+  }finally{worker?.close();for(const w of generationWorkers.values())w.close();}
 }

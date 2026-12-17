@@ -8,7 +8,7 @@ This implements the first bounded kernel from the [Wasm plan](wasm-implementatio
 
 `js/experimental/generator.js` preserves engine-4 PRNG, traversal and output semantics under a fixed attempt budget. Its `wasm-uniqueness` backend replaces only the uniqueness calls made while removing clues. Grid filling and human difficulty grading, including the grader's own uniqueness proof, remain JavaScript. Diagnostic exports identify this as a hybrid. It is not a complete Rust generator or Wasm grader.
 
-The asset is 6,022 bytes, ABI 1, with fixed 256 KiB linear memory. Fixed memory describes this kernel's linear memory, not the total browser/worker peak. Build identity is in `js/wasm/sudoku-core-v1.json`.
+The optimized asset is 6,949 bytes, ABI 1, with fixed 256 KiB linear memory. Fixed memory describes this kernel's linear memory, not the total browser/worker peak. Build identity is in `js/wasm/sudoku-core-v1.json`.
 
 ## Build and verify
 
@@ -50,7 +50,20 @@ Phase profiling is separate from the uninstrumented paired benchmark. Its fill/u
 - Differential capped count/first-solution tests compare against JS and an independent reference counter.
 - Fixed-attempt generation tests compare the original engine-4, experimental JS and hybrid paths, including Unicode seeds, asynchronous checkpoints and both symmetries.
 - Existing pack/reproduction tests remain required. No published engine source or pack is changed.
-- Initial four-cell profiling shows grading dominates most sampled workloads. Wasm uniqueness alone has mixed timing; there is no established end-to-end speedup.
+- The initial paired phone run measured about a 10% median reduction among common-success pairs with the previous 6,022-byte kernel. The optimized kernel has not yet been measured on that phone. See [the investigation](../calibration/wasm-performance-investigation.md).
 - The uploaded full phone run provides a JS baseline (195/200 generation successes under its eight-second budget), not a Wasm comparison or exact-model attestation.
 
-Next: run paired measurements on physical iPhone, iPad and desktop, review all four level/symmetry cells and initialization/failure costs, then choose grading kernels using profile evidence. Full grading/generation ports, production routing and adoption gates remain pending. The thresholds in the implementation plan have not been met or relaxed.
+Next: rerun uninstrumented paired measurements with the optimized kernel on physical iPhone, iPad and desktop, and run a separate diagnostic profile to measure phase/finder costs and timer waiting. Review all four level/symmetry cells and initialization/failure costs, then choose grading kernels using profile evidence. Full grading/generation ports, production routing and adoption gates remain pending. The thresholds in the implementation plan have not been met or relaxed.
+
+
+## Optional phone diagnostics
+
+Open the benchmark's **Advanced diagnostics** controls and enable diagnostic profiling for a separate attribution run. Combine it with the paired generation option to profile both backends. Normal uninstrumented runs remain the performance comparator; diagnostics include observer overhead and are labeled accordingly in the report.
+
+The generator exports phase calls/time, grading finder calls/time/hits/null returns/thrown calls, and yield count/awaited wait time. Wait time is wall time spent awaiting a scheduling task, not CPU execution. The existing `computeMs` worker field also measures wall time and includes awaited scheduling. Phase and grading-detail timings overlap: finder time is inside grade time, so do not add them together. Unattributed time includes surrounding orchestration, bookkeeping and observer overhead; it is not a separate CPU measurement. A thrown finder can reflect a budget abort rather than an incorrect deduction.
+
+Diagnostic initialization separates worker readiness, module import/factory work and, for Wasm, manifest/binary loading, hashing, compilation and instantiation. Cached assets are primed by source hashing, so these are not cold-network measurements. Failed initialization retains its error and available outer timing rather than inventing missing subphase measurements.
+
+The optional reused-worker diagnostic keeps one worker per backend and runs requests sequentially. Initialization rows explicitly distinguish first initialization from reuse; the original factory profile is not charged repeatedly to reused requests. A reused worker is not proof the browser reached its top optimization tier. Original default runs continue to create fresh generation workers.
+
+Diagnostic JS-only schedules 154 checks in Quick or 1,526 in Full. Diagnostic paired totals stay 162 and 1,926, respectively. Missing device identity still never blocks a supported run. No scheduler policy, frozen engine, grading technique or default gameplay backend changes in this update.
