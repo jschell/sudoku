@@ -35,23 +35,31 @@ export class BenchWorker {
   }
   close(){this.closed=true;this.pending?.finish({status:'cancelled'});this.worker.terminate();this.readyResolve(null);}
 }
-export async function calibration({signal}={}) {
+export async function calibration({signal,onProgress=()=>{}}={}) {
   const {probe}=await import('./probe.js');
-  const page=await probe(),worker=new BenchWorker();
+  await onProgress({stage:'calibration',scope:'page'});
+  if(signal?.aborted)throw Error('Stopped');
+  const page=await probe();
+  await onProgress({stage:'calibration',scope:'worker'});
+  if(signal?.aborted)throw Error('Stopped');
+  const worker=new BenchWorker();
   try {
     const r=await worker.request({kind:'probe'},{signal,timeoutMs:60000});
     if(r.status!=='ok')throw Error(`worker calibration ${r.status}`);
     return {page,worker:r.result};
   }finally{worker.close();}
 }
-export async function runSuite(corpus,{mode='quick',signal,onRow=()=>{}}={}) {
-  const {MODES,buildTasks}=await import('./core.js');
+export async function runSuite(corpus,{mode='quick',signal,onRow=()=>{},onProgress=()=>{}}={}) {
+  const {MODES,buildTasks,suiteSize}=await import('./core.js');
   if(!MODES[mode])throw Error('invalid mode');
   const rows=[];let worker=null;
-  const record=async row=>{rows.push(row);await onRow(row,rows);};
+  const total=suiteSize(corpus,mode).total;
+  const begin=task=>onProgress({stage:'tests',phase:'running',completed:rows.length,total,task});
+  const record=async row=>{rows.push(row);await onRow(row,rows);onProgress({stage:'tests',phase:'recorded',completed:rows.length,total,task:row});};
   try{
     for(let i=0;i<MODES[mode].coldStarts;i++){
       if(signal?.aborted)break;
+      begin({kind:'cold-count',group:'cold-worker-count',repeat:i,budgetMs:8000});
       worker=new BenchWorker();
       const r=await worker.request({kind:'count',fixture:corpus.cases[0],budgetMs:8000},{signal});
       await record({...r,kind:'cold-count',group:'cold-worker-count',repeat:i});worker.close();worker=null;
@@ -61,10 +69,13 @@ export async function runSuite(corpus,{mode='quick',signal,onRow=()=>{}}={}) {
       // Generation includes fresh worker startup, like parent hard termination/recreation.
       if(!worker||worker.closed||task.kind==='generate'){worker?.close();worker=new BenchWorker();}
       if(task.repeat===0){
+        begin({...task,kind:'warmup',group:`warmup:${task.group}`});
         const warmup=await worker.request(task,{signal});
         await record({...warmup,kind:'warmup',group:`warmup:${task.group}`});
         if(worker.closed&&!signal?.aborted)worker=new BenchWorker();
       }
+      if(signal?.aborted)break;
+      begin(task);
       const r=await worker.request(task,{signal});
       await record({...r,kind:task.kind,group:task.group,repeat:task.repeat,level:task.level,symmetry:task.symmetry,seed:task.seed});
     }

@@ -1,12 +1,13 @@
 const digest=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
-export async function sourceIdentity() {
+export async function sourceIdentity({signal,onProgress=()=>{}}={}) {
   const files={},seen=new Set(),root=new URL('../../',import.meta.url);
   async function visit(url) {
     if(seen.has(url.href))return;seen.add(url.href);
     if(url.origin!==root.origin||!url.href.startsWith(root.href))throw Error('benchmark dependencies must be local');
-    const response=await fetch(url);if(!response.ok)throw Error(`source identity fetch failed: ${url.pathname}`);
+    const response=await fetch(url,{signal});if(!response.ok)throw Error(`source identity fetch failed: ${url.pathname}`);
     const bytes=await response.arrayBuffer(),path=url.href.slice(root.href.length);
     files[path]={sha256:await digest(bytes),bytes:bytes.byteLength};
+    onProgress({files:Object.keys(files).length,path});
     if(url.pathname.endsWith('.js')){
       const source=new TextDecoder().decode(bytes);
       const refs=[...source.matchAll(/(?:from\s*|import\s*\()\s*['"](\.[^'"]+)['"]/g)];

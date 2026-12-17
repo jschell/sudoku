@@ -1,19 +1,39 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sudoku synthetic benchmark</title>
-<style>body{font:16px system-ui;max-width:60rem;margin:auto;padding:1rem;line-height:1.5}label{display:block;margin:.75rem 0}button,select,input{font:inherit;padding:.5rem}button{margin:.25rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:inherit}</style></head><body>
+<title>Sudoku performance benchmark</title>
+<style>
+body{font:16px system-ui;max-width:55rem;margin:auto;padding:1rem;line-height:1.5;color:#17212b;background:#f6f8fa}
+section,details{background:white;border:1px solid #cbd5df;border-radius:.6rem;padding:1rem;margin:1rem 0}
+label{display:block;margin:.75rem 0}button,select,input{font:inherit;padding:.5rem;max-width:100%;box-sizing:border-box}
+button{margin:.25rem;min-height:44px}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#15549a}
+progress{width:100%;height:1.5rem;accent-color:#1766b8}fieldset{border:0;padding:0;margin:0}dt{font-weight:600}dd{margin:0 0 .5rem}
+#run-id{overflow-wrap:anywhere;font-size:.85rem}#status{font-weight:600}#current-test{min-height:1.5em}#timing{font-variant-numeric:tabular-nums}
+</style></head><body>
 <h1>Sudoku performance benchmark</h1>
-<p>Run identifier: <code id="run-id"></code></p>
-<p>Runs engine 4 in a separate worker. Browser measurements are local observations. The CLI adds synthetic slowdown scenarios; this page does not emulate an iPhone CPU. The small Wasm calibration loop is not a Sudoku Wasm backend.</p>
-<p>Quick: 3 repeats per count/grade case and 4 generation trials. Full: 30 repeats and 200 generation trials, plus 10 fresh worker starts. Full can take over 30 minutes on a slow device. Keep this page visible.</p>
-<label>Workload <select id="mode"><option value="quick">Quick smoke run</option><option value="full">Full measurement</option></select></label>
-<label><input type="checkbox" id="physical"> I am running on a physical iPhone SE (3rd generation, 2022)</label>
-<label>iOS version <input id="os" placeholder="Required for an SE calibration export"></label>
-<label>Browser and version <input id="browser" placeholder="Required for an SE calibration export"></label>
-<label>A-model number from Settings (optional) <input id="model-number" placeholder="For example, A2595" maxlength="5"></label>
-<label>Optional Apple crash report (.ips), processed locally <input id="artifact" type="file" accept=".ips,.json"></label>
-<p>Only modelCode, OS metadata, capture time and a file hash enter the export. Crash contents are not uploaded. An artifact supports a declaration; it cannot prove this browser run came from that device.</p>
+<p>Run a quick check or a full measurement on this device. Keep this page visible; switching apps or locking the screen stops the run.</p>
+<section aria-labelledby="device-heading"><h2 id="device-heading">Detected device</h2>
+<dl><dt>Device</dt><dd id="detected-device">Detecting…</dd><dt>Browser</dt><dd id="detected-browser"></dd><dt>Operating system</dt><dd id="detected-os"></dd><dt>Display</dt><dd id="detected-display"></dd></dl>
+<p id="detection-note"></p></section>
+<fieldset id="configuration">
+<label>Workload <select id="mode"><option value="quick">Quick check — 4 generation trials</option><option value="full">Full measurement — 200 generation trials</option></select></label>
+<p id="workload-note">Quick checks a small sample. Full can take over 30 minutes on a slow device.</p>
+<details><summary>Optional device details</summary>
+<p>You can run without entering anything. Add details only to identify an exact device or correct browser information.</p>
+<label><input type="checkbox" id="physical"> This is an iPhone SE (3rd generation, 2022)</label>
+<label>Actual OS version (optional) <input id="os" autocomplete="off"></label>
+<label>Browser and version override (optional) <input id="browser" autocomplete="off"></label>
+<label>A-model number from Settings (optional) <input id="model-number" placeholder="For example, A2595" maxlength="5" autocomplete="off"></label>
+<label>Apple crash report (.ips), processed locally (optional) <input id="artifact" type="file" accept=".ips,.json"></label>
+<p>Only device/OS metadata and a file hash enter the export. Crash contents are not uploaded.</p>
+</details></fieldset>
 <button id="run">Run benchmark</button><button id="stop" disabled>Stop</button><button id="save" disabled>Download JSON</button>
-<p id="status" role="status">Not started.</p><pre id="results"></pre>
+<section id="run-progress" aria-labelledby="progress-heading" hidden>
+<h2 id="progress-heading">Progress</h2><p id="status" role="status" aria-live="polite">Ready.</p>
+<progress id="progress" aria-label="Benchmark progress"></progress>
+<p id="completed">Preparing…</p><p id="current-test"></p><p id="timing"></p><p id="outcomes"></p>
+</section>
+<details><summary>Detailed results</summary><pre id="results">No results yet.</pre></details>
+<details><summary>About this benchmark</summary><p>Runs engine 4 in a worker. Measurements describe this browser. The CLI and GitHub Actions add synthetic slowdown scenarios. The small Wasm calibration loop is not a Sudoku Wasm backend.</p>
+<p>Run identifier: <code id="run-id"></code></p></details>
 <p><a href="./">Back to Sudoku</a></p>
 <script type="module" src="./js/synthetic-bench/page.js"></script></body></html>
