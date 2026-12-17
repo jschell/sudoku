@@ -1,7 +1,7 @@
 # WebAssembly implementation plan
 
 Date: 2026-12-16 (America/Los_Angeles).
-Status: proposed implementation sequence; initial synthetic benchmark harness implemented separately. No Wasm Sudoku backend or adoption claim.
+Status: initial synthetic harness and experimental Wasm uniqueness-backed generation prototype implemented. See [prototype scope and usage](wasm-prototype.md). Production remains JavaScript; no adoption claim.
 Reviewed main: `9c21c7acd832d5565403b854b51d98d6ea67b1d4`.
 Baseline: app 0.20.0; current generated/import grading engine 4; frozen older engines and all published puzzle identities retained.
 
@@ -165,7 +165,7 @@ Rollback selects the existing JS engine and coherent cached release; it must not
 
 Run npm run ci, npm run verify-pack and affected browser regressions for implementation changes. Reproduce engine-4 validation where impacted; introduce fresh scientific evidence only under its frozen protocol. Check physical iPhone offline launch, generation/watchdog, UI responsiveness and memory behavior.
 
-This planning PR changes no app assets, engine, pack or dependency. First implementation action: freeze S0 workloads and instrument current-engine generation phases. Record exact source/toolchain/binary SHA, results, failed gates, unresolved steps and next action in the results document/PR. Do not claim Wasm is faster before those measurements.
+The initial prototype adds an isolated count/solve kernel, hybrid generation adapter and diagnostic comparison; it changes no published engine or pack. Current implementation status and remaining steps are in [the prototype guide](wasm-prototype.md). Continue S0 phase attribution and paired physical-device measurements before expanding the port. Record exact source/toolchain/binary SHA, results, failed gates, unresolved steps and next action in the results document/PR. Do not claim Wasm is faster before those measurements.
 
 ## References
 

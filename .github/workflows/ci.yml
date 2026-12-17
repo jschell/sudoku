@@ -30,6 +30,8 @@ jobs:
           package-manager-cache: false # no dependencies
       - name: Engine rule check
         run: npm run check
+      - name: Verify Wasm asset identities
+        run: npm run check:wasm
       - name: Tests
         run: npm test
       - name: SE reference check (M6)

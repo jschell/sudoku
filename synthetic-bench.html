@@ -17,6 +17,8 @@ progress{width:100%;height:1.5rem;accent-color:#1766b8}fieldset{border:0;padding
 <p id="detection-note"></p></section>
 <fieldset id="configuration">
 <label>Workload <select id="mode"><option value="quick">Quick check — 4 generation trials</option><option value="full">Full measurement — 200 generation trials</option></select></label>
+<label><input type="checkbox" id="paired-generation"> Compare JavaScript with experimental Wasm uniqueness</label>
+<p>Comparison runs the same generation seeds sequentially, alternating which backend goes first. Filling and grading remain JavaScript. It adds 4 generation trials to Quick or 200 to Full, plus backend preparation checks. Wasm load failures are recorded; they never silently switch to JavaScript.</p>
 <p id="workload-note">Quick checks a small sample. Full can take over 30 minutes on a slow device.</p>
 <details><summary>Optional device details</summary>
 <p>You can run without entering anything. Add details only to identify an exact device or correct browser information.</p>
@@ -34,7 +36,7 @@ progress{width:100%;height:1.5rem;accent-color:#1766b8}fieldset{border:0;padding
 <p id="completed">Preparing…</p><p id="phase-progress"></p><p id="current-test"></p><p id="timing"></p><p id="outcomes"></p>
 </section>
 <details><summary>Detailed results</summary><pre id="results">No results yet.</pre></details>
-<details><summary>About this benchmark</summary><p>Runs engine 4 in a worker. Measurements describe this browser. The CLI and GitHub Actions add synthetic slowdown scenarios. The small Wasm calibration loop is not a Sudoku Wasm backend.</p>
+<details><summary>About this benchmark</summary><p>Runs engine 4 in a worker. Measurements describe this browser. The CLI and GitHub Actions add synthetic slowdown scenarios. The small calibration loop is separate from the optional Wasm uniqueness prototype. Comparison generation reports warm execution and backend preparation separately; assets are already cached by source hashing.</p>
 <p>Run identifier: <code id="run-id"></code></p></details>
 <p><a href="./">Back to Sudoku</a></p>
 <script type="module" src="./js/synthetic-bench/page.js"></script></body></html>

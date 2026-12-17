@@ -5,3 +5,6 @@ _site/
 playwright-report/
 test-results/
 calibration/synthetic-results/
+
+# Maintainer Rust build output (the versioned browser binary is committed).
+wasm/sudoku-core/target/

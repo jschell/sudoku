@@ -1,5 +1,5 @@
 import { calibration, runSuite } from './client.js';
-import { summarize, MODES, TARGET, suiteSize } from './core.js';
+import { summarize, compareGenerationPairs, MODES, TARGET, suiteSize } from './core.js';
 import { sourceIdentity } from './identity.js';
 import { observeEnvironment, detectDevice, assessIdentity, artifactEvidence, SE2022_MODELS } from './device.js';
 const $ = id => document.getElementById(id);
@@ -47,7 +47,8 @@ function updateClock() {
 }
 function taskLabel(task) {
   if (task.kind === 'cold-count') return `Worker startup ${task.repeat+1}`;
-  if (task.kind === 'generate') return `${task.level===4?'Expert':'Master'} generation · ${task.symmetry==='rot180'?'rotational symmetry':'no symmetry'}`;
+  if (task.kind === 'backend-init') return `Preparing ${task.backend==='js'?'JavaScript':'Wasm uniqueness hybrid'} backend`;
+  if (task.kind === 'generate') return `${task.level===4?'Expert':'Master'} generation · ${task.symmetry==='rot180'?'rotational symmetry':'no symmetry'}${task.backend?` · ${task.backend==='js'?'JavaScript':'Wasm uniqueness hybrid'}`:''}`;
   const kind = task.kind==='warmup' ? 'Warmup' : task.kind==='grade' ? 'Import grading' : 'Solution counting';
   return `${kind} · ${task.fixture?.id ?? task.group}${task.limit?` · cap ${task.limit}`:''}${task.repeat!=null?` · repeat ${task.repeat+1}`:''}`;
 }
@@ -56,7 +57,7 @@ function suiteProgress(event) {
   $('progress').max = event.total;
   $('progress').value = event.completed;
   $('completed').textContent = `${event.completed} / ${event.total} checks recorded (${Math.floor(event.completed/event.total*100)}%)`;
-  const categoryNames={'cold-count':'Worker startups',warmup:'Warmups',count:'Solution counting',grade:'Import grading',generate:'Generation'};
+  const categoryNames={'cold-count':'Worker startups','backend-init':'Backend preparation',warmup:'Warmups',count:'Solution counting',grade:'Import grading',generate:'Generation'};
   $('phase-progress').textContent = `${categoryNames[event.category]}: ${event.categoryCompleted} / ${event.categoryTotal} checks recorded`;
   if (event.phase === 'running') {
     activeTask = event.task;
@@ -68,16 +69,17 @@ function suiteProgress(event) {
 }
 function updateResults() {
   report.summary = summarize(report.rows);
+  if(report.pairedGeneration)report.generationPairs=compareGenerationPairs(report.rows);
   const problems = report.rows.filter(r=>r.status!=='ok'&&r.status!=='cancelled').length;
   const timeouts = report.rows.filter(r=>['timeout','watchdog'].includes(r.status)).length;
   $('outcomes').textContent = `${report.rows.length} recorded · ${problems} unsuccessful · ${timeouts} timed out`;
-  if ($('results').parentElement.open) $('results').textContent = JSON.stringify(report.summary,null,2);
+  if ($('results').parentElement.open) $('results').textContent = JSON.stringify(report.pairedGeneration?{summary:report.summary,generationPairs:report.generationPairs}:report.summary,null,2);
 }
-$('results').parentElement.addEventListener('toggle',()=>{ if(report) $('results').textContent=JSON.stringify(report.summary??[],null,2); });
+$('results').parentElement.addEventListener('toggle',()=>{ if(report) $('results').textContent=JSON.stringify(report.pairedGeneration?{summary:report.summary,generationPairs:report.generationPairs}:report.summary??[],null,2); });
 
 $('run').onclick = async () => {
   controller = new AbortController();
-  const signal = controller.signal, mode = $('mode').value;
+  const signal = controller.signal, mode = $('mode').value, pairedGeneration=$('paired-generation').checked;
   runStarted = performance.now(); activeTask = null; stopReason = null;
   $('run').disabled = true; $('configuration').disabled = true; $('stop').disabled = false; $('save').disabled = true;
   $('run-progress').hidden = false; $('progress').removeAttribute('value');
@@ -94,7 +96,7 @@ $('run').onclick = async () => {
     osSource:declared.os?'declared':detected.os.source,browserSource:declared.browser?'declared':detected.browser.source,
     calibrationStatus:'pending',modelNumber:declared.modelNumber} : null;
   report = {format:1,runId:window.syntheticBench.runId,kind:physical?'physical-device':'local-browser',date:new Date().toISOString(),
-    mode,policy:MODES[mode],target,declared,detected,environment,rows:[],complete:false,metadataWarnings:[],
+    mode,pairedGeneration,comparison:pairedGeneration?'Sequential balanced pairs; same generation seeds; JavaScript grading with Wasm clue-removal uniqueness only':null,policy:MODES[mode],target,declared,detected,environment,rows:[],complete:false,metadataWarnings:[],
     cache:'Assets primed by identity hashing; cold starts mean fresh workers, not cold network downloads.'};
   tick = setInterval(updateClock,250); updateClock();
   try {
@@ -106,21 +108,21 @@ $('run').onclick = async () => {
     report.deviceIdentity = assessIdentity(environment,target,report.deviceArtifact);
     if(report.deviceIdentity.inconsistencies.length) report.metadataWarnings.push(...report.deviceIdentity.inconsistencies);
     if(report.metadataWarnings.length) $('detection-note').textContent=report.metadataWarnings.join(' ');
-    Object.assign(report,await sourceIdentity({signal,onProgress:({files})=>{
+    Object.assign(report,await sourceIdentity({signal,pairedGeneration,onProgress:({files})=>{
       $('status').textContent='Preparing test files'; $('completed').textContent=`${files} source files checked`;
     }}));
     if(signal.aborted) throw Error('Stopped');
     const response = await fetch('./js/synthetic-bench/corpus.json',{signal});
     if(!response.ok) throw Error('Could not load the benchmark corpus');
     const corpus = await response.json();
-    report.planned = suiteSize(corpus,mode);
+    report.planned = suiteSize(corpus,mode,{pairedGeneration});
     report.calibration = await calibration({signal,onProgress:async({scope})=>{
       $('status').textContent=scope==='page'?'Calibrating browser':'Calibrating worker';
       $('completed').textContent=`${report.planned.total} checks queued`;
       await paint();
     }});
     if(target) target.calibrationStatus='probe-measured';
-    report.rows = await runSuite(corpus,{mode,signal,onProgress:suiteProgress,onRow:(row,rows)=>{
+    report.rows = await runSuite(corpus,{mode,pairedGeneration,signal,onProgress:suiteProgress,onRow:(row,rows)=>{
       report.rows=[...rows]; updateResults();
     }});
     report.complete = !signal.aborted;
@@ -131,11 +133,11 @@ $('run').onclick = async () => {
     report.elapsedMs = performance.now()-runStarted; report.finishedAt=new Date().toISOString();
     if(signal.aborted) report.stopReason=stopReason??'cancelled';
     updateResults(); updateClock();
-    $('status').textContent=report.error?`Could not finish: ${report.error}`:report.complete?'Completed — results ready':'Stopped — partial results available';
+    $('status').textContent=report.error?`Could not finish: ${report.error}`:report.complete?`Completed — ${report.rows.filter(r=>r.status!=='ok').length} unsuccessful checks`:'Stopped — partial results available';
     $('current-test').textContent=report.stopReason==='page-hidden'?'Stopped because this page became hidden.':report.stopReason==='user'?'Stopped by you.':report.complete?'All scheduled checks finished.':'';
     if(report.complete){$('progress').max=report.planned.total;$('progress').value=report.planned.total;}
     else if(!report.rows.length){$('progress').max=1;$('progress').value=0;}
-    $('results').textContent=JSON.stringify(report.summary,null,2);
+    $('results').textContent=JSON.stringify(report.pairedGeneration?{summary:report.summary,generationPairs:report.generationPairs}:report.summary,null,2);
     $('run').disabled=false;$('configuration').disabled=false;$('stop').disabled=true;$('save').disabled=false;controller=null;
   }
 };

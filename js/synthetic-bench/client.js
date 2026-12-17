@@ -49,12 +49,12 @@ export async function calibration({signal,onProgress=()=>{}}={}) {
     return {page,worker:r.result};
   }finally{worker.close();}
 }
-export async function runSuite(corpus,{mode='quick',signal,onRow=()=>{},onProgress=()=>{}}={}) {
+export async function runSuite(corpus,{mode='quick',pairedGeneration=false,signal,onRow=()=>{},onProgress=()=>{}}={}) {
   const {MODES,buildTasks,suiteSize}=await import('./core.js');
   if(!MODES[mode])throw Error('invalid mode');
   const rows=[];let worker=null;
-  const tasks=buildTasks(corpus,mode),size=suiteSize(corpus,mode),total=size.total;
-  const categoryTotals={'cold-count':MODES[mode].coldStarts,warmup:size.warmups};
+  const tasks=buildTasks(corpus,mode,{pairedGeneration}),size=suiteSize(corpus,mode,{pairedGeneration}),total=size.total;
+  const categoryTotals={'cold-count':MODES[mode].coldStarts,warmup:size.warmups,'backend-init':size.initializations??0};
   for(const task of tasks)categoryTotals[task.kind]=(categoryTotals[task.kind]??0)+1;
   const categoryCounts={};
   const progress=(phase,task)=>onProgress({stage:'tests',phase,completed:rows.length,total,task,
@@ -80,9 +80,22 @@ export async function runSuite(corpus,{mode='quick',signal,onRow=()=>{},onProgre
         if(worker.closed&&!signal?.aborted)worker=new BenchWorker();
       }
       if(signal?.aborted)break;
+      let initialization=null;
+      const pairFields=task.backend?{backend:task.backend,pairId:task.pairId,pairPosition:task.pairPosition,pairOrder:task.pairOrder}:{};
+      if(task.backend){
+        const initTask={kind:'backend-init',group:`backend-init:${task.backend}`,backend:task.backend,...pairFields};
+        begin(initTask);
+        initialization=await worker.request({kind:'initialize-generation',backend:task.backend},{signal,timeoutMs:15000});
+        await record({...initialization,...initTask});
+        if(signal?.aborted)break;
+      }
       begin(task);
-      const r=await worker.request(task,{signal});
-      await record({...r,kind:task.kind,group:task.group,repeat:task.repeat,level:task.level,symmetry:task.symmetry,seed:task.seed});
+      const r=initialization&&initialization.status!=='ok'?{status:'unavailable',elapsedMs:0,error:`${task.backend} initialization failed: ${initialization.error??initialization.status}`}:
+        await worker.request(task,{signal});
+      await record({...r,kind:task.kind,group:task.group,repeat:task.repeat,level:task.level,symmetry:task.symmetry,seed:task.seed,...pairFields,
+        ...(initialization?{initializationStatus:initialization.status,initializationMs:initialization.result?.initMs??null,
+          initializationElapsedMs:initialization.elapsedMs,totalElapsedMs:initialization.elapsedMs+r.elapsedMs,
+          backendMetadata:initialization.result?.metadata??null}:{} )});
     }
     return rows;
   }finally{worker?.close();}
