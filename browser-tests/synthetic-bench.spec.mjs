@@ -293,3 +293,19 @@ test('unavailable update checks and mismatched cached HTML remain explicit',asyn
  expect(r.diagnosticRelease.identityConsistent).toBe(false);
  expect(r.diagnosticRelease.update.status).toBe('unavailable');
 });
+
+
+test('a current diagnostic script explains an older HTML shell instead of failing startup',async({page})=>{
+ await page.route('**/synthetic-bench.html',async route=>{
+  const response=await route.fetch(),html=await response.text();
+  await route.fulfill({response,body:html.replace(/<section aria-labelledby="release-heading">[\s\S]*?<\/section>/,'')});
+ });
+ await page.goto('/synthetic-bench.html');
+ await expect(page.locator('#diagnostic-version')).toHaveText('Diagnostics 1.0.0');
+ await expect(page.locator('#release-consistency')).toContainText('versions differ');
+ await page.locator('#run').click();await page.locator('#stop').click();
+ await expect(page.locator('#status')).toContainText('Stopped');
+ const r=await page.evaluate(()=>window.syntheticBench.report);
+ expect(r.diagnosticRelease.pageBuildId).toBe('unversioned');
+ expect(r.diagnosticRelease.identityConsistent).toBe(false);
+});

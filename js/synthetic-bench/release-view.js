@@ -2,8 +2,24 @@ import {DIAGNOSTIC_VERSION,DIAGNOSTIC_BUILD,BUNDLED_KERNEL} from './release.js';
 const normalized=id=>/^[a-f0-9]{12}$/.test(id??'')?id:'development';
 const kernelLabel=k=>k?`ABI ${k.abiVersion} · ${k.bytes.toLocaleString('en-US')} bytes · SHA-256 ${k.binarySha256}`:'Unavailable in this development build';
 export function mountReleaseView(){
- const $=id=>document.getElementById(id),button=$('check-release');
- const state={version:DIAGNOSTIC_VERSION,buildId:normalized(DIAGNOSTIC_BUILD),pageBuildId:normalized($('diagnostic-build').dataset.build),
+ const $=id=>document.getElementById(id);
+ const fields=[['Release','diagnostic-version'],['Build','diagnostic-build'],['Bundled Wasm kernel','kernel-version'],['Loaded Wasm kernel','loaded-kernel'],['Offline cache build','cache-version']];
+ const required=[...fields.map(([,id])=>id),'check-release','release-consistency','release-status'];
+ const missingMarkup=required.some(id=>!$(id));
+ // A newer script can meet an older cached HTML shell. Restore the identity
+ // panel so it can explain the mismatch instead of failing benchmark startup.
+ if(missingMarkup){
+  $('release-heading')?.closest('section')?.remove();
+  const panel=document.createElement('section'),title=document.createElement('h2'),list=document.createElement('dl');
+  title.id='release-heading';title.textContent='Diagnostics version';panel.append(title,list);
+  for(const [label,id] of fields){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.id=id;list.append(dt,dd);}
+  for(const id of ['release-consistency','release-status']){const p=document.createElement('p');p.id=id;p.setAttribute('role','status');panel.append(p);}
+  const check=document.createElement('button');check.type='button';check.id='check-release';check.textContent='Check for updates';
+  const link=document.createElement('a');link.href='./';link.textContent='Open Sudoku to apply updates';panel.append(check,document.createTextNode(' '),link);
+  document.querySelector('h1').after(panel);
+ }
+ const button=$('check-release');
+ const state={version:DIAGNOSTIC_VERSION,buildId:normalized(DIAGNOSTIC_BUILD),pageBuildId:missingMarkup?'unversioned':normalized($('diagnostic-build').dataset.build),
   bundledKernel:BUNDLED_KERNEL,loadedKernel:null,cache:{status:'not-controlled',version:null},update:{status:'not-checked',checkedAt:null,serverBuildId:null}};
  let running=false,pending=null;
  function render(){
