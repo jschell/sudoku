@@ -55,7 +55,13 @@ try{
   Object.assign(report.environment,await page.evaluate(()=>window.syntheticBench.observeEnvironment()));
   report.deviceIdentity=assessIdentity(report.environment,null,null,{synthetic:true});
   Object.assign(report,await page.evaluate(()=>window.syntheticBench.sourceIdentity()));
-  throttle=attachThrottle(browserServer.process().pid,report);
+  const browserControl=await browser.newBrowserCDPSession();
+  const listRenderers=async()=>{
+    const {processInfo}=await browserControl.send('SystemInfo.getProcessInfo');
+    report.browserProcesses=processInfo.map(p=>({type:p.type,pid:p.id}));
+    return processInfo.filter(p=>p.type==='renderer').map(p=>p.id);
+  };
+  throttle=attachThrottle(browserServer.process().pid,report,{listRenderers});
   const setRate=rate=>throttle.setRate(rate);
   const calibration=()=>page.evaluate(()=>window.syntheticBench.calibration());
   await setRate(1);report.baselineCalibration=await calibration();save();

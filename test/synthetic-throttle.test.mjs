@@ -13,7 +13,7 @@ test('process throttler limits signals to owned renderers and resumes them on cl
     childPid=await new Promise((resolve,reject)=>{root.stdout.once('data',b=>resolve(Number(b.toString().trim())));root.once('error',reject);});
     const renderers=rendererProcesses(root.pid,state(root.pid)[19]);
     assert.ok(renderers.some(p=>p.pid===childPid));assert.ok(!renderers.some(p=>p.pid===unrelated.pid));
-    const evidence={};throttle=attachThrottle(root.pid,evidence);throttle.setRate(4);
+    const evidence={};throttle=attachThrottle(root.pid,evidence);await throttle.setRate(4);
     await until(()=>state(childPid)[0]==='T');assert.notEqual(state(unrelated.pid)[0],'T');
     throttle.close();throttle=null;await until(()=>state(childPid)[0]!=='T');
     assert.ok(evidence.workerThrottle.cycles>0);assert.equal(evidence.workerThrottle.errors.length,0);

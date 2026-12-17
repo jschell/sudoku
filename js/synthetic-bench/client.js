@@ -63,7 +63,7 @@ export async function runSuite(corpus,{mode='quick',signal,onRow=()=>{}}={}) {
       if(task.repeat===0){
         const warmup=await worker.request(task,{signal});
         await record({...warmup,kind:'warmup',group:`warmup:${task.group}`});
-        if(warmup.status!=='ok')continue;
+        if(worker.closed&&!signal?.aborted)worker=new BenchWorker();
       }
       const r=await worker.request(task,{signal});
       await record({...r,kind:task.kind,group:task.group,repeat:task.repeat,level:task.level,symmetry:task.symmetry,seed:task.seed});
