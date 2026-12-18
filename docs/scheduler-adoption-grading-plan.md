@@ -100,3 +100,7 @@ Added explicit `scratch` traversal alongside the unchanged default Set traversal
 ### D2 — parity milestone
 
 Thirteen focused finder/grade tests pass across scratch and graph controls. Coverage includes complete grading traces on corpus/development/generated samples, all technique fixtures, deterministic pencilmark states with positive grouped and 3/4/5-link deductions, exhaustive non-vacuous long-link proofs, exact cancellation-check counts, thrown checks/recovery, same-context reentrant calls and stale-state rejection. Scratch state remains read-only and local to each search. D1/D2 are ready for an isolated-candidate PR; D3 now adds balanced reference/Set/scratch timing and per-cohort reporting. No production grading changes or measured speedup are claimed yet.
+
+### D3 — three-way measurement tooling
+
+Developer CLI now accepts `--candidate=sets|scratch|all` (Set default preserved), uses a six-permutation cycle for three implementations, retains reference and direct Set→scratch pairs, and reports per-fixture/cohort data. New CLI cases validate scratch-only/all selection, trace agreement, positions and provenance. The official series uses three separate sequential processes, six repeats each on the same 52 development/corpus fixtures, with no deliberate concurrent local tests during measurement. Six repeats balance implementation positions within each fixture as well as globally; no hard-case corpus or candidate is retuned between processes. First process is promising; final decision waits for all three and CI.
