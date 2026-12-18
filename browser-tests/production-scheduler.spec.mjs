@@ -25,14 +25,16 @@ test('production worker reports compatibility fallback without changing generate
  expect(r.type).toBe('generated');expect(r.scheduling.requested).toBe('message-chunks');expect(r.scheduling.actual).toBe('timer-checkpoints');expect(r.scheduling.fallbackReason).toContain('unavailable');
 });
 
-for(const event of ['hidden','pagehide'])test(`${event} stops foreground code generation and rejects stale replies`,async({page})=>{
- await page.addInitScript(()=>{window.workers=[];globalThis.Worker=class extends EventTarget{constructor(){super();window.workers.push(this);}postMessage(m){if(m.type==='generate'){this.request=m;window.busy=this;}}terminate(){this.terminated=true;}};});
+for(const event of ['hidden','pagehide'])for(const buffered of [false,true])test(`${event} (buffer ${buffered}) stops foreground code generation and rejects stale replies`,async({page})=>{
+ await page.addInitScript(()=>{window.workers=[];window.requests=[];globalThis.Worker=class extends EventTarget{constructor(){super();window.workers.push(this);}postMessage(m){if(m.type==='generate'){this.request=m;window.requests.push(m);window.busy=this;}}terminate(){this.terminated=true;}};});
  await page.goto('/');await expect(page.locator('#levels .level-row')).toHaveCount(5);
+ if(buffered){await page.evaluate(async()=>{const s=await(await import('/js/store.js')).openStore();await s.saveSettings({...await s.loadSettings(),generateOffline:true});});await page.reload();await expect(page.locator('#levels .level-row')).toHaveCount(5);}
  const code=await page.evaluate(async()=>(await import('/js/code.js')).encodeGenCode({engine:4,stars:5,hex:'0123456789'}));
  await page.locator('#enter').click();await page.locator('#enter-dialog textarea').fill(code);await page.locator('#enter-go').click();await expect.poll(()=>page.evaluate(()=>Boolean(window.busy))).toBe(true);
- await page.evaluate(event=>{if(event==='hidden'){Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});document.dispatchEvent(new Event('visibilitychange'));}else window.dispatchEvent(new Event('pagehide'));},event);
- expect(await page.evaluate(()=>window.busy.terminated)).toBe(true);
+ await page.evaluate(event=>{window.foreground=window.busy;window.beforeHide=window.requests.length;if(event==='hidden'){Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});document.dispatchEvent(new Event('visibilitychange'));}else window.dispatchEvent(new Event('pagehide'));},event);
+ expect(await page.evaluate(()=>window.foreground.terminated)).toBe(true);
  await expect(page.locator('#enter-go')).toBeEnabled();await expect(page.locator('#banner')).toBeHidden();
- await page.evaluate(()=>window.busy.onmessage?.({data:{type:'generated',requestId:window.busy.request.requestId,puzzle:{id:'stale'}}}));
+ await page.evaluate(async()=>{await new Promise(r=>setTimeout(r,50));window.foreground.onmessage?.({data:{type:'generated',requestId:window.foreground.request.requestId,puzzle:{id:'stale'}}});});
+ expect(await page.evaluate(()=>window.requests.length)).toBe(await page.evaluate(()=>window.beforeHide));
  await expect(page.locator('#play')).toBeHidden();
 });
