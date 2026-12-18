@@ -1,3 +1,4 @@
+import {normalizeConfiguration} from './config.js';
 // One sequential diagnostic worker. Parent deadlines include startup and replies.
 export class BenchWorker {
   constructor() {
@@ -49,12 +50,15 @@ export async function calibration({signal,onProgress=()=>{}}={}) {
     return {page,worker:r.result};
   }finally{worker.close();}
 }
-export async function runSuite(corpus,{mode='quick',pairedGeneration=false,diagnosticProfile=false,reuseWorkers=false,signal,onRow=()=>{},onProgress=()=>{}}={}) {
+export async function runSuite(corpus,options={}) {
+  const config=normalizeConfiguration(options),{mode,scope,diagnosticProfile,workerPolicy}=config;
+  const {signal,onRow=()=>{},onProgress=()=>{}}=options;
+  const reuseWorkers=workerPolicy==='reuse-per-backend';
   const {MODES,buildTasks,suiteSize}=await import('./core.js');
   if(!MODES[mode])throw Error('invalid mode');
   const rows=[],generationWorkers=new Map();let worker=null;
-  const tasks=buildTasks(corpus,mode,{pairedGeneration,diagnosticProfile}),size=suiteSize(corpus,mode,{pairedGeneration,diagnosticProfile}),total=size.total;
-  const categoryTotals={'cold-count':MODES[mode].coldStarts,warmup:size.warmups,'backend-init':size.initializations??0};
+  const tasks=buildTasks(corpus,mode,config),size=suiteSize(corpus,mode,config),total=size.total;
+  const categoryTotals={'cold-count':scope==='suite'?MODES[mode].coldStarts:0,warmup:size.warmups,'backend-init':size.initializations??0};
   for(const task of tasks)categoryTotals[task.kind]=(categoryTotals[task.kind]??0)+1;
   const categoryCounts={};
   const progress=(phase,task)=>onProgress({stage:'tests',phase,completed:rows.length,total,task,
@@ -62,7 +66,7 @@ export async function runSuite(corpus,{mode='quick',pairedGeneration=false,diagn
   const begin=task=>progress('running',task);
   const record=async row=>{rows.push(row);categoryCounts[row.kind]=(categoryCounts[row.kind]??0)+1;await onRow(row,rows);progress('recorded',row);};
   try{
-    for(let i=0;i<MODES[mode].coldStarts;i++){
+    for(let i=0;i<(scope==='suite'?MODES[mode].coldStarts:0);i++){
       if(signal?.aborted)break;
       begin({kind:'cold-count',group:'cold-worker-count',repeat:i,budgetMs:8000});
       worker=new BenchWorker();
@@ -72,7 +76,7 @@ export async function runSuite(corpus,{mode='quick',pairedGeneration=false,diagn
     for(const task of tasks){
       if(signal?.aborted)break;
       // Generation includes fresh worker startup, like parent hard termination/recreation.
-      if(diagnosticProfile&&reuseWorkers&&task.kind==='generate'){
+      if(reuseWorkers&&task.kind==='generate'){
         if(worker&&![...generationWorkers.values()].includes(worker))worker.close();
         worker=generationWorkers.get(task.backend);
         if(!worker||worker.closed){worker=new BenchWorker();generationWorkers.set(task.backend,worker);}
@@ -86,10 +90,10 @@ export async function runSuite(corpus,{mode='quick',pairedGeneration=false,diagn
       if(signal?.aborted)break;
       let initialization=null;
       const pairFields=task.backend?{backend:task.backend,...(task.pairId?{pairId:task.pairId,pairPosition:task.pairPosition,pairOrder:task.pairOrder}:{}),...(task.profile?{diagnosticInstrumentation:true}: {})}:{};
-      if(task.backend){
+      if(task.initializeBackend){
         const initTask={kind:'backend-init',group:`backend-init:${task.backend}`,backend:task.backend,...pairFields};
         begin(initTask);
-        initialization=await worker.request({kind:'initialize-generation',backend:task.backend,profile:task.profile===true,reuse:diagnosticProfile&&reuseWorkers},{signal,timeoutMs:15000});
+        initialization=await worker.request({kind:'initialize-generation',backend:task.backend,profile:task.profile===true,reuse:reuseWorkers},{signal,timeoutMs:15000});
         if(task.profile)initialization.initializationTiming={workerReadyMs:initialization.result?.reused?null:worker.startupMs??null,requestElapsedMs:initialization.elapsedMs,workerComputeMs:initialization.computeMs??null,...initialization.result?.initializationPhases,reused:initialization.result?.reused===true};
         await record({...initialization,...initTask});
         if(signal?.aborted)break;
@@ -101,7 +105,7 @@ export async function runSuite(corpus,{mode='quick',pairedGeneration=false,diagn
         ...(initialization?{initializationStatus:initialization.status,initializationMs:initialization.result?.initMs??null,
           initializationElapsedMs:initialization.elapsedMs,totalElapsedMs:initialization.elapsedMs+r.elapsedMs,
           backendMetadata:initialization.result?.metadata??null,
-          ...(task.profile?{initializationTiming:initialization.initializationTiming,workerLifecycle:initialization.result?.reused?'reused':'fresh'}:{})}:{} )});
+          initializationTiming:initialization.initializationTiming,workerLifecycle:initialization.result?.reused?'reused':'fresh'}:{} )});
     }
     return rows;
   }finally{worker?.close();for(const w of generationWorkers.values())w.close();}

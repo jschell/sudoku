@@ -5,9 +5,9 @@ Updated: 2026-12-17 (America/Los_Angeles).
 
 ## Current handoff
 
-- **State:** plan prepared; implementation B1–B5 not started.
+- **State:** B1 in progress; B2–B5 not started.
 - **Current blocker:** none for B1/B2. Physical-device evidence is required for B4 and decisions about production adoption.
-- **Next concrete action:** read plan sections 1–5, inspect latest `main`, then implement B1's normalized backend/scope configuration and pure task-matrix tests before editing execution/UI.
+- **Next concrete action:** finish B1 UI/CLI selection wiring and browser tests; canonical configuration, task planning and runtime dispatch are implemented and targeted Node tests pass.
 - **Do not confuse with completed work:** optimized kernel, profiling, build badge and Settings link already exist. There is no Wasm-only control or generation-only scope yet.
 - **Queued naming request:** [issue #50](https://github.com/jschell/sudoku/issues/50); include backend, Quick/Full and ISO 8601 UTC run timestamp in the next export revision.
 
@@ -17,7 +17,7 @@ Use `not started`, `in progress`, `blocked`, `in review` or `complete`. A comple
 
 | Stage | Status | Implementation / PR | Verification evidence | Next action / limits |
 | --- | --- | --- | --- | --- |
-| B1 Backend/scope/configuration | not started | — | — | Canonical config and 48-combination task tests; preserve legacy defaults |
+| B1 Backend/scope/configuration | in progress | feature branch `feat/benchmark-selection` | 48-combination planner tests; existing targeted Node suite | UI/CLI wiring and browser validation next |
 | B2 Exports/filenames/release/offline | not started | — | — | Implement #50, report contract and browser acceptance after B1 |
 | B3 Scheduler experiments | not started | — | — | Preserve named baseline; add isolated candidates and cancellation/parity coverage |
 | B4 Physical comparison/decision | not started | — | Historical artifacts summarized in plan §4 | Fresh uninstrumented Full comparison plus separate diagnostics |
@@ -91,3 +91,7 @@ Next concrete action (file/function/test):
 ### 2026-12-17 — handoff created
 
 Planning-only change: recorded backend/scope controls, independent profiling/lifecycle, export naming, scheduler experiments, physical acceptance and conditional grading follow-up. Historical phone evidence and its raw-file digests are preserved in the plan. B1 is the next implementation task. No new benchmark measurements or runtime changes are claimed by this entry.
+
+### 2026-12-17 — B1 configuration milestone
+
+Merged planning PR #51. Added immutable configuration with legacy adapters/conflict validation, selected-backend/scope task generation, independent worker reuse and runtime dispatch. Default totals remain 150/1,326. Pure matrix tests cover 48 configurations; targeted compatibility tests pass. Next: wire controls and CLI, then browser selection/failure/cancellation coverage. No scheduler changes or phone-performance claims.
