@@ -9,6 +9,7 @@ export async function runGradingStudy(corpus,{mode='quick',signal,onRow=()=>{},o
    onProgress({completed:rows.length,total:plan.total,task});
    const response=await worker.request({kind:'grade-fixture',fixture:task.fixture,implementation:task.implementation,budgetMs:8000},{signal});
    const row={...response,phase:task.phase,fixture:task.fixture.id,implementation:task.implementation,repeat:task.repeat,position:task.position};
+   if(row.status==='ok'&&(!/^[a-f0-9]{64}$/.test(row.result?.traceSha256??'')||!['solved','stuck','invalid'].includes(row.result?.status)||!Number.isFinite(row.computeMs)||row.computeMs<0)){row.status='error';row.error='Malformed grading worker result';}
    if(row.status==='ok'){
     const prior=hashes.get(row.fixture),hash=row.result.traceSha256;
     if(prior&&prior!==hash){row.status='mismatch';row.error='Complete grading result differs from another implementation or repeat';}

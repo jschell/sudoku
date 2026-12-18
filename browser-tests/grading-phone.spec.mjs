@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 async function slow(page,mismatch=false){
- await page.addInitScript(mismatch=>{globalThis.Worker=class{constructor(){setTimeout(()=>this.onmessage?.({data:{ready:true}}),0);}postMessage(data){if(mismatch){this.onmessage?.({data:{id:data.id,status:'ok',computeMs:1,result:{traceSha256:data.task.implementation,status:'solved',stars:1}}});}}terminate(){this.closed=true;}};},mismatch);
+ await page.addInitScript(mismatch=>{globalThis.Worker=class{constructor(){setTimeout(()=>this.onmessage?.({data:{ready:true}}),0);}postMessage(data){if(mismatch){this.onmessage?.({data:{id:data.id,status:'ok',computeMs:1,result:{traceSha256:data.task.implementation==='reference'?'a'.repeat(64):'b'.repeat(64),status:'solved',stars:1}}});}}terminate(){this.closed=true;}};},mismatch);
 }
 test('grading page compares all paths, reports progress and downloads recorded Quick identity',async({page})=>{
  test.setTimeout(60000);await page.goto('/grading-bench.html');await expect(page.locator('#diagnostic-version')).toHaveText('Diagnostics 1.3.0');
