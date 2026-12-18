@@ -8,7 +8,7 @@ Updated: 2026-12-17 (America/Los_Angeles).
 
 - **State:** B1/B2 complete and merged in PR #52; B3 complete and merged in PR #53. B4 needs fresh physical-device data and B5 is deferred.
 - **Current blocker:** none for B1–B3. Physical-device evidence is required for B4 and decisions about production adoption.
-- **Next concrete action:** validate the B4 offline comparison helper, then collect separate baseline/candidate phone runs using the linked B4 runbook. Do not mark B4 complete from CI timing.
+- **Next concrete action:** collect separate baseline/candidate phone runs using the linked B4 runbook. Do not mark B4 complete from CI timing.
 - **Do not confuse with completed work:** optimized kernel, profiling, build badge and Settings link already exist. B1/B2 selectors and filenames are merged; confirm Pages deployment/update before comparing a phone export.
 - **Export naming:** [issue #50](https://github.com/jschell/sudoku/issues/50) implemented in PR #52: backend, Quick/Full and ISO 8601 UTC run timestamp.
 
@@ -21,7 +21,7 @@ Use `not started`, `in progress`, `blocked`, `in review` or `complete`. A comple
 | B1 Backend/scope/configuration | complete | PR #52 (three implementation commits) | 48-combination planning; all Node 22/24/26 checks; 206 Chromium/WebKit tests | Defaults and frozen engines preserved |
 | B2 Exports/filenames/release/offline | complete | PR #52; closes #50 | Filename provenance tests, browser downloads, release/offline regression suite | Additional selected-scope offline cases are included with B3 |
 | B3 Scheduler experiments | complete | [PR #53](https://github.com/jschell/sudoku/pull/53), merge `8b3e90d` | All six CI jobs and pinned rebuild pass; 225 browser passes, one WebKit learning-navigation retry passed | Experimental policies only; physical speedup unmeasured |
-| B4 Physical comparison/decision | blocked | — | Historical artifacts summarized in plan §4 | Fresh uninstrumented Full comparison plus separate diagnostics |
+| B4 Physical comparison/decision | blocked | [Analysis helper PR #54](https://github.com/jschell/sudoku/pull/54) merged; measurements pending | 430 local tests; all CI checks; 226 browser tests pass | Fresh uninstrumented Full comparison plus separate diagnostics and decision |
 | B5 Grading optimization decision | not started | — | Historical strong-link attribution only | Proceed only if phone attribution after scheduling justifies it |
 
 ## Acceptance checklist
@@ -120,3 +120,9 @@ Added [scheduler-phone-runbook.md](scheduler-phone-runbook.md) with separate uni
 ### 2026-12-17 — B4 analysis tooling milestone
 
 Deployment of diagnostics 1.2.0 and main CI succeeded ([Pages run](https://github.com/jschell/sudoku/actions/runs/50198315862), [CI](https://github.com/jschell/sudoku/actions/runs/50198315821)). Added `tools/compare-benchmark-reports.mjs` and its reusable analysis module on `feat/benchmark-report-comparison`. This prepares B4; it does not complete physical validation. The helper checks canonical configuration, identities, expected fixed seeds/order, actual scheduler/kernel, failures and successful puzzle equality; reports per-cell timing scopes and paired outcomes; and hashes raw input files without overwriting them. Legacy reports are rejected instead of guessing their configuration. Seventeen targeted tests, engine rules and Wasm identity pass locally; full CI pending. B4 remains blocked on fresh phone exports and a recorded retain/revise/defer decision, B5 stays deferred.
+
+### 2026-12-17 — B4 analysis helper merged
+
+[PR #54](https://github.com/jschell/sudoku/pull/54) merged as `4e1f767a3a25befd3595e0f5440394afa8ef3254` with two implementation/documentation commits. All 430 local tests passed. [CI](https://github.com/jschell/sudoku/actions/runs/50204657473) passed all six jobs, including Node 22/24/26 calibration/packs and 226 Chromium/WebKit browser tests with no retries reported; [pinned rebuild](https://github.com/jschell/sudoku/actions/runs/50204657459) passed. Historical reports 7/8 were checked against the new CLI and correctly rejected for missing canonical configuration; their original evidence remains unchanged.
+
+The comparison helper and documented command are ready. B4 is still blocked on fresh physical measurements, independent puzzle validation and a retain/revise/defer decision. No scheduler speedup or adoption is claimed. Next action remains the runbook's uninstrumented Quick baseline/candidate smoke, followed by separate diagnostics and frozen Full comparison if correctness/Stop/UI checks pass. Keep all raw exports; use the CLI to produce the per-cell analysis. B5 stays deferred.
