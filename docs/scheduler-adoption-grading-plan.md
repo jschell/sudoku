@@ -78,3 +78,17 @@ Decision: use message chunks for current JS generation workers; retain explicit 
 ### 2026-12-18 — manual validation handoff closed
 
 User response: “Passed” after the phone checklist. Treat the requested functional cases as manual passes; no new timing measurements or device/power conditions were provided. Scheduler adoption's functional handoff is complete. Continue from the ordered DFS allocation target above only when resuming optimization; retain current production grading and all trace/proof/adoption gates.
+
+## D — ordered traversal allocation follow-up (started 2026-12-18)
+
+This phase implements the next target after C0–C5. Production grading stays pinned; reference and shared-graph/Set traversal remain controls. The opportunity calculation is unchanged: strong-link searches were ~29% of one profiled hybrid sample, so a 25–50% reduction in that component would conditionally reduce total generation by ~7–14%. These are scenarios, not forecasts.
+
+| Stage | Status | Deliverable and acceptance |
+| --- | --- | --- |
+| D0 Scope | complete | Commit this extension before implementation; preserve every pinned engine/rating/pack/kernel identity |
+| D1 Scratch traversal | active | Explicit experimental variant; bounded path/cell/unit flags and ordered stacks; same digit/link/adjacency order, scoring, tie breaks, proof metadata and check calls; Set variant remains default/control |
+| D2 Parity | pending | Exact finder and complete-grade parity, positive 3/4/5-link cases, grouped endpoints, nulls, mutation guards, cancellation and repeated/reentrant context isolation |
+| D3 Measurement | pending | Three-way balanced reference/Set/scratch developer study with all outcomes, per-fixture/hard-case results and separate attribution; retain raw trial provenance |
+| D4 Decision and delivery | pending | Merge isolated candidate after CI; expose a phone experiment only if benefit is repeatable. Keep production grader unchanged pending phone evidence and original gates; record continuation/defer decision |
+
+Commit milestones separately and update this table with actual results. If measurements are weak or regress, retain that evidence rather than expanding optimization scope or choosing favorable trials. No automatic production or Wasm grading activation.
