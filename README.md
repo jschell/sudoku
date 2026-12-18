@@ -15,7 +15,7 @@ See the [Wasm implementation plan](docs/wasm-implementation-plan.md) for current
 
 Run `npm run bench:synthetic` for verified worker slowdown scenarios, or open the [device benchmark on GitHub Pages](https://jschell.github.io/sudoku/synthetic-bench.html) to export observations on a phone. It detects browser/device information automatically, requires no manual answers, and shows live test progress. See the [benchmark guide](docs/synthetic-benchmark.md) for calibration, device identity evidence, full workloads and limitations. Default stress profiles are uncalibrated; physical iPhone SE acceptance remains pending.
 
-The next revision is specified in the [benchmark handoff plan](docs/benchmark-next-revision-plan.md), with an editable [progress ledger and next action](docs/benchmark-progress.md). It covers JS/Wasm-only selection, generation-only testing, export filenames and the measured scheduling bottleneck. Implementation has not started.
+The next revision is specified in the [benchmark handoff plan](docs/benchmark-next-revision-plan.md), with an editable [progress ledger and next action](docs/benchmark-progress.md). It covers JS/Wasm-only selection, generation-only testing, export filenames and the measured scheduling bottleneck. Backend/scope selection and timestamped exports are implemented; scheduler experiments and physical acceptance remain tracked in the ledger.
 
 ## Gameplay roadmap
 
