@@ -1,0 +1,93 @@
+# Benchmark implementation progress
+
+Plan: [benchmark-next-revision-plan.md](benchmark-next-revision-plan.md).
+Updated: 2026-12-17 (America/Los_Angeles).
+
+## Current handoff
+
+- **State:** plan prepared; implementation B1–B5 not started.
+- **Current blocker:** none for B1/B2. Physical-device evidence is required for B4 and decisions about production adoption.
+- **Next concrete action:** read plan sections 1–5, inspect latest `main`, then implement B1's normalized backend/scope configuration and pure task-matrix tests before editing execution/UI.
+- **Do not confuse with completed work:** optimized kernel, profiling, build badge and Settings link already exist. There is no Wasm-only control or generation-only scope yet.
+- **Queued naming request:** [issue #50](https://github.com/jschell/sudoku/issues/50); include backend, Quick/Full and ISO 8601 UTC run timestamp in the next export revision.
+
+## Stage ledger
+
+Use `not started`, `in progress`, `blocked`, `in review` or `complete`. A completion requires a linked commit/PR, validation and any remaining acceptance limits. Keep planned behavior separate from implemented behavior.
+
+| Stage | Status | Implementation / PR | Verification evidence | Next action / limits |
+| --- | --- | --- | --- | --- |
+| B1 Backend/scope/configuration | not started | — | — | Canonical config and 48-combination task tests; preserve legacy defaults |
+| B2 Exports/filenames/release/offline | not started | — | — | Implement #50, report contract and browser acceptance after B1 |
+| B3 Scheduler experiments | not started | — | — | Preserve named baseline; add isolated candidates and cancellation/parity coverage |
+| B4 Physical comparison/decision | not started | — | Historical artifacts summarized in plan §4 | Fresh uninstrumented Full comparison plus separate diagnostics |
+| B5 Grading optimization decision | not started | — | Historical strong-link attribution only | Proceed only if phone attribution after scheduling justifies it |
+
+## Acceptance checklist
+
+### B1
+
+- [ ] Backend selector: JS / Wasm uniqueness hybrid / Compare both.
+- [ ] Generation-only / complete-suite scope; accurate JS-grading caveat.
+- [ ] Quick/Full, profiling and worker lifecycle independent; defaults preserved.
+- [ ] One immutable config/task planner; legacy API adapter and explicit conflicts.
+- [ ] Correct counts, seeds/order, summaries and actual backend labels.
+- [ ] Selected-backend failures, reuse isolation and partial runs verified.
+
+### B2
+
+- [ ] Canonical run configuration exported with actual backend/policy and identities.
+- [ ] Single-backend runs do not manufacture failed or incomplete peers.
+- [ ] Filenames use recorded backend/workload and ISO 8601 UTC run time; #50 closed after merge.
+- [ ] Observed/unobserved diagnostics and all failures retained.
+- [ ] Settings navigation, version/cache mismatch handling and offline restart pass.
+- [ ] User guides updated to implemented controls, not just this plan.
+
+### B3
+
+- [ ] Named current timer baseline retained.
+- [ ] Candidate scheduler capability/parameters/effective policy recorded.
+- [ ] No frozen engine, puzzle-policy, deadline or adoption-gate changes.
+- [ ] Fixed-work output and full grade-trace parity.
+- [ ] Busy-worker Stop, hide/exit, hard watchdog, stale replies and recreation pass.
+- [ ] Port/timer/worker cleanup and UI responsiveness pass in Chromium/WebKit.
+
+### B4 / B5
+
+- [ ] Comparison protocol frozen before final runs; exact artifact identities recorded.
+- [ ] Baseline/candidate physical results and declared conditions linked.
+- [ ] All four cells, paired outcomes, failures and initialization costs reported.
+- [ ] Diagnostic timing kept separate from uninstrumented performance claims.
+- [ ] Retain/revise/defer decision and next bottleneck recorded.
+- [ ] Grading scope estimated and parity/proof requirements retained before a port.
+
+## Already completed baseline
+
+- [x] Synthetic harness and worker slowdown verification: PR #45.
+- [x] Optional device metadata and live progress: PR #46.
+- [x] Isolated Rust/Wasm uniqueness backend and paired generation: PR #47.
+- [x] Peer/unit table optimization, optional phase/finder/yield profiling and diagnostic reuse: PR #48.
+- [x] Diagnostic release/build/kernel/cache badges, export identity and Settings link: PR #49.
+- [x] Initial optimized phone diagnostic and Full paired observations: plan §4. This is not scheduler-candidate or adoption evidence.
+
+## Session update template
+
+Append one entry after meaningful work; newest first. Do not replace measured results with expectations.
+
+```text
+Date/session:
+Stage and status:
+Base/head commit, branch and PR:
+Files/behavior changed:
+Tests actually run and results (including CI links):
+Artifact paths/URLs + source/corpus/kernel/release hashes:
+Physical checks completed / still pending:
+Known failures, decisions or blockers:
+Next concrete action (file/function/test):
+```
+
+## Session log
+
+### 2026-12-17 — handoff created
+
+Planning-only change: recorded backend/scope controls, independent profiling/lifecycle, export naming, scheduler experiments, physical acceptance and conditional grading follow-up. Historical phone evidence and its raw-file digests are preserved in the plan. B1 is the next implementation task. No new benchmark measurements or runtime changes are claimed by this entry.
