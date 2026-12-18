@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sudoku grading comparison</title>
+<style>
+body{font:16px system-ui;max-width:55rem;margin:auto;padding:1rem;line-height:1.5;color:#17212b;background:#f6f8fa}
+#actions{position:sticky;top:0;background:#f6f8fa;z-index:1;padding:.25rem 0}#run-progress{scroll-margin-top:4.5rem}
+section,details{background:white;border:1px solid #cbd5df;border-radius:.6rem;padding:1rem;margin:1rem 0}
+label{display:block;margin:.75rem 0}button,select,input{font:inherit;padding:.5rem;max-width:100%;box-sizing:border-box}
+button{margin:.25rem;min-height:44px}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#15549a}
+progress{width:100%;height:1.5rem;accent-color:#1766b8}fieldset{border:0;padding:0;margin:0}dt{font-weight:600}dd{margin:0 0 .5rem}
+#run-id,#kernel-version,#loaded-kernel{overflow-wrap:anywhere;font-size:.85rem}#status{font-weight:600}#current-test{min-height:1.5em}#timing{font-variant-numeric:tabular-nums}
+</style></head><body>
+<h1>Grading comparison</h1>
+<p>Compare the current JavaScript grader, shared-graph control and scratch-traversal candidate. Measures standalone grading; puzzle generation and Wasm adoption require separate evidence.</p>
+<p><a href="./synthetic-bench.html">Performance diagnostics</a> · <a href="./">Sudoku</a></p>
+<section aria-labelledby="release-heading"><h2 id="release-heading">Diagnostics version</h2>
+<dl><dt>Release</dt><dd id="diagnostic-version">Loading…</dd><dt>Build</dt><dd id="diagnostic-build" data-build="__DIAGNOSTIC_BUILD__">__DIAGNOSTIC_BUILD__</dd>
+<dt>Bundled Wasm kernel</dt><dd id="kernel-version">Loading…</dd><dt>Loaded Wasm kernel</dt><dd id="loaded-kernel">Not loaded.</dd><dt>Offline cache build</dt><dd id="cache-version">Checking…</dd></dl>
+<p id="release-consistency" role="status"></p><p id="release-status" role="status"></p>
+<button id="check-release" type="button">Check for updates</button> <a href="./">Open Sudoku to apply updates</a>
+</section>
+<p id="grading-device">Detecting browser…</p>
+<label>Workload <select id="grading-mode"><option value="quick">Quick — 72 checks</option><option value="full">Full — 1,092 checks</option></select></label>
+<p>All three graders run automatically in balanced order with one reused worker. Warmups are excluded from measured summaries. Full uses 52 development fixtures and six repeats; this corpus is not an untouched holdout. Keep this page visible; switching apps or locking stops the run.</p>
+<div id="actions"><button id="grading-run">Run comparison</button><button id="grading-stop" disabled>Stop</button><button id="grading-save" disabled>Download results</button></div>
+<section aria-labelledby="grading-status"><h2 id="grading-status" role="status" aria-live="polite">Ready</h2>
+<progress id="grading-progress" value="0" max="72" aria-label="Grading test progress"></progress>
+<p id="grading-current">No checks recorded yet.</p><p id="grading-elapsed">Elapsed: 0.0 s</p>
+</section>
+<details><summary>Results</summary><pre id="grading-results">No results yet.</pre></details>
+<script type="module" src="./js/grading-bench/page.js"></script></body></html>
