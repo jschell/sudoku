@@ -2,6 +2,7 @@
 
 Plan: [benchmark-next-revision-plan.md](benchmark-next-revision-plan.md).
 Phone procedure: [scheduler-phone-runbook.md](scheduler-phone-runbook.md).
+Next implementation: [scheduler-adoption-grading-plan.md](scheduler-adoption-grading-plan.md).
 Updated: 2026-12-17 (America/Los_Angeles).
 
 ## Current handoff
@@ -132,3 +133,7 @@ The comparison helper and documented command are ready. B4 is still blocked on f
 Both uninstrumented paired generation-only Full exports completed 800 checks under the same build/source/corpus/kernel and fresh-worker policy. The timer baseline had JS 196/200 and hybrid 199/200 successes; the 8 ms message-task candidate had 200/200 for both. Whole-run time fell 865.044 → 298.150 seconds. Every cell improved; all 395 common-success outputs match exactly. Independently rechecked solutions and uniqueness for all 795 successful outputs. Full per-cell values, raw artifact digests, separate Quick attribution and limitations are in [scheduler-full-phone-results-2026-12-17.md](scheduler-full-phone-results-2026-12-17.md).
 
 Decision: retain the candidate for reviewed integration; do not activate production scheduling from this documentation change. B4 remains in progress for physical Stop/UI observations, available device/power conditions and adoption review; one ordered pair does not establish counterbalanced repeatability. B5 now has fresh grading attribution to scope optimized JS graph/strong-link work before choosing a port. No new runtime changes or phone performance promises.
+
+### 2026-12-17 — next implementation started
+
+Created the scheduler-adoption/grading plan with a C0–C5 ledger. It separates production JS scheduling from experimental grading work and retains the physical validation limits. C0 is committed before runtime edits; C1 begins with a shared scheduling boundary.
