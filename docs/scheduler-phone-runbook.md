@@ -39,3 +39,17 @@ Update B4 in the progress ledger with raw artifact names/locations and digests, 
 A 20% latency reduction is an experimental working target, not a guaranteed result or a replacement for the original production gate. The baseline hybrid already achieved 198/200 successes, leaving only one percentage point of success headroom on that corpus. Do not invent a harder post-hoc corpus to claim the separate ten-percentage-point success criterion.
 
 B5 remains deferred until this evidence identifies the next bottleneck. Production activation, frozen engine changes and scheduler adoption remain separate decisions.
+
+## Analyze the saved exports
+
+Use the offline comparison tool from the repository root (Node 22 or newer):
+
+```sh
+node tools/compare-benchmark-reports.mjs baseline.json candidate.json --out=scheduler-comparison.json
+```
+
+The output file must not already exist. The tool hashes both exact input files, keeps per-seed outcomes and failures, and reports each backend/level/symmetry cell separately. It provides all-attempt and successful-only execution, worker-compute, initialization and total-request distributions, plus common-success paired savings. Positive savings favor the candidate. Input JSON files remain the authoritative raw evidence.
+
+Exit 0 means the automated consistency checks passed; exit 2 writes the analysis with explicit blockers, including partial runs, missing/duplicate trials, profiling, mismatched policies/source/kernel/build, effective fallback, ordering or changed successful puzzles. Other errors (including legacy exports without canonical configuration) fail rather than infer missing choices. Do not remove blockers merely to obtain a passing comparison. Quick reports can pass consistency checks but remain smoke evidence. Puzzle equality is observational; independently validate generated solutions and uniqueness before an adoption decision.
+
+The tool cannot verify that the same physical phone was used, or measure its thermal/power state. Review recorded conditions and retain Stop/UI observations separately. Keep baseline/candidate run order and repeats alongside the comparison; it does not automatically pool runs or declare production adoption.
