@@ -49,3 +49,26 @@ test('cached searches retain reference cancellation checkpoint counts',()=>{
  for(const count of [3,4,5]){context.find(count);findStrongLinks(state,count,()=>referenceChecks++);}
  assert.equal(sharedChecks,referenceChecks);
 });
+test('diagnostic rebuilt graph mode exposes equivalent search work and avoids claiming nested timings as additive',()=>{
+ const state=fromString(corpus.cases[7].givens),a={},b={},shared=createStrongLinkSearch(state,{profile:a}),rebuilt=createStrongLinkSearch(state,{profile:b,reuseGraphs:false});
+ for(const count of [3,4,5])assert.deepEqual(shared.find(count),rebuilt.find(count));
+ assert.equal(a.graph.calls,state.geo.size);assert.equal(b.graph.calls,3*state.geo.size);
+});
+test('positive four/five-link searches preserve exact proof metadata and have exhaustive local proofs',()=>{
+ const examples=[
+  {count:4,cells:[1,5,13,16,19,20,26,32,33,40,43,45,46,47,48,49,55,62,65,66],target:13},
+  {count:5,cells:[1,5,13,16,19,20,26,32,33,40,43,45,46,47,48,49,55,62,65,66],target:26},
+ ];
+ for(const {count,cells,target} of examples){
+  const state=fromString('.'.repeat(81)),allowed=new Set(cells);for(let c=0;c<state.geo.cellCount;c++)if(!allowed.has(c))state.cands[c]&=~(1<<4);
+  const context=createStrongLinkSearch(state),step=context.find(count);assert.deepEqual(step,findStrongLinks(state,count));assert.equal(step.technique,`strongLinks${count}`);assert(step.eliminations.some(e=>e.cell===target&&e.digit===5));
+  const proofCells=[...new Set([...step.pattern.cells,target])],index=new Map(proofCells.map((c,i)=>[c,i]));let feasible=0;
+  for(let mask=0;mask<2**proofCells.length;mask++){
+   const truth=c=>Boolean(mask&(1<<index.get(c))),selected=proofCells.filter(truth);
+   if(selected.some((c,i)=>selected.slice(i+1).some(d=>state.geo.PEERS[c].includes(d))))continue;
+   if(step.pattern.groups.some((g,i)=>i%2===0&&Number(g.some(truth))+Number(step.pattern.groups[i+1].some(truth))!==1))continue;
+   feasible++;assert.equal(truth(target),false,'elimination follows from strong links and peer exclusions');
+  }
+  assert(feasible>0,'proof is not vacuous');
+ }
+});

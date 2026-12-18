@@ -5,7 +5,7 @@ import { bit } from '../engine/grid.js';
 import { makeStep,peerMatrix } from '../engine/techniques/common.js';
 // One context per unchanged easiest-step search. Ordered graph data can be
 // shared by counts 3/4/5, but never across a placement or elimination.
-export function createStrongLinkSearch(state,{check=()=>{},profile=null}={}){
+export function createStrongLinkSearch(state,{check=()=>{},profile=null,reuseGraphs=true}={}){
  const {geo}=state,N=geo.cellCount,peers=peerMatrix(geo),values=state.values.slice(),cands=state.cands.slice(),graphs=new Map();
  const sees=(a,b)=>a.every(x=>b.every(y=>peers[x*N+y]));
  const measure=(metric,fn)=>{if(!profile)return fn();const start=performance.now();metric.calls++;try{return fn();}finally{metric.elapsedMs+=performance.now()-start;}};
@@ -21,6 +21,7 @@ export function createStrongLinkSearch(state,{check=()=>{},profile=null}={}){
  function search(count){
   if(![3,4,5].includes(count))throw RangeError('strong-link count must be 3, 4 or 5');
   if(state.geo!==geo||values.some((v,i)=>state.values[i]!==v)||cands.some((v,i)=>state.cands[i]!==v))throw Error('Strong-link search state changed; create a new context');
+  if(!reuseGraphs)graphs.clear();
   let best=null;
   for(let digit=1;digit<=geo.size;digit++){
    check();const {links,adjacency}=graph(digit);
