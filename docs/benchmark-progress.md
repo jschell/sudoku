@@ -149,3 +149,7 @@ C0–C5 software implementation/evaluation is complete in the [next implementati
 ### 2026-12-18 — phone lifecycle checks passed (user report)
 
 The user replied “Passed” to the requested phone checklist: generated-code completion/status cleanup, cancellation, hide/resume without stale puzzle opening, offline generation from cached app files, and cancellation/hide with optional extra generation enabled (alongside the default disabled case). Record these as user-reported manual passes, not automated telemetry or independent hardware attestation. No exact model, charging, Low Power Mode, thermal condition, per-case recording or new timing artifact was supplied; those remain unspecified. B4's remaining manual functional checks are complete. Existing Full timing evidence and limits are unchanged; this does not add a performance measurement for the production adapter. Next planned optimization remains ordered strong-link DFS allocation reduction, with production grading and Wasm routing unchanged.
+
+### 2026-12-18 — ordered scratch candidate implementation
+
+The D0 extension was committed before implementation. D1 replaces per-branch path/Set allocation with bounded ordered scratch state in an explicit experimental traversal; the Set control remains default. D2 has 13 focused parity/proof/isolation/cancellation tests passing, including grouped endpoints and positive long chains. D3 three-way developer measurement is in progress. Production grader, published evidence and Wasm routing are unchanged. See the next implementation plan for the milestone ledger.
