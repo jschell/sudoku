@@ -1,15 +1,16 @@
 # Benchmark implementation progress
 
 Plan: [benchmark-next-revision-plan.md](benchmark-next-revision-plan.md).
+Phone procedure: [scheduler-phone-runbook.md](scheduler-phone-runbook.md).
 Updated: 2026-12-17 (America/Los_Angeles).
 
 ## Current handoff
 
-- **State:** B1/B2 complete and merged in PR #52. B3 implementation is in review; B4 needs fresh physical-device data and B5 is deferred.
-- **Current blocker:** none for B1/B2. Physical-device evidence is required for B4 and decisions about production adoption.
-- **Next concrete action:** validate and merge B3 scheduler PR; then collect separate baseline/candidate phone runs following B4. Do not mark B4 complete from CI timing.
+- **State:** B1/B2 complete and merged in PR #52; B3 complete and merged in PR #53. B4 needs fresh physical-device data and B5 is deferred.
+- **Current blocker:** none for B1–B3. Physical-device evidence is required for B4 and decisions about production adoption.
+- **Next concrete action:** collect separate baseline/candidate phone runs using the linked B4 runbook. Do not mark B4 complete from CI timing.
 - **Do not confuse with completed work:** optimized kernel, profiling, build badge and Settings link already exist. B1/B2 selectors and filenames are merged; confirm Pages deployment/update before comparing a phone export.
-- **Queued naming request:** [issue #50](https://github.com/jschell/sudoku/issues/50); include backend, Quick/Full and ISO 8601 UTC run timestamp in the next export revision.
+- **Export naming:** [issue #50](https://github.com/jschell/sudoku/issues/50) implemented in PR #52: backend, Quick/Full and ISO 8601 UTC run timestamp.
 
 ## Stage ledger
 
@@ -19,7 +20,7 @@ Use `not started`, `in progress`, `blocked`, `in review` or `complete`. A comple
 | --- | --- | --- | --- | --- |
 | B1 Backend/scope/configuration | complete | PR #52 (three implementation commits) | 48-combination planning; all Node 22/24/26 checks; 206 Chromium/WebKit tests | Defaults and frozen engines preserved |
 | B2 Exports/filenames/release/offline | complete | PR #52; closes #50 | Filename provenance tests, browser downloads, release/offline regression suite | Additional selected-scope offline cases are included with B3 |
-| B3 Scheduler experiments | in review | feature branch `feat/benchmark-schedulers` | Scheduler mechanics and fixed-work parity tests pass | Browser busy-worker, unsupported-policy and lifecycle validation next |
+| B3 Scheduler experiments | complete | [PR #53](https://github.com/jschell/sudoku/pull/53), merge `8b3e90d` | All six CI jobs and pinned rebuild pass; 225 browser passes, one WebKit learning-navigation retry passed | Experimental policies only; physical speedup unmeasured |
 | B4 Physical comparison/decision | blocked | — | Historical artifacts summarized in plan §4 | Fresh uninstrumented Full comparison plus separate diagnostics |
 | B5 Grading optimization decision | not started | — | Historical strong-link attribution only | Proceed only if phone attribution after scheduling justifies it |
 
@@ -45,12 +46,12 @@ Use `not started`, `in progress`, `blocked`, `in review` or `complete`. A comple
 
 ### B3
 
-- [ ] Named current timer baseline retained.
-- [ ] Candidate scheduler capability/parameters/effective policy recorded.
-- [ ] No frozen engine, puzzle-policy, deadline or adoption-gate changes.
-- [ ] Fixed-work output and full grade-trace parity.
-- [ ] Busy-worker Stop, hide/exit, hard watchdog, stale replies and recreation pass.
-- [ ] Port/timer/worker cleanup and UI responsiveness pass in Chromium/WebKit.
+- [x] Named current timer baseline retained.
+- [x] Candidate scheduler capability/parameters/effective policy recorded.
+- [x] No frozen engine, puzzle-policy, deadline or adoption-gate changes.
+- [x] Fixed-work output and full grade-trace parity.
+- [x] Busy-worker Stop, hide/exit, hard watchdog, stale replies and recreation pass.
+- [x] Port/timer/worker cleanup and UI responsiveness pass in Chromium/WebKit.
 
 ### B4 / B5
 
@@ -107,3 +108,11 @@ While B1/B2 PR #52 validates, a separate local feature branch adds the unchanged
 ### 2026-12-17 — B1/B2 merged; B3 validation handoff
 
 PR #52 merged after all six CI jobs and pinned rebuild passed, including 206 Chromium/WebKit browser tests. Issue #50 closes with the timestamp/backend/workload filename change. B1/B2 source history contains three implementation commits; B3 source history currently contains separate scheduler and browser-contract commits. B3 is ready for its validation PR. B4 remains blocked on new phone measurements, not missing metadata or a permission request; B5 waits for post-scheduling attribution.
+
+### 2026-12-17 — B3 merged; physical comparison handoff
+
+[PR #53](https://github.com/jschell/sudoku/pull/53) merged as `8b3e90d3b0c42a0d4b93b9d328638998932f08c8`, with three implementation/progress commits. Diagnostics 1.2.0 exposes timer checkpoints, MessageChannel chunks (8 ms initial work target), and a bounded synchronous worker reference. Both backends record requested/effective policy; missing MessageChannel stays unavailable. Frozen engines, search bounds and the 6,949-byte Wasm binary remain unchanged (`e1d033938153adfa2b242b66202033f6327a3530a4c3d1d7a5e36187f2feb6ce`).
+
+[CI run](https://github.com/jschell/sudoku/actions/runs/50197115676) passed all six jobs: Node 22/24/26 tests, calibration and pack verification, benchmark smoke, and browser regressions. Browser outcome: 225 passed, one existing WebKit learning-navigation test passed on retry after its initial home-screen visibility timeout; this is recorded rather than presented as 226 first-attempt passes. Scheduler/unsupported-policy/busy-worker/offline cases passed. [Pinned rebuild](https://github.com/jschell/sudoku/actions/runs/50197115522) passed. Targeted local benchmark/generation tests passed (9 tests); grader regression coverage preserves complete default traces. Browser lifecycle assertions are automated evidence, not physical-phone responsiveness evidence.
+
+Added [scheduler-phone-runbook.md](scheduler-phone-runbook.md) with separate uninstrumented baseline/candidate runs, diagnostic attribution, fixed corpus/configuration, failure retention and acceptance criteria. No fresh phone checks have been performed. B4 remains blocked on those exports; B5 is deferred until post-scheduling attribution identifies the next bottleneck. Next concrete action: update the installed app, verify diagnostics identity, then run Quick paired generation-only with fresh workers under the baseline and 8 ms candidate before Full comparisons.
