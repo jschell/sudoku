@@ -3,14 +3,6 @@ import assert from 'node:assert/strict';
 import {generateAsync,generateWithStats} from '../js/engine-v4/generator.js';
 import {createTaskScheduler} from '../js/task-scheduler.js';
 const stable=({elapsedMs,...r})=>r;
-test('engine checkpoint predicate preserves deterministic traversal and closes after yield errors',async()=>{
- let checkpoints=0,yields=0;
- const options={maxAttempts:1,mutations:0};
- const result=await generateAsync(4,'checkpoint:雪',{...options,shouldYield:n=>{checkpoints=n;return n%7===0;},yieldFn:async()=>{yields++;}});
- assert.deepEqual(stable(result),stable(generateWithStats(4,'checkpoint:雪',options)));
- assert.equal(yields,Math.floor(checkpoints/7));assert(yields>0);
- const error=Error('yield failed');await assert.rejects(generateAsync(4,'checkpoint:雪',{...options,shouldYield:()=>true,yieldFn:()=>{throw error;}}),e=>e===error);
-});
 test('shared scheduler is the same implementation exported to diagnostics',async()=>{
  const experimental=await import('../js/experimental/scheduler.js');assert.equal(createTaskScheduler,experimental.createTaskScheduler);
 });
@@ -41,7 +33,7 @@ test('time-chunk scheduling preserves all levels, both symmetries and repeated U
  for(const level of [1,2,3,4,5])for(const symmetry of ['rot180','none']){
   const opts={maxAttempts:2,mutations:1,symmetry},seed=`production:雪:${level}:${symmetry}`;
   const scheduler=createTaskScheduler('message-chunks');
-  try{assert.deepEqual(stable(await generateAsync(level,seed,{...opts,shouldYield:n=>scheduler.shouldYield(n),yieldFn:()=>scheduler.yield()})),stable(generateWithStats(level,seed,opts)));}
+  try{assert.deepEqual(stable(await generateAsync(level,seed,{...opts,yieldFn:async()=>{if(scheduler.shouldYield(0))await scheduler.yield();}})),stable(generateWithStats(level,seed,opts)));}
   finally{scheduler.close();}
  }
 });

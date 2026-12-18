@@ -59,8 +59,10 @@ export function createGenWorkerHandler(post, { yieldFn, now, channelFactory } = 
         const r = await generateVersionAsync(msg.stars, msg.seed, {
           engineVersion: msg.engineVersion,
           budgetMs: msg.budgetMs, symmetry: msg.symmetry ?? 'rot180',
-          isStopped: () => myEpoch !== epoch, yieldFn:scheduler?()=>scheduler.yield():yieldFn,
-          ...(scheduler?{shouldYield:n=>scheduler.shouldYield(n)}:{}), now,
+          isStopped: () => myEpoch !== epoch, yieldFn:scheduler?async()=>{
+            // Frozen engine calls this hook every four traversal checkpoints.
+            if(scheduling.actual==='timer-checkpoints'||scheduler.shouldYield(0))await scheduler.yield();
+          }:yieldFn, now,
         });
         if (r.puzzle) post({ type: 'generated', requestId, puzzle: r.puzzle,...(scheduling?{scheduling}:{}) });
         else post({ type: 'generateFailed', requestId, reason: r.reason === 'stopped' ? 'stopped' : 'timeout',...(scheduling?{scheduling}:{}) });
