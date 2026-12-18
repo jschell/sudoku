@@ -1,3 +1,4 @@
+import {createTaskScheduler,normalizeScheduler} from './scheduler.js';
 // Experimental hybrid prototype; isolated copy of engine-4 traversal. Only clue-removal
 // uniqueness is replaceable. Existing production/frozen engines remain untouched.
 // Engine 4 targets the application's SE bands. Engines 2/3 remain byte-frozen.
@@ -75,7 +76,6 @@ function* run(level,seed,options,countSolutions,profile){
   return finish(null,'attempts');
  }catch(error){if(error instanceof Abort)return finish(null,error.reason);throw error;}
 }
-const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
 /** Experimental only: same search policy, with an optional Wasm clue-removal kernel.
  * A Wasm instance is not shared between workers. Grading still includes JS uniqueness.
  * profile timings are attributed wall time (not CPU), and include instrumentation overhead.
@@ -92,12 +92,18 @@ export async function createGenerationBackend({backend='js',solverOptions,profil
   const it=run(level,seed,options,countSolutions,profile);for(;;){const r=it.next();if(r.done)return r.value;}
  }
  async function generateAsync(level,seed,options={}) {
+  const policy=normalizeScheduler(options.scheduler??'timer-checkpoints');
+  if(policy.policy==='sync')return {...generateWithStats(level,seed,options),scheduler:{requested:'sync',actual:'sync',chunkMs:null}};
   const profile=options.profile?createGenerationProfile():null;
+  const scheduler=createTaskScheduler(policy,{yieldFn:options.yieldFn});
   const it=run(level,seed,options,countSolutions,profile);let n=0;
-  for(;;){const r=it.next();if(r.done)return r.value;if(++n%4===0){
-   if(!profile)await (options.yieldFn??tick)();
-   else{const start=clock();profile.yield.calls++;try{await (options.yieldFn??tick)();}catch(error){profile.yield.errors++;throw error;}finally{profile.yield.elapsedMs+=clock()-start;}}
-  }}
+  try{
+   for(;;){const r=it.next();if(r.done)return {...r.value,scheduler:scheduler.descriptor};if(scheduler.shouldYield(++n)){
+    if(!profile)await scheduler.yield();
+    else{const start=clock();profile.yield.calls++;try{await scheduler.yield();}catch(error){profile.yield.errors++;throw error;}finally{profile.yield.elapsedMs+=clock()-start;}}
+   }}
+  }finally{scheduler.close();it.return();}
  }
+
  return {generateWithStats,generateAsync,metadata};
 }

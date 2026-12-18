@@ -74,13 +74,14 @@ export function verifySlowdown(baseline, slowed, rate) {
 }
 export function buildTasks(corpus, mode='quick', options={}) {
   const config=normalizeConfiguration({...options,mode}),{backend,scope,diagnosticProfile,workerPolicy}=config;
+  const scheduler=config.scheduler;
   const pairedGeneration=backend==='paired',cfg=MODES[mode];
   const tasks=[];
   if(scope==='suite')for(const f of corpus.cases)for(const kind of ['count','grade'])for(const limit of kind==='count'?[1,2]:[null])for(let i=0;i<cfg.repeats;i++) tasks.push({kind,fixture:f,limit,group:`${kind}:${f.id}${limit?`:cap-${limit}`:''}`,repeat:i,budgetMs:8000});
   const g=corpus.generation;
   let pairIndex=0;
   for(const level of g.levels)for(const symmetry of g.symmetries)for(let i=0;i<cfg.generationSeeds;i++) {
-    const seed=`${g.seedPrefix}:${symmetry}:${level}:${i}`,base={kind:'generate',level,symmetry,seed,budgetMs:g.budgetMs,initializeBackend:pairedGeneration||backend!=='js'||scope==='generation'||diagnosticProfile||workerPolicy==='reuse-per-backend'};
+    const seed=`${g.seedPrefix}:${symmetry}:${level}:${i}`,base={kind:'generate',level,symmetry,seed,budgetMs:g.budgetMs,scheduler,initializeBackend:scheduler.policy!=='timer-checkpoints'||pairedGeneration||backend!=='js'||scope==='generation'||diagnosticProfile||workerPolicy==='reuse-per-backend'};
     if(!pairedGeneration) tasks.push({...base,backend,group:`generate:${level}:${symmetry}${backend==='js'?'':':'+backend}`,...(diagnosticProfile?{profile:true}: {})});
     else {
       const order=pairIndex++%2===0?['js','wasm-uniqueness']:['wasm-uniqueness','js'];

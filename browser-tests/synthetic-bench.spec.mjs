@@ -118,7 +118,7 @@ test('paired generation runs sequential balanced backends and exports binary ide
   await expect(page.locator('#status')).toContainText('Completed',{timeout:165000});
   const r=await page.evaluate(()=>window.syntheticBench.report);
   expect(r.complete).toBe(true);expect(r.rows).toHaveLength(162);expect(r.generationPairs).toHaveLength(4);
-  expect(r.diagnosticRelease.version).toBe('1.1.0');expect(r.diagnosticRelease.buildId).toMatch(/^[a-f0-9]{12}$/);
+  expect(r.diagnosticRelease.version).toBe('1.2.0');expect(r.diagnosticRelease.buildId).toMatch(/^[a-f0-9]{12}$/);
   expect(r.diagnosticRelease.loadedKernel.binarySha256).toBe(r.files['js/wasm/sudoku-core-v1.wasm'].sha256);
   await expect(page.locator('#loaded-kernel')).toContainText(r.diagnosticRelease.loadedKernel.binarySha256);
   expect(r.files['js/wasm/sudoku-core-v1.wasm'].sha256).toMatch(/^[0-9a-f]{64}$/);
@@ -258,7 +258,7 @@ test('Settings links to diagnostics with stamped release and deployed build stat
  await page.goto('/');await page.locator('#to-settings').click();
  await page.locator('#benchmark-link').click();
  await expect(page).toHaveURL(/synthetic-bench\.html$/);
- await expect(page.locator('#diagnostic-version')).toHaveText('Diagnostics 1.1.0');
+ await expect(page.locator('#diagnostic-version')).toHaveText('Diagnostics 1.2.0');
  await expect(page.locator('#diagnostic-build')).toHaveText(/^[a-f0-9]{12}$/);
  await expect(page.locator('#kernel-version')).toContainText('6,949 bytes');
  await expect(page.locator('#release-status')).toHaveText('This build matches the deployed release.');
@@ -301,7 +301,7 @@ test('a current diagnostic script explains an older HTML shell instead of failin
   await route.fulfill({response,body:html.replace(/<section aria-labelledby="release-heading">[\s\S]*?<\/section>/,'')});
  });
  await page.goto('/synthetic-bench.html');
- await expect(page.locator('#diagnostic-version')).toHaveText('Diagnostics 1.1.0');
+ await expect(page.locator('#diagnostic-version')).toHaveText('Diagnostics 1.2.0');
  await expect(page.locator('#release-consistency')).toContainText('versions differ');
  await page.locator('#run').click();await page.locator('#stop').click();
  await expect(page.locator('#status')).toContainText('Stopped');
@@ -348,4 +348,61 @@ test('a failed Wasm-only generation run cannot silently execute JS',async({page}
  const r=await page.evaluate(()=>window.syntheticBench.report),gen=r.rows.filter(row=>row.kind==='generate');
  expect(gen).toHaveLength(4);expect(gen.every(row=>row.backend==='wasm-uniqueness'&&row.status==='unavailable')).toBe(true);
  expect(r.generationPairs).toBeUndefined();
+});
+
+for(const policy of ['timer-checkpoints','message-chunks','sync'])test(`experimental ${policy} executes matching paired generation with explicit policy`,async({page})=>{
+ await page.goto('/synthetic-bench.html');
+ const rows=await page.evaluate(async policy=>{
+  const corpus=await(await fetch('/js/synthetic-bench/corpus.json')).json();
+  corpus.generation.levels=[4];corpus.generation.symmetries=['none'];
+  return window.syntheticBench.runSuite(corpus,{backend:'paired',scope:'generation',scheduler:policy,diagnosticProfile:true});
+ },policy);
+ const gen=rows.filter(r=>r.kind==='generate');expect(rows).toHaveLength(4);
+ expect(gen.every(r=>r.status==='ok'&&r.effectiveScheduler.actual===policy)).toBe(true);
+ expect(gen[0].result.puzzle).toEqual(gen[1].result.puzzle);
+ if(policy==='sync')expect(gen.every(r=>r.result.profile.yield.calls===0)).toBe(true);
+});
+
+test('unsupported message scheduling is unavailable rather than silently timed',async({page})=>{
+ await page.route('**/js/synthetic-bench/worker.js',async route=>{
+  const response=await route.fetch();await route.fulfill({response,body:await response.text()+'\nself.MessageChannel=undefined;'});
+ });
+ await page.goto('/synthetic-bench.html');
+ const rows=await page.evaluate(async()=>{
+  const corpus=await(await fetch('/js/synthetic-bench/corpus.json')).json();corpus.generation.levels=[4];corpus.generation.symmetries=['none'];
+  return window.syntheticBench.runSuite(corpus,{backend:'js',scope:'generation',scheduler:'message-chunks'});
+ });
+ const row=rows.find(r=>r.kind==='generate');expect(row.status).toBe('unavailable');
+ expect(row.requestedScheduler.policy).toBe('message-chunks');expect(row.effectiveScheduler).toBeNull();
+});
+
+for(const policy of ['message-chunks','sync'])test(`${policy} retains parent deadline and cancellation protection`,async({page})=>{
+ await page.goto('/synthetic-bench.html');
+ const result=await page.evaluate(async policy=>{
+  const {BenchWorker}=await import('/js/synthetic-bench/client.js');
+  const first=new BenchWorker();await first.request({kind:'initialize-generation',backend:'js'});
+  const task={kind:'generate',backend:'js',level:5,seed:'scheduler-hard-stop',symmetry:'rot180',budgetMs:8000,scheduler:{policy,chunkMs:8}};
+  const timeout=await first.request(task,{timeoutMs:1});
+  const second=new BenchWorker();await second.request({kind:'initialize-generation',backend:'js'});
+  const controller=new AbortController(),pending=second.request(task,{signal:controller.signal});
+  setTimeout(()=>controller.abort(),1);const cancelled=await pending;
+  return {timeout,cancelled,closed:first.closed&&second.closed};
+ },policy);
+ expect(result.timeout.status).toBe('watchdog');expect(result.cancelled.status).toBe('cancelled');expect(result.closed).toBe(true);
+});
+
+for(const backend of ['js','wasm-uniqueness'])for(const scope of ['generation','suite'])test(`${backend} ${scope} executes selected tasks after offline restart`,async({page,context})=>{
+ test.setTimeout(90000);
+ await page.goto('/');await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
+ await page.goto('/synthetic-bench.html');await context.setOffline(true);
+ try{
+  await page.reload();
+  const rows=await page.evaluate(async({backend,scope})=>{
+   const corpus=await(await fetch('/js/synthetic-bench/corpus.json')).json();
+   corpus.cases=corpus.cases.slice(0,1);corpus.generation.levels=[4];corpus.generation.symmetries=['none'];
+   return window.syntheticBench.runSuite(corpus,{backend,scope,scheduler:'message-chunks'});
+  },{backend,scope});
+  expect(rows.filter(r=>['error','unavailable','mismatch','off-target'].includes(r.status))).toEqual([]);
+  expect(rows.filter(r=>r.kind==='generate')).toHaveLength(1);
+ }finally{await context.setOffline(false);}
 });

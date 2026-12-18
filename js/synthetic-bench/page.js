@@ -52,7 +52,7 @@ function updateClock() {
 function taskLabel(task) {
   if (task.kind === 'cold-count') return `Worker startup ${task.repeat+1}`;
   if (task.kind === 'backend-init') return `Preparing ${task.backend==='js'?'JavaScript':'Wasm uniqueness hybrid'} backend`;
-  if (task.kind === 'generate') return `${task.level===4?'Expert':'Master'} generation · ${task.symmetry==='rot180'?'rotational symmetry':'no symmetry'}${task.backend?` · ${task.backend==='js'?'JavaScript':'Wasm uniqueness hybrid'}`:''}${task.profile?' · instrumented':''}`;
+  if (task.kind === 'generate') return `${task.level===4?'Expert':'Master'} generation · ${task.symmetry==='rot180'?'rotational symmetry':'no symmetry'}${task.backend?` · ${task.backend==='js'?'JavaScript':'Wasm uniqueness hybrid'}`:''}${task.scheduler&&task.scheduler.policy!=='timer-checkpoints'?' · '+task.scheduler.policy:''}${task.profile?' · instrumented':''}`;
   const kind = task.kind==='warmup' ? 'Warmup' : task.kind==='grade' ? 'Import grading' : 'Solution counting';
   return `${kind} · ${task.fixture?.id ?? task.group}${task.limit?` · cap ${task.limit}`:''}${task.repeat!=null?` · repeat ${task.repeat+1}`:''}`;
 }
@@ -88,7 +88,7 @@ $('results').parentElement.addEventListener('toggle',()=>{ if(report) $('results
 $('run').onclick = async () => {
   releaseView.pause();
   controller = new AbortController();
-  const signal = controller.signal, configuration=normalizeConfiguration({mode:$('mode').value,backend:$('backend').value,scope:$('test-scope').value,diagnosticProfile:$('diagnostic-profile').checked,workerPolicy:$('reuse-workers').checked?'reuse-per-backend':'fresh'});
+  const signal = controller.signal, configuration=normalizeConfiguration({mode:$('mode').value,backend:$('backend').value,scope:$('test-scope').value,diagnosticProfile:$('diagnostic-profile').checked,workerPolicy:$('reuse-workers').checked?'reuse-per-backend':'fresh',scheduler:$('scheduler').value});
   const {mode,scope,diagnosticProfile}=configuration,pairedGeneration=configuration.backend==='paired',reuseWorkers=configuration.workerPolicy==='reuse-per-backend';
   runStarted = performance.now(); activeTask = null; stopReason = null;
   $('run').disabled = true; $('configuration').disabled = true; $('stop').disabled = false; $('save').disabled = true;
@@ -98,7 +98,7 @@ $('run').onclick = async () => {
   $('completed').textContent = 'Preparing…'; $('current-test').textContent = ''; $('outcomes').textContent = '';
   $('results').textContent = 'No checks recorded yet.'; $('phase-progress').textContent = '';
   $('status').textContent = diagnosticProfile?'Preparing diagnostic benchmark':'Preparing benchmark';
-  $('diagnostic-state').textContent=diagnosticProfile?`Diagnostic profiling: generation phases, technique searches and timer waits. ${reuseWorkers?'Workers reused within each backend.':'Fresh worker for each generation.'} Timings include instrumentation overhead.`:'';
+  $('diagnostic-state').textContent=diagnosticProfile?`Diagnostic profiling: generation phases, technique searches and timer waits. ${reuseWorkers?'Workers reused within each backend.':'Fresh worker for each generation.'} Timings include instrumentation overhead.`:`Scheduler: ${configuration.scheduler.policy}. Workers: ${configuration.workerPolicy}.`;
   window.syntheticBench.runId = newRunId(); $('run-id').textContent = window.syntheticBench.runId;
   const environment = observeEnvironment(), detected = showDetection(environment);
   const declared = {physicalSE:$('physical').checked,os:$('os').value.trim()||null,browser:$('browser').value.trim()||null,modelNumber:$('model-number').value.trim().toUpperCase()||null};
@@ -126,7 +126,7 @@ $('run').onclick = async () => {
     const response = await fetch('./js/synthetic-bench/corpus.json',{signal});
     if(!response.ok) throw Error('Could not load the benchmark corpus');
     const corpus = await response.json();
-    report.generationPolicy={...corpus.generation,expertHardSteps:1,mutations:3,initializationTimeoutMs:15000,watchdogAllowanceMs:250};
+    report.generationPolicy={scheduler:configuration.scheduler,...corpus.generation,expertHardSteps:1,mutations:3,initializationTimeoutMs:15000,watchdogAllowanceMs:250};
     report.planned = suiteSize(corpus,mode,configuration);
     report.calibration = scope==='generation'?{status:'not-requested'}:!environment.capabilities.webAssembly?{status:'unavailable',reason:'WebAssembly unavailable for calibration probes'}:await calibration({signal,onProgress:async({scope})=>{
       $('status').textContent=scope==='page'?'Calibrating browser':'Calibrating worker';

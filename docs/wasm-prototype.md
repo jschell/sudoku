@@ -89,3 +89,14 @@ Quick/Full generation-only totals are 8/400 for a single backend or 16/800 for p
 Downloads identify the recorded backend/workload and UTC run start, for example `sudoku-device-benchmark-wasm-full-20261217T225500Z.json`. A legacy missing/invalid run timestamp uses an explicitly recorded download-time fallback. Changing controls after a run does not change its filename identity.
 
 `npm run bench:wasm -- --backend=wasm-uniqueness --scope=generation` runs developer generation measurements; `npm run bench:synthetic -- --backend=paired --scope=generation` applies browser slowdown scenarios. The latter retains mandatory slowdown-verification probes outside generation timing; its scope describes measured tasks. Node generation benchmarks have no browser worker lifecycle or parent hard watchdog.
+
+
+## Scheduler experiments (diagnostics 1.2.0)
+
+Advanced diagnostics includes an experimental scheduler selector independent of profiling and backend. **Current timer checkpoints** remains the default and yields every four generator steps. **Message tasks** yields after approximately 8 ms of observed work using MessageChannel; an individual finder can exceed that soft interval. **Bounded synchronous worker** omits cooperative task yields, relying on the existing parent termination/watchdog and internal monotonic checks. The eight-second generation budget is unchanged.
+
+Unsupported message scheduling records unavailable work; no timer fallback is mislabeled as a message-policy result. Ports close on completion/error; terminating a worker destroys its task resources. Requested and effective scheduler descriptors are exported per generation, and the canonical configuration records policy and chunk target. No frozen production engine is edited, and gameplay still uses its existing scheduler.
+
+Use an uninstrumented paired generation-only run with identical policy on both backends for timing; use a separate diagnostic run for actual yielded wait and finder attribution. Compare baseline and candidate scheduling with the same seeds, worker lifecycle and recorded phone conditions. Changed scheduling may change search completed before a wall deadline, so deterministic equivalence is checked separately with fixed work budgets. A phone gain has not yet been established for either candidate. The original adoption gate is unchanged.
+
+CLI examples: `npm run bench:wasm -- --scheduler=message-chunks --backend=paired` and `npm run bench:synthetic -- --scope=generation --backend=paired --scheduler=sync`. Node generation defaults to synchronous execution as before; it remains developer evidence without browser parent hard termination.

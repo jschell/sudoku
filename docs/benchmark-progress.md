@@ -5,10 +5,10 @@ Updated: 2026-12-17 (America/Los_Angeles).
 
 ## Current handoff
 
-- **State:** B1/B2 implementation in progress; targeted tests pass, browser/full validation pending. B3–B5 not started.
+- **State:** B1/B2 complete and merged in PR #52. B3 implementation is in review; B4 needs fresh physical-device data and B5 is deferred.
 - **Current blocker:** none for B1/B2. Physical-device evidence is required for B4 and decisions about production adoption.
-- **Next concrete action:** run browser/full CI for the backend/scope and export revision, fix any failures, then merge B1/B2. Afterwards begin B3 in a separate commit/PR.
-- **Do not confuse with completed work:** optimized kernel, profiling, build badge and Settings link already exist. B1 now adds Wasm-only and generation-only controls on the feature branch; they are not released until its implementation PR merges.
+- **Next concrete action:** validate and merge B3 scheduler PR; then collect separate baseline/candidate phone runs following B4. Do not mark B4 complete from CI timing.
+- **Do not confuse with completed work:** optimized kernel, profiling, build badge and Settings link already exist. B1/B2 selectors and filenames are merged; confirm Pages deployment/update before comparing a phone export.
 - **Queued naming request:** [issue #50](https://github.com/jschell/sudoku/issues/50); include backend, Quick/Full and ISO 8601 UTC run timestamp in the next export revision.
 
 ## Stage ledger
@@ -17,31 +17,31 @@ Use `not started`, `in progress`, `blocked`, `in review` or `complete`. A comple
 
 | Stage | Status | Implementation / PR | Verification evidence | Next action / limits |
 | --- | --- | --- | --- | --- |
-| B1 Backend/scope/configuration | in progress | feature branch `feat/benchmark-selection` | 48-combination planner tests; existing targeted Node suite | UI/CLI wiring and browser validation next |
-| B2 Exports/filenames/release/offline | in progress | feature branch `feat/benchmark-selection` | Filename unit tests and Wasm-only Node CLI run passed | Full browser, offline and UI selection validation pending |
-| B3 Scheduler experiments | not started | — | — | Preserve named baseline; add isolated candidates and cancellation/parity coverage |
-| B4 Physical comparison/decision | not started | — | Historical artifacts summarized in plan §4 | Fresh uninstrumented Full comparison plus separate diagnostics |
+| B1 Backend/scope/configuration | complete | PR #52 (three implementation commits) | 48-combination planning; all Node 22/24/26 checks; 206 Chromium/WebKit tests | Defaults and frozen engines preserved |
+| B2 Exports/filenames/release/offline | complete | PR #52; closes #50 | Filename provenance tests, browser downloads, release/offline regression suite | Additional selected-scope offline cases are included with B3 |
+| B3 Scheduler experiments | in review | feature branch `feat/benchmark-schedulers` | Scheduler mechanics and fixed-work parity tests pass | Browser busy-worker, unsupported-policy and lifecycle validation next |
+| B4 Physical comparison/decision | blocked | — | Historical artifacts summarized in plan §4 | Fresh uninstrumented Full comparison plus separate diagnostics |
 | B5 Grading optimization decision | not started | — | Historical strong-link attribution only | Proceed only if phone attribution after scheduling justifies it |
 
 ## Acceptance checklist
 
 ### B1
 
-- [ ] Backend selector: JS / Wasm uniqueness hybrid / Compare both.
-- [ ] Generation-only / complete-suite scope; accurate JS-grading caveat.
-- [ ] Quick/Full, profiling and worker lifecycle independent; defaults preserved.
-- [ ] One immutable config/task planner; legacy API adapter and explicit conflicts.
-- [ ] Correct counts, seeds/order, summaries and actual backend labels.
-- [ ] Selected-backend failures, reuse isolation and partial runs verified.
+- [x] Backend selector: JS / Wasm uniqueness hybrid / Compare both.
+- [x] Generation-only / complete-suite scope; accurate JS-grading caveat.
+- [x] Quick/Full, profiling and worker lifecycle independent; defaults preserved.
+- [x] One immutable config/task planner; legacy API adapter and explicit conflicts.
+- [x] Correct counts, seeds/order, summaries and actual backend labels.
+- [x] Selected-backend failures, reuse isolation and partial runs verified.
 
 ### B2
 
-- [ ] Canonical run configuration exported with actual backend/policy and identities.
-- [ ] Single-backend runs do not manufacture failed or incomplete peers.
-- [ ] Filenames use recorded backend/workload and ISO 8601 UTC run time; #50 closed after merge.
-- [ ] Observed/unobserved diagnostics and all failures retained.
-- [ ] Settings navigation, version/cache mismatch handling and offline restart pass.
-- [ ] User guides updated to implemented controls, not just this plan.
+- [x] Canonical run configuration exported with actual backend/policy and identities.
+- [x] Single-backend runs do not manufacture failed or incomplete peers.
+- [x] Filenames use recorded backend/workload and ISO 8601 UTC run time; #50 closed after merge.
+- [x] Observed/unobserved diagnostics and all failures retained.
+- [x] Settings navigation, version/cache mismatch handling and offline restart pass.
+- [x] User guides updated to implemented controls, not just this plan.
 
 ### B3
 
@@ -99,3 +99,11 @@ Merged planning PR #51. Added immutable configuration with legacy adapters/confl
 ### 2026-12-17 — B1/B2 controls and export milestone
 
 Added JS/Wasm-hybrid/paired selector, generation-only/complete-suite scope, independent reuse, immutable exported configuration, generation-only probe omission and capability handling. Filenames contain the recorded backend, Quick/Full and ISO 8601 UTC timestamp with explicit fallback provenance. Node CLI accepts backend selection; synthetic CLI accepts backend/scope. Targeted configuration, filename and release tests passed; Wasm-only CLI executed. Browser matrix, default compatibility and full CI pending. Next: publish validation PR, then B3 scheduler work after merge.
+
+### 2026-12-17 — B3 scheduler boundary milestone
+
+While B1/B2 PR #52 validates, a separate local feature branch adds the unchanged timer-checkpoint baseline, time-budgeted MessageChannel chunks and a bounded synchronous worker reference. Requested/effective policies are explicit; unsupported MessageChannel is not silently replaced. Channel ports close on completion/error, synchronous work retains parent hard termination and all policies retain eight-second search bounds. Targeted mechanism and fixed-work tests passed for JS and hybrid. Next: browser tests and CI, then publish B3 separately after B1/B2 merges. No phone speed claim; B4 awaits fresh physical exports.
+
+### 2026-12-17 — B1/B2 merged; B3 validation handoff
+
+PR #52 merged after all six CI jobs and pinned rebuild passed, including 206 Chromium/WebKit browser tests. Issue #50 closes with the timestamp/backend/workload filename change. B1/B2 source history contains three implementation commits; B3 source history currently contains separate scheduler and browser-contract commits. B3 is ready for its validation PR. B4 remains blocked on new phone measurements, not missing metadata or a permission request; B5 waits for post-scheduling attribution.

@@ -1,3 +1,4 @@
+import {normalizeScheduler} from '../experimental/scheduler.js';
 // Canonical immutable benchmark choices; legacy option names remain adapters.
 export function normalizeConfiguration(options={}) {
  const own=key=>Object.hasOwn(options,key);
@@ -12,5 +13,6 @@ export function normalizeConfiguration(options={}) {
  if(!['fresh','reuse-per-backend'].includes(workerPolicy))throw RangeError('Unknown worker policy');
  if(own('pairedGeneration')&&(typeof options.pairedGeneration!=='boolean'||options.pairedGeneration!==(backend==='paired')))throw RangeError('Conflicting backend and pairedGeneration');
  if(own('reuseWorkers')&&(typeof options.reuseWorkers!=='boolean'||options.reuseWorkers!==(workerPolicy==='reuse-per-backend')))throw RangeError('Conflicting worker policy and reuseWorkers');
- return Object.freeze({backend,scope,mode,diagnosticProfile,workerPolicy});
+ const scheduler=normalizeScheduler(options.scheduler??'timer-checkpoints');
+ return Object.freeze({backend,scope,mode,diagnosticProfile,workerPolicy,scheduler});
 }
