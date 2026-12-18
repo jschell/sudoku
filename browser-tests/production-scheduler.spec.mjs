@@ -18,11 +18,14 @@ test('production worker generates offline with explicit message policy and respo
  expect(result.heartbeat).toBe(true);expect(result.stopped.reason).toBe('stopped');expect(result.recreated.type).toBe('generated');expect(result.timed.reason).toBe('timeout');
 });
 
-test('production worker reports compatibility fallback without changing generated puzzle',async({page})=>{
+test.describe('capability fallback in isolation',()=>{
+ test.use({serviceWorkers:'block'});
+ test('production worker reports compatibility fallback without changing generated puzzle',async({page})=>{
  await page.route('**/js/gen-worker.js',async route=>{const r=await route.fetch();await route.fulfill({response:r,body:await r.text()+'\nself.MessageChannel=undefined;'});});
  await page.goto('/');
  const r=await page.evaluate(()=>new Promise(resolve=>{const w=new Worker('/js/gen-worker.js',{type:'module'});w.onmessage=e=>{w.terminate();resolve(e.data);};w.postMessage({type:'generate',requestId:'fallback',stars:1,seed:'fallback',budgetMs:2000});}));
  expect(r.type).toBe('generated');expect(r.scheduling.requested).toBe('message-chunks');expect(r.scheduling.actual).toBe('timer-checkpoints');expect(r.scheduling.fallbackReason).toContain('unavailable');
+});
 });
 
 for(const event of ['hidden','pagehide'])for(const buffered of [false,true])test(`${event} (buffer ${buffered}) stops foreground code generation and rejects stale replies`,async({page})=>{
