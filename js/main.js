@@ -907,7 +907,7 @@ function wire() {
       pauseClock();assist?.cancel();                          // shutdown 1–2
       if (game?.state.status === 'playing') store.scheduleSave(game.state);
       store.flush();
-      filler?.stop();
+      filler?.stop();client?.stop();
       library?.stop();
     } else if ($('locked').hidden) {
       assist?.scheduleImmediate();resumeClock();render();                                      // resume 3–4
@@ -924,7 +924,7 @@ function wire() {
     if (canWrite()) store?.flush({handoff:true});
     ownershipReady = false;
     store?.cancelPending();
-    filler?.stop();
+    filler?.stop();client?.stop();
     library?.stop();
     lock?.drop();
   });  // shutdown 3
