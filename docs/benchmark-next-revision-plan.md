@@ -122,7 +122,7 @@ Generation-only records one preparation check and one generation row per request
 | Configuration | Quick recorded checks | Full recorded checks |
 | --- | ---: | ---: |
 | Existing JS suite, fresh, unprofiled | 150 | 1,326 |
-| JS suite needing explicit backend preparation (profiling or reuse) | 154 | 1,526 |
+| JS suite needing explicit backend preparation (profiling, reuse or candidate scheduler) | 154 | 1,526 |
 | Wasm-only suite | 154 | 1,526 |
 | Paired suite | 162 | 1,926 |
 | Generation-only, single backend | 8 | 400 |

@@ -52,7 +52,7 @@ function updateClock() {
 function taskLabel(task) {
   if (task.kind === 'cold-count') return `Worker startup ${task.repeat+1}`;
   if (task.kind === 'backend-init') return `Preparing ${task.backend==='js'?'JavaScript':'Wasm uniqueness hybrid'} backend`;
-  if (task.kind === 'generate') return `${task.level===4?'Expert':'Master'} generation · ${task.symmetry==='rot180'?'rotational symmetry':'no symmetry'}${task.backend?` · ${task.backend==='js'?'JavaScript':'Wasm uniqueness hybrid'}`:''}${task.profile?' · instrumented':''}`;
+  if (task.kind === 'generate') return `${task.level===4?'Expert':'Master'} generation · ${task.symmetry==='rot180'?'rotational symmetry':'no symmetry'}${task.backend?` · ${task.backend==='js'?'JavaScript':'Wasm uniqueness hybrid'}`:''}${task.scheduler&&task.scheduler.policy!=='timer-checkpoints'?' · '+task.scheduler.policy:''}${task.profile?' · instrumented':''}`;
   const kind = task.kind==='warmup' ? 'Warmup' : task.kind==='grade' ? 'Import grading' : 'Solution counting';
   return `${kind} · ${task.fixture?.id ?? task.group}${task.limit?` · cap ${task.limit}`:''}${task.repeat!=null?` · repeat ${task.repeat+1}`:''}`;
 }
@@ -98,7 +98,7 @@ $('run').onclick = async () => {
   $('completed').textContent = 'Preparing…'; $('current-test').textContent = ''; $('outcomes').textContent = '';
   $('results').textContent = 'No checks recorded yet.'; $('phase-progress').textContent = '';
   $('status').textContent = diagnosticProfile?'Preparing diagnostic benchmark':'Preparing benchmark';
-  $('diagnostic-state').textContent=diagnosticProfile?`Diagnostic profiling: generation phases, technique searches and timer waits. ${reuseWorkers?'Workers reused within each backend.':'Fresh worker for each generation.'} Timings include instrumentation overhead.`:'';
+  $('diagnostic-state').textContent=diagnosticProfile?`Diagnostic profiling: generation phases, technique searches and timer waits. ${reuseWorkers?'Workers reused within each backend.':'Fresh worker for each generation.'} Timings include instrumentation overhead.`:`Scheduler: ${configuration.scheduler.policy}. Workers: ${configuration.workerPolicy}.`;
   window.syntheticBench.runId = newRunId(); $('run-id').textContent = window.syntheticBench.runId;
   const environment = observeEnvironment(), detected = showDetection(environment);
   const declared = {physicalSE:$('physical').checked,os:$('os').value.trim()||null,browser:$('browser').value.trim()||null,modelNumber:$('model-number').value.trim().toUpperCase()||null};

@@ -349,3 +349,44 @@ test('a failed Wasm-only generation run cannot silently execute JS',async({page}
  expect(gen).toHaveLength(4);expect(gen.every(row=>row.backend==='wasm-uniqueness'&&row.status==='unavailable')).toBe(true);
  expect(r.generationPairs).toBeUndefined();
 });
+
+for(const policy of ['timer-checkpoints','message-chunks','sync'])test(`experimental ${policy} executes matching paired generation with explicit policy`,async({page})=>{
+ await page.goto('/synthetic-bench.html');
+ const rows=await page.evaluate(async policy=>{
+  const corpus=await(await fetch('/js/synthetic-bench/corpus.json')).json();
+  corpus.generation.levels=[4];corpus.generation.symmetries=['none'];
+  return window.syntheticBench.runSuite(corpus,{backend:'paired',scope:'generation',scheduler:policy,diagnosticProfile:true});
+ },policy);
+ const gen=rows.filter(r=>r.kind==='generate');expect(rows).toHaveLength(4);
+ expect(gen.every(r=>r.status==='ok'&&r.effectiveScheduler.actual===policy)).toBe(true);
+ expect(gen[0].result.puzzle).toEqual(gen[1].result.puzzle);
+ if(policy==='sync')expect(gen.every(r=>r.result.profile.yield.calls===0)).toBe(true);
+});
+
+test('unsupported message scheduling is unavailable rather than silently timed',async({page})=>{
+ await page.route('**/js/synthetic-bench/worker.js',async route=>{
+  const response=await route.fetch();await route.fulfill({response,body:await response.text()+'\nself.MessageChannel=undefined;'});
+ });
+ await page.goto('/synthetic-bench.html');
+ const rows=await page.evaluate(async()=>{
+  const corpus=await(await fetch('/js/synthetic-bench/corpus.json')).json();corpus.generation.levels=[4];corpus.generation.symmetries=['none'];
+  return window.syntheticBench.runSuite(corpus,{backend:'js',scope:'generation',scheduler:'message-chunks'});
+ });
+ const row=rows.find(r=>r.kind==='generate');expect(row.status).toBe('unavailable');
+ expect(row.requestedScheduler.policy).toBe('message-chunks');expect(row.effectiveScheduler).toBeNull();
+});
+
+for(const policy of ['message-chunks','sync'])test(`${policy} retains parent deadline and cancellation protection`,async({page})=>{
+ await page.goto('/synthetic-bench.html');
+ const result=await page.evaluate(async policy=>{
+  const {BenchWorker}=await import('/js/synthetic-bench/client.js');
+  const first=new BenchWorker();await first.request({kind:'initialize-generation',backend:'js'});
+  const task={kind:'generate',backend:'js',level:5,seed:'scheduler-hard-stop',symmetry:'rot180',budgetMs:8000,scheduler:{policy,chunkMs:8}};
+  const timeout=await first.request(task,{timeoutMs:1});
+  const second=new BenchWorker();await second.request({kind:'initialize-generation',backend:'js'});
+  const controller=new AbortController(),pending=second.request(task,{signal:controller.signal});
+  setTimeout(()=>controller.abort(),1);const cancelled=await pending;
+  return {timeout,cancelled,closed:first.closed&&second.closed};
+ },policy);
+ expect(result.timeout.status).toBe('watchdog');expect(result.cancelled.status).toBe('cancelled');expect(result.closed).toBe(true);
+});
