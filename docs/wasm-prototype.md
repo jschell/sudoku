@@ -50,10 +50,10 @@ Phase profiling is separate from the uninstrumented paired benchmark. Its fill/u
 - Differential capped count/first-solution tests compare against JS and an independent reference counter.
 - Fixed-attempt generation tests compare the original engine-4, experimental JS and hybrid paths, including Unicode seeds, asynchronous checkpoints and both symmetries.
 - Existing pack/reproduction tests remain required. No published engine source or pack is changed.
-- The initial paired phone run measured about a 10% median reduction among common-success pairs with the previous 6,022-byte kernel. The optimized kernel has not yet been measured on that phone. See [the investigation](../calibration/wasm-performance-investigation.md).
-- The uploaded full phone run provides a JS baseline (195/200 generation successes under its eight-second budget), not a Wasm comparison or exact-model attestation.
+- The initial paired phone run measured about a 10% median reduction among common-success pairs with the previous 6,022-byte kernel. A subsequent optimized, uninstrumented Full phone run measured a 12.12% median reduction across 194 common-success pairs and 198/200 hybrid successes. These are separate sessions, not an isolated causal estimate of the kernel change. See [the next-revision evidence and plan](benchmark-next-revision-plan.md#4-evidence-that-determines-priority) and [the earlier investigation](../calibration/wasm-performance-investigation.md).
+- The original uploaded JS-only phone baseline had 195/200 generation successes under its eight-second budget. Later paired/profiling reports provide additional evidence; none attest the exact hardware model.
 
-Next: rerun uninstrumented paired measurements with the optimized kernel on physical iPhone, iPad and desktop, and run a separate diagnostic profile to measure phase/finder costs and timer waiting. Review all four level/symmetry cells and initialization/failure costs, then choose grading kernels using profile evidence. Full grading/generation ports, production routing and adoption gates remain pending. The thresholds in the implementation plan have not been met or relaxed.
+Next: implement the [backend/scope and scheduling handoff plan](benchmark-next-revision-plan.md), starting with its [progress ledger](benchmark-progress.md). Initial phone profiling confirms substantial awaited timer time. Fresh scheduler-candidate comparisons and broader iPad/desktop evidence remain pending; review all four level/symmetry cells and initialization/failure costs before selecting further grading kernels. Full grading/generation ports, production routing and adoption gates remain pending. The thresholds in the implementation plan have not been met or relaxed.
 
 
 ## Optional phone diagnostics
