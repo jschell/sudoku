@@ -15,7 +15,7 @@ Use pending / active / in review / complete / blocked; record commits, exact tes
 | Stage | Status | Deliverable | Acceptance / next action |
 | --- | --- | --- | --- |
 | C0 Plan | complete | This document; link from benchmark ledger | Commit before runtime changes |
-| C1 Shared scheduling | pending | Move neutral scheduler implementation outside experimental tree; keep old import path compatible; add opt-in engine-4 scheduling hook and worker adapter | Existing default generator APIs and frozen files unchanged; channels close on success/error/Stop; explicit requested/actual/fallback metadata |
+| C1 Shared scheduling | complete | Move neutral scheduler implementation outside experimental tree; keep old import path compatible; add opt-in engine-4 scheduling hook and worker adapter | Existing default generator APIs and frozen files unchanged; channels close on success/error/Stop; explicit requested/actual/fallback metadata |
 | C2 Worker integration | pending | Current production JS worker uses message chunks; timers remain an explicit compatibility fallback when MessageChannel cannot initialize | Automated busy Stop, hard watchdog, hide, stale replies/recreation, completion/error cleanup and offline/browser responsiveness; same fixed-work outputs/grades across all levels/symmetries/Unicode seeds. Confirm manual phone Stop/UI before declaring physical adoption complete |
 | C3 Grading candidate | pending | Isolated JS strong-link search reuses digit graphs across counts within one easiest-step search; ordered traversal/proof metadata preserved | Cache scoped to one exact unchanged state, never reused after placements/eliminations; null searches, errors and deadline checks retained; baseline remains selectable in developer evaluation |
 | C4 Parity and measurement | pending | Full trace/finder parity, mutation/isolation tests, repeatable developer grading benchmark with construction/search attribution | Node timing informational; report observed changes, including regressions; phone validation needed before grading adoption |
@@ -40,3 +40,7 @@ Run focused Node tests during each stage, then engine guardrails, Wasm identity,
 ### 2026-12-17 — plan created
 
 Reviewed current generator, worker protocol/client, diagnostic grader and strong-link finder. The current engine already exposes a custom yield function; adding a checkpoint predicate permits time-budget scheduling at the same generator checkpoints used by the experiment. Strong-link counts currently rebuild the same digit links/adjacency on each invocation, making per-step sharing a concrete candidate. Next: C1 shared mechanism, then worker lifecycle integration.
+
+### C1 — shared boundary implemented
+
+Moved the unchanged mechanism to `js/task-scheduler.js`, retained the diagnostic re-export, and added an explicit engine-4 checkpoint predicate while preserving the existing four-checkpoint default. The generator iterator closes on thrown yields. Focused parity/scheduler tests cover deterministic output and both backends; frozen engines 2/3 are untouched. Next: worker-owned lifetime, explicit fallback and browser lifecycle contracts.

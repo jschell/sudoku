@@ -75,5 +75,7 @@ export function generate(level,seed,options={}){return generateWithStats(level,s
 const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
 export async function generateAsync(level,seed,options={}){
  const it=run(level,seed,options);let n=0;
- for(;;){const r=it.next();if(r.done)return r.value;if(++n%4===0)await (options.yieldFn??tick)();}
+ const shouldYield=options.shouldYield??(steps=>steps%4===0);
+ try{for(;;){const r=it.next();if(r.done)return r.value;if(shouldYield(++n))await (options.yieldFn??tick)();}}
+ finally{it.return();}
 }
