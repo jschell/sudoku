@@ -10,7 +10,7 @@ import { DIAGNOSTIC_VERSION } from '../js/synthetic-bench/release.js';
 
 const root = new URL('..', import.meta.url).pathname;
 const out = process.argv[2] ?? join(root, '_site');
-export const SITE_FILES = ['index.html', 'app.css', 'manifest.webmanifest', 'check.html', 'bench.html', 'generation-study.html', 'synthetic-bench.html', 'icons', 'js', 'puzzles', 'packs'];
+export const SITE_FILES = ['index.html', 'app.css', 'manifest.webmanifest', 'check.html', 'bench.html', 'generation-study.html', 'synthetic-bench.html', 'grading-bench.html', 'icons', 'js', 'puzzles', 'packs'];
 
 const walk = (d) => readdirSync(d).flatMap((n) => {
   const p = join(d, n);
@@ -31,7 +31,7 @@ const version = hash.digest('hex').slice(0, 12);
 // source payload (with placeholders); generated identity files do not hash themselves.
 const kernelManifest=JSON.parse(readFileSync(join(out,'js/wasm/sudoku-core-v1.json'),'utf8'));
 const kernel={abiVersion:kernelManifest.abiVersion,bytes:kernelManifest.bytes,binarySha256:kernelManifest.binarySha256};
-for(const path of ['synthetic-bench.html','js/synthetic-bench/release.js']){
+for(const path of ['synthetic-bench.html','grading-bench.html','js/synthetic-bench/release.js']){
  const source=readFileSync(join(out,path),'utf8').replaceAll('__DIAGNOSTIC_BUILD__',version).replace('null /* __DIAGNOSTIC_KERNEL__ */',JSON.stringify(kernel));
  writeFileSync(join(out,path),source);
 }

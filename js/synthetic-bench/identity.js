@@ -1,5 +1,5 @@
 const digest=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
-export async function sourceIdentity({signal,pairedGeneration=false,onProgress=()=>{}}={}) {
+export async function sourceIdentity({signal,pairedGeneration=false,onProgress=()=>{},extraPaths=[]}={}) {
   const files={},identityWarnings=[],seen=new Set(),root=new URL('../../',import.meta.url);
   async function visit(url) {
     if(seen.has(url.href))return;seen.add(url.href);
@@ -15,6 +15,7 @@ export async function sourceIdentity({signal,pairedGeneration=false,onProgress=(
     }
   }
   for(const path of ['synthetic-bench.html','js/synthetic-bench/page.js','js/synthetic-bench/client.js','js/synthetic-bench/core.js','js/synthetic-bench/probe.js','js/synthetic-bench/worker.js','js/synthetic-bench/identity.js','js/synthetic-bench/corpus.json'])await visit(new URL(path,root));
+  for(const path of extraPaths)await visit(new URL(path,root));
   if(pairedGeneration)for(const path of ['js/wasm/sudoku-core-v1.wasm','js/wasm/sudoku-core-v1.json']) {
     try { await visit(new URL(path,root)); }
     catch(error) { if(signal?.aborted)throw error;identityWarnings.push({path,error:String(error?.message??error)}); }

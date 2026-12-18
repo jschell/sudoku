@@ -1,8 +1,8 @@
 import {normalizeConfiguration} from './config.js';
 // One sequential diagnostic worker. Parent deadlines include startup and replies.
 export class BenchWorker {
-  constructor() {
-    this.worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
+  constructor({workerURL=new URL('./worker.js',import.meta.url)}={}) {
+    this.worker=new Worker(workerURL,{type:'module'});
     this.n=0;this.closed=false;this.pending=null;
     const start=performance.now();
     this.ready=new Promise(resolve=>{this.readyResolve=resolve;});

@@ -1,7 +1,7 @@
 import {DIAGNOSTIC_VERSION,DIAGNOSTIC_BUILD,BUNDLED_KERNEL} from './release.js';
 const normalized=id=>/^[a-f0-9]{12}$/.test(id??'')?id:'development';
 const kernelLabel=k=>k?`ABI ${k.abiVersion} · ${k.bytes.toLocaleString('en-US')} bytes · SHA-256 ${k.binarySha256}`:'Unavailable in this development build';
-export function mountReleaseView(){
+export function mountReleaseView({usesKernel=true}={}){
  const $=id=>document.getElementById(id);
  const fields=[['Release','diagnostic-version'],['Build','diagnostic-build'],['Bundled Wasm kernel','kernel-version'],['Loaded Wasm kernel','loaded-kernel'],['Offline cache build','cache-version']];
  const required=[...fields.map(([,id])=>id),'check-release','release-consistency','release-status'];
@@ -26,7 +26,7 @@ export function mountReleaseView(){
   $('diagnostic-version').textContent=`Diagnostics ${state.version}`;
   $('diagnostic-build').textContent=state.buildId;
   $('kernel-version').textContent=kernelLabel(state.bundledKernel);
-  $('loaded-kernel').textContent=state.loadedKernel?kernelLabel(state.loadedKernel):'Not loaded; verified when the Wasm comparison runs.';
+  $('loaded-kernel').textContent=!usesKernel?'Not used by this JavaScript-only study.':state.loadedKernel?kernelLabel(state.loadedKernel):'Not loaded; verified when the Wasm comparison runs.';
   $('cache-version').textContent=state.cache.version??(state.cache.status==='not-controlled'?'No service worker controls this page.':'Cache version unavailable.');
   const mixed=state.cache.status==='controller-changed'||state.pageBuildId!==state.buildId||(state.cache.version&&state.cache.version!==state.buildId)||
    (state.loadedKernel&&state.bundledKernel&&state.loadedKernel.binarySha256!==state.bundledKernel.binarySha256);

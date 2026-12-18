@@ -118,7 +118,7 @@ test('paired generation runs sequential balanced backends and exports binary ide
   await expect(page.locator('#status')).toContainText('Completed',{timeout:165000});
   const r=await page.evaluate(()=>window.syntheticBench.report);
   expect(r.complete).toBe(true);expect(r.rows).toHaveLength(162);expect(r.generationPairs).toHaveLength(4);
-  expect(r.diagnosticRelease.version).toBe('1.2.0');expect(r.diagnosticRelease.buildId).toMatch(/^[a-f0-9]{12}$/);
+  expect(r.diagnosticRelease.version).toBe('1.3.0');expect(r.diagnosticRelease.buildId).toMatch(/^[a-f0-9]{12}$/);
   expect(r.diagnosticRelease.loadedKernel.binarySha256).toBe(r.files['js/wasm/sudoku-core-v1.wasm'].sha256);
   await expect(page.locator('#loaded-kernel')).toContainText(r.diagnosticRelease.loadedKernel.binarySha256);
   expect(r.files['js/wasm/sudoku-core-v1.wasm'].sha256).toMatch(/^[0-9a-f]{64}$/);
@@ -258,7 +258,7 @@ test('Settings links to diagnostics with stamped release and deployed build stat
  await page.goto('/');await page.locator('#to-settings').click();
  await page.locator('#benchmark-link').click();
  await expect(page).toHaveURL(/synthetic-bench\.html$/);
- await expect(page.locator('#diagnostic-version')).toHaveText('Diagnostics 1.2.0');
+ await expect(page.locator('#diagnostic-version')).toHaveText('Diagnostics 1.3.0');
  await expect(page.locator('#diagnostic-build')).toHaveText(/^[a-f0-9]{12}$/);
  await expect(page.locator('#kernel-version')).toContainText('6,949 bytes');
  await expect(page.locator('#release-status')).toHaveText('This build matches the deployed release.');
@@ -301,7 +301,7 @@ test('a current diagnostic script explains an older HTML shell instead of failin
   await route.fulfill({response,body:html.replace(/<section aria-labelledby="release-heading">[\s\S]*?<\/section>/,'')});
  });
  await page.goto('/synthetic-bench.html');
- await expect(page.locator('#diagnostic-version')).toHaveText('Diagnostics 1.2.0');
+ await expect(page.locator('#diagnostic-version')).toHaveText('Diagnostics 1.3.0');
  await expect(page.locator('#release-consistency')).toContainText('versions differ');
  await page.locator('#run').click();await page.locator('#stop').click();
  await expect(page.locator('#status')).toContainText('Stopped');
