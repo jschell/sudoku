@@ -86,9 +86,17 @@ This phase implements the next target after C0–C5. Production grading stays pi
 | Stage | Status | Deliverable and acceptance |
 | --- | --- | --- |
 | D0 Scope | complete | Commit this extension before implementation; preserve every pinned engine/rating/pack/kernel identity |
-| D1 Scratch traversal | active | Explicit experimental variant; bounded path/cell/unit flags and ordered stacks; same digit/link/adjacency order, scoring, tie breaks, proof metadata and check calls; Set variant remains default/control |
-| D2 Parity | pending | Exact finder and complete-grade parity, positive 3/4/5-link cases, grouped endpoints, nulls, mutation guards, cancellation and repeated/reentrant context isolation |
-| D3 Measurement | pending | Three-way balanced reference/Set/scratch developer study with all outcomes, per-fixture/hard-case results and separate attribution; retain raw trial provenance |
+| D1 Scratch traversal | complete | Explicit experimental variant; bounded path/cell/unit flags and ordered stacks; same digit/link/adjacency order, scoring, tie breaks, proof metadata and check calls; Set variant remains default/control |
+| D2 Parity | complete | Exact finder and complete-grade parity, positive 3/4/5-link cases, grouped endpoints, nulls, mutation guards, cancellation and repeated/reentrant context isolation |
+| D3 Measurement | active | Three-way balanced reference/Set/scratch developer study with all outcomes, per-fixture/hard-case results and separate attribution; retain raw trial provenance |
 | D4 Decision and delivery | pending | Merge isolated candidate after CI; expose a phone experiment only if benefit is repeatable. Keep production grader unchanged pending phone evidence and original gates; record continuation/defer decision |
 
 Commit milestones separately and update this table with actual results. If measurements are weak or regress, retain that evidence rather than expanding optimization scope or choosing favorable trials. No automatic production or Wasm grading activation.
+
+### D1 — scratch candidate implemented
+
+Added explicit `scratch` traversal alongside the unchanged default Set traversal. Path/cell/unit membership uses bounded flags and ordered stacks local to each digit search; result metadata is copied only for a winning deduction. Branch state unwinds in `finally` on cancellation/errors. The candidate keeps digit/link/adjacency order, scoring, tie breaks and checks. Initial 24 complete grade results match production on the diagnostic corpus with uniqueness proof enabled/disabled; existing graph-control tests pass. Next: broad direct-finder/grade parity, positive/grouped cases, cancellation/reentrancy, then three-way timing. Production grader remains untouched.
+
+### D2 — parity milestone
+
+Thirteen focused finder/grade tests pass across scratch and graph controls. Coverage includes complete grading traces on corpus/development/generated samples, all technique fixtures, deterministic pencilmark states with positive grouped and 3/4/5-link deductions, exhaustive non-vacuous long-link proofs, exact cancellation-check counts, thrown checks/recovery, same-context reentrant calls and stale-state rejection. Scratch state remains read-only and local to each search. D1/D2 are ready for an isolated-candidate PR; D3 now adds balanced reference/Set/scratch timing and per-cohort reporting. No production grading changes or measured speedup are claimed yet.

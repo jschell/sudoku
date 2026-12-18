@@ -1,11 +1,13 @@
 // Longer S-W-S-...-S chains. Every strong edge guarantees one endpoint true;
 // weak edges exclude simultaneous truths. Thus one outer endpoint is true.
+import {searchScratch} from './strong-link-traversal.js';
 import { groupedLinks } from '../engine/techniques/grouped.js';
 import { bit } from '../engine/grid.js';
 import { makeStep,peerMatrix } from '../engine/techniques/common.js';
 // One context per unchanged easiest-step search. Ordered graph data can be
 // shared by counts 3/4/5, but never across a placement or elimination.
-export function createStrongLinkSearch(state,{check=()=>{},profile=null,reuseGraphs=true}={}){
+export function createStrongLinkSearch(state,{check=()=>{},profile=null,reuseGraphs=true,traversal='sets'}={}){
+ if(!['sets','scratch'].includes(traversal))throw RangeError('Unknown strong-link traversal');
  const {geo}=state,N=geo.cellCount,peers=peerMatrix(geo),values=state.values.slice(),cands=state.cands.slice(),graphs=new Map();
  const sees=(a,b)=>a.every(x=>b.every(y=>peers[x*N+y]));
  const measure=(metric,fn)=>{if(!profile)return fn();const start=performance.now();metric.calls++;try{return fn();}finally{metric.elapsedMs+=performance.now()-start;}};
@@ -24,7 +26,8 @@ export function createStrongLinkSearch(state,{check=()=>{},profile=null,reuseGra
   if(!reuseGraphs)graphs.clear();
   let best=null;
   for(let digit=1;digit<=geo.size;digit++){
-   check();const {links,adjacency}=graph(digit);
+   check();const current=graph(digit),{links,adjacency}=current;
+   if(traversal==='scratch'){best=searchScratch(state,current,{digit,count,best,check,peers});continue;}
     function visit(path,used,units){
       check();const left=links[path[0]],right=links[path.at(-1)];
       if(path.length===count){
