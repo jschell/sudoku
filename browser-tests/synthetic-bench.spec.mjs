@@ -390,3 +390,19 @@ for(const policy of ['message-chunks','sync'])test(`${policy} retains parent dea
  },policy);
  expect(result.timeout.status).toBe('watchdog');expect(result.cancelled.status).toBe('cancelled');expect(result.closed).toBe(true);
 });
+
+for(const backend of ['js','wasm-uniqueness'])for(const scope of ['generation','suite'])test(`${backend} ${scope} executes selected tasks after offline restart`,async({page,context})=>{
+ test.setTimeout(90000);
+ await page.goto('/');await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
+ await page.goto('/synthetic-bench.html');await context.setOffline(true);
+ try{
+  await page.reload();
+  const rows=await page.evaluate(async({backend,scope})=>{
+   const corpus=await(await fetch('/js/synthetic-bench/corpus.json')).json();
+   corpus.cases=corpus.cases.slice(0,1);corpus.generation.levels=[4];corpus.generation.symmetries=['none'];
+   return window.syntheticBench.runSuite(corpus,{backend,scope,scheduler:'message-chunks'});
+  },{backend,scope});
+  expect(rows.filter(r=>['error','unavailable','mismatch','off-target'].includes(r.status))).toEqual([]);
+  expect(rows.filter(r=>r.kind==='generate')).toHaveLength(1);
+ }finally{await context.setOffline(false);}
+});
