@@ -3,13 +3,13 @@
 Plan: [benchmark-next-revision-plan.md](benchmark-next-revision-plan.md).
 Phone procedure: [scheduler-phone-runbook.md](scheduler-phone-runbook.md).
 Next implementation: [scheduler-adoption-grading-plan.md](scheduler-adoption-grading-plan.md).
-Updated: 2026-12-17 (America/Los_Angeles).
+Updated: 2026-12-18 (America/Los_Angeles).
 
 ## Current handoff
 
-- **State:** B1/B2 complete and merged in PR #52; B3 complete and merged in PR #53. B4 Full exports are analyzed and JS worker message scheduling is integrated (PR #55); manual phone lifecycle observations remain. B5 initial graph study/decision is complete (PR #56); production grading remains unchanged.
-- **Current blocker:** none for B1–B3. Fresh Full evidence and automated lifecycle checks are recorded; manual phone conditions/Stop/UI observations remain. Grading study gains are mixed and insufficient for adoption.
-- **Next concrete action:** confirm physical lifecycle behavior for the integrated JS scheduler, then scope ordered DFS allocation reduction if continuing grading work. See the next implementation plan and [grading study](grading-graph-study.md).
+- **State:** B1/B2 complete and merged in PR #52; B3 complete and merged in PR #53. B4 is complete: Full exports are analyzed, JS worker scheduling is integrated (PR #55), and the user reported the requested phone checks passed on 2026-12-18. B5 initial graph study/decision is complete (PR #56); production grading remains unchanged.
+- **Current blocker:** none for scheduler adoption. Full evidence, automated lifecycle checks and user-reported phone passes are recorded; exact model/power/thermal conditions remain unspecified. Grading study gains are mixed and insufficient for adoption.
+- **Next concrete action:** scope ordered DFS allocation reduction if continuing grading work; keep production grading unchanged until evidence supports adoption. See the next implementation plan and [grading study](grading-graph-study.md).
 - **Do not confuse with completed work:** optimized kernel, profiling, build badge and Settings link already exist. B1/B2 selectors and filenames are merged; confirm Pages deployment/update before comparing a phone export.
 - **Export naming:** [issue #50](https://github.com/jschell/sudoku/issues/50) implemented in PR #52: backend, Quick/Full and ISO 8601 UTC run timestamp.
 
@@ -22,7 +22,7 @@ Use `not started`, `in progress`, `blocked`, `in review` or `complete`. A comple
 | B1 Backend/scope/configuration | complete | PR #52 (three implementation commits) | 48-combination planning; all Node 22/24/26 checks; 206 Chromium/WebKit tests | Defaults and frozen engines preserved |
 | B2 Exports/filenames/release/offline | complete | PR #52; closes #50 | Filename provenance tests, browser downloads, release/offline regression suite | Additional selected-scope offline cases are included with B3 |
 | B3 Scheduler experiments | complete | [PR #53](https://github.com/jschell/sudoku/pull/53), merge `8b3e90d` | All six CI jobs and pinned rebuild pass; 225 browser passes, one WebKit learning-navigation retry passed | Experimental policies only; Full phone evidence now recorded in B4 |
-| B4 Physical comparison/decision | in progress | [Full results](scheduler-full-phone-results-2026-12-17.md); helper PR #54 | Both runs 800/800 checks; 395 common-success outputs match; 795 outputs revalidated | JS worker integration merged in #55; physical Stop/UI/conditions still pending |
+| B4 Physical comparison/decision | complete | [Full results](scheduler-full-phone-results-2026-12-17.md); helper PR #54 | Both runs 800/800 checks; 395 common-success outputs match; 795 outputs revalidated | JS integration #55; user-reported phone checks passed 2026-12-18; conditions unspecified |
 | B5 Grading optimization decision | complete | [Study](grading-graph-study.md), PR #56 | Full trace/proof parity; three Node processes include a regression | Keep production grading unchanged; next candidate is ordered DFS allocation reduction, not an immediate Wasm port |
 
 ## Acceptance checklist
@@ -56,12 +56,12 @@ Use `not started`, `in progress`, `blocked`, `in review` or `complete`. A comple
 
 ### B4 / B5
 
-- [ ] Comparison protocol frozen before final runs; exact artifact identities recorded.
-- [ ] Baseline/candidate physical results and declared conditions linked.
-- [ ] All four cells, paired outcomes, failures and initialization costs reported.
-- [ ] Diagnostic timing kept separate from uninstrumented performance claims.
-- [ ] Retain/revise/defer decision and next bottleneck recorded.
-- [ ] Grading scope estimated and parity/proof requirements retained before a port.
+- [x] Comparison protocol frozen before final runs; exact artifact identities recorded.
+- [x] Baseline/candidate physical results and declared conditions linked.
+- [x] All four cells, paired outcomes, failures and initialization costs reported.
+- [x] Diagnostic timing kept separate from uninstrumented performance claims.
+- [x] Retain/revise/defer decision and next bottleneck recorded.
+- [x] Initial JS grading scope and parity/proof requirements recorded; broader port deferred after mixed results.
 
 ## Already completed baseline
 
@@ -145,3 +145,7 @@ C1 shared scheduling and C2 worker integration are implemented on `feat/producti
 ### 2026-12-17 — scheduler integration and grading study merged
 
 C0–C5 software implementation/evaluation is complete in the [next implementation plan](scheduler-adoption-grading-plan.md), with remaining physical observations and a concrete future grading target. PR #55 integrates message chunks for current JS workers using the frozen generator's existing hook and explicit fallback; hide/exit cancel foreground work and cannot restart optional filling. PR #56 retains the isolated graph candidate and all mixed study outcomes; production grading stays unchanged. All 444 local tests and both final CI runs passed, including 238 Chromium/WebKit tests each with no retries reported, all Node 22/24/26 checks, and pinned rebuilds. Main merge trees retain pinned engine/rating/pack/kernel identities. This documentation update does not assert manual phone lifecycle completion or a new measured gain for the slightly coarser production adapter.
+
+### 2026-12-18 — phone lifecycle checks passed (user report)
+
+The user replied “Passed” to the requested phone checklist: generated-code completion/status cleanup, cancellation, hide/resume without stale puzzle opening, offline generation from cached app files, and cancellation/hide with optional extra generation enabled (alongside the default disabled case). Record these as user-reported manual passes, not automated telemetry or independent hardware attestation. No exact model, charging, Low Power Mode, thermal condition, per-case recording or new timing artifact was supplied; those remain unspecified. B4's remaining manual functional checks are complete. Existing Full timing evidence and limits are unchanged; this does not add a performance measurement for the production adapter. Next planned optimization remains ordered strong-link DFS allocation reduction, with production grading and Wasm routing unchanged.
