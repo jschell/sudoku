@@ -31,11 +31,11 @@ self.onmessage=async({data:{id,task}})=>{
     } else if(task.kind==='generate') {
       if(task.backend&&task.initializeBackend!==false&&generationBackend?.metadata.backend!==task.backend)throw Error('requested generation backend is not initialized');
       const generate=task.backend&&task.initializeBackend!==false?generationBackend.generateAsync:generateAsync;
-      const r=await generate(task.level,task.seed,{symmetry:task.symmetry,budgetMs:task.budgetMs,maxAttempts:task.maxAttempts??Infinity,expertHardSteps:1,mutations:3,...(task.profile?{profile:true}:{})});
-      result=r;
+      const r=await generate(task.level,task.seed,{symmetry:task.symmetry,budgetMs:task.budgetMs,maxAttempts:task.maxAttempts??Infinity,scheduler:task.scheduler,expertHardSteps:1,mutations:3,...(task.profile?{profile:true}:{})});
+      result={...r,scheduler:r.scheduler??{requested:'timer-checkpoints',actual:'timer-checkpoints',chunkMs:null}};
       status=r.puzzle?(selectable(r.puzzle,task.level)?'ok':'off-target'):(r.reason==='timeout'?'timeout':'failed');
     } else throw Error('unknown task');
     self.postMessage({id,status,computeMs:performance.now()-start,result});
-  }catch(error){self.postMessage({id,status:'error',computeMs:performance.now()-start,error:String(error?.message??error)});}
+  }catch(error){self.postMessage({id,status:error?.code==='SCHEDULER_UNAVAILABLE'?'unavailable':'error',computeMs:performance.now()-start,error:String(error?.message??error)});}
 };
 self.postMessage({ready:true});

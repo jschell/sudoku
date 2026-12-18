@@ -101,7 +101,7 @@ export async function runSuite(corpus,options={}) {
       begin(task);
       const r=initialization&&initialization.status!=='ok'?{status:'unavailable',elapsedMs:0,error:`${task.backend} initialization failed: ${initialization.error??initialization.status}`}:
         await worker.request(task,{signal});
-      await record({...r,kind:task.kind,group:task.group,repeat:task.repeat,level:task.level,symmetry:task.symmetry,seed:task.seed,...pairFields,
+      await record({...r,kind:task.kind,group:task.group,repeat:task.repeat,level:task.level,symmetry:task.symmetry,seed:task.seed,...(task.kind==='generate'?{requestedScheduler:task.scheduler,effectiveScheduler:r.result?.scheduler??null}:{}),...pairFields,
         ...(initialization?{initializationStatus:initialization.status,initializationMs:initialization.result?.initMs??null,
           initializationElapsedMs:initialization.elapsedMs,totalElapsedMs:initialization.elapsedMs+r.elapsedMs,
           backendMetadata:initialization.result?.metadata??null,

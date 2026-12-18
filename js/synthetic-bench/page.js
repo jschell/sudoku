@@ -88,7 +88,7 @@ $('results').parentElement.addEventListener('toggle',()=>{ if(report) $('results
 $('run').onclick = async () => {
   releaseView.pause();
   controller = new AbortController();
-  const signal = controller.signal, configuration=normalizeConfiguration({mode:$('mode').value,backend:$('backend').value,scope:$('test-scope').value,diagnosticProfile:$('diagnostic-profile').checked,workerPolicy:$('reuse-workers').checked?'reuse-per-backend':'fresh'});
+  const signal = controller.signal, configuration=normalizeConfiguration({mode:$('mode').value,backend:$('backend').value,scope:$('test-scope').value,diagnosticProfile:$('diagnostic-profile').checked,workerPolicy:$('reuse-workers').checked?'reuse-per-backend':'fresh',scheduler:$('scheduler').value});
   const {mode,scope,diagnosticProfile}=configuration,pairedGeneration=configuration.backend==='paired',reuseWorkers=configuration.workerPolicy==='reuse-per-backend';
   runStarted = performance.now(); activeTask = null; stopReason = null;
   $('run').disabled = true; $('configuration').disabled = true; $('stop').disabled = false; $('save').disabled = true;
@@ -126,7 +126,7 @@ $('run').onclick = async () => {
     const response = await fetch('./js/synthetic-bench/corpus.json',{signal});
     if(!response.ok) throw Error('Could not load the benchmark corpus');
     const corpus = await response.json();
-    report.generationPolicy={...corpus.generation,expertHardSteps:1,mutations:3,initializationTimeoutMs:15000,watchdogAllowanceMs:250};
+    report.generationPolicy={scheduler:configuration.scheduler,...corpus.generation,expertHardSteps:1,mutations:3,initializationTimeoutMs:15000,watchdogAllowanceMs:250};
     report.planned = suiteSize(corpus,mode,configuration);
     report.calibration = scope==='generation'?{status:'not-requested'}:!environment.capabilities.webAssembly?{status:'unavailable',reason:'WebAssembly unavailable for calibration probes'}:await calibration({signal,onProgress:async({scope})=>{
       $('status').textContent=scope==='page'?'Calibrating browser':'Calibrating worker';

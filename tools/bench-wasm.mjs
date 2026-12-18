@@ -11,12 +11,12 @@ import {normalizeConfiguration} from '../js/synthetic-bench/config.js';
 import {selectable} from '../js/library-format.js';
 const args=process.argv.slice(2);
 const option=(name,fallback)=>args.find(a=>a.startsWith(`--${name}=`))?.slice(name.length+3)??fallback;
-for(const arg of args)if(!/^--(?:mode|backend|scope|max-attempts|budget-ms|out)=/.test(arg)&&arg!=='--profile')throw Error(`Unknown option: ${arg}`);
+for(const arg of args)if(!/^--(?:mode|backend|scope|scheduler|max-attempts|budget-ms|out)=/.test(arg)&&arg!=='--profile')throw Error(`Unknown option: ${arg}`);
 const mode=option('mode','quick'),maxAttempts=Number(option('max-attempts','2')),budgetMs=Number(option('budget-ms','8000')),profile=args.includes('--profile');
 if(!['quick','full'].includes(mode)||!Number.isInteger(maxAttempts)||maxAttempts<1||!Number.isFinite(budgetMs)||budgetMs<=0)throw Error('Use --mode=quick|full --max-attempts=<positive integer> --budget-ms=<positive number> [--profile] [--out=file]');
 const root=new URL('../',import.meta.url),corpus=JSON.parse(await readFile(new URL('js/synthetic-bench/corpus.json',root)));
 if(option('scope','generation')!=='generation')throw Error('bench:wasm runs generation only; use bench:synthetic for the complete suite');
-const configuration=normalizeConfiguration({mode,backend:option('backend','paired'),scope:'generation',diagnosticProfile:profile});
+const configuration=normalizeConfiguration({mode,backend:option('backend','paired'),scope:'generation',diagnosticProfile:profile,scheduler:option('scheduler','sync')});
 const tasks=buildTasks(corpus,mode,configuration).filter(t=>t.kind==='generate');
 const files={},identityWarnings=[];
 async function identity(url){
@@ -40,9 +40,9 @@ for(const task of tasks){
  const executionStart=performance.now();let row;
  if(!backend)row={status:'unavailable',error:initialization.error,elapsedMs:0};
  else try{
-   const result=backend.generateWithStats(task.level,task.seed,{symmetry:task.symmetry,maxAttempts,budgetMs,profile});
+   const result=await backend.generateAsync(task.level,task.seed,{symmetry:task.symmetry,maxAttempts,budgetMs,profile,scheduler:configuration.scheduler});
    row={result,status:result.puzzle?(selectable(result.puzzle,task.level)?'ok':'off-target'):result.reason==='timeout'?'timeout':result.reason==='attempts'?'attempts':'failed',elapsedMs:performance.now()-executionStart};
- }catch(error){row={status:'error',elapsedMs:performance.now()-executionStart,error:String(error?.message??error)};}
+ }catch(error){row={status:error?.code==='SCHEDULER_UNAVAILABLE'?'unavailable':'error',elapsedMs:performance.now()-executionStart,error:String(error?.message??error)};}
  report.rows.push({...task,...row,computeMs:row.elapsedMs,initialization,totalElapsedMs:performance.now()-requestStart,backendMetadata:backend?.metadata??null});
 }
 report.complete=true;report.elapsedMs=performance.now()-start;report.finishedAt=new Date().toISOString();

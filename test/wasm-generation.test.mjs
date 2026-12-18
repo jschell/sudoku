@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createGenerationBackend} from '../js/experimental/generator.js';
 import {generateWithStats as reference} from '../js/engine-v4/generator.js';
 
-const stable=({elapsedMs,phases,profile,...r})=>r;
+const stable=({elapsedMs,phases,profile,scheduler,...r})=>r;
 const cases=[
  [1,'parity:easy:雪','rot180'],
  [4,'synthetic-se-v1:rot180:4:0','rot180'],
