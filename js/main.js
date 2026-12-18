@@ -234,7 +234,7 @@ async function startPuzzle(puzzle, entries = null, isCurrent=canWrite) {
     if(state.cells.some(c=>!c.given&&c.value)){state.assistance=normaliseAssistance(null);state.activeTime=normaliseActiveTime(null);}
   }
   if(!await beginSession(state,isCurrent))return false;
-  if(settings?.generateOffline && canWrite()) filler?.start();
+  if(settings?.generateOffline && canWrite() && document.visibilityState==='visible') filler?.start();
   return true;
 }
 
@@ -283,7 +283,7 @@ async function puzzleFromDigits(text, sourceKind) {
   let r;
   if (client) r = await client.request({ type: 'grade', givens: local.givens });
   if (!r || (r.type === 'error' && !client)) r = await onMainThread('Checking…', () => { try { return { type: 'graded', result: gradeImport(local.givens) }; } catch { return { type: 'error' }; } });
-  if(settings?.generateOffline && canWrite()) filler?.start();
+  if(settings?.generateOffline && canWrite() && document.visibilityState==='visible') filler?.start();
   if (r.type !== 'graded') return { error: 'This puzzle could not be checked right now. Try again.' };
   const g = r.result;
   if (g.status === 'invalid') return { error: invalidMessage(g.reason) };
@@ -335,7 +335,7 @@ async function puzzleFromCode(text) {
       return puzzle ? { type: 'generated', puzzle } : { type: 'generateFailed' };
     });
   }
-  if(settings?.generateOffline && canWrite()) filler?.start();
+  if(settings?.generateOffline && canWrite() && document.visibilityState==='visible') filler?.start();
   if (r.type !== 'generated') return { error: `This puzzle couldn’t be made right now. Try again, or ${USE_LINK.charAt(0).toLowerCase()}${USE_LINK.slice(1)}` };
   const g = r.puzzle;
   return {
@@ -904,10 +904,11 @@ function wire() {
   document.addEventListener('visibilitychange', async () => {
     if (!started || !canWrite()) return;
     if (document.visibilityState === 'hidden') {
+      cancelValidation();
       pauseClock();assist?.cancel();                          // shutdown 1–2
       if (game?.state.status === 'playing') store.scheduleSave(game.state);
       store.flush();
-      filler?.stop();
+      filler?.stop();client?.stop();
       library?.stop();
     } else if ($('locked').hidden) {
       assist?.scheduleImmediate();resumeClock();render();                                      // resume 3–4
@@ -924,7 +925,7 @@ function wire() {
     if (canWrite()) store?.flush({handoff:true});
     ownershipReady = false;
     store?.cancelPending();
-    filler?.stop();
+    filler?.stop();client?.stop();
     library?.stop();
     lock?.drop();
   });  // shutdown 3

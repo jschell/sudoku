@@ -137,3 +137,7 @@ Decision: retain the candidate for reviewed integration; do not activate product
 ### 2026-12-17 — next implementation started
 
 Created the scheduler-adoption/grading plan with a C0–C5 ledger. It separates production JS scheduling from experimental grading work and retains the physical validation limits. C0 is committed before runtime edits; C1 begins with a shared scheduling boundary.
+
+### 2026-12-17 — production scheduling implementation
+
+C1 shared scheduling and C2 worker integration are implemented on `feat/production-message-scheduling`, with separate commits and 17 focused Node tests passing. Browser lifecycle/offline contracts are added; full CI pending. Wasm gameplay remains disabled and grading behavior is unchanged. See the next implementation plan for status and physical validation limits.

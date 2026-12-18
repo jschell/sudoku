@@ -1,3 +1,5 @@
+import {createTaskScheduler} from './task-scheduler.js';
+import {ENGINE_VERSION} from './engine-v4/version.js';
 import { difficultyForScore } from './difficulty.js';
 // Worker protocol (engine spec §7.6), kept free of worker globals so Node tests can drive it.
 import { generateVersionAsync } from './generate-version.js';
@@ -33,31 +35,43 @@ export function gradeImport(givens) {
  * Requests run one at a time in arrival order. `stop` ends the running generate
  * and every generate queued before it with generateFailed {reason: 'stopped'}.
  */
-export function createGenWorkerHandler(post, { yieldFn, now } = {}) {
+export function createGenWorkerHandler(post, { yieldFn, now, channelFactory } = {}) {
   let epoch = 0;
   let queue = Promise.resolve();
 
   async function run(msg, myEpoch) {
     const { requestId } = msg;
+    let scheduler=null,scheduling;
     try {
       if (msg.type === 'generate') {
         if (myEpoch !== epoch) {
           post({ type: 'generateFailed', requestId, reason: 'stopped' });
           return;
         }
+        if(!yieldFn&&(msg.engineVersion??ENGINE_VERSION)===ENGINE_VERSION){
+          try{scheduler=createTaskScheduler('message-chunks',{now,channelFactory});scheduling={...scheduler.descriptor};}
+          catch(error){
+            if(error?.code!=='SCHEDULER_UNAVAILABLE')throw error;
+            scheduler=createTaskScheduler('timer-checkpoints',{now});
+            scheduling={...scheduler.descriptor,requested:'message-chunks',requestedChunkMs:8,fallbackReason:error.message};
+          }
+        }
         const r = await generateVersionAsync(msg.stars, msg.seed, {
           engineVersion: msg.engineVersion,
           budgetMs: msg.budgetMs, symmetry: msg.symmetry ?? 'rot180',
-          isStopped: () => myEpoch !== epoch, yieldFn, now,
+          isStopped: () => myEpoch !== epoch, yieldFn:scheduler?async()=>{
+            // Frozen engine calls this hook every four traversal checkpoints.
+            if(scheduling.actual==='timer-checkpoints'||scheduler.shouldYield(0))await scheduler.yield();
+          }:yieldFn, now,
         });
-        if (r.puzzle) post({ type: 'generated', requestId, puzzle: r.puzzle });
-        else post({ type: 'generateFailed', requestId, reason: r.reason === 'stopped' ? 'stopped' : 'timeout' });
+        if (r.puzzle) post({ type: 'generated', requestId, puzzle: r.puzzle,...(scheduling?{scheduling}:{}) });
+        else post({ type: 'generateFailed', requestId, reason: r.reason === 'stopped' ? 'stopped' : 'timeout',...(scheduling?{scheduling}:{}) });
       } else if (msg.type === 'grade') {
         post({ type: 'graded', requestId, result: gradeImport(msg.givens) });
       }
     } catch (err) {
-      post({ type: 'error', requestId, message: String(err?.message ?? err) });
-    }
+      post({ type: 'error', requestId, message: String(err?.message ?? err),...(scheduling?{scheduling}:{}) });
+    } finally {scheduler?.close();}
   }
 
   return function handle(msg) {
