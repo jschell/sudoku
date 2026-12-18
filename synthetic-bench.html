@@ -23,12 +23,13 @@ progress{width:100%;height:1.5rem;accent-color:#1766b8}fieldset{border:0;padding
 <p id="detection-note"></p></section>
 <fieldset id="configuration">
 <label>Workload <select id="mode"><option value="quick">Quick check — 4 generation trials</option><option value="full">Full measurement — 200 generation trials</option></select></label>
-<label><input type="checkbox" id="paired-generation"> Compare JavaScript with experimental Wasm uniqueness</label>
-<p>Comparison runs the same generation seeds sequentially, alternating which backend goes first. Filling and grading remain JavaScript. It adds 4 generation trials to Quick or 200 to Full, plus backend preparation checks. Wasm load failures are recorded; they never silently switch to JavaScript.</p>
+<label>Backend <select id="backend"><option value="js">JavaScript only</option><option value="wasm-uniqueness">Wasm uniqueness hybrid only</option><option value="paired">Compare both</option></select></label>
+<label>Test scope <select id="test-scope"><option value="suite">Complete suite</option><option value="generation">Generation only</option></select></label>
+<p>Compare both runs matching seeds sequentially, alternating backend order. The Wasm hybrid keeps filling and grading in JavaScript. The complete suite also runs standalone JavaScript counting and grading checks. Generation only skips those checks and calibration probes. Wasm failures remain visible; they never silently switch to JavaScript.</p>
 <details><summary>Advanced diagnostics</summary>
 <label><input type="checkbox" id="diagnostic-profile"> Diagnostic profiling — attribute grading, uniqueness and timer waits</label>
 <p>Diagnostic runs include instrumentation overhead and are labeled separately from performance comparisons.</p>
-<label><input type="checkbox" id="reuse-workers" disabled> Reuse workers within each backend during diagnostics</label>
+<label><input type="checkbox" id="reuse-workers"> Reuse workers within each backend</label>
 </details>
 <p id="workload-note">Quick checks a small sample. Full can take over 30 minutes on a slow device.</p>
 <details><summary>Optional device details</summary>

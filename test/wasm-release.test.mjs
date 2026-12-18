@@ -17,7 +17,7 @@ test('static release caches the matching Wasm binary, glue and manifest together
   assert.equal(createHash('sha256').update(bytes).digest('hex'),manifest.binarySha256);
   assert.equal(bytes.length,manifest.bytes);
   const release=JSON.parse(readFileSync(join(out,'release.json'),'utf8')).diagnostics;
-  assert.match(release.buildId,/^[a-f0-9]{12}$/);assert.equal(release.version,'1.0.0');
+  assert.match(release.buildId,/^[a-f0-9]{12}$/);assert.equal(release.version,'1.1.0');
   assert.deepEqual(release.kernel,{abiVersion:manifest.abiVersion,bytes:manifest.bytes,binarySha256:manifest.binarySha256});
   const html=readFileSync(join(out,'synthetic-bench.html'),'utf8'),glue=readFileSync(join(out,'js/synthetic-bench/release.js'),'utf8');
   assert.ok(html.includes(`data-build="${release.buildId}"`));assert.ok(glue.includes(`'${release.buildId}'`));
