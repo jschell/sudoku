@@ -88,8 +88,8 @@ This phase implements the next target after C0–C5. Production grading stays pi
 | D0 Scope | complete | Commit this extension before implementation; preserve every pinned engine/rating/pack/kernel identity |
 | D1 Scratch traversal | complete | Explicit experimental variant; bounded path/cell/unit flags and ordered stacks; same digit/link/adjacency order, scoring, tie breaks, proof metadata and check calls; Set variant remains default/control |
 | D2 Parity | complete | Exact finder and complete-grade parity, positive 3/4/5-link cases, grouped endpoints, nulls, mutation guards, cancellation and repeated/reentrant context isolation |
-| D3 Measurement | active | Three-way balanced reference/Set/scratch developer study with all outcomes, per-fixture/hard-case results and separate attribution; retain raw trial provenance |
-| D4 Decision and delivery | pending | Merge isolated candidate after CI; expose a phone experiment only if benefit is repeatable. Keep production grader unchanged pending phone evidence and original gates; record continuation/defer decision |
+| D3 Measurement | complete | Three-way balanced reference/Set/scratch developer study with all outcomes, per-fixture/hard-case results and separate attribution; retain raw trial provenance |
+| D4 Decision and delivery | active | Merge isolated candidate after CI; expose a phone experiment only if benefit is repeatable. Keep production grader unchanged pending phone evidence and original gates; record continuation/defer decision |
 
 Commit milestones separately and update this table with actual results. If measurements are weak or regress, retain that evidence rather than expanding optimization scope or choosing favorable trials. No automatic production or Wasm grading activation.
 
@@ -104,3 +104,7 @@ Thirteen focused finder/grade tests pass across scratch and graph controls. Cove
 ### D3 — three-way measurement tooling
 
 Developer CLI now accepts `--candidate=sets|scratch|all` (Set default preserved), uses a six-permutation cycle for three implementations, retains reference and direct Set→scratch pairs, and reports per-fixture/cohort data. New CLI cases validate scratch-only/all selection, trace agreement, positions and provenance. The official series uses three separate sequential processes, six repeats each on the same 52 development/corpus fixtures, with no deliberate concurrent local tests during measurement. Six repeats balance implementation positions within each fixture as well as globally; no hard-case corpus or candidate is retuned between processes. First process is promising; final decision waits for all three and CI.
+
+### D3 — repeatable developer result recorded
+
+Three six-repeat processes retained 2,808 timing rows with exact complete-result parity. Scratch total grading time is 29.66%, 27.36%, 22.60% below reference and 25.18%, 21.68%, 17.52% below the Set control. Hard-cohort reductions vs reference are 32.26%, 28.98%, 24.59%; median paired overall reductions are ~9.77–10.84%. All rows/statuses/trace hashes and source/input/host provenance are retained in `calibration/scratch-grading-study-node.json`; interpretation/reproduction is in `docs/scratch-grading-study.md`. Advance to a focused phone grading experiment; no end-to-end or production grading speedup is claimed. D4 builds a short standalone comparison with three paths, balanced order, warmups, progress/Stop, version/identity and partial downloads.
