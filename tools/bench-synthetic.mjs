@@ -9,16 +9,18 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import os from 'node:os';
+import {normalizeConfiguration} from '../js/synthetic-bench/config.js';
 import {assessIdentity} from '../js/synthetic-bench/device.js';
 import {MODES,TARGET,makeProfiles,referenceFactors,deviceFactors,verifySlowdown,summarize} from '../js/synthetic-bench/core.js';
 const root=resolve(fileURLToPath(new URL('..',import.meta.url)));
 const args=Object.fromEntries(process.argv.slice(2).map(a=>{const i=a.indexOf('=');if(!a.startsWith('--')||i<0)throw Error('use --key=value');return[a.slice(2,i),a.slice(i+1)];}));
-for(const key of Object.keys(args))if(!['mode','out','reference','device','executable','rates'].includes(key))throw Error(`unknown option ${key}`);
+for(const key of Object.keys(args))if(!['mode','out','reference','device','executable','rates','backend','scope'].includes(key))throw Error(`unknown option ${key}`);
 const mode=args.mode??'quick';if(!MODES[mode])throw Error('mode must be quick or full');
+const configuration=normalizeConfiguration({mode,backend:args.backend??'js',scope:args.scope??'suite'});
 if(args.reference&&args.device)throw Error('use either --reference or --device');
 if(args.rates&&(args.reference||args.device))throw Error('custom stress rates cannot be combined with device calibration');
 const out=resolve(root,args.out??'calibration/synthetic-results/latest.json');
-const report={format:1,kind:'synthetic-host',date:new Date().toISOString(),mode,policy:MODES[mode],target:TARGET,complete:false,
+const report={format:1,kind:'synthetic-host',date:new Date().toISOString(),configurationVersion:2,configuration,mode,policy:MODES[mode],target:TARGET,complete:false,
   environment:{node:process.version,platform:os.platform(),arch:os.arch(),cpu:os.cpus()[0]?.model},
   limitations:['No physical iPhone acceptance claim.','Chromium CPU throttling does not reproduce Safari or memory/thermal behavior.',
     'Wasm probe calibrates a fixed integer loop, not a Sudoku backend or expected Wasm speedup.',
@@ -54,7 +56,7 @@ try{
   report.runId=await page.evaluate(()=>window.syntheticBench.runId);
   Object.assign(report.environment,await page.evaluate(()=>window.syntheticBench.observeEnvironment()));
   report.deviceIdentity=assessIdentity(report.environment,null,null,{synthetic:true});
-  Object.assign(report,await page.evaluate(()=>window.syntheticBench.sourceIdentity()));
+  Object.assign(report,await page.evaluate(backend=>window.syntheticBench.sourceIdentity({pairedGeneration:backend!=='js'}),configuration.backend));
   const browserControl=await browser.newBrowserCDPSession();
   const listRenderers=async()=>{
     const {processInfo}=await browserControl.send('SystemInfo.getProcessInfo');
@@ -90,7 +92,7 @@ try{
     if(factors)scenario.targetProbeAlignment=Object.fromEntries(['js','wasm'].map(b=>[b,{observedSlowdown:scenario.calibration.worker[b].medianMs/report.baselineCalibration.worker[b].medianMs,targetSlowdown:factors[b],note:'Probe alignment only; no Safari/Sudoku equivalence claim.'}]));
     scenario.verification=profile.rate>=2?verifySlowdown(report.baselineCalibration,scenario.calibration,profile.rate):{pass:true,note:'Rate below 2x; mandatory 4x preflight applies. No precise slowdown certification.'};
     if(!scenario.verification.pass)throw Error(`${profile.id}: worker/page slowdown verification failed`);
-    scenario.rows=await page.evaluate(async({corpus,mode,id})=>window.syntheticBench.runSuite(corpus,{mode,onRow:row=>window.syntheticRow(id,row)}),{corpus,mode,id:profile.id});
+    scenario.rows=await page.evaluate(async({corpus,configuration,id})=>window.syntheticBench.runSuite(corpus,{...configuration,onRow:row=>window.syntheticRow(id,row)}),{corpus,configuration,id:profile.id});
     scenario.summary=summarize(scenario.rows);scenario.complete=true;save();
   }
   report.complete=!interrupted;

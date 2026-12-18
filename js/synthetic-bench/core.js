@@ -1,3 +1,4 @@
+import {normalizeConfiguration} from './config.js';
 // Report/calibration math shared by browser and CLI. No puzzle-engine changes.
 export const MODES = Object.freeze({
   quick: { repeats: 3, generationSeeds: 1, coldStarts: 2 },
@@ -71,15 +72,16 @@ export function verifySlowdown(baseline, slowed, rate) {
   }))]));
   return {rate,checks,pass:Object.values(checks).every(c=>Object.values(c).every(x=>x.pass))};
 }
-export function buildTasks(corpus, mode='quick', {pairedGeneration=false,diagnosticProfile=false}={}) {
-  const cfg=MODES[mode]; if(!cfg) throw RangeError('unknown benchmark mode');
+export function buildTasks(corpus, mode='quick', options={}) {
+  const config=normalizeConfiguration({...options,mode}),{backend,scope,diagnosticProfile,workerPolicy}=config;
+  const pairedGeneration=backend==='paired',cfg=MODES[mode];
   const tasks=[];
-  for(const f of corpus.cases)for(const kind of ['count','grade'])for(const limit of kind==='count'?[1,2]:[null])for(let i=0;i<cfg.repeats;i++) tasks.push({kind,fixture:f,limit,group:`${kind}:${f.id}${limit?`:cap-${limit}`:''}`,repeat:i,budgetMs:8000});
+  if(scope==='suite')for(const f of corpus.cases)for(const kind of ['count','grade'])for(const limit of kind==='count'?[1,2]:[null])for(let i=0;i<cfg.repeats;i++) tasks.push({kind,fixture:f,limit,group:`${kind}:${f.id}${limit?`:cap-${limit}`:''}`,repeat:i,budgetMs:8000});
   const g=corpus.generation;
   let pairIndex=0;
   for(const level of g.levels)for(const symmetry of g.symmetries)for(let i=0;i<cfg.generationSeeds;i++) {
-    const seed=`${g.seedPrefix}:${symmetry}:${level}:${i}`,base={kind:'generate',level,symmetry,seed,budgetMs:g.budgetMs};
-    if(!pairedGeneration) tasks.push({...base,group:`generate:${level}:${symmetry}`,...(diagnosticProfile?{backend:'js',profile:true}: {})});
+    const seed=`${g.seedPrefix}:${symmetry}:${level}:${i}`,base={kind:'generate',level,symmetry,seed,budgetMs:g.budgetMs,initializeBackend:pairedGeneration||backend!=='js'||scope==='generation'||diagnosticProfile||workerPolicy==='reuse-per-backend'};
+    if(!pairedGeneration) tasks.push({...base,backend,group:`generate:${level}:${symmetry}${backend==='js'?'':':'+backend}`,...(diagnosticProfile?{profile:true}: {})});
     else {
       const order=pairIndex++%2===0?['js','wasm-uniqueness']:['wasm-uniqueness','js'];
       for(const [pairPosition,backend] of order.entries()) tasks.push({...base,backend,pairId:seed,pairPosition,pairOrder:order,
@@ -90,12 +92,14 @@ export function buildTasks(corpus, mode='quick', {pairedGeneration=false,diagnos
 }
 
 export function suiteSize(corpus, mode = 'quick', options = {}) {
-  const tasks = buildTasks(corpus, mode, options);
+  const config=normalizeConfiguration({...options,mode});
+  const tasks = buildTasks(corpus, mode, config);
   const warmups = tasks.filter(t => t.repeat === 0).length;
-  const initializations=tasks.filter(t=>t.kind==='generate'&&t.backend).length;
-  return { measured: tasks.length + MODES[mode].coldStarts, warmups,
-    ...(options.pairedGeneration||options.diagnosticProfile?{initializations}:{}),
-    total: tasks.length + MODES[mode].coldStarts + warmups + initializations };
+  const initializations=tasks.filter(t=>t.kind==='generate'&&t.initializeBackend).length;
+  const coldStarts=config.scope==='suite'?MODES[mode].coldStarts:0;
+  return { measured: tasks.length + coldStarts, warmups,
+    ...(initializations?{initializations}:{}),
+    total: tasks.length + coldStarts + warmups + initializations };
 }
 
 // Both backends run sequentially. Keep failed/incomplete pairs in the comparison.

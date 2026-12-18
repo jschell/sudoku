@@ -113,12 +113,12 @@ test('missing and inconsistent optional metadata never block measurement',async(
 
 test('paired generation runs sequential balanced backends and exports binary identity',async({page})=>{
   test.setTimeout(180000);
-  await page.goto('/synthetic-bench.html');await page.locator('#paired-generation').check();
+  await page.goto('/synthetic-bench.html');await page.locator('#backend').selectOption('paired');
   await page.locator('#run').click();
   await expect(page.locator('#status')).toContainText('Completed',{timeout:165000});
   const r=await page.evaluate(()=>window.syntheticBench.report);
   expect(r.complete).toBe(true);expect(r.rows).toHaveLength(162);expect(r.generationPairs).toHaveLength(4);
-  expect(r.diagnosticRelease.version).toBe('1.0.0');expect(r.diagnosticRelease.buildId).toMatch(/^[a-f0-9]{12}$/);
+  expect(r.diagnosticRelease.version).toBe('1.1.0');expect(r.diagnosticRelease.buildId).toMatch(/^[a-f0-9]{12}$/);
   expect(r.diagnosticRelease.loadedKernel.binarySha256).toBe(r.files['js/wasm/sudoku-core-v1.wasm'].sha256);
   await expect(page.locator('#loaded-kernel')).toContainText(r.diagnosticRelease.loadedKernel.binarySha256);
   expect(r.files['js/wasm/sudoku-core-v1.wasm'].sha256).toMatch(/^[0-9a-f]{64}$/);
@@ -195,9 +195,9 @@ test('installed release restarts offline and generates through the Wasm backend'
 test('diagnostic paired run attributes finder and timer work with separate warm workers',async({page})=>{
   test.setTimeout(180000);
   await page.goto('/synthetic-bench.html');
-  await page.locator('#paired-generation').check();
+  await page.locator('#backend').selectOption('paired');
   await page.getByText('Advanced diagnostics',{exact:true}).click();
-  await expect(page.locator('#reuse-workers')).toBeDisabled();
+  await expect(page.locator('#reuse-workers')).toBeEnabled();
   await page.locator('#diagnostic-profile').check();await page.locator('#reuse-workers').check();
   await page.locator('#run').click();
   await expect(page.locator('#diagnostic-state')).toContainText('instrumentation overhead');
@@ -240,7 +240,7 @@ test('stopping diagnostic reuse terminates both backend workers and retains part
     const response=await route.fetch(),source=await response.text();
     await route.fulfill({response,body:source+`\nlet diagnosticGenerations=0;const handle=self.onmessage;self.onmessage=event=>{if(event.data.task.kind==='generate'&&event.data.task.profile&&++diagnosticGenerations>1)setTimeout(()=>handle(event),3000);else handle(event);};`});
   });
-  await page.goto('/synthetic-bench.html');await page.locator('#paired-generation').check();
+  await page.goto('/synthetic-bench.html');await page.locator('#backend').selectOption('paired');
   await page.getByText('Advanced diagnostics',{exact:true}).click();
   await page.locator('#diagnostic-profile').check();await page.locator('#reuse-workers').check();
   await page.locator('#run').click();
@@ -258,7 +258,7 @@ test('Settings links to diagnostics with stamped release and deployed build stat
  await page.goto('/');await page.locator('#to-settings').click();
  await page.locator('#benchmark-link').click();
  await expect(page).toHaveURL(/synthetic-bench\.html$/);
- await expect(page.locator('#diagnostic-version')).toHaveText('Diagnostics 1.0.0');
+ await expect(page.locator('#diagnostic-version')).toHaveText('Diagnostics 1.1.0');
  await expect(page.locator('#diagnostic-build')).toHaveText(/^[a-f0-9]{12}$/);
  await expect(page.locator('#kernel-version')).toContainText('6,949 bytes');
  await expect(page.locator('#release-status')).toHaveText('This build matches the deployed release.');
@@ -301,11 +301,51 @@ test('a current diagnostic script explains an older HTML shell instead of failin
   await route.fulfill({response,body:html.replace(/<section aria-labelledby="release-heading">[\s\S]*?<\/section>/,'')});
  });
  await page.goto('/synthetic-bench.html');
- await expect(page.locator('#diagnostic-version')).toHaveText('Diagnostics 1.0.0');
+ await expect(page.locator('#diagnostic-version')).toHaveText('Diagnostics 1.1.0');
  await expect(page.locator('#release-consistency')).toContainText('versions differ');
  await page.locator('#run').click();await page.locator('#stop').click();
  await expect(page.locator('#status')).toContainText('Stopped');
  const r=await page.evaluate(()=>window.syntheticBench.report);
  expect(r.diagnosticRelease.pageBuildId).toBe('unversioned');
  expect(r.diagnosticRelease.identityConsistent).toBe(false);
+});
+
+for(const backend of ['js','wasm-uniqueness','paired'])for(const scope of ['generation','suite'])test(`selected ${backend} ${scope} has only the requested generation backends`,async({page})=>{
+ test.setTimeout(180000);
+ await page.goto('/synthetic-bench.html');
+ await page.locator('#backend').selectOption(backend);await page.locator('#test-scope').selectOption(scope);
+ await page.locator('#run').click();await expect(page.locator('#status')).toContainText('Completed',{timeout:165000});
+ const r=await page.evaluate(()=>window.syntheticBench.report),gen=r.rows.filter(row=>row.kind==='generate');
+ expect(r.configuration.backend).toBe(backend);expect(r.configuration.scope).toBe(scope);
+ expect(gen).toHaveLength(backend==='paired'?8:4);
+ expect([...new Set(gen.map(row=>row.backend))].sort()).toEqual(backend==='paired'?['js','wasm-uniqueness']:[backend]);
+ if(scope==='generation'){
+  expect(r.rows.every(row=>['backend-init','generate'].includes(row.kind))).toBe(true);
+  expect(r.rows).toHaveLength(backend==='paired'?16:8);expect(r.calibration.status).toBe('not-requested');
+ }else expect(r.rows).toHaveLength(backend==='paired'?162:backend==='js'?150:154);
+ if(backend!=='paired')expect(r.generationPairs).toBeUndefined();
+ expect(r.rows.filter(row=>['error','mismatch','off-target','unavailable'].includes(row.status))).toEqual([]);
+});
+
+test('reuse does not require profiling and downloads retain the recorded selection',async({page})=>{
+ test.setTimeout(120000);
+ await page.goto('/synthetic-bench.html');await page.locator('#backend').selectOption('wasm-uniqueness');
+ await page.locator('#test-scope').selectOption('generation');await page.getByText('Advanced diagnostics',{exact:true}).click();
+ await page.locator('#reuse-workers').check();await expect(page.locator('#diagnostic-profile')).not.toBeChecked();
+ await page.locator('#run').click();await expect(page.locator('#status')).toContainText('Completed',{timeout:110000});
+ const r=await page.evaluate(()=>window.syntheticBench.report),gen=r.rows.filter(row=>row.kind==='generate');
+ expect(gen.filter(row=>row.workerLifecycle==='reused')).toHaveLength(3);
+ expect(gen.every(row=>!row.result?.profile)).toBe(true);
+ await page.locator('#backend').selectOption('js');await page.locator('#mode').selectOption('full');
+ const pending=page.waitForEvent('download');await page.locator('#save').click();const download=await pending;
+ expect(download.suggestedFilename()).toMatch(/^sudoku-device-benchmark-wasm-quick-\d{8}T\d{6}Z\.json$/);
+});
+
+test('a failed Wasm-only generation run cannot silently execute JS',async({page})=>{
+ await page.route('**/js/wasm/sudoku-core-v1.wasm',route=>route.abort());
+ await page.goto('/synthetic-bench.html');await page.locator('#backend').selectOption('wasm-uniqueness');await page.locator('#test-scope').selectOption('generation');
+ await page.locator('#run').click();await expect(page.locator('#status')).toContainText('Completed');
+ const r=await page.evaluate(()=>window.syntheticBench.report),gen=r.rows.filter(row=>row.kind==='generate');
+ expect(gen).toHaveLength(4);expect(gen.every(row=>row.backend==='wasm-uniqueness'&&row.status==='unavailable')).toBe(true);
+ expect(r.generationPairs).toBeUndefined();
 });

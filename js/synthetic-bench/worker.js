@@ -29,8 +29,8 @@ self.onmessage=async({data:{id,task}})=>{
       result={status:g.status,reason:g.reason??null,maxScore:g.maxScore??null,stars:g.stars??null,effort:g.effort??null};
       if(JSON.stringify(result)!==JSON.stringify(task.fixture.expectedGrade))status='mismatch';
     } else if(task.kind==='generate') {
-      if(task.backend&&generationBackend?.metadata.backend!==task.backend)throw Error('requested generation backend is not initialized');
-      const generate=task.backend?generationBackend.generateAsync:generateAsync;
+      if(task.backend&&task.initializeBackend!==false&&generationBackend?.metadata.backend!==task.backend)throw Error('requested generation backend is not initialized');
+      const generate=task.backend&&task.initializeBackend!==false?generationBackend.generateAsync:generateAsync;
       const r=await generate(task.level,task.seed,{symmetry:task.symmetry,budgetMs:task.budgetMs,maxAttempts:task.maxAttempts??Infinity,expertHardSteps:1,mutations:3,...(task.profile?{profile:true}:{})});
       result=r;
       status=r.puzzle?(selectable(r.puzzle,task.level)?'ok':'off-target'):(r.reason==='timeout'?'timeout':'failed');

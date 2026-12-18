@@ -28,7 +28,7 @@ The static-site builder copies the binary, manifest and glue into the same conte
 
 ## Paired measurement
 
-The synthetic benchmark offers an optional paired generation comparison. Existing quick/full JS-only runs remain available. Counting, grading and baseline worker-start checks remain JS; the paired option adds the matching hybrid generation trial for each existing generation seed.
+The synthetic benchmark Backend selector supports JavaScript only, Wasm uniqueness hybrid only, and Compare both. Test scope selects generation-only or the complete suite. Existing quick/full JS-only runs remain available. Counting, grading and baseline worker-start checks remain JS; the paired option adds the matching hybrid generation trial for each existing generation seed.
 
 Paired quick schedules 162 recorded checks; paired full schedules 1,926, including 400 generation trials and 400 separately recorded backend initializations. JS-only totals stay 150 and 1,326.
 
@@ -58,13 +58,13 @@ Next: implement the [backend/scope and scheduling handoff plan](benchmark-next-r
 
 ## Optional phone diagnostics
 
-Open the benchmark's **Advanced diagnostics** controls and enable diagnostic profiling for a separate attribution run. Combine it with the paired generation option to profile both backends. Normal uninstrumented runs remain the performance comparator; diagnostics include observer overhead and are labeled accordingly in the report.
+Open the benchmark's **Advanced diagnostics** controls and enable diagnostic profiling for a separate attribution run. Select Backend → Compare both to profile both backends. Profiling is independent of backend, scope and worker lifecycle. Normal uninstrumented runs remain the performance comparator; diagnostics include observer overhead and are labeled accordingly in the report.
 
 The generator exports phase calls/time, grading finder calls/time/hits/null returns/thrown calls, and yield count/awaited wait time. Wait time is wall time spent awaiting a scheduling task, not CPU execution. The existing `computeMs` worker field also measures wall time and includes awaited scheduling. Phase and grading-detail timings overlap: finder time is inside grade time, so do not add them together. Unattributed time includes surrounding orchestration, bookkeeping and observer overhead; it is not a separate CPU measurement. A thrown finder can reflect a budget abort rather than an incorrect deduction.
 
 Diagnostic initialization separates worker readiness, module import/factory work and, for Wasm, manifest/binary loading, hashing, compilation and instantiation. Cached assets are primed by source hashing, so these are not cold-network measurements. Failed initialization retains its error and available outer timing rather than inventing missing subphase measurements.
 
-The optional reused-worker diagnostic keeps one worker per backend and runs requests sequentially. Initialization rows explicitly distinguish first initialization from reuse; the original factory profile is not charged repeatedly to reused requests. A reused worker is not proof the browser reached its top optimization tier. Original default runs continue to create fresh generation workers.
+The optional reused-worker setting works with or without profiling and keeps one worker per backend and runs requests sequentially. Initialization rows explicitly distinguish first initialization from reuse; the original factory profile is not charged repeatedly to reused requests. A reused worker is not proof the browser reached its top optimization tier. Default runs continue to create fresh generation workers.
 
 Diagnostic JS-only schedules 154 checks in Quick or 1,526 in Full. Diagnostic paired totals stay 162 and 1,926, respectively. Missing device identity still never blocks a supported run. No scheduler policy, frozen engine, grading technique or default gameplay backend changes in this update.
 
@@ -78,3 +78,14 @@ Build IDs are deterministic hashes of the source release payload, the build reci
 The automatic update check reads the deployed `release.json` with `cache: no-store`, which the existing service worker passes through to the network. It compares the reported build; a different hash means a different deployment, not a numeric ordering of hashes. Offline, unavailable, unchecked and mismatched states are explicit and never block measurements. Update checks are aborted during measurements; the manual check button becomes available afterwards. No update is activated and no saved data is cleared by this page. Open Sudoku and use its normal update flow, then reopen diagnostics.
 
 Settings has a visible **Performance diagnostics** link outside the Advanced controls. Page/script/cache mismatches and loaded-kernel mismatches are shown so cached releases can be distinguished without inspecting JSON. The loaded-kernel hash is observed from the actual backend initialization; bundled metadata alone is not labeled as an executed kernel.
+
+
+## Backend/scope revision (diagnostics 1.1.0)
+
+Defaults remain JavaScript, complete suite, Quick, profiling off and fresh workers. Generation-only runs execute the requested four or 200 generation trials per backend with preparation checks; they omit standalone count/grade/start checks and calibration probes. JS-only generation can run without WebAssembly. The Wasm hybrid still uses JS for filling and grading; complete-suite count/grade checks remain JS regardless of generation backend. Wasm failures never silently run JS.
+
+Quick/Full generation-only totals are 8/400 for a single backend or 16/800 for paired runs, including preparation. Existing JS complete-suite default totals remain 150/1,326. Single-backend reports intentionally omit generationPairs. New exports add configurationVersion 2, immutable configuration, and explicit generation policy while retaining legacy fields. Missing/omitted calibration is labeled unavailable/not-requested, never measured.
+
+Downloads identify the recorded backend/workload and UTC run start, for example `sudoku-device-benchmark-wasm-full-20261217T225500Z.json`. A legacy missing/invalid run timestamp uses an explicitly recorded download-time fallback. Changing controls after a run does not change its filename identity.
+
+`npm run bench:wasm -- --backend=wasm-uniqueness --scope=generation` runs developer generation measurements; `npm run bench:synthetic -- --backend=paired --scope=generation` applies browser slowdown scenarios. The latter retains mandatory slowdown-verification probes outside generation timing; its scope describes measured tasks. Node generation benchmarks have no browser worker lifecycle or parent hard watchdog.

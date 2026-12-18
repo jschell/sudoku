@@ -1,3 +1,5 @@
+import {normalizeConfiguration} from './config.js';
+import {downloadIdentity} from './download.js';
 import {mountReleaseView} from './release-view.js';
 import { calibration, runSuite } from './client.js';
 import { summarize, summarizeDiagnostics, compareGenerationPairs, MODES, TARGET, suiteSize } from './core.js';
@@ -11,7 +13,6 @@ let stopReason = null;
 window.syntheticBench = { calibration, runSuite, sourceIdentity, observeEnvironment, runId:newRunId(), get report(){ return report; } };
 $('run-id').textContent = window.syntheticBench.runId;
 const releaseView=mountReleaseView();
-$('diagnostic-profile').onchange=()=>{ $('reuse-workers').disabled=!$('diagnostic-profile').checked; };
 
 function showDetection(environment) {
   const detected = detectDevice(environment);
@@ -26,7 +27,7 @@ function showDetection(environment) {
 }
 const initialEnvironment = observeEnvironment();
 showDetection(initialEnvironment);
-const required = {worker:'Web Workers',webAssembly:'WebAssembly',webCrypto:'Web Crypto',monotonicClock:'performance.now'};
+const required = {worker:'Web Workers',webCrypto:'Web Crypto',monotonicClock:'performance.now'};
 const missing = Object.entries(required).filter(([key])=>!initialEnvironment.capabilities[key]).map(([,label])=>label);
 if (missing.length) {
   $('run').disabled = true;
@@ -87,7 +88,8 @@ $('results').parentElement.addEventListener('toggle',()=>{ if(report) $('results
 $('run').onclick = async () => {
   releaseView.pause();
   controller = new AbortController();
-  const signal = controller.signal, mode = $('mode').value, pairedGeneration=$('paired-generation').checked, diagnosticProfile=$('diagnostic-profile').checked, reuseWorkers=diagnosticProfile&&$('reuse-workers').checked;
+  const signal = controller.signal, configuration=normalizeConfiguration({mode:$('mode').value,backend:$('backend').value,scope:$('test-scope').value,diagnosticProfile:$('diagnostic-profile').checked,workerPolicy:$('reuse-workers').checked?'reuse-per-backend':'fresh'});
+  const {mode,scope,diagnosticProfile}=configuration,pairedGeneration=configuration.backend==='paired',reuseWorkers=configuration.workerPolicy==='reuse-per-backend';
   runStarted = performance.now(); activeTask = null; stopReason = null;
   $('run').disabled = true; $('configuration').disabled = true; $('stop').disabled = false; $('save').disabled = true;
   $('run-progress').hidden = false; $('progress').removeAttribute('value');
@@ -105,7 +107,7 @@ $('run').onclick = async () => {
     osSource:declared.os?'declared':detected.os.source,browserSource:declared.browser?'declared':detected.browser.source,
     calibrationStatus:'pending',modelNumber:declared.modelNumber} : null;
   report = {format:1,runId:window.syntheticBench.runId,kind:physical?'physical-device':'local-browser',date:new Date().toISOString(),
-    diagnosticRelease:releaseView.snapshot(),mode,pairedGeneration,diagnosticInstrumentation:diagnosticProfile,workerPolicy:reuseWorkers?'reuse-per-backend':'fresh-per-generation',comparison:pairedGeneration?'Sequential balanced pairs; same generation seeds; JavaScript grading with Wasm clue-removal uniqueness only':null,policy:MODES[mode],target,declared,detected,environment,rows:[],complete:false,metadataWarnings:[],
+    configurationVersion:2,configuration,diagnosticRelease:releaseView.snapshot(),mode,pairedGeneration,diagnosticInstrumentation:diagnosticProfile,workerPolicy:reuseWorkers?'reuse-per-backend':'fresh-per-generation',comparison:pairedGeneration?'Sequential balanced pairs; same generation seeds; JavaScript grading with Wasm clue-removal uniqueness only':null,policy:MODES[mode],target,declared,detected,environment,rows:[],complete:false,metadataWarnings:[],
     cache:'Assets primed by identity hashing; cold starts mean fresh workers, not cold network downloads.'};
   tick = setInterval(updateClock,250); updateClock();
   try {
@@ -117,21 +119,22 @@ $('run').onclick = async () => {
     report.deviceIdentity = assessIdentity(environment,target,report.deviceArtifact);
     if(report.deviceIdentity.inconsistencies.length) report.metadataWarnings.push(...report.deviceIdentity.inconsistencies);
     if(report.metadataWarnings.length) $('detection-note').textContent=report.metadataWarnings.join(' ');
-    Object.assign(report,await sourceIdentity({signal,pairedGeneration,onProgress:({files})=>{
+    Object.assign(report,await sourceIdentity({signal,pairedGeneration:configuration.backend!=='js',onProgress:({files})=>{
       $('status').textContent='Preparing test files'; $('completed').textContent=`${files} source files checked`;
     }}));
     if(signal.aborted) throw Error('Stopped');
     const response = await fetch('./js/synthetic-bench/corpus.json',{signal});
     if(!response.ok) throw Error('Could not load the benchmark corpus');
     const corpus = await response.json();
-    report.planned = suiteSize(corpus,mode,{pairedGeneration,diagnosticProfile});
-    report.calibration = await calibration({signal,onProgress:async({scope})=>{
+    report.generationPolicy={...corpus.generation,expertHardSteps:1,mutations:3,initializationTimeoutMs:15000,watchdogAllowanceMs:250};
+    report.planned = suiteSize(corpus,mode,configuration);
+    report.calibration = scope==='generation'?{status:'not-requested'}:!environment.capabilities.webAssembly?{status:'unavailable',reason:'WebAssembly unavailable for calibration probes'}:await calibration({signal,onProgress:async({scope})=>{
       $('status').textContent=scope==='page'?'Calibrating browser':'Calibrating worker';
       $('completed').textContent=`${report.planned.total} checks queued`;
       await paint();
     }});
-    if(target) target.calibrationStatus='probe-measured';
-    report.rows = await runSuite(corpus,{mode,pairedGeneration,diagnosticProfile,reuseWorkers,signal,onProgress:suiteProgress,onRow:(row,rows)=>{
+    if(target) target.calibrationStatus=report.calibration.worker?'probe-measured':report.calibration.status;
+    report.rows = await runSuite(corpus,{...configuration,signal,onProgress:suiteProgress,onRow:(row,rows)=>{
       report.rows=[...rows]; updateResults();
     }});
     report.complete = !signal.aborted;
@@ -152,6 +155,7 @@ $('run').onclick = async () => {
 };
 $('save').onclick = () => {
   report.diagnosticRelease=releaseView.snapshot();
+  report.download=downloadIdentity(report);
   const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');
-  a.href=url;a.download='sudoku-device-benchmark.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  a.href=url;a.download=report.download.filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
