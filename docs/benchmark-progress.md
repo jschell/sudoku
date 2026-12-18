@@ -7,9 +7,9 @@ Updated: 2026-12-17 (America/Los_Angeles).
 
 ## Current handoff
 
-- **State:** B1/B2 complete and merged in PR #52; B3 complete and merged in PR #53. B4 Full phone exports are analyzed; adoption review and physical Stop/UI observations remain. B5 can scope the grading bottleneck before any port decision.
-- **Current blocker:** none for B1–B3. Fresh Full evidence is recorded; physical Stop/UI observations, conditions and production adoption review remain.
-- **Next concrete action:** review the Full evidence and record phone Stop/UI observations; keep production integration separate. See [Full results](scheduler-full-phone-results-2026-12-17.md).
+- **State:** B1/B2 complete and merged in PR #52; B3 complete and merged in PR #53. B4 Full exports are analyzed and JS worker message scheduling is integrated (PR #55); manual phone lifecycle observations remain. B5 initial graph study/decision is complete (PR #56); production grading remains unchanged.
+- **Current blocker:** none for B1–B3. Fresh Full evidence and automated lifecycle checks are recorded; manual phone conditions/Stop/UI observations remain. Grading study gains are mixed and insufficient for adoption.
+- **Next concrete action:** confirm physical lifecycle behavior for the integrated JS scheduler, then scope ordered DFS allocation reduction if continuing grading work. See the next implementation plan and [grading study](grading-graph-study.md).
 - **Do not confuse with completed work:** optimized kernel, profiling, build badge and Settings link already exist. B1/B2 selectors and filenames are merged; confirm Pages deployment/update before comparing a phone export.
 - **Export naming:** [issue #50](https://github.com/jschell/sudoku/issues/50) implemented in PR #52: backend, Quick/Full and ISO 8601 UTC run timestamp.
 
@@ -22,8 +22,8 @@ Use `not started`, `in progress`, `blocked`, `in review` or `complete`. A comple
 | B1 Backend/scope/configuration | complete | PR #52 (three implementation commits) | 48-combination planning; all Node 22/24/26 checks; 206 Chromium/WebKit tests | Defaults and frozen engines preserved |
 | B2 Exports/filenames/release/offline | complete | PR #52; closes #50 | Filename provenance tests, browser downloads, release/offline regression suite | Additional selected-scope offline cases are included with B3 |
 | B3 Scheduler experiments | complete | [PR #53](https://github.com/jschell/sudoku/pull/53), merge `8b3e90d` | All six CI jobs and pinned rebuild pass; 225 browser passes, one WebKit learning-navigation retry passed | Experimental policies only; Full phone evidence now recorded in B4 |
-| B4 Physical comparison/decision | in progress | [Full results](scheduler-full-phone-results-2026-12-17.md); helper PR #54 | Both runs 800/800 checks; 395 common-success outputs match; 795 outputs revalidated | Retain candidate; conditions/physical Stop/UI review and separate production integration remain |
-| B5 Grading optimization decision | not started | — | New profiled Quick: grading ~92% of hybrid generation wall time | Scope equivalent JS grading/graph optimization; preserve trace/proof parity before considering a port |
+| B4 Physical comparison/decision | in progress | [Full results](scheduler-full-phone-results-2026-12-17.md); helper PR #54 | Both runs 800/800 checks; 395 common-success outputs match; 795 outputs revalidated | JS worker integration merged in #55; physical Stop/UI/conditions still pending |
+| B5 Grading optimization decision | complete | [Study](grading-graph-study.md), PR #56 | Full trace/proof parity; three Node processes include a regression | Keep production grading unchanged; next candidate is ordered DFS allocation reduction, not an immediate Wasm port |
 
 ## Acceptance checklist
 
@@ -141,3 +141,7 @@ Created the scheduler-adoption/grading plan with a C0–C5 ledger. It separates 
 ### 2026-12-17 — production scheduling implementation
 
 C1 shared scheduling and C2 worker integration are implemented on `feat/production-message-scheduling`, with separate commits and 17 focused Node tests passing. Browser lifecycle/offline contracts are added; full CI pending. Wasm gameplay remains disabled and grading behavior is unchanged. See the next implementation plan for status and physical validation limits.
+
+### 2026-12-17 — scheduler integration and grading study merged
+
+C0–C5 software implementation/evaluation is complete in the [next implementation plan](scheduler-adoption-grading-plan.md), with remaining physical observations and a concrete future grading target. PR #55 integrates message chunks for current JS workers using the frozen generator's existing hook and explicit fallback; hide/exit cancel foreground work and cannot restart optional filling. PR #56 retains the isolated graph candidate and all mixed study outcomes; production grading stays unchanged. All 444 local tests and both final CI runs passed, including 238 Chromium/WebKit tests each with no retries reported, all Node 22/24/26 checks, and pinned rebuilds. Main merge trees retain pinned engine/rating/pack/kernel identities. This documentation update does not assert manual phone lifecycle completion or a new measured gain for the slightly coarser production adapter.
