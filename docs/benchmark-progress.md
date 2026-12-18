@@ -6,9 +6,9 @@ Updated: 2026-12-17 (America/Los_Angeles).
 
 ## Current handoff
 
-- **State:** B1/B2 complete and merged in PR #52; B3 complete and merged in PR #53. B4 needs fresh physical-device data and B5 is deferred.
-- **Current blocker:** none for B1–B3. Physical-device evidence is required for B4 and decisions about production adoption.
-- **Next concrete action:** collect separate baseline/candidate phone runs using the linked B4 runbook. Do not mark B4 complete from CI timing.
+- **State:** B1/B2 complete and merged in PR #52; B3 complete and merged in PR #53. B4 Full phone exports are analyzed; adoption review and physical Stop/UI observations remain. B5 can scope the grading bottleneck before any port decision.
+- **Current blocker:** none for B1–B3. Fresh Full evidence is recorded; physical Stop/UI observations, conditions and production adoption review remain.
+- **Next concrete action:** review the Full evidence and record phone Stop/UI observations; keep production integration separate. See [Full results](scheduler-full-phone-results-2026-12-17.md).
 - **Do not confuse with completed work:** optimized kernel, profiling, build badge and Settings link already exist. B1/B2 selectors and filenames are merged; confirm Pages deployment/update before comparing a phone export.
 - **Export naming:** [issue #50](https://github.com/jschell/sudoku/issues/50) implemented in PR #52: backend, Quick/Full and ISO 8601 UTC run timestamp.
 
@@ -20,9 +20,9 @@ Use `not started`, `in progress`, `blocked`, `in review` or `complete`. A comple
 | --- | --- | --- | --- | --- |
 | B1 Backend/scope/configuration | complete | PR #52 (three implementation commits) | 48-combination planning; all Node 22/24/26 checks; 206 Chromium/WebKit tests | Defaults and frozen engines preserved |
 | B2 Exports/filenames/release/offline | complete | PR #52; closes #50 | Filename provenance tests, browser downloads, release/offline regression suite | Additional selected-scope offline cases are included with B3 |
-| B3 Scheduler experiments | complete | [PR #53](https://github.com/jschell/sudoku/pull/53), merge `8b3e90d` | All six CI jobs and pinned rebuild pass; 225 browser passes, one WebKit learning-navigation retry passed | Experimental policies only; physical speedup unmeasured |
-| B4 Physical comparison/decision | blocked | [Analysis helper PR #54](https://github.com/jschell/sudoku/pull/54) merged; measurements pending | 430 local tests; all CI checks; 226 browser tests pass | Fresh uninstrumented Full comparison plus separate diagnostics and decision |
-| B5 Grading optimization decision | not started | — | Historical strong-link attribution only | Proceed only if phone attribution after scheduling justifies it |
+| B3 Scheduler experiments | complete | [PR #53](https://github.com/jschell/sudoku/pull/53), merge `8b3e90d` | All six CI jobs and pinned rebuild pass; 225 browser passes, one WebKit learning-navigation retry passed | Experimental policies only; Full phone evidence now recorded in B4 |
+| B4 Physical comparison/decision | in progress | [Full results](scheduler-full-phone-results-2026-12-17.md); helper PR #54 | Both runs 800/800 checks; 395 common-success outputs match; 795 outputs revalidated | Retain candidate; conditions/physical Stop/UI review and separate production integration remain |
+| B5 Grading optimization decision | not started | — | New profiled Quick: grading ~92% of hybrid generation wall time | Scope equivalent JS grading/graph optimization; preserve trace/proof parity before considering a port |
 
 ## Acceptance checklist
 
@@ -126,3 +126,9 @@ Deployment of diagnostics 1.2.0 and main CI succeeded ([Pages run](https://githu
 [PR #54](https://github.com/jschell/sudoku/pull/54) merged as `4e1f767a3a25befd3595e0f5440394afa8ef3254` with two implementation/documentation commits. All 430 local tests passed. [CI](https://github.com/jschell/sudoku/actions/runs/50204657473) passed all six jobs, including Node 22/24/26 calibration/packs and 226 Chromium/WebKit browser tests with no retries reported; [pinned rebuild](https://github.com/jschell/sudoku/actions/runs/50204657459) passed. Historical reports 7/8 were checked against the new CLI and correctly rejected for missing canonical configuration; their original evidence remains unchanged.
 
 The comparison helper and documented command are ready. B4 is still blocked on fresh physical measurements, independent puzzle validation and a retain/revise/defer decision. No scheduler speedup or adoption is claimed. Next action remains the runbook's uninstrumented Quick baseline/candidate smoke, followed by separate diagnostics and frozen Full comparison if correctness/Stop/UI checks pass. Keep all raw exports; use the CLI to produce the per-cell analysis. B5 stays deferred.
+
+### 2026-12-17 — Full phone evidence received and analyzed
+
+Both uninstrumented paired generation-only Full exports completed 800 checks under the same build/source/corpus/kernel and fresh-worker policy. The timer baseline had JS 196/200 and hybrid 199/200 successes; the 8 ms message-task candidate had 200/200 for both. Whole-run time fell 865.044 → 298.150 seconds. Every cell improved; all 395 common-success outputs match exactly. Independently rechecked solutions and uniqueness for all 795 successful outputs. Full per-cell values, raw artifact digests, separate Quick attribution and limitations are in [scheduler-full-phone-results-2026-12-17.md](scheduler-full-phone-results-2026-12-17.md).
+
+Decision: retain the candidate for reviewed integration; do not activate production scheduling from this documentation change. B4 remains in progress for physical Stop/UI observations, available device/power conditions and adoption review; one ordered pair does not establish counterbalanced repeatability. B5 now has fresh grading attribution to scope optimized JS graph/strong-link work before choosing a port. No new runtime changes or phone performance promises.
