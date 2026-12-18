@@ -7,9 +7,9 @@ Updated: 2026-12-18 (America/Los_Angeles).
 
 ## Current handoff
 
-- **State:** B1/B2 complete and merged in PR #52; B3 complete and merged in PR #53. B4 is complete: Full exports are analyzed, JS worker scheduling is integrated (PR #55), and the user reported the requested phone checks passed on 2026-12-18. B5 initial graph study/decision is complete (PR #56); production grading remains unchanged.
+- **State:** B1/B2 complete and merged in PR #52; B3 complete and merged in PR #53. B4 is complete: Full exports are analyzed, JS worker scheduling is integrated (PR #55), and the user reported the requested phone checks passed on 2026-12-18. B5 initial graph study/decision is complete (PR #56). D0–D4 scratch implementation/study/phone utility are merged (#57–#59); phone grading measurements are pending and production grading remains unchanged.
 - **Current blocker:** none for scheduler adoption. Full evidence, automated lifecycle checks and user-reported phone passes are recorded; exact model/power/thermal conditions remain unspecified. Grading study gains are mixed and insufficient for adoption.
-- **Next concrete action:** scope ordered DFS allocation reduction if continuing grading work; keep production grading unchanged until evidence supports adoption. See the next implementation plan and [grading study](grading-graph-study.md).
+- **Next concrete action:** after Pages deployment/update, run the [phone grading comparison](phone-grading-runbook.md): Quick then Full. Each file contains all three graders automatically. Keep production grading unchanged until phone/end-to-end evidence and adoption review support it.
 - **Do not confuse with completed work:** optimized kernel, profiling, build badge and Settings link already exist. B1/B2 selectors and filenames are merged; confirm Pages deployment/update before comparing a phone export.
 - **Export naming:** [issue #50](https://github.com/jschell/sudoku/issues/50) implemented in PR #52: backend, Quick/Full and ISO 8601 UTC run timestamp.
 
@@ -23,7 +23,10 @@ Use `not started`, `in progress`, `blocked`, `in review` or `complete`. A comple
 | B2 Exports/filenames/release/offline | complete | PR #52; closes #50 | Filename provenance tests, browser downloads, release/offline regression suite | Additional selected-scope offline cases are included with B3 |
 | B3 Scheduler experiments | complete | [PR #53](https://github.com/jschell/sudoku/pull/53), merge `8b3e90d` | All six CI jobs and pinned rebuild pass; 225 browser passes, one WebKit learning-navigation retry passed | Experimental policies only; Full phone evidence now recorded in B4 |
 | B4 Physical comparison/decision | complete | [Full results](scheduler-full-phone-results-2026-12-17.md); helper PR #54 | Both runs 800/800 checks; 395 common-success outputs match; 795 outputs revalidated | JS integration #55; user-reported phone checks passed 2026-12-18; conditions unspecified |
-| B5 Grading optimization decision | complete | [Study](grading-graph-study.md), PR #56 | Full trace/proof parity; three Node processes include a regression | Keep production grading unchanged; next candidate is ordered DFS allocation reduction, not an immediate Wasm port |
+| B5 Grading optimization decision | complete | [Study](grading-graph-study.md), PR #56 | Full trace/proof parity; three Node processes include a regression | Set cache remains a control; ordered scratch successor is delivered below, with phone evaluation pending |
+| D1–D2 Ordered scratch traversal | complete | PR #57 | Full grade/finder/proof/checkpoint/reentrancy parity | Explicit experimental path; Set control remains default |
+| D3 Three-way developer study | complete | PR #58; [results](scratch-grading-study.md) | 2,808 timing rows; 22.60–29.66% total grading reduction vs reference | Developer evidence only; hard/cohort and individual regressions retained |
+| D4 Phone grading utility | complete | PR #59; [runbook](phone-grading-runbook.md) | 454 Node tests per matrix job; 248 browser tests, no retries | New phone Quick/Full results pending; gameplay grader unchanged |
 
 ## Acceptance checklist
 
@@ -153,3 +156,7 @@ The user replied “Passed” to the requested phone checklist: generated-code c
 ### 2026-12-18 — ordered scratch candidate implementation
 
 The D0 extension was committed before implementation. D1 replaces per-branch path/Set allocation with bounded ordered scratch state in an explicit experimental traversal; the Set control remains default. D2 has 13 focused parity/proof/isolation/cancellation tests passing, including grouped endpoints and positive long chains. D3 three-way developer measurement is in progress. Production grader, published evidence and Wasm routing are unchanged. See the next implementation plan for the milestone ledger.
+
+### 2026-12-18 — scratch candidate, study and phone experiment merged
+
+Merged major points #57, #58 and #59, with committed D0 scope, implementation/parity, measurement/tooling and phone-delivery milestones. Developer reductions repeat across three processes: 22.60–29.66% total grading vs reference and 17.52–25.18% vs Set, without changing production grading. All 2,808 timing rows and hashes remain in the compact evidence; results are not phone generation gains. The diagnostics 1.3.0 grading utility provides balanced three-way runs, warmups, progress/Stop, offline/version/source identity and partial downloads. Final CI passed 454 tests per Node version and 248 browser tests with no retries; pinned rebuild passed. The plan records the earlier #57 release-status retry and all limitations. Next: deploy/update, then the new phone Quick/Full runbook; no manual scheduler/backend settings or exact device answers are required.
