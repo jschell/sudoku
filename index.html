@@ -192,10 +192,14 @@
       <h2 id="batch-title">Folded puzzle sheet</h2>
       <label>Level <select id="batch-level"><option value="1">Easy ★</option><option value="2">Medium ★★</option><option value="3">Hard ★★★</option><option value="4">Expert ★★★★</option><option value="5">Master ★★★★★</option></select></label>
       <label>Challenge <select id="batch-challenge"><option value="any">Any</option><option value="gentle">Gentle</option><option value="standard">Standard</option><option value="challenging">Challenging</option></select></label>
-      <label>Layout <select id="batch-count"><option value="2">2 puzzles · one side</option><option value="4">4 puzzles · booklet</option></select></label>
+      <label>Layout <select id="batch-count"><option value="2">2 puzzles · one side</option><option value="4">Double-sided folded sheets</option></select></label>
+      <label>Sheets <select id="batch-sheets"><option value="1">1 sheet · 4 puzzles</option><option value="2">2 sheets · 8 puzzles</option><option value="3">3 sheets · 12 puzzles</option><option value="4">4 sheets · 16 puzzles</option><option value="5">5 sheets · 20 puzzles</option></select></label>
+      <label>Assembly <select id="batch-binding"><option value="booklet">One combined booklet</option><option value="separate">Separate folded sheets</option></select></label>
+      <label><input id="batch-rotate" type="checkbox"> Rotate back sides 180°</label>
+      <p class="fine">Use rotation if the back-side puzzles print upside down and the printer cannot change its flip edge. Test one sheet first.</p>
       <div id="batch-preview" class="batch-preview" aria-label="Two portrait panels per landscape face"><span>1</span><span>2</span></div>
       <p id="batch-layout-help" class="fine"></p>
-      <details><summary>Print help</summary><p class="fine">Use A4 or Letter landscape at 100% and fold down the centre. Disable browser headers/footers for a clean sheet. For four puzzles, print double-sided with short-edge flip; front 4 | 1, back 2 | 3. Confirm landscape in the printer preview.</p></details>
+      <details><summary>Print help</summary><p class="fine">Use A4 or Letter landscape at 100%. Disable browser headers/footers and leave the printer's pages-per-sheet setting at 1 (the app already places two puzzles on each face). Print double-sided; start with short-edge flip. If backs are upside down, change the flip edge or enable Rotate back sides 180°. For a combined booklet, nest sheets in the shown order, then fold down the centre. For separate sheets, fold each sheet individually. The app arranges pages; choose double-sided printing in the printer dialog.</p></details>
       <p id="batch-status" class="fine" role="status"></p>
       <div class="row dialog-actions"><button id="batch-cancel" value="cancel" class="tool">Cancel</button><button id="batch-prepare" type="button" class="tool">Refresh puzzles</button><button id="batch-go" type="button" class="tool primary" disabled>Print</button></div>
     </form>

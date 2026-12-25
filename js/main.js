@@ -33,7 +33,7 @@ import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine-v4/version.js';
 import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.20.0';
+export const APP_VERSION = '0.21.0';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
 const levelText = (p) => difficultyLabel(p);
@@ -550,17 +550,35 @@ function openBatchDialog() {
   const saved=settings.printPreferences;
   $('batch-level').value=String(saved?.level??difficultyOf(game?.state.puzzle??{})??lastDifficulty);
   $('batch-challenge').value=saved?.preference??settings.challenge;
-  $('batch-count').value=String(saved?.count??2);
+  $('batch-count').value=String(saved?.count>=4?4:2);
+  $('batch-sheets').value=String(saved?.count>=4?saved.count/4:1);
+  $('batch-binding').value=saved?.layout??'booklet';
+  $('batch-rotate').checked=saved?.rotateBacks??false;
   $('batch-dialog').returnValue='';$('batch-dialog').showModal();queueBatchPreparation();
+}
+function batchOptions() {
+  const duplex=$('batch-count').value==='4';
+  return {level:Number($('batch-level').value),preference:$('batch-challenge').value,
+    count:duplex?Number($('batch-sheets').value)*4:2,
+    layout:$('batch-binding').value,rotateBacks:$('batch-rotate').checked};
 }
 function queueBatchPreparation() {
   invalidateBatch();
-  const count=Number($('batch-count').value);
-  $('batch-preview').innerHTML=count===4?'<span>4 | 1</span><span>2 | 3</span>':'<span>1</span><span>2</span>';
-  $('batch-preview').setAttribute('aria-label',count===4?'Front: 4 and 1; back: 2 and 3':'Two portrait panels on one face');
-  $('batch-layout-help').textContent=count===4?'Double-sided · flip on short edge · fold in half.':'One landscape side · fold in half.';
+  const options=batchOptions(),duplex=options.count!==2;
+  for(const id of ['batch-sheets','batch-binding','batch-rotate'])$(id).disabled=!duplex;
+  const order=foldedOrder(options.count,options.layout);
+  const preview=$('batch-preview');preview.replaceChildren();
+  for(let face=0;face<order.length;face++){
+    const row=document.createElement('span');
+    row.textContent=duplex?`Sheet ${Math.floor(face/2)+1} ${face%2?'back':'front'}: ${order[face].map(i=>i+1).join(' | ')}${face%2&&options.rotateBacks?' · rotated 180°':''}`:'1 | 2';
+    preview.append(row);
+  }
+  preview.setAttribute('aria-label',duplex?'Sheet order, front and back':'Two portrait panels on one face');
+  $('batch-layout-help').textContent=duplex?
+    `${options.count} puzzles · ${options.count/4} ${options.count===4?'sheet':'sheets'} · ${order.length} printed sides. `+
+    (options.layout==='booklet'?'Nest sheets in order, then fold together.':'Fold each sheet separately.')+
+    (options.rotateBacks?' Back sides rotate 180°.':' Start with short-edge flip.'):'One landscape side · fold in half.';
   $('batch-status').textContent='Preparing puzzles…';
-  const options={level:Number($('batch-level').value),preference:$('batch-challenge').value,count};
   settings={...settings,printPreferences:options};store.saveSettings(settings);
   const epoch=batchEpoch;batchTimer=setTimeout(()=>prepareBatch(epoch,options),150);
 }
@@ -579,14 +597,14 @@ async function prepareBatch(epoch,config) {
     if(epoch!==batchEpoch||!$('batch-dialog').open||!canWrite())return;
     const records=puzzles.map(p=>({...p,shape:'9x9',source:'pack',seed:null}));
     const links=records.map(p=>buildLink(p.givens,appBase())),codes=records.map(p=>codeFor(p,packForPuzzle(p)));
-    buildFoldedSheet($('print-sheet'),{puzzles:records,geo:makeGeometry(shapeById('9x9')),links,codes,versions:versionsText(),order:foldedOrder(config.count)});
+    buildFoldedSheet($('print-sheet'),{puzzles:records,geo:makeGeometry(shapeById('9x9')),links,codes,versions:versionsText(),order:foldedOrder(config.count,config.layout),rotateBacks:config.rotateBacks});
     batchJob={links,config};$('batch-go').disabled=false;
     $('batch-status').textContent=`Ready: ${config.count} distinct puzzles.`;
   }catch(error){if(epoch===batchEpoch)$('batch-status').textContent=error.message;}
 }
 function printBatch() {
  if(!batchJob||!canWrite())return;
- const c=batchJob.config;if(c.level!==Number($('batch-level').value)||c.preference!==$('batch-challenge').value||c.count!==Number($('batch-count').value)){queueBatchPreparation();return;}
+ if(JSON.stringify(batchJob.config)!==JSON.stringify(batchOptions())){queueBatchPreparation();return;}
  const link=batchJob.links[0];$('batch-dialog').close('printed');invokePrint(link,true);
 }
 
@@ -626,7 +644,7 @@ function showPrintFallback(link,folded=false,learning=false) {
   $('pf-text').textContent = standalone
     ? 'Printing isn’t available in the Home Screen app. Open the puzzle in your browser (Safari on iPhone), then tap Print there.'
     : 'Use your browser’s own Print command (Share › Print on iPhone and iPad, or File › Print), or open the puzzle in a new tab and print from there.';
-  if(folded)$('pf-text').textContent='The sheet is prepared here. Use your browser’s Print command (Share › Print on iPhone/iPad), select landscape, and for four puzzles enable double-sided printing with short-edge flip. If your Home Screen app cannot print, reopen Sudoku in Safari and prepare the sheet there.';
+  if(folded)$('pf-text').textContent='The sheet is prepared here. Use your browser’s Print command (Share › Print on iPhone/iPad), select landscape, for folded booklets enable double-sided printing, and keep the selected flip edge when using back-side rotation. If your Home Screen app cannot print, reopen Sudoku in Safari and prepare the sheet there.';
   if(learning)$('pf-text').textContent='The learning sheet is prepared here. Use your browser’s Print command (Share › Print on iPhone/iPad). '+(folded?'Choose landscape and double-sided printing with short-edge flip. ':'Choose portrait. ')+'If printing is unavailable in the Home Screen app, reopen Sudoku in Safari, open Learn, and prepare the learning examples there.';
   $('pf-note').hidden=learning||folded;
   $('pf-open').hidden=folded||learning;$('pf-copy').hidden=folded||learning;
@@ -844,7 +862,7 @@ function wire() {
   $('print-batch').addEventListener('click',openBatchDialog);
   $('batch-prepare').addEventListener('click',queueBatchPreparation);
   $('batch-go').addEventListener('click',printBatch);
-  for(const id of ['batch-level','batch-challenge','batch-count'])$(id).addEventListener('change',queueBatchPreparation);
+  for(const id of ['batch-level','batch-challenge','batch-count','batch-sheets','batch-binding','batch-rotate'])$(id).addEventListener('change',queueBatchPreparation);
   $('batch-dialog').addEventListener('close',()=>{if(!$('batch-dialog').open&&$('batch-dialog').returnValue!=='printed')invalidateBatch();});
   $('game-more').addEventListener('click',()=>$('game-menu').showModal());
   $('game-settings').addEventListener('click',renderSettings);

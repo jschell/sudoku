@@ -117,8 +117,11 @@ test('a window that loses ownership cannot save, finish, or alter metadata', asy
 });
 
 test('print preferences normalize independently from the play challenge',async()=>{
- const store=await openStore({indexedDB:null});await store.saveSettings({challenge:'gentle',printPreferences:{level:4,preference:'challenging',count:4}});const saved=await store.loadSettings();assert.equal(saved.challenge,'gentle');assert.deepEqual(saved.printPreferences,{level:4,preference:'challenging',count:4});
+ const store=await openStore({indexedDB:null});await store.saveSettings({challenge:'gentle',printPreferences:{level:4,preference:'challenging',count:4}});const saved=await store.loadSettings();assert.equal(saved.challenge,'gentle');assert.deepEqual(saved.printPreferences,{level:4,preference:'challenging',count:4,layout:'booklet',rotateBacks:false});
  await store.saveSettings({printPreferences:{level:99,preference:'bad',count:3}});assert.equal((await store.loadSettings()).printPreferences,null);
+ await store.saveSettings({printPreferences:{level:2,preference:'any',count:20,layout:'separate',rotateBacks:true}});
+ assert.deepEqual((await store.loadSettings()).printPreferences,{level:2,preference:'any',count:20,layout:'separate',rotateBacks:true});
+ assert.equal(normaliseSettings({printPreferences:{level:2,preference:'any',count:24}}).printPreferences,null);
 });
 
 test('input mode defaults safely for old saves and validates the digit-first preference',async()=>{

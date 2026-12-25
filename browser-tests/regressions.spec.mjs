@@ -309,3 +309,37 @@ test('folded batch prints distinct same-level panels without changing the curren
   }
  }
 });
+
+test('multi-sheet printing remembers assembly and rotates only back faces',async({page},testInfo)=>{
+ await seed(page);const before=await current(page);await page.locator('#to-home').click();
+ await page.locator('#print-batch').click();
+ await page.locator('#batch-count').selectOption('4');await page.locator('#batch-sheets').selectOption('2');
+ await page.locator('#batch-rotate').check();await expect(page.locator('#batch-go')).toBeEnabled();
+ const titles=()=>page.locator('.fold-panel h1').allTextContents();
+ expect(await titles()).toEqual([8,1,2,7,6,3,4,5].map(n=>`Sudoku ${n}`));
+ await expect(page.locator('.fold-sheet')).toHaveCount(4);await expect(page.locator('.rotate-back')).toHaveCount(2);
+ const ids=await page.locator('.fold-panel').evaluateAll(rows=>rows.map(p=>p.dataset.puzzleId));expect(new Set(ids).size).toBe(8);
+ await page.emulateMedia({media:'print'});
+ expect(await page.locator('.fold-sheet').evaluateAll(rows=>rows.map(p=>getComputedStyle(p).transform))).toEqual(['none','matrix(-1, 0, 0, -1, 0, 0)','none','matrix(-1, 0, 0, -1, 0, 0)']);
+ if(testInfo.project.name==='chromium')for(const format of ['Letter','A4']){
+  const pdf=await page.pdf({format,preferCSSPageSize:true,displayHeaderFooter:false});
+  expect((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length).toBe(4);
+ }
+ await page.emulateMedia({media:'screen'});
+ await page.locator('#batch-binding').selectOption('separate');await expect(page.locator('#batch-go')).toBeEnabled();
+ expect(await titles()).toEqual([4,1,2,3,8,5,6,7].map(n=>`Sudoku ${n}`));
+ await page.locator('#batch-cancel').click();await page.reload();await expect(page.locator('#play')).toBeVisible();await page.locator('#to-home').click();await page.locator('#print-batch').click();
+ await expect(page.locator('#batch-sheets')).toHaveValue('2');await expect(page.locator('#batch-binding')).toHaveValue('separate');await expect(page.locator('#batch-rotate')).toBeChecked();
+ await page.locator('#batch-sheets').selectOption('5');await expect(page.locator('#batch-go')).toBeEnabled();
+ await expect(page.locator('.fold-panel')).toHaveCount(20);await expect(page.locator('.fold-sheet')).toHaveCount(10);
+ expect(new Set(await page.locator('.fold-panel').evaluateAll(rows=>rows.map(p=>p.dataset.puzzleId))).size).toBe(20);
+ await page.emulateMedia({media:'print'});
+ if(testInfo.project.name==='chromium')for(const format of ['Letter','A4']){
+  const pdf=await page.pdf({format,preferCSSPageSize:true,scale:1.2,displayHeaderFooter:false});
+  expect((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length).toBe(10);
+ }
+ await page.emulateMedia({media:'screen'});
+ await page.locator('#batch-count').selectOption('2');await expect(page.locator('#batch-go')).toBeEnabled();
+ await expect(page.locator('#batch-rotate')).toBeDisabled();await expect(page.locator('.rotate-back')).toHaveCount(0);await expect(page.locator('.fold-panel')).toHaveCount(2);
+ expect((await current(page)).cells).toEqual(before.cells);expect((await current(page)).puzzle.id).toBe(before.puzzle.id);
+});
