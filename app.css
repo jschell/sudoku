@@ -195,6 +195,7 @@ h2 { font-size: 1.1rem; margin: 1.25rem 0 0.5rem; }
   @page folded { size: landscape; margin: 10mm; }
   .fold-sheet { page: folded; display: block; height: 150mm; position: relative; font-size: 0; break-inside: avoid; page-break-inside: avoid; break-after: page; page-break-after: always; }
   .fold-sheet:last-child { break-after: auto; page-break-after: auto; }
+  .fold-sheet.rotate-back { transform: rotate(180deg); transform-origin: center; }
   .fold-panel { display: inline-block; vertical-align: top; width: calc((100% - 10mm) / 2); padding: 2mm 3mm; text-align: center; font: 9pt/1.2 Helvetica, Arial, sans-serif; break-inside: avoid; page-break-inside: avoid; }
   .fold-panel + .fold-panel { margin-left: 10mm; }
   .fold-panel h1 { font-size: 16pt; line-height: 1.2; margin: 0; }
@@ -225,9 +226,9 @@ summary { cursor: pointer; min-height: 44px; display: list-item; padding: 0.6rem
 #print-dialog label { display: flex; }
 .dialog .row > * { max-width: 100%; white-space: normal; }
 .dialog-actions { position: sticky; bottom: -1rem; background: var(--cell); padding: 0.6rem 0 calc(0.6rem + env(safe-area-inset-bottom)); z-index: 1; }
-.batch-preview { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 12rem; border: 1px solid var(--line); border-radius: 6px; margin: 0 auto; width: 100%; }
+.batch-preview { display: grid; grid-template-columns: minmax(0,1fr); max-width: 24rem; border: 1px solid var(--line); border-radius: 6px; margin: 0 auto; width: 100%; }
 .batch-preview span { text-align: center; padding: 0.5rem; }
-.batch-preview span + span { border-left: 1px dashed var(--line); }
+.batch-preview span + span { border-top: 1px dashed var(--line); }
 #play .level-label { min-width: 0; overflow-wrap: anywhere; }
 #play .bar .tool { font-size: 0.875rem; }
 @media (max-width: 350px) { .dialog { padding: 0.75rem; } .dialog .row { justify-content: stretch; } .dialog .row > * { flex: 1 1 auto; } #play .bar .tool { padding: 0 0.35rem; } }

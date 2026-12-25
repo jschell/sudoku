@@ -98,10 +98,11 @@ export function buildPrintSheet(el, { geo, state, content, includeSolution, link
 }
 
 /** Two portrait panels per landscape face; a four-puzzle booklet is imposed 4|1, 2|3. */
-export function buildFoldedSheet(el,{puzzles,geo,links,codes,versions,order}){
+export function buildFoldedSheet(el,{puzzles,geo,links,codes,versions,order,rotateBacks=false}){
  el.classList.remove('learning-print');el.classList.add('folded-print');el.replaceChildren();
  for(const [face,indices]of order.entries()){
   const sheet=document.createElement('section');sheet.className='fold-sheet';sheet.setAttribute('aria-label',`Sheet face ${face+1}`);
+  if(rotateBacks&&face%2===1)sheet.classList.add('rotate-back');
   const fold=document.createElement('span');fold.className='fold-guide';fold.textContent='Fold';sheet.append(fold);
   for(const i of indices){
    const p=puzzles[i],panel=document.createElement('article');panel.className='fold-panel';panel.dataset.puzzleId=p.id;

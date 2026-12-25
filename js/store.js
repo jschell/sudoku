@@ -4,6 +4,7 @@
 import { emit } from './events.js';
 import {normaliseAssistance,completionKind} from './assistance.js';
 import {SESSION_LIMIT,SESSION_DATA_VERSION,sessionKey,legacySessionId,normaliseActiveTime} from './session-state.js';
+import {validPrintCount} from './print-batch.js';
 
 export const DB_NAME = 'sudoku';
 export const DB_VERSION = 1;
@@ -22,7 +23,7 @@ export function normaliseSettings(raw) {
     if (['conflicts','request','immediate'].includes(raw.checking)) s.checking=raw.checking;
     if (['cell', 'digit'].includes(raw.inputMode)) s.inputMode = raw.inputMode;
     const p=raw.printPreferences;
-    if(p&&Number.isInteger(p.level)&&p.level>=1&&p.level<=5&&['any','gentle','standard','challenging'].includes(p.preference)&&[2,4].includes(p.count))s.printPreferences={level:p.level,preference:p.preference,count:p.count};
+    if(p&&Number.isInteger(p.level)&&p.level>=1&&p.level<=5&&['any','gentle','standard','challenging'].includes(p.preference)&&validPrintCount(p.count))s.printPreferences={level:p.level,preference:p.preference,count:p.count,layout:p.layout==='separate'?'separate':'booklet',rotateBacks:p.rotateBacks===true};
     if (['any','gentle','standard','challenging'].includes(raw.challenge)) s.challenge = raw.challenge;
     if (['system', 'light', 'dark'].includes(raw.theme)) s.theme = raw.theme;
     for (const k of ['advancedNotation', 'showTimer', 'autoRemoveNotes', 'highlightSameDigit', 'highlightUnits', 'showClashes', 'generateOffline']) if (typeof raw[k] === 'boolean') s[k] = raw[k];
