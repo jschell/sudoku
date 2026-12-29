@@ -29,8 +29,8 @@ test('multi-cell notes use explicit add/remove, single undo and keyboard selecti
  await page.keyboard.press('Escape');await expect(page.locator('#multi-select')).toHaveAttribute('aria-pressed','false');
 });
 test('highlighted pencil marks persist through tools; automatic replacement is reversible',async({page})=>{
- await seed(page,{2:8,3:8});await cell(page,2).click();await page.locator('#notation-layer').selectOption('notes');await digit(page,4).click();await digit(page,4).click(); // restore note after two toggles
- await expect(page.locator('.notes span.em')).toHaveCount(2);await page.locator('#notation-layer').selectOption('values');await expect(page.locator('.notes span.em')).toHaveCount(2);
+ await seed(page,{2:8,3:8});await cell(page,2).click();await page.locator('#notes-toggle').click();await digit(page,4).click();await digit(page,4).click(); // restore note after two toggles
+ await expect(page.locator('.notes span.em')).toHaveCount(2);await page.locator('#notes-toggle').click();await expect(page.locator('.notes span.em')).toHaveCount(2);
  await page.locator('#game-more').click();await page.locator('#fill').click();await page.locator('#notes-fill').click();await expect.poll(async()=>(await current(page)).history.length).toBe(3);expect((await current(page)).cells[2].notes).toBe(8);const before=await current(page);
  await page.locator('#game-more').click();await page.locator('#fill').click();await page.locator('#notes-replace').click();await expect.poll(async()=>(await current(page)).cells[2].notes).not.toBe(8);await page.locator('#undo').click();await expect.poll(async()=>(await current(page)).cells).toEqual(before.cells);
  await page.locator('#game-settings').click();await page.locator('[name=highlightSameDigit]').uncheck();await page.locator('#settings .back').click();await expect(page.locator('.notes span.em')).toHaveCount(0);
@@ -38,7 +38,7 @@ test('highlighted pencil marks persist through tools; automatic replacement is r
 test('digit-first keyboard navigation does not place until activation; ownership loss blocks tools',async({page,context})=>{
  await seed(page);await page.locator('#input-mode').selectOption('digit');await cell(page,2).focus();await page.keyboard.press('4');await page.keyboard.press('ArrowRight');expect((await current(page)).cells[3].value).toBe(0);await page.keyboard.press('Space');await expect.poll(async()=>(await current(page)).cells[3].value).toBe(4);
  await page.locator('#multi-select').click();await cell(page,5).click();const other=await context.newPage();await other.goto('/');await expect(other.locator('#locked')).toBeVisible();await other.locator('#use-here').click();await expect(other.locator('#play')).toBeVisible();await expect(page.locator('#locked')).toBeVisible();const before=await current(other);
- await page.evaluate(()=>{document.querySelector('#pad button').click();document.querySelector('#undo').click();document.querySelector('#notes-replace').click();});await page.waitForTimeout(350);expect((await current(other)).cells).toEqual(before.cells);await expect(page.locator('#pad button[aria-pressed=true]')).toHaveCount(0);
+ await page.evaluate(()=>{document.querySelector('#notes-toggle').click();document.querySelector('#pad button').click();document.querySelector('#undo').click();document.querySelector('#notes-replace').click();});await page.waitForTimeout(350);expect((await current(other)).cells).toEqual(before.cells);await expect(page.locator('#pad button[aria-pressed=true]')).toHaveCount(0);
 });
 test('input and selection controls fit narrow and enlarged phone layouts',async({page},info)=>{
  await seed(page);for(const [width,height]of [[320,568],[375,667],[667,375]]){
@@ -46,7 +46,7 @@ test('input and selection controls fit narrow and enlarged phone layouts',async(
   for(const multi of [false,true]){
    if(multi)await page.locator('#multi-select').click();
    const bounds=await page.locator('#play').evaluate(el=>({scroll:el.scrollWidth,width:el.clientWidth}));expect(bounds.scroll).toBeLessThanOrEqual(bounds.width+1);
-   for(const selector of ['#board','#input-mode','#multi-select','#pad','#fill',...(multi?['#selection-clear','#notes-remove']:[])]){
+   for(const selector of ['#board','#input-mode','#notes-toggle','#multi-select','#pad','#fill',...(multi?['#selection-clear','#notes-remove']:[])]){
     const b=await page.locator(selector).evaluate(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,width:innerWidth};});expect(b.left).toBeGreaterThanOrEqual(-1);expect(b.right).toBeLessThanOrEqual(b.width+1);
    }if(multi)await page.locator('#multi-select').click();
   }
@@ -56,4 +56,19 @@ test('input and selection controls fit narrow and enlarged phone layouts',async(
  await page.evaluate(()=>document.documentElement.style.fontSize='24px');await page.locator('#multi-select').click();await page.locator('#selection-clear').click();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
  if(info.project.name==='chromium'){const png=await page.screenshot();console.log('M2_INPUT_SCREENSHOT:'+png.toString('base64'));await info.attach('input-mobile.png',{body:png,contentType:'image/png'});}
+});
+test('one-tap notes button switches entry and stays synchronized with keyboard and advanced tools',async({page})=>{
+ await seed(page);const toggle=page.getByRole('button',{name:'Notes',exact:true});
+ await expect(toggle).toHaveText('Notes off');await expect(toggle).toHaveAttribute('aria-pressed','false');await expect(page.locator('#notation-control')).toBeHidden();
+ await cell(page,2).click();await toggle.click();await expect(toggle).toHaveText('Notes on');await expect(toggle).toHaveAttribute('aria-pressed','true');
+ await digit(page,4).click();await expect.poll(async()=>(await current(page)).cells[2].notes).toBe(8);expect((await current(page)).cells[2].value).toBe(0);
+ await toggle.click();await digit(page,4).click();await expect.poll(async()=>(await current(page)).cells[2].value).toBe(4);
+ await cell(page,3).focus();await page.keyboard.press('n');await expect(toggle).toHaveText('Notes on');await page.keyboard.press('n');await expect(toggle).toHaveText('Notes off');
+ await page.locator('#multi-select').click();await cell(page,3).click();await cell(page,5).click();const before=(await current(page)).cells;
+ await toggle.click();await expect(page.locator('#multi-select')).toHaveAttribute('aria-pressed','false');await expect(toggle).toHaveText('Notes off');expect((await current(page)).cells).toEqual(before);
+ await page.locator('#input-mode').selectOption('digit');await digit(page,6).click();await toggle.click();await expect(digit(page,6)).toHaveAttribute('aria-pressed','true');await cell(page,5).click();await expect.poll(async()=>(await current(page)).cells[5].notes).toBe(32);
+ await toggle.click();await expect(digit(page,6)).toHaveAttribute('aria-pressed','true');await cell(page,6).click();await expect.poll(async()=>(await current(page)).cells[6].value).toBe(6);
+ await page.locator('#game-settings').click();await page.locator('[name=advancedNotation]').check();await page.locator('#settings .back').click();await expect(page.locator('#notation-control')).toBeVisible();
+ for(const value of ['corner','centre']){await page.locator('#notation-layer').selectOption(value);await expect(toggle).toHaveAttribute('aria-pressed','true');await expect(toggle).toHaveText(value==='corner'?'Corner notes on':'Centre notes on');await toggle.click();await expect(page.locator('#notation-layer')).toHaveValue('values');await expect(toggle).toHaveText('Notes off');}
+ await toggle.click();await expect(page.locator('#notation-layer')).toHaveValue('notes');await page.reload();await expect(toggle).toHaveText('Notes off');await expect(toggle).toHaveAttribute('aria-pressed','false');
 });

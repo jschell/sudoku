@@ -48,3 +48,10 @@ test('reloaded games keep their notes/history but have no armed digit or selecti
  const restored=new Game(JSON.parse(JSON.stringify(game.state)));const next=new InputController(restored,{mode:()=> 'digit'});
  assert.equal(restored.state.cells[2].notes,8);assert.equal(next.armedDigit,0);assert.equal(next.selection.size,0);next.undo();assert.equal(restored.state.cells[2].notes,0);
 });
+test('notes toggle preserves the cell and armed digit, and exits multi-selection without editing',()=>{
+ const {game,input}=setup('digit');input.selected=3;input.digit(4);const before=JSON.stringify(game.state);
+ input.toggleNotes();assert.equal(input.selected,3);assert.equal(input.armedDigit,4);assert.equal(input.layer,'notes');
+ input.toggleNotes();assert.equal(input.selected,3);assert.equal(input.armedDigit,4);assert.equal(input.layer,'values');
+ input.toggleMulti();input.select(2);input.select(3);assert.equal(input.selection.size,2);
+ input.toggleNotes();assert.equal(input.multi,false);assert.equal(input.selection.size,0);assert.equal(input.layer,'values');assert.equal(input.selected,3);assert.equal(JSON.stringify(game.state),before);
+});
