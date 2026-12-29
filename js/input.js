@@ -60,7 +60,7 @@ export class InputController {
   }
 
   toggleNotes() {
-    if (!this.canEdit() || !this.game.playing || this.multi) return;
+    if (!this.canEdit() || !this.game.playing) return;
     const armed=this.armedDigit;
     this.setLayer(this.layer === 'values' ? 'notes' : 'values');
     this.armedDigit=armed;

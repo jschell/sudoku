@@ -59,7 +59,8 @@
       <div class="controls">
         <div class="input-tools">
           <label>Input <select id="input-mode"><option value="cell">Cell first</option><option value="digit">Digit first</option></select></label>
-          <label id="notation-control">Tool <select id="notation-layer"><option value="values">Value</option><option value="notes">Notes</option><option value="corner">Corner</option><option value="centre">Centre</option></select></label>
+          <button id="notes-toggle" type="button" class="tool notes-toggle" aria-label="Notes" aria-pressed="false" aria-keyshortcuts="N">Notes off</button>
+          <label id="notation-control" hidden>Advanced tool <select id="notation-layer"><option value="values">Numbers</option><option value="notes">Notes</option><option value="corner">Corner</option><option value="centre">Centre</option></select></label>
           <button id="multi-select" class="tool" aria-pressed="false">Select notes</button>
         </div>
         <p id="input-status" class="fine input-status" role="status"></p>

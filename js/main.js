@@ -33,7 +33,7 @@ import { makeGeometry } from './engine/shapes.js';
 import { ENGINE_VERSION } from './engine-v4/version.js';
 import { generateVersion, SUPPORTED_ENGINES } from './generate-version.js';
 
-export const APP_VERSION = '0.21.0';
+export const APP_VERSION = '0.22.0';
 const STAR_NAMES = { 1: 'Easy', 2: 'Medium', 3: 'Hard', 4: 'Expert', 5: 'Master' };
 const starText = (n, total = 5) => (n ? '★'.repeat(n) + '☆'.repeat(total - n) : 'Unrated');
 const levelText = (p) => difficultyLabel(p);
@@ -463,6 +463,10 @@ function render(focus = false) {
   $('input-mode').value = settings.inputMode;
   $('input-mode').disabled = !canPlayEdit();
   $('notation-tools').hidden=!settings.advancedNotation;
+  $('notation-control').hidden=!settings.advancedNotation;
+  $('notes-toggle').setAttribute('aria-pressed',String(input.layer!=='values'));
+  $('notes-toggle').textContent=input.layer==='values'?'Notes off':input.layer==='notes'?'Notes on':`${input.layer==='corner'?'Corner':'Centre'} notes on`;
+  $('notes-toggle').disabled=!canPlayEdit()||!game.playing;
   for(const option of $('notation-layer').options)option.hidden=!settings.advancedNotation&&['corner','centre'].includes(option.value);
   $('notation-layer').value=input.layer;
   $('notation-layer').disabled=!canPlayEdit()||!game.playing;
@@ -479,7 +483,7 @@ function render(focus = false) {
   $('selection-count').textContent = `${input.selection.size} cells selected`;
   $('input-status').textContent = input.multi
     ? `Select ${settings.advancedNotation?'cells':'notes'} · ${input.noteAction === 'add' ? 'Add' : 'Remove'} ${input.layer==='notes'?'candidates':input.layer}`
-    : `${settings.inputMode === 'digit' ? `Digit first · ${input.armedDigit || 'Choose a digit'}` : 'Cell first'} · ${input.layer[0].toUpperCase()+input.layer.slice(1)}`;
+    : `${settings.inputMode === 'digit' ? `Digit first · ${input.armedDigit || 'Choose a digit'}` : 'Cell first'} · ${input.layer==='values'?'Number entry':input.layer[0].toUpperCase()+input.layer.slice(1)}`;
   const playing = game.state.status === 'playing';
   $('undo').disabled = !canPlayEdit() || !playing || game.state.history.length === 0;
   $('erase').setAttribute('aria-label',`Erase ${['corner','centre'].includes(input.layer)?input.layer+' notes':'value or ordinary notes'} in ${input.multi?'selected cells':'selected cell'}`);
@@ -854,6 +858,7 @@ function wire() {
     settings = { ...settings, inputMode: $('input-mode').value };
     input?.reset(); render(); await store.saveSettings(settings);
   });
+  $('notes-toggle').addEventListener('click',()=>{input?.toggleNotes();render();});
   $('notation-layer').addEventListener('change',()=>{input?.setLayer($('notation-layer').value);render();});
   for(const b of document.querySelectorAll('#notation-tools [data-mark]'))b.addEventListener('click',()=>{input?.mark(Number(b.dataset.mark));render();});
   $('multi-select').addEventListener('click', () => { input?.toggleMulti(); render(); });
